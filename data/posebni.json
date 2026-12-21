@@ -1,0 +1,963 @@
+[
+  {
+    "id": "x-puc",
+    "podrucje": "Stranka",
+    "naslov": "Rival traži glasanje o vodstvu",
+    "inacice": {
+      "sve": {
+        "donosi": "rival",
+        "situacija": "Predsjedništvo stranke zatraženo je u ponoć, s četrdeset potpisa. {rival} dolazi s kratkim govorom i dugim popisom zamjerki.",
+        "pitanje": "Stranka treba novo vodstvo. Odlazite li sami ili glasamo?",
+        "odgovori": [
+          {
+            "tekst": "“Glasamo odmah. Tko je protiv, neka ustane.”",
+            "odmah": {
+              "jedinstvo": 9,
+              "imidz": -3,
+              "javnost": -2,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -2,
+                "javnost": 1,
+                "imidz": 1
+              },
+              "tekst": "Pobjeda u ponoć držala je dva mjeseca. Zatim su se vratili hodnici."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -12,
+              "tekst": "{rival} ustaje. No staje manje ljudi nego što ih je potpisalo popis."
+            }
+          },
+          {
+            "tekst": "“Podijelimo odgovornost. Preuzmite organizaciju stranke.”",
+            "odmah": {
+              "jedinstvo": 14,
+              "imidz": -4,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 2,
+                "javnost": -2,
+                "imidz": -1
+              },
+              "tekst": "Rival vodi organizaciju. Mir je potpun i pomalo zabrinjavajuć."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 10,
+              "tekst": "{rival} pristaje i odmah mijenja bravu ureda."
+            }
+          },
+          {
+            "tekst": "“Pitajmo članove. Svi neka glasaju.”",
+            "odmah": {
+              "jedinstvo": 7,
+              "imidz": 4,
+              "javnost": 2,
+              "budzet": -4,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 4,
+                "javnost": -1,
+                "imidz": -1
+              },
+              "tekst": "Članovi su vam dali potporu, ali razlika je bila manja od očekivane."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} prihvaća rezultat i pamti postotak."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-ministar",
+    "podrucje": "Vlada",
+    "naslov": "Ostavka na stolu",
+    "inacice": {
+      "sve": {
+        "donosi": "nezadovoljnik",
+        "situacija": "{nezadovoljnik} dolazi bez najave i spušta omotnicu na stol. Previše je odluka stiglo iz novina, a ne iz vašeg ureda.",
+        "pitanje": "Ili me počnite slušati ili ovo potpišite. Što biste vi napravili?",
+        "odgovori": [
+          {
+            "tekst": "“Imate moje povjerenje i više novca za resor.”",
+            "odmah": {
+              "sabor": 2,
+              "proracun": -4,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Povrat povjerenja koštao je, ali Vlada je ostala na okupu."
+            },
+            "reakcija": {
+              "lik": "nezadovoljnik",
+              "odnos": 25,
+              "tekst": "{nezadovoljnik} vraća omotnicu u torbu."
+            }
+          },
+          {
+            "tekst": "“Potpisujem. Hvala na radu.”",
+            "odmah": {
+              "javnost": 2,
+              "sabor": -4,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -2,
+                "javnost": 1
+              },
+              "tekst": "Odlazak iz Vlade završio je u rivalovu taboru, uz veliki intervju."
+            },
+            "reakcija": {
+              "lik": "nezadovoljnik",
+              "odnos": -15,
+              "tekst": "{nezadovoljnik} odlazi ravno pred kamere."
+            }
+          },
+          {
+            "tekst": "“Ostanite do proračuna, a onda ćemo razgovarati.”",
+            "odmah": {
+              "sabor": 1,
+              "jedinstvo": -1,
+              "javnost": -1,
+              "proracun": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": -2,
+                "javnost": 1
+              },
+              "tekst": "Rok do proračuna je prošao, a nitko nije bio sretniji."
+            },
+            "reakcija": {
+              "lik": "nezadovoljnik",
+              "odnos": 12,
+              "tekst": "{nezadovoljnik} upisuje datum i ostavlja omotnicu na vašem stolu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-saveznik",
+    "podrucje": "Vlada",
+    "naslov": "Usluga bez računa",
+    "inacice": {
+      "sve": {
+        "donosi": "saveznik",
+        "situacija": "{saveznik} zatvara vrata i govori tiho. Ima prijedlog i spreman je preuzeti udarac na sebe.",
+        "pitanje": "Dugujem vam za povjerenje. Gdje vam najviše treba pomoć?",
+        "odgovori": [
+          {
+            "tekst": "“Kod partnera. Netko im mora reći istinu.”",
+            "odmah": {
+              "sabor": 6,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Tihi razgovori s partnerima još vrijede, a stranka pita tko ih je vodio."
+            },
+            "reakcija": {
+              "lik": "saveznik",
+              "odnos": -4,
+              "tekst": "{saveznik} odlazi na večeru koju nitko drugi nije htio."
+            }
+          },
+          {
+            "tekst": "“Pred javnošću. Objasnite im najtežu odluku.”",
+            "odmah": {
+              "javnost": 5,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Dobro objašnjena odluka i dalje se prepričava."
+            },
+            "reakcija": {
+              "lik": "saveznik",
+              "odnos": -4,
+              "tekst": "{saveznik} staje pred kamere umjesto vas."
+            }
+          },
+          {
+            "tekst": "“U blagajni. Nađite mi gdje curi.”",
+            "odmah": {
+              "proracun": 6,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 2,
+                "sabor": -1
+              },
+              "tekst": "Curenje je pronađeno u tri resora. Jedan od njih je vaš omiljeni."
+            },
+            "reakcija": {
+              "lik": "saveznik",
+              "odnos": -4,
+              "tekst": "{saveznik} traži ključ arhive i termos kave."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-partner",
+    "podrucje": "Koalicija",
+    "naslov": "Ultimatum: {partnerIme}",
+    "inacice": {
+      "sve": {
+        "donosi": "partner",
+        "situacija": "{partner} dolazi u Banske dvore s potpisanim raskidom sporazuma. Datum je ostavljen prazan.",
+        "pitanje": "Nismo ušli u ovu većinu da budemo ukras. Što se mijenja od danas?",
+        "odgovori": [
+          {
+            "tekst": "“Dobivate ono što smo dogovorili, još ovaj mjesec.”",
+            "odmah": {
+              "partner": 28,
+              "proracun": -5,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "sabor": 1
+              },
+              "tekst": "Ispunjeni ultimatum pokazao je ostalima kako se pregovara."
+            },
+            "reakcija": {
+              "lik": "partner",
+              "odnos": 10,
+              "tekst": "{partner} vraća kapicu na nalivpero."
+            }
+          },
+          {
+            "tekst": "“Javno ću priznati da smo vas zanemarili.”",
+            "odmah": {
+              "partner": 16,
+              "javnost": 1,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "partner": 4,
+                "javnost": -1
+              },
+              "tekst": "Javna isprika popravila je odnos. Stranka je i dalje citira s gađenjem."
+            },
+            "reakcija": {
+              "lik": "partner",
+              "odnos": 6,
+              "tekst": "{partner} čeka ispriku pred kamerama i dobiva je."
+            }
+          },
+          {
+            "tekst": "“Upišite datum. Većina se može složiti i drukčije.”",
+            "odmah": {
+              "partner": -20,
+              "javnost": 4,
+              "jedinstvo": 4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "sabor": -1,
+                "javnost": 1
+              },
+              "tekst": "Odlučnost prema partneru zapamtili su i oni koji su ostali."
+            },
+            "reakcija": {
+              "lik": "partner",
+              "odnos": -15,
+              "tekst": "{partner} dugo gleda u prazno mjesto za datum."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-nepovjerenje",
+    "podrucje": "Sabor",
+    "naslov": "Glasanje o nepovjerenju",
+    "inacice": {
+      "sve": {
+        "donosi": "sabor",
+        "situacija": "Oporba je predala prijedlog za opoziv Vlade. Vaša većina više nije većina: na sigurnoj strani je {ruke} ruku, a treba ih 76.",
+        "pitanje": "{Vok}, glasa se u petak. Imate dva dana. Kako ih trošimo?",
+        "odgovori": [
+          {
+            "tekst": "Zvati svakog zastupnika i ponuditi projekte.",
+            "odmah": {
+              "sabor": 5,
+              "proracun": -6,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "sabor": 1
+              },
+              "tekst": "Projekti obećani uoči opoziva sada imaju svoje table."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 5,
+              "tekst": "{klub} ima dva mobitela i nijednu minutu sna."
+            }
+          },
+          {
+            "tekst": "Govoriti preko Sabora: tko ruši Vladu, neka to objasni ljudima.",
+            "odmah": {
+              "javnost": 5,
+              "sabor": -1,
+              "jedinstvo": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Govor uoči opoziva ostao je u pamćenju, i zastupnicima i biračima."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} naručuje termin na svim televizijama."
+            }
+          },
+          {
+            "tekst": "Ponuditi manjinskim i nezavisnim zastupnicima dio programa.",
+            "odmah": {
+              "sabor": 3,
+              "bruxelles": 2,
+              "jedinstvo": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 2,
+                "javnost": -1
+              },
+              "tekst": "Novi dio programa provodi se, uz gunđanje vlastite stranke."
+            },
+            "reakcija": {
+              "lik": "@tamas-barta",
+              "odnos": 6,
+              "tekst": "{@tamas-barta} donosi popis od četiri stavke i jednu olovku."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-prosvjed",
+    "podrucje": "Javnost",
+    "naslov": "Puni Trg",
+    "inacice": {
+      "sve": {
+        "donosi": "policija",
+        "situacija": "Trideset tisuća ljudi stoji na Trgu bana Jelačića. Nema stranačkih zastava, a to je gore nego da ih ima.",
+        "pitanje": "{Vok}, mirni su i ne odlaze. Što radite?",
+        "odgovori": [
+          {
+            "tekst": "Izaći među njih.",
+            "odmah": {
+              "javnost": 7,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Zahtjevi s trga ušli su u rad Vlade, prvi put s rokovima."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": -3,
+              "tekst": "{policija} moli da idući put najavite kad izlazite pred trideset tisuća ljudi."
+            }
+          },
+          {
+            "tekst": "Smijeniti dva ministra.",
+            "odmah": {
+              "javnost": 5,
+              "sabor": -5,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Nova lica u Vladi kupila su vrijeme. Ne puno."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -5,
+              "tekst": "{klub} pita tko je sljedeći na popisu."
+            }
+          },
+          {
+            "tekst": "Pričekati da se raziđu.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": -1,
+                "proracun": 1
+              },
+              "tekst": "Razišli su se. Vratili su se sljedeći tjedan, s klupama."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": -4,
+              "tekst": "{@katija-milic} izvještava s trga treći dan zaredom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-fondovi",
+    "podrucje": "EU",
+    "naslov": "Zamrznuta omotnica",
+    "inacice": {
+      "sve": {
+        "donosi": "@elise-marchand",
+        "situacija": "Povjerenje Bruxellesa je potrošeno. {@elise-marchand} javlja da je sljedeća isplata zamrznuta do ozbiljnog plana.",
+        "pitanje": "Ne trebam obećanje. Trebam zakon i datum. Imate li ih?",
+        "odgovori": [
+          {
+            "tekst": "“Imamo oboje. Zakon ide u Sabor u utorak.”",
+            "odmah": {
+              "bruxelles": 12,
+              "sabor": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 4,
+                "javnost": -1
+              },
+              "tekst": "Isplata je odmrznuta. Zakon vrijedi i za one koji su glasali protiv."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": 6,
+              "tekst": "{@elise-marchand} upisuje utorak. Sat također."
+            }
+          },
+          {
+            "tekst": "“Šaljem novi tim koji će s vama raditi u Bruxellesu.”",
+            "odmah": {
+              "bruxelles": 7,
+              "proracun": -2,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": 2,
+                "javnost": -1,
+                "proracun": 1
+              },
+              "tekst": "Tim u Bruxellesu spasio je dio novca i potrošio dio dnevnica."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": -4,
+              "tekst": "{eufondovi} doznaje da postoji i drugi tim."
+            }
+          },
+          {
+            "tekst": "“Snaći ćemo se i bez toga.”",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -6,
+              "sabor": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 1
+              },
+              "tekst": "Snašli ste se zaduživanjem."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -6,
+              "tekst": "{@elise-marchand} želi vam sreću, i to iskreno."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-manjak",
+    "podrucje": "Proračun",
+    "naslov": "Prazna blagajna",
+    "inacice": {
+      "sve": {
+        "donosi": "financije",
+        "situacija": "Riznica ima novca za plaće ovog mjeseca. Za sljedeći mjesec postoji nada i jedna neplaćena faktura.",
+        "pitanje": "{Vok}, danas režemo, posuđujemo ili dižemo poreze. Što od toga?",
+        "odgovori": [
+          {
+            "tekst": "Rezati, i to vidljivo.",
+            "odmah": {
+              "proracun": 11,
+              "javnost": -6,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": 3,
+                "javnost": 1
+              },
+              "tekst": "Bolni rezovi vratili su disanje blagajni."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 6,
+              "tekst": "{financije} već ima crveni flomaster."
+            }
+          },
+          {
+            "tekst": "Posuditi pod nepovoljnim uvjetima.",
+            "odmah": {
+              "proracun": 8,
+              "javnost": -1,
+              "bruxelles": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": -5,
+                "javnost": 1
+              },
+              "tekst": "Nepovoljni zajam dospio je na naplatu."
+            },
+            "reakcija": {
+              "lik": "@borislav-vujic",
+              "odnos": -4,
+              "tekst": "{@borislav-vujic} pita jeste li pročitali kamatnu stopu dvaput."
+            }
+          },
+          {
+            "tekst": "Podići PDV za jedan bod.",
+            "odmah": {
+              "proracun": 10,
+              "javnost": -8,
+              "bruxelles": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 2,
+                "javnost": 1
+              },
+              "tekst": "Viši PDV puni blagajnu. Birači su ga upisali na poleđinu računa."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": -6,
+              "tekst": "{@igor-vranjesic} mijenja sve cjenike i jedno mišljenje."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-curenje",
+    "podrucje": "Prljava igra",
+    "naslov": "Trag vodi u stožer",
+    "inacice": {
+      "sve": {
+        "donosi": "@katija-milic",
+        "situacija": "{@katija-milic} zna tko je novinarima poslao interni dokument protivnika. Poruka je poslana s računala vašeg konzultanta, {@vedran-skok}.",
+        "pitanje": "Je li protivnikov dokument iznio vaš stožer?",
+        "odgovori": [
+          {
+            "tekst": "“Jest. Konzultant je otpušten. Odgovornost je moja.”",
+            "odmah": {
+              "imidz": -5,
+              "rejting": -0.6,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 4,
+                "rejting": 0.2
+              },
+              "tekst": "Priznanje o curenju zatvorilo je temu za tjedan dana."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": 3,
+              "tekst": "{@katija-milic} nije očekivala tako kratak intervju."
+            }
+          },
+          {
+            "tekst": "“O tome ništa nisam {L:znao|znala}.”",
+            "odmah": {
+              "imidz": -8,
+              "rejting": -0.8,
+              "jedinstvo": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -3,
+                "jedinstvo": 1
+              },
+              "tekst": "Objavljene su i poruke. U jednoj se spominje “šef”."
+            },
+            "reakcija": {
+              "lik": "@vedran-skok",
+              "odnos": -8,
+              "tekst": "{@vedran-skok} daje vlastiti intervju, uz honorar."
+            }
+          },
+          {
+            "tekst": "“Važnije je što u dokumentu piše.”",
+            "odmah": {
+              "imidz": -10,
+              "rejting": -0.4,
+              "protivnik": -0.4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Dio birača složio se s vama, a urednici nisu."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 2,
+              "tekst": "{stozer} drži da je napad još uvijek najbolja obrana."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-oglasi",
+    "podrucje": "Prljava igra",
+    "naslov": "Oglasi bez potpisa",
+    "inacice": {
+      "sve": {
+        "donosi": "@drazan-ciglar",
+        "situacija": "Negativni oglasi koji tjednima kruže mrežama nemaju naručitelja. {@drazan-ciglar} je naručitelja pronašao: tvrtka konzultanta {@vedran-skok}, a račun je na vaš stožer.",
+        "pitanje": "Zašto na oglasima niste napisali da su vaši?",
+        "odgovori": [
+          {
+            "tekst": "“Pogreška. Od danas svi nose naš znak.”",
+            "odmah": {
+              "imidz": -4,
+              "rejting": -0.4,
+              "budzet": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 2,
+                "rejting": 0.1
+              },
+              "tekst": "Potpisani oglasi manje bole i manje štete."
+            },
+            "reakcija": {
+              "lik": "@drazan-ciglar",
+              "odnos": 3,
+              "tekst": "{@drazan-ciglar} provjerava i pronalazi znak, sitan, ali prisutan."
+            }
+          },
+          {
+            "tekst": "“Sve je u skladu sa zakonom.”",
+            "odmah": {
+              "imidz": -7,
+              "jedinstvo": 2,
+              "rejting": -0.4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Etičko povjerenstvo slaže se da je zakonito. To je i sve u čemu se slaže."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": -4,
+              "tekst": "{pravosudje} zna razliku između zakonitog i pametnog."
+            }
+          },
+          {
+            "tekst": "“Povlačimo ih sve, odmah.”",
+            "odmah": {
+              "imidz": -2,
+              "protivnik": 0.7,
+              "rejting": -0.3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 4,
+                "budzet": 2
+              },
+              "tekst": "Povlačenje oglasa vratilo je dio ugleda i dio novca."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -5,
+              "tekst": "{stozer} gasi kampanju u koju je uloženo pola budžeta."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-portal",
+    "podrucje": "Prljava igra",
+    "naslov": "“Neovisni” portal",
+    "inacice": {
+      "sve": {
+        "donosi": "@tijana-tomec",
+        "situacija": "Velika priča u zadnjem tjednu: portal “Glas istine”, koji mjesecima hvali vašu kampanju, plaćao je konzultant {@vedran-skok}. Računi su objavljeni.",
+        "pitanje": "Koliko stoji jedan neovisan članak?",
+        "odgovori": [
+          {
+            "tekst": "“Previše. Ispričavam se čitateljima i gasim taj ugovor.”",
+            "odmah": {
+              "imidz": -8,
+              "rejting": -1.2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 4,
+                "rejting": 0.3
+              },
+              "tekst": "Isprika čitateljima bila je zakašnjela, ali jasna."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": 2,
+              "tekst": "{@tijana-tomec} objavljuje cijelu ispriku, bez komentara."
+            }
+          },
+          {
+            "tekst": "“Konzultant je radio na svoju ruku.”",
+            "odmah": {
+              "imidz": -12,
+              "rejting": -1.4,
+              "jedinstvo": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -3,
+                "jedinstvo": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Konzultant je objavio poruke. Ruka nije bila samo njegova."
+            },
+            "reakcija": {
+              "lik": "@vedran-skok",
+              "odnos": -10,
+              "tekst": "{@vedran-skok} zove istu redakciju, ali kao izvor."
+            }
+          },
+          {
+            "tekst": "“I drugi imaju svoje portale. Objavite sve.”",
+            "odmah": {
+              "imidz": -12,
+              "rejting": -1,
+              "protivnik": -0.5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "protivnik": -0.3
+              },
+              "tekst": "Objavljeni su i tuđi portali. Vaš je bio najskuplji."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} zahvaljuje na reklami."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "x-mandat",
+    "podrucje": "Predsjednik",
+    "naslov": "Prvi susret na Pantovčaku",
+    "inacice": {
+      "sve": {
+        "donosi": "@zorislav-milanic",
+        "situacija": "Dan nakon izbora {@zorislav-milanic} prima predsjednike lista. Mandat će dati onome tko donese 76 potpisa, a dotad dijeli savjete.",
+        "pitanje": "Svi mi dolaze s brojkama. Imate li vi potpise ili samo samopouzdanje?",
+        "odgovori": [
+          {
+            "tekst": "“Dolazim po savjet, a ne po dar. Koga biste vi prvo zvali?”",
+            "odmah": {
+              "sabor": 4,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Dobar odnos s Pantovčakom pomogao je u prvim tjednima Vlade."
+            },
+            "reakcija": {
+              "lik": "@zorislav-milanic",
+              "odnos": 6,
+              "tekst": "{@zorislav-milanic} iznenađeno nabraja troje ljudi i njihove slabosti."
+            }
+          },
+          {
+            "tekst": "“Potpise ćete imati u roku. Ustav vam daje olovku, a ne veto.”",
+            "odmah": {
+              "jedinstvo": 4,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Odlučan nastup na Pantovčaku zapamtili su i partneri i protivnici."
+            },
+            "reakcija": {
+              "lik": "@zorislav-milanic",
+              "odnos": -7,
+              "tekst": "{@zorislav-milanic} odgovara da olovka zna i presušiti."
+            }
+          },
+          {
+            "tekst": "“Birači su rekli svoje. Drugi neka se prilagode.”",
+            "odmah": {
+              "javnost": 2,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Pobjednički ton odjeknuo je dobro kod vaših, a slabije kod ostalih."
+            },
+            "reakcija": {
+              "lik": "@orsat-miljak",
+              "odnos": -3,
+              "tekst": "{@orsat-miljak} uljudno napominje da se potpisi zbrajaju, a ne osjećaju."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

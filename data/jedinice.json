@@ -1,0 +1,72 @@
+[
+  {
+    "broj": 1,
+    "naziv": "Zagreb – centar i zapad",
+    "kratko": "Zagreb zapad",
+    "red": 2,
+    "stupac": 2
+  },
+  {
+    "broj": 2,
+    "naziv": "Zagreb – istok, Bjelovar i Koprivnica",
+    "kratko": "Zagreb istok",
+    "red": 2,
+    "stupac": 3
+  },
+  {
+    "broj": 3,
+    "naziv": "Zagorje, Varaždin i Međimurje",
+    "kratko": "Sjever",
+    "red": 1,
+    "stupac": 2
+  },
+  {
+    "broj": 4,
+    "naziv": "Osijek, Baranja i Virovitica",
+    "kratko": "Osijek",
+    "red": 1,
+    "stupac": 4
+  },
+  {
+    "broj": 5,
+    "naziv": "Vukovar, Brod i Požega",
+    "kratko": "Slavonija",
+    "red": 2,
+    "stupac": 4
+  },
+  {
+    "broj": 6,
+    "naziv": "Zagreb – jug i Sisak",
+    "kratko": "Zagreb jug",
+    "red": 3,
+    "stupac": 3
+  },
+  {
+    "broj": 7,
+    "naziv": "Zagreb – jugozapad i Karlovac",
+    "kratko": "Karlovac",
+    "red": 3,
+    "stupac": 2
+  },
+  {
+    "broj": 8,
+    "naziv": "Istra i Primorje",
+    "kratko": "Istra i Rijeka",
+    "red": 3,
+    "stupac": 1
+  },
+  {
+    "broj": 9,
+    "naziv": "Lika, Zadar i Šibenik",
+    "kratko": "Zadar",
+    "red": 4,
+    "stupac": 2
+  },
+  {
+    "broj": 10,
+    "naziv": "Split i Dubrovnik",
+    "kratko": "Split",
+    "red": 5,
+    "stupac": 3
+  }
+]

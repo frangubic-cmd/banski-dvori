@@ -1,0 +1,11 @@
+{
+  "name": "banski-dvori",
+  "version": "1.0.0",
+  "description": "Hrvatska politička simulacija u pregledniku",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  }
+}

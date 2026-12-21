@@ -1,0 +1,1268 @@
+[
+  {
+    "id": "f1",
+    "podrucje": "Mediji",
+    "naslov": "Predstavljanje lista i prvi veliki intervju",
+    "tjedan": 1,
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Liste su predstavljene u punoj dvorani, a navečer slijedi prvi veliki intervju kampanje. U redakciji već slažu grafiku s naslovom “Još četiri godine istoga?”.",
+        "pitanje": "{Vok}, prvo pitanje bit će zašto bi vam ljudi vjerovali i nakon ovakvog mandata. Kako otvaramo?",
+        "odgovori": [
+          {
+            "tekst": "“Glasajte za sigurnost. U nesigurnom svijetu ne mijenja se vozač.”",
+            "odmah": {
+              "rejting": 0.8,
+              "jedinstvo": 3,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.4,
+                "imidz": -1
+              },
+              "tekst": "Slogan o vozaču postao je internetska šala, a mlađi birači ga dijele s podsmijehom."
+            },
+            "reakcija": {
+              "lik": "@aleksa-stancic",
+              "odnos": -3,
+              "tekst": "{@aleksa-stancic} primjećuje da ste sigurnost spomenuli devet puta, a plan nijednom."
+            }
+          },
+          {
+            "tekst": "“Pogriješili smo i to ću otvoreno reći. Evo što mijenjamo.”",
+            "odmah": {
+              "rejting": 0.4,
+              "imidz": 5,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.5,
+                "jedinstvo": -1
+              },
+              "tekst": "Priznanje pogrešaka i dalje se citira kao rijedak trenutak iskrenosti."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -5,
+              "tekst": "{klub} smatra da se pogreške priznaju iza zatvorenih vrata, a ne u udarnom terminu."
+            }
+          },
+          {
+            "tekst": "“Neka govore brojke: plaće, zaposlenost, europski novac.”",
+            "odmah": {
+              "imidz": 2,
+              "jedinstvo": 2,
+              "rejting": -0.4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": 3
+              },
+              "tekst": "Europski partneri dočekali su novu vladu s povjerenjem u vaše brojke."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} zadovoljno slaže tablice: napokon kampanja s podacima."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "glasnogovornik",
+        "situacija": "Liste su predstavljene na trgu, po vjetru koji je odnio pola zastava. Navečer slijedi prvi veliki intervju kampanje i prva prilika da vas čuju oni koji politiku inače preskaču.",
+        "pitanje": "{Vok}, voditelj će odmah pitati zašto bi vi bili bolji od njih. Kako otvaramo?",
+        "odgovori": [
+          {
+            "tekst": "“Ova vlast je potrošena i svaki njezin dan košta građane.”",
+            "odmah": {
+              "rejting": 0.8,
+              "protivnik": -0.6,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Analitičari pišu da još nisu čuli što biste vi napravili drukčije."
+            },
+            "reakcija": {
+              "lik": "@davor-butic",
+              "odnos": -3,
+              "tekst": "{@davor-butic} piše da je napad bio oštar, a program nevidljiv."
+            }
+          },
+          {
+            "tekst": "“Imamo plan za prvih sto dana i evo ga, točku po točku.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": 5,
+              "budzet": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.5,
+                "jedinstvo": -2
+              },
+              "tekst": "Plan za sto dana počeo se citirati, ali stranka se svađa oko redoslijeda točaka."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} je ponosno donijelo šezdeset stranica priloga. Pročitala ih je pola redakcije."
+            }
+          },
+          {
+            "tekst": "“Neću vikati. Ljudi su umorni od vike.”",
+            "odmah": {
+              "imidz": 3,
+              "rejting": 0.2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "rejting": 0.6,
+                "protivnik": 0.3
+              },
+              "tekst": "Smireni ton privukao je umjerene birače, ali je protivniku dao mirna dva tjedna."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -4,
+              "tekst": "{stozer} upozorava da aktivisti na terenu traže više vatre."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f2",
+    "podrucje": "Kriza",
+    "naslov": "Novo poskupljenje struje i hrane",
+    "tjedan": 2,
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "HEP najavljuje poskupljenje struje od 12 % od 1. svibnja, a trgovci podižu cijene hrane. Oporba već lijepi plakate s natpisom “Inflacija ima ime”.",
+        "pitanje": "{Vok}, mediji traže izjavu do podneva. Što im kažemo?",
+        "odgovori": [
+          {
+            "tekst": "“Zamrzavamo cijene struje do kraja godine.”",
+            "odmah": {
+              "rejting": 1.5,
+              "imidz": -3,
+              "jedinstvo": 2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -10
+              },
+              "tekst": "Zamrznute cijene struje stigle su na naplatu u prvom proračunu."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -10,
+              "tekst": "{financije} nezadovoljno zatvara mapu: taj će račun netko morati platiti."
+            },
+            "obecanje": {
+              "tema": "energija",
+              "tekst": "Zamrznute cijene struje"
+            }
+          },
+          {
+            "tekst": "“Ciljane potpore umirovljenicima i obiteljima s djecom.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 3,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -4
+              },
+              "tekst": "Ciljane potpore s početka kampanje opteretile su proračun."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": 6,
+              "tekst": "{@stjepan-horvatek} pozdravlja potpore i traži da postanu trajne."
+            },
+            "obecanje": {
+              "tema": "mirovine",
+              "tekst": "Ciljane potpore umirovljenicima"
+            }
+          },
+          {
+            "tekst": "“Tržište mora raditi, a mi ćemo dugoročno smanjiti PDV.”",
+            "odmah": {
+              "rejting": -1.5,
+              "imidz": 2,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": 5
+              },
+              "tekst": "Komisija pozdravlja to što niste posegnuli za općim subvencijama."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -5,
+              "tekst": "{rival} pred kamerama kaže da “nije siguran da je ovo prava strategija”."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "financije",
+        "situacija": "HEP najavljuje struju skuplju za 12 % od 1. svibnja, a u trgovinama su cijene hrane opet porasle. Vlada kasni s odgovorom i prostor je na nekoliko sati prazan.",
+        "pitanje": "{Vok}, ako izađemo prije podneva, mi smo prva vijest. Što nudimo?",
+        "odgovori": [
+          {
+            "tekst": "“Inflacija ima ime, a stoluje u Banskim dvorima.”",
+            "odmah": {
+              "rejting": 1.2,
+              "protivnik": -0.8,
+              "imidz": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -2,
+                "rejting": -0.3
+              },
+              "tekst": "Novinari pitaju gdje je vaš plan za cijene, a vi i dalje ponavljate slogan."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": -4,
+              "tekst": "{@antonio-zigic} podsjeća da se inflacija ne zaustavlja plakatima."
+            }
+          },
+          {
+            "tekst": "“Naš plan: ukidanje PDV-a na osnovne namirnice i porez na ekstraprofit.”",
+            "odmah": {
+              "rejting": 0.8,
+              "imidz": 2,
+              "budzet": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -7
+              },
+              "tekst": "Obećano rasterećenje hrane odmah je smanjilo prihode proračuna."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": -6,
+              "tekst": "{@igor-vranjesic} upozorava da će poslodavci uzvratiti vlastitim oglasima."
+            },
+            "obecanje": {
+              "tema": "cijene",
+              "tekst": "Niži PDV na osnovne namirnice"
+            }
+          },
+          {
+            "tekst": "“Pozivamo Vladu na zajednički dogovor o cijenama. Danas, ne poslije izbora.”",
+            "odmah": {
+              "imidz": 5,
+              "jedinstvo": -4,
+              "rejting": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.4,
+                "protivnik": 0.4
+              },
+              "tekst": "Vlada je odbila dogovor. Djelujete odgovorno, ali su i oni dobili svoj trenutak."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -5,
+              "tekst": "{rival} pita otkad oporba vlasti nudi pojas za spašavanje."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f3",
+    "podrucje": "Afera",
+    "naslov": "Načelnik i natječaj u Gornjoj Lipi",
+    "tjedan": 3,
+    "inacice": {
+      "vlada": {
+        "donosi": "pravosudje",
+        "situacija": "Zdenko Krmpotar, načelnik općine Gornja Lipa iz vaše stranke, dodijelio je četiri natječaja tvrtki svog kuma. Snimka na kojoj dogovaraju iznose emitirana je sinoć, a policija je jutros ušla u općinu.",
+        "pitanje": "{Vok}, on tvrdi da je sve po zakonu i traži vašu potporu. Kako se postavljamo?",
+        "odgovori": [
+          {
+            "tekst": "“Isključen je iz stranke. Danas, do 14 sati.”",
+            "odmah": {
+              "imidz": 5,
+              "rejting": 0.4,
+              "jedinstvo": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -2,
+                "imidz": 2
+              },
+              "tekst": "Lokalni odbori zamjeraju brzinu, ali javnost pamti da niste čekali."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} javlja da troje načelnika traži sastanak. Boje se da su sljedeći."
+            }
+          },
+          {
+            "tekst": "“Pravosuđe neka radi svoj posao, a mi čekamo odluku suda.”",
+            "odmah": {
+              "jedinstvo": 4,
+              "imidz": -5,
+              "rejting": -0.6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.8,
+                "jedinstvo": 1
+              },
+              "tekst": "Iz Gornje Lipe izašla je druga snimka. Čekanje sada izgleda kao zaštita."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -5,
+              "tekst": "{@tijana-tomec} piše komentar pod naslovom “Čekajući Godota u Gornjoj Lipi”."
+            }
+          },
+          {
+            "tekst": "“Uvodimo neovisnu reviziju svih natječaja u općinama koje vodimo.”",
+            "odmah": {
+              "imidz": 4,
+              "budzet": -5,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "rejting": 0.7,
+                "jedinstvo": -2
+              },
+              "tekst": "Revizija je pronašla još dvije nepravilnosti. Objavili ste ih sami i dobili poštovanje."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 5,
+              "tekst": "{pravosudje} kaže da će boljeti, ali da je to jedini čist način."
+            },
+            "obecanje": {
+              "tema": "korupcija",
+              "tekst": "Neovisna revizija lokalnih natječaja"
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "pravosudje",
+        "situacija": "Zdenko Krmpotar, načelnik Gornje Lipe izabran na vašoj listi, dodijelio je četiri natječaja tvrtki svog kuma. Vladajući su dočekali svojih pet minuta: “Eto vam borca protiv korupcije.”",
+        "pitanje": "{Vok}, cijela nam kampanja počiva na poštenju. Što sada?",
+        "odgovori": [
+          {
+            "tekst": "“Isključen je. A sad pitajte Vladu kad će ona isključiti svoje.”",
+            "odmah": {
+              "rejting": 0.5,
+              "protivnik": -0.4,
+              "imidz": 2,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -2,
+                "jedinstvo": -1
+              },
+              "tekst": "Dio medija zamjera vam što ste vlastitu aferu pretvorili u napad."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 4,
+              "tekst": "{stozer} odobrava: obrana je trajala jednu rečenicu."
+            }
+          },
+          {
+            "tekst": "“Objavljujemo sve natječaje svih naših općina, od prvog do zadnjeg.”",
+            "odmah": {
+              "imidz": 5,
+              "budzet": -5,
+              "rejting": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "rejting": 0.7,
+                "jedinstvo": -2
+              },
+              "tekst": "Popis natječaja objavljen je do zadnjeg eura. Neki vaši načelnici ne kriju ljutnju."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 5,
+              "tekst": "{pravosudje} prvi put ove kampanje dobiva pljesak u stožeru."
+            },
+            "obecanje": {
+              "tema": "korupcija",
+              "tekst": "Javna objava svih natječaja"
+            }
+          },
+          {
+            "tekst": "“To je lokalna priča. Pričekajmo institucije.”",
+            "odmah": {
+              "jedinstvo": 4,
+              "imidz": -5,
+              "rejting": -0.7
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.6,
+                "jedinstvo": 1
+              },
+              "tekst": "Lokalna priča postala je nacionalna. Protivnik je vrti u svakom spotu."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} poručuje da se vjerodostojnost gubi samo jednom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f4",
+    "podrucje": "Kriza",
+    "naslov": "Štrajk u školstvu i zdravstvu",
+    "tjedan": 4,
+    "inacice": {
+      "vlada": {
+        "donosi": "obrazovanje",
+        "situacija": "{@jadranka-lovrek} i {@goran-safarek} zajedno su najavili štrajk: škole i bolnice staju od ponedjeljka. Traže rast osnovice od deset posto i pisano jamstvo prije izbora.",
+        "pitanje": "{Vok}, roditelji zovu škole, pacijenti bolnice. S čime izlazimo pred sindikate?",
+        "odgovori": [
+          {
+            "tekst": "“Potpisujemo. Deset posto, od prvog dana novog mandata.”",
+            "odmah": {
+              "rejting": 1.3,
+              "imidz": -3,
+              "jedinstvo": 1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -9
+              },
+              "tekst": "Potpisani rast osnovice od deset posto došao je na naplatu."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -9,
+              "tekst": "{financije} pita jeste li potpisali i odakle će novac doći."
+            },
+            "obecanje": {
+              "tema": "zdravstvo",
+              "tekst": "Rast plaća u školstvu i zdravstvu"
+            }
+          },
+          {
+            "tekst": "“Šest posto sada, ostatak kad reforma pokaže rezultate.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": 0.1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -4,
+                "javnost": 3
+              },
+              "tekst": "Dogovoreni prvi dio povišice isplaćen je na vrijeme."
+            },
+            "reakcija": {
+              "lik": "@jadranka-lovrek",
+              "odnos": 2,
+              "tekst": "{@jadranka-lovrek} prihvaća razgovor, ali štrajkaške majice ne vraća u ormar."
+            }
+          },
+          {
+            "tekst": "“Ne pregovaram pod ucjenom tjednima prije izbora.”",
+            "odmah": {
+              "rejting": -1,
+              "jedinstvo": 4,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": 5
+              },
+              "tekst": "Odbijeni zahtjevi sačuvali su prostor u prvom proračunu."
+            },
+            "reakcija": {
+              "lik": "@goran-safarek",
+              "odnos": -8,
+              "tekst": "{@goran-safarek} odgovara da pacijenti nisu ucjena, nego posao."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "obrazovanje",
+        "situacija": "{@jadranka-lovrek} i {@goran-safarek} najavili su štrajk škola i bolnica od ponedjeljka. Vlada odbija razgovor, a sindikati su i vas pozvali na prosvjed.",
+        "pitanje": "{Vok}, kamere će biti na trgu. Idemo li i s kojom porukom?",
+        "odgovori": [
+          {
+            "tekst": "“Idemo u prvi red i potpisujemo svaki njihov zahtjev.”",
+            "odmah": {
+              "rejting": 1.2,
+              "protivnik": -0.5,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -9
+              },
+              "tekst": "Sindikati su donijeli papir s vašim potpisom. Osnovica raste, blagajna pada."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -8,
+              "tekst": "{financije} moli da ubuduće dokumente potpisujete tek nakon zbrajanja."
+            },
+            "obecanje": {
+              "tema": "zdravstvo",
+              "tekst": "Rast plaća u školstvu i zdravstvu"
+            }
+          },
+          {
+            "tekst": "“Donosimo vlastiti plan plaća po stručnosti, s rokovima.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": 0.4,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -4,
+                "javnost": 3
+              },
+              "tekst": "Vaš plan plaća krenuo je po rokovima i smirio zbornice."
+            },
+            "reakcija": {
+              "lik": "@jadranka-lovrek",
+              "odnos": 3,
+              "tekst": "{@jadranka-lovrek} kaže da je plan ozbiljan, ali traži veći prvi korak."
+            }
+          },
+          {
+            "tekst": "“Štrajk je pravo, ali hitna služba mora raditi. Nudimo posredovanje.”",
+            "odmah": {
+              "imidz": 3,
+              "jedinstvo": -3,
+              "rejting": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.4,
+                "protivnik": 0.3
+              },
+              "tekst": "Posredovanje je skratilo štrajk. Zasluge dijelite s Vladom."
+            },
+            "reakcija": {
+              "lik": "@goran-safarek",
+              "odnos": -4,
+              "tekst": "{@goran-safarek} očekivao je saveznika, a dobio posrednika."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f5",
+    "podrucje": "Prljava igra",
+    "naslov": "Procurio interni dokument",
+    "tjedan": 5,
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Na jednom portalu osvanula je interna analiza vašeg stožera. U njoj piše da su birači mlađi od trideset “izgubljen slučaj” i da na njih ne treba trošiti novac. Dokument je pravi.",
+        "pitanje": "{Vok}, zovu iz svih redakcija. Priznajemo, napadamo ili mijenjamo temu?",
+        "odgovori": [
+          {
+            "tekst": "“Dokument je naš i pogrešan je. Večeras sam na tribini sa studentima.”",
+            "odmah": {
+              "imidz": 5,
+              "rejting": -0.4,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.7,
+                "budzet": -2
+              },
+              "tekst": "Tribina sa studentima bila je neugodna i dobra. Mladi su primijetili da ste došli."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": 5,
+              "tekst": "{@ema-vidak} kaže da je došla vikati, a ostala do kraja."
+            }
+          },
+          {
+            "tekst": "“Netko krade dokumente. To je posao za policiju, a ne za kampanju.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "rejting": 0.3,
+              "imidz": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -2,
+                "rejting": -0.2
+              },
+              "tekst": "Istraga o curenju nije našla ništa, a rečenica o mladima i dalje kruži."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": -3,
+              "tekst": "{policija} kaže da policija ima prečeg posla od traženja pisača."
+            }
+          },
+          {
+            "tekst": "“Zanimljivo. A gdje je program naših protivnika?”",
+            "odmah": {
+              "protivnik": -0.7,
+              "rejting": 0.3,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": -2,
+                "imidz": 1
+              },
+              "tekst": "U stranci još traže tko je iznio dokument. Sumnja se širi hodnicima."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} primjećuje da je i u stožeru bilo onih koji su na to upozoravali."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "stozer",
+        "situacija": "U poštanskom sandučiću stožera osvanula je omotnica. U njoj je interni plan vladajućih za rez mirovinskih dodataka nakon izbora. Čini se vjerodostojan, ali izvor je nepoznat.",
+        "pitanje": "{Vok}, sutra može biti na naslovnicama. Kako ga koristimo?",
+        "odgovori": [
+          {
+            "tekst": "“Objavljujemo ga večeras, cijelog.”",
+            "odmah": {
+              "protivnik": -1.3,
+              "rejting": 0.7,
+              "imidz": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -3,
+                "rejting": -0.3
+              },
+              "tekst": "Pokazalo se da je dio dokumenta zastarjela radna verzija. Novinari traže ispriku."
+            },
+            "reakcija": {
+              "lik": "@drazan-ciglar",
+              "odnos": -5,
+              "tekst": "{@drazan-ciglar} pita zašto niste provjerili datum na trećoj stranici."
+            }
+          },
+          {
+            "tekst": "“Predajemo ga novinarima da ga provjere, bez našeg potpisa.”",
+            "odmah": {
+              "imidz": 3,
+              "protivnik": -0.6,
+              "budzet": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.6,
+                "protivnik": -0.3
+              },
+              "tekst": "Redakcije su potvrdile glavninu dokumenta. Vlada tjedan dana objašnjava što je mislila."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} odobrava: sporije, ali čvršće."
+            }
+          },
+          {
+            "tekst": "“Vraćamo omotnicu i to javno kažemo. Tako ne igramo.”",
+            "odmah": {
+              "imidz": 6,
+              "jedinstvo": -4,
+              "rejting": -0.3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "rejting": 0.7,
+                "protivnik": 0.2
+              },
+              "tekst": "Vraćena omotnica postala je dokaz da ste drukčiji."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -5,
+              "tekst": "{rival} smatra da se izbori ne dobivaju lijepim ponašanjem."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f6",
+    "podrucje": "Prilika",
+    "naslov": "Anketa o iseljavanju mladih",
+    "tjedan": 6,
+    "inacice": {
+      "vlada": {
+        "donosi": "socijala",
+        "situacija": "Nova anketa pokazuje da svaka treća osoba mlađa od trideset razmišlja o odlasku. {@ema-vidak} na konferenciji za medije vadi kartu za Dublin i kaže da je jeftinija od mjesečne najamnine.",
+        "pitanje": "{Vok}, čekaju što će Vlada reći mladima. Što nudimo?",
+        "odgovori": [
+          {
+            "tekst": "“Prvih pet godina rada bez poreza na dohodak.”",
+            "odmah": {
+              "rejting": 1.1,
+              "imidz": -2,
+              "jedinstvo": 1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -7
+              },
+              "tekst": "Porezno oslobođenje mladih smanjilo je prihode više nego što je bilo planirano."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -7,
+              "tekst": "{financije} računa koliko je gradova upravo ostalo bez dijela prihoda."
+            },
+            "obecanje": {
+              "tema": "mladi",
+              "tekst": "Pet godina bez poreza na dohodak za mlade"
+            }
+          },
+          {
+            "tekst": "“Pet tisuća stanova za najam, pod cijenom tržišta.”",
+            "odmah": {
+              "rejting": 0.7,
+              "imidz": 3,
+              "budzet": -4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -5,
+                "javnost": 4
+              },
+              "tekst": "Prvi ključevi javno najmljenih stanova podijeljeni su mladima."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 5,
+              "tekst": "{@nika-soldo} pozdravlja broj i odmah pita za adrese gradilišta."
+            },
+            "obecanje": {
+              "tema": "stanovanje",
+              "tekst": "Pet tisuća stanova za najam"
+            }
+          },
+          {
+            "tekst": "“Mladi se već vraćaju. Pogledajte cijelu sliku.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "imidz": -4,
+              "rejting": -0.5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.4,
+                "imidz": 1
+              },
+              "tekst": "Podaci o povratku djelomično su točni, ali poruka je zvučala gluho."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": -7,
+              "tekst": "{@ema-vidak} pita na koju se točno zračnu luku vraćaju."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "socijala",
+        "situacija": "Nova anketa pokazuje da svaka treća osoba mlađa od trideset razmišlja o odlasku. {@ema-vidak} poziva sve stranke na javnu raspravu, a zasad se nitko nije prijavio.",
+        "pitanje": "{Vok}, možemo biti prvi koji dolaze. S čime?",
+        "odgovori": [
+          {
+            "tekst": "“Ova ih je vlada spakirala i otpratila na aerodrom.”",
+            "odmah": {
+              "rejting": 0.9,
+              "protivnik": -0.7,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Snimka s rasprave širi se zbog napada, a ne zbog rješenja."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": -4,
+              "tekst": "{@ema-vidak} kaže da mladima ne treba još jedan svađalica s mikrofonom."
+            }
+          },
+          {
+            "tekst": "“Dovodimo plan: javni najam, prvi posao i vrtić u svakoj općini.”",
+            "odmah": {
+              "rejting": 0.7,
+              "imidz": 3,
+              "budzet": -4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -6,
+                "javnost": 4
+              },
+              "tekst": "Plan za mlade daje prve rezultate, a troši više od predviđenog."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": 6,
+              "tekst": "{@ema-vidak} traži rokove i dobiva ih na papiru."
+            },
+            "obecanje": {
+              "tema": "mladi",
+              "tekst": "Javni najam, prvi posao i vrtići za mlade"
+            }
+          },
+          {
+            "tekst": "“Dolazimo slušati. Program pišemo nakon rasprave.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.7,
+                "budzet": -2
+              },
+              "tekst": "Prijedlozi mladih ušli su u vaš program s imenima predlagatelja."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -4,
+              "tekst": "{stozer} brine što dva tjedna prije kraja još pišemo program."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f7",
+    "podrucje": "Stranka",
+    "naslov": "Rival izlazi pred kamere",
+    "tjedan": 7,
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "{rival} u udarnom terminu govori da kampanja “nema dušu” i da stranka “zaslužuje bolje od straha”. Ime nije spomenuto, ali svi znaju na koga se misli.",
+        "pitanje": "{Vok}, zastupnici čekaju vaš znak. Šutimo, mirimo ili režemo?",
+        "odgovori": [
+          {
+            "tekst": "“Tko ruši stranku tjedan dana prije cilja, nema mjesta na pobjedničkoj pozornici.”",
+            "odmah": {
+              "jedinstvo": -5,
+              "imidz": 1,
+              "rejting": 0.6
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": -6,
+                "sabor": 3
+              },
+              "tekst": "Unutarnji sukob iz kampanje prelio se u klub. Oni koji su ostali drže se čvršće."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -12,
+              "tekst": "{rival} poručuje da se nakon izbora mora položiti račun."
+            }
+          },
+          {
+            "tekst": "“Zovem na ručak. Kritike slušam, stranka je jedna.”",
+            "odmah": {
+              "jedinstvo": 5,
+              "imidz": -2,
+              "rejting": -0.3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 4,
+                "javnost": -2
+              },
+              "tekst": "Dogovor s ručka donio je mir u stranci, uz kadrove koje javnost ne razumije."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 8,
+              "tekst": "{rival} izlazi s ručka nasmiješeno i s dva obećana mjesta."
+            }
+          },
+          {
+            "tekst": "“Rasprava je zdrava. Ja imam posla s cijenama i bolnicama.”",
+            "odmah": {
+              "imidz": 4,
+              "jedinstvo": -3,
+              "rejting": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "rejting": 0.2,
+                "jedinstvo": -2
+              },
+              "tekst": "Smiren odgovor dobro je prošao u javnosti, a rival je dobio još jedno gostovanje."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} upozorava da se šutnja u stranci čita kao slabost."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "klub",
+        "situacija": "{rival} u udarnom terminu kaže da je kampanja “premekana za ovakvu vlast” i da stranka mora razmisliti tko je vodi. Vladajući snimku dijele s iskrenim veseljem.",
+        "pitanje": "{Vok}, za sat vremena počinje sjednica vodstva. Kako odgovaramo?",
+        "odgovori": [
+          {
+            "tekst": "“Neka stranka odmah glasa o povjerenju. Meni ili sukobu.”",
+            "odmah": {
+              "jedinstvo": -4,
+              "rejting": 0.7,
+              "imidz": 1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": -5,
+                "sabor": 3
+              },
+              "tekst": "Glasanje o povjerenju ostavilo je ranjene, ali su odani zbili redove."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -12,
+              "tekst": "{rival} glasa suzdržano i napušta dvoranu prije kraja."
+            }
+          },
+          {
+            "tekst": "“Neka rival vodi završni tjedan na terenu. Zajedno smo jači.”",
+            "odmah": {
+              "jedinstvo": 6,
+              "rejting": -0.3,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 3,
+                "javnost": -2
+              },
+              "tekst": "Dogovor s rivalom drži stranku mirnom, ali birači pitaju tko zapravo odlučuje."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 8,
+              "tekst": "{rival} prihvaća i odmah traži vlastiti autobus."
+            }
+          },
+          {
+            "tekst": "“Protivnik je preko puta, a ne u našem hodniku.”",
+            "odmah": {
+              "imidz": 4,
+              "jedinstvo": -3,
+              "rejting": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "protivnik": -0.4,
+                "jedinstvo": -2
+              },
+              "tekst": "Poruka je vratila temu na protivnika, iako su u stranci ostali podijeljeni."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 4,
+              "tekst": "{stozer} tiska rečenicu na majice prije nego što je sjednica završila."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "f8",
+    "podrucje": "Završnica",
+    "naslov": "Posljednji dan prije šutnje",
+    "tjedan": 8,
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Pred vama je zadnji dan kampanje. U ponoć počinje izborna šutnja, a sučeljavanje je večeras. Ankete kažu da deset posto birača još nije odlučilo.",
+        "pitanje": "{Vok}, imamo vremena za jednu stvar prije studija. Koju?",
+        "odgovori": [
+          {
+            "tekst": "“Veliki skup u Zagrebu. Neka se vidi snaga.”",
+            "odmah": {
+              "rejting": 0.7,
+              "jedinstvo": 3,
+              "budzet": -8,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 2,
+                "proracun": -2
+              },
+              "tekst": "Skup je okupio stranku, a organizatori s terena sada očekuju zahvalu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} broji autobuse i prvi put ovog tjedna se smiješi."
+            }
+          },
+          {
+            "tekst": "“Zovem ljude osobno. Umirovljenike, liječnike, obrtnike.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 3,
+                "jedinstvo": -1
+              },
+              "tekst": "Ljudi koje ste zvali prije izbora još pričaju da ste se javili osobno."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": 4,
+              "tekst": "{@stjepan-horvatek} priznaje da je prvo mislio da je riječ o šali."
+            }
+          },
+          {
+            "tekst": "“Pripremam se za sučeljavanje. Ništa drugo.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.3,
+              "budzet": 2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": 2,
+                "jedinstvo": -1
+              },
+              "tekst": "Temeljita priprema za sučeljavanje poslužila vam je i na prvom sastanku u Bruxellesu."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} isključuje vam mobitel i zaključava vrata."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "stozer",
+        "situacija": "Zadnji dan kampanje. U ponoć počinje izborna šutnja, večeras je sučeljavanje, a razlika je manja od pogreške u anketi. Aktivisti ne spavaju već treću noć.",
+        "pitanje": "{Vok}, ostao je jedan slobodan termin prije studija. Kako ga trošimo?",
+        "odgovori": [
+          {
+            "tekst": "“Trg, razglas i poruka: ovo je zadnji dan stare vlasti.”",
+            "odmah": {
+              "rejting": 0.8,
+              "protivnik": -0.3,
+              "imidz": -2,
+              "budzet": -8
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 3,
+                "javnost": -2
+              },
+              "tekst": "Obećali ste kraj starog vremena, pa ljudi promjenu očekuju odmah."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 4,
+              "tekst": "{stozer} kaže da takav trg nije vidio godinama."
+            }
+          },
+          {
+            "tekst": "“Od vrata do vrata, tamo gdje smo izgubili prošli put.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 3,
+                "jedinstvo": -1
+              },
+              "tekst": "U naseljima koja ste obišli i dalje vam vjeruju."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} vraća se s terena s tri molbe i kolačem."
+            }
+          },
+          {
+            "tekst": "“Mir, bilješke i vježbanje odgovora.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.3,
+              "budzet": 2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": 2,
+                "jedinstvo": -1
+              },
+              "tekst": "Bilješke za sučeljavanje postale su nacrt programa Vlade."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} glumi protivnika toliko dobro da postaje neugodno."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

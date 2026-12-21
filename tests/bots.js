@@ -1,0 +1,117 @@
+// Automatic players used by the tests and by tools/simulate.js.
+import { D, loadData } from '../js/engine/data.js';
+import { readFile } from 'node:fs/promises';
+import * as Game from '../js/engine/game.js';
+import * as K from '../js/engine/coalition.js';
+import * as G from '../js/engine/government.js';
+import { party } from '../js/engine/text.js';
+
+export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
+
+const W = { rejting: 6, protivnik: -2.5, imidz: 0.25, jedinstvo: 0.25, budzet: 0.08, sabor: 0.8, javnost: 0.7, proracun: 0.6, bruxelles: 0.5, partner: 0.6 };
+function value(state, effects) {
+  let sum = 0;
+  for (const [k, v] of Object.entries(effects)) {
+    let w = W[k];
+    const now = state.vlada && k in state.vlada ? state.vlada[k] : state[k];
+    if (typeof now === 'number' && k !== 'rejting' && k !== 'protivnik' && now < 35) w *= 2;
+    if (k === 'sabor' && state.vlada) {
+      const low = Math.min(...Object.values(state.vlada.partneri).map((p) => p.zadovoljstvo));
+      if (low < 45) w *= 2.2;
+    }
+    sum += w * v;
+  }
+  return sum;
+}
+
+// style: 'dobar' looks at visible effects, 'nasumican' is random, 'los' picks the worst.
+export function play(partyId, seed, style, { maxSteps = 6000, onStep } = {}) {
+  const s = Game.newGame(partyId, seed);
+  let r = seed * 7919 + 13;
+  const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  const choose = (list, score) => {
+    if (style === 'nasumican') return list[Math.floor(rnd() * list.length)];
+    const sorted = [...list].sort((a, b) => score(b) - score(a));
+    return style === 'dobar' ? sorted[0] : sorted.at(-1);
+  };
+  for (let i = 0; i < maxSteps; i++) {
+    // Every state must survive a save and load.
+    if (i % 50 === 0) JSON.parse(JSON.stringify(s));
+    onStep?.(s);
+    const e = s.ekran;
+    switch (e.vrsta) {
+      case 'priprema': {
+        const list = party(s).lista;
+        const partners = D.partneri.partneri.filter((p) => p.lista === list);
+        const chosen = style === 'los' ? [] : [...partners].sort((a, b) => b.rejting - a.rejting).slice(0, style === 'dobar' ? 3 : Math.floor(rnd() * 4));
+        const themes = [...D.teme.teme].sort((a, b) => (party(s).afinitet[b.id] - party(s).afinitet[a.id]) * (style === 'los' ? -1 : 1));
+        const three = style === 'nasumican' ? [...themes].sort(() => rnd() - 0.5).slice(0, 3) : themes.slice(0, 3);
+        Game.startCampaign(s, { partneri: chosen.map((p) => p.id), nositelji: s.nositelji, teme: three.map((t) => t.id), ton: 'pozitivan' });
+        break;
+      }
+      case 'tema': {
+        const t = choose(D.teme.teme, (x) => { const n = s.tjedneTeme.filter((y) => y === x.id).length; return (party(s).afinitet[x.id] * 0.14 + 0.35 + (s.teme.includes(x.id) ? 0.25 : 0)) * 0.6 ** n; });
+        const dirty = style === 'los' && s.tjedan < 7 ? ['oglasi', 'curenje', 'portal'][s.tjedan % 3] : null;
+        Game.pickTheme(s, t.id, dirty);
+        break;
+      }
+      case 'teren': Game.confirmTerrain(s, e.plan); break;
+      case 'dogadjaj': Game.answer(s, choose([0, 1, 2], (n) => value(s, e.odgovori[n].odmah))); break;
+      case 'ishod': Game.continueGame(s); break;
+      case 'izbornaNoc': Game.openPresident(s); break;
+      case 'pregovori': talks(s, style, rnd); break;
+      case 'sastanak': Game.backToTalks(s); break;
+      case 'poruka': if (e.cilj === 'pregovori') Game.toTalks(s); else Game.next(s); break;
+      case 'reforme': {
+        const open = Game.availableReforms(s).filter((t) => s.obecanja.some((o) => o.tema === t.id && o.status !== 'ispunjeno'));
+        Game.startReform(s, open.length && rnd() < 0.8 ? open[0].id : null);
+        break;
+      }
+      case 'proracun': budget(s, style, rnd); break;
+      case 'kraj': return s;
+      default: Game.next(s);
+    }
+  }
+  s.ekran.beskonacno = true;
+  return s;
+}
+
+function talks(s, style, rnd) {
+  const t = s.pregovori;
+  if (K.handsNow(t) >= 76 && (style !== 'dobar' || K.handsNow(t) >= 79 || t.krug > 4)) return Game.takeOffice(s);
+  if (t.sastanci < 1) return K.handsNow(t) >= 76 ? Game.takeOffice(s) : Game.closeRound(s);
+  const open = Object.keys(t.akteri).filter((id) => t.akteri[id].status === 'otvoren' && !K.blockedBy(s, id));
+  if (!open.length || style === 'los') {
+    const d = D.pregovori.prebjezi.find((x) => !t.prebjezi[x.id]);
+    if (d && K.handsNow(t) < 76) return Game.askDefector(s, d.id);
+    if (!open.length) return K.handsNow(t) >= 76 ? Game.takeOffice(s) : Game.closeRound(s);
+  }
+  // Biggest partner first, then the ones the rival is close to signing.
+  const id = style === 'nasumican' ? open[Math.floor(rnd() * open.length)]
+    : open.sort((a, b) => (t.akteri[b].mandati * 6 + t.akteri[b].protivnik) - (t.akteri[a].mandati * 6 + t.akteri[a].protivnik))[0];
+  let need = 61 - K.currentInterest(s, id);
+  const take = [];
+  const wishes = D.akter[id].zahtjevi.filter((z) => !t.akteri[id].prihvaceno.includes(z.id));
+  for (const z of [...wishes].sort((a, b) => b.vrijednost - a.vrijednost)) {
+    if (need <= 0) break;
+    if (z.blokira && t.akteri[z.blokira]?.status === 'potpisao') continue;
+    if (style === 'nasumican' && rnd() < 0.3) continue;
+    take.push(z.id); need -= z.vrijednost;
+  }
+  return Game.talk(s, id, take);
+}
+
+function budget(s, style, rnd) {
+  const ids = D.resori.resori.map((r) => r.id);
+  const plan = { ...Object.fromEntries(ids.map((id) => [id, 0])), porezi: 0 };
+  if (style === 'nasumican') ids.forEach((id) => { plan[id] = Math.floor(rnd() * 3) - 1; });
+  // Give unhappy partners what they want, cut the rest.
+  for (const id of ids) {
+    if (style === 'los') { plan[id] = -1; continue; }
+    if (G.budgetVotes(s, plan).za >= 76) break;
+    const r = D.resori.resori.find((x) => x.id === id);
+    if (r.partneri.some((p) => s.vlada.partneri[p]?.zadovoljstvo < 36)) plan[id] = 1;
+  }
+  if (style === 'dobar' && s.vlada.proracun < 40) plan.porezi = 1;
+  Game.submitBudget(s, plan);
+}

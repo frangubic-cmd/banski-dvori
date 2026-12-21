@@ -1,0 +1,2414 @@
+[
+  {
+    "id": "andrija-plencic",
+    "ime": "Andrija Plenčić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Predsjednik HDZ-a",
+    "opis": "Iskusan u Bruxellesu, hladan u sukobu, drži do procedure i stabilnosti.",
+    "poznatost": 5,
+    "rizik": 2,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "goran-jandric",
+    "ime": "Goran Jandrić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Predsjednik Sabora",
+    "opis": "Vodi sjednice Sabora i čuva disciplinu većine.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "davorin-bozinic",
+    "ime": "Davorin Božinić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor unutarnjih poslova",
+    "opis": "Smiren policijski ministar, drži granicu i civilnu zaštitu.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 6,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "tomislav-corak",
+    "ime": "Tomislav Ćorak",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor financija",
+    "opis": "Čuvar blagajne; svaku novu potporu gleda kao rupu u tablici.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "ivo-anusevic",
+    "ime": "Ivo Anušević",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor obrane",
+    "opis": "Popularan u Slavoniji, izravan i nestrpljiv.",
+    "poznatost": 5,
+    "rizik": 3,
+    "jedinica": 4,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "branimir-bacelic",
+    "ime": "Branimir Bačelić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor graditeljstva",
+    "opis": "Veteran s juga, vodi obnovu i stambenu politiku.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "oleg-butorac",
+    "ime": "Oleg Butorac",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor mora i prometa",
+    "opis": "Voli rezati vrpce na velikim gradilištima.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "tomo-medvidovic",
+    "ime": "Tomo Medvidović",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor branitelja",
+    "opis": "Ugled među braniteljima, tih u javnosti.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "goran-grgic-rados",
+    "ime": "Goran Grgić-Radoš",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor vanjskih poslova",
+    "opis": "Diplomat starog kova, sklon dugim odgovorima.",
+    "poznatost": 3,
+    "rizik": 3,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "damjan-habjanec",
+    "ime": "Damjan Habjanec",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor pravosuđa",
+    "opis": "Mlađi ministar koji brani sporne pravosudne reforme.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "irena-hrastic",
+    "ime": "Irena Hrastić",
+    "stranka": "HDZ",
+    "spol": "z",
+    "funkcija": "Resor zdravstva",
+    "opis": "Liječnica koja je naslijedila najteži resor.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "radoslav-fink",
+    "ime": "Radoslav Fink",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor obrazovanja",
+    "opis": "Znanstvenik u politici, vodi školske reforme.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "ina-obulic-korzan",
+    "ime": "Ina Obulić Koržan",
+    "stranka": "HDZ",
+    "spol": "z",
+    "funkcija": "Resor kulture i medija",
+    "opis": "Poznaje svaki pravilnik u kulturi.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "tamna",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "alan-ruzman",
+    "ime": "Alan Ružman",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor rada i mirovina",
+    "opis": "Bolnički ravnatelj koji sada brine o mirovinama.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "natalija-miksa-ziger",
+    "ime": "Natalija Mikša Žiger",
+    "stranka": "HDZ",
+    "spol": "z",
+    "funkcija": "Resor regionalnog razvoja i EU fondova",
+    "opis": "Zna svaki rok i svaki obrazac iz Bruxellesa.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "marijana-vucetic",
+    "ime": "Marijana Vučetić",
+    "stranka": "HDZ",
+    "spol": "z",
+    "funkcija": "Resor okoliša i energetike",
+    "opis": "Odmjerena, dolazi iz poljoprivrede i energetike.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "tonko-glavinic",
+    "ime": "Tonko Glavinić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor turizma i sporta",
+    "opis": "Zagovara manje, a kvalitetnijeg turizma.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "ante-sandric",
+    "ime": "Ante Sandrić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Predsjednik Kluba HDZ-a",
+    "opis": "Broji ruke prije svakog glasanja.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "marko-primozic",
+    "ime": "Marko Primožić",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Financijski stručnjak u EU-u",
+    "opis": "Bivši ministar financija, veza s europskim bankama.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivo-penavic",
+    "ime": "Ivo Penavić",
+    "stranka": "DP",
+    "spol": "m",
+    "funkcija": "Predsjednik Domovinskog pokreta",
+    "opis": "Tvrd pregovarač kojem se klub raspada.",
+    "poznatost": 4,
+    "rizik": 4,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "davor-vlajic",
+    "ime": "Davor Vlajić",
+    "stranka": "DP",
+    "spol": "m",
+    "funkcija": "Bivši ministar poljoprivrede",
+    "opis": "Smijenjen, ali nije zaboravio.",
+    "poznatost": 2,
+    "rizik": 3,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "anton-susnjevic",
+    "ime": "Anton Šušnjević",
+    "stranka": "bivši DP",
+    "spol": "m",
+    "funkcija": "Resor gospodarstva",
+    "opis": "Ostao je uz Vladu kad mu je stranka otišla.",
+    "poznatost": 3,
+    "rizik": 3,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "ivica-sipovic",
+    "ime": "Ivica Šipović",
+    "stranka": "bivši DP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Čovjek koji zna koliko vrijedi 76. ruka.",
+    "poznatost": 2,
+    "rizik": 3,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "stipe-mlinarevic",
+    "ime": "Stipe Mlinarević",
+    "stranka": "DP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Tvrda desnica, bez zadrške za govornicom.",
+    "poznatost": 3,
+    "rizik": 4,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "sasa-hajdin-doncevic",
+    "ime": "Saša Hajdin Dončević",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Predsjednik SDP-a",
+    "opis": "Oštar oporbeni vođa sa sjevera, strpljiv graditelj saveza.",
+    "poznatost": 5,
+    "rizik": 2,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "sabrina-glasnac",
+    "ime": "Sabrina Glasnac",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Potpredsjednica Sabora",
+    "opis": "Najoštrija na Aktualnom satu.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "crna",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "predrag-grbac",
+    "ime": "Predrag Grbac",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Bivši predsjednik SDP-a",
+    "opis": "Pravnik iz Istre s vlastitim krugom u stranci.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": true
+    }
+  },
+  {
+    "id": "ljiljana-borzic",
+    "ime": "Ljiljana Borzić",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Potpredsjednica SDP-a",
+    "opis": "Poznaje europske institucije i prava potrošača.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 4,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "branko-ostovic",
+    "ime": "Branko Ostović",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Potpredsjednik SDP-a",
+    "opis": "Iskusan u pitanjima policije i sigurnosti.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "mirna-ahmedic",
+    "ime": "Mirna Ahmedić",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Potpredsjednica SDP-a",
+    "opis": "Borbena, iskusna u lokalnoj politici.",
+    "poznatost": 3,
+    "rizik": 3,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "crna",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "boris-lalic",
+    "ime": "Boris Lalić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Stručnjak za javne financije i zdravstvo",
+    "opis": "Brojkama brani javno zdravstvo.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "tomo-tomasic",
+    "ime": "Tomo Tomašić",
+    "stranka": "Možemo!",
+    "spol": "m",
+    "funkcija": "Gradonačelnik Zagreba",
+    "opis": "Nositelj liste u Zagrebu i najpoznatije lice zeleno-lijevih.",
+    "poznatost": 5,
+    "rizik": 2,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "sanda-bencevic",
+    "ime": "Sanda Benčević",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Koordinatorica Možemo!",
+    "opis": "Precizna u raspravi, uporna u borbi protiv korupcije.",
+    "poznatost": 5,
+    "rizik": 2,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivna-kekic",
+    "ime": "Ivna Kekić",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Liječnica, glas javnog zdravstva i mentalnog zdravlja.",
+    "poznatost": 5,
+    "rizik": 2,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ursula-raukic-gamulic",
+    "ime": "Uršula Raukić-Gamulić",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Umjetnica u politici, kultura i okoliš.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "niksa-grmic",
+    "ime": "Nikša Grmić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Predsjednik Mosta",
+    "opis": "Antikorupcijski napadač koji ne ispušta temu.",
+    "poznatost": 5,
+    "rizik": 3,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "bozidar-petric",
+    "ime": "Božidar Petrić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Osnivač Mosta",
+    "opis": "Psihijatar i pregovarač koji zna povijest svih raskida.",
+    "poznatost": 5,
+    "rizik": 2,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "marino-miletovic",
+    "ime": "Marino Miletović",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Konzervativac, bivši nastavnik.",
+    "poznatost": 4,
+    "rizik": 3,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "zvonko-troskic",
+    "ime": "Zvonko Troskić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Prati novac, otpad i javnu nabavu.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "nino-raspic",
+    "ime": "Nino Raspić",
+    "stranka": "Nezavisni",
+    "spol": "m",
+    "funkcija": "Nezavisni zastupnik",
+    "opis": "Kritičar svih vlada, voli dugu rečenicu.",
+    "poznatost": 4,
+    "rizik": 3,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "marina-selec-raspic",
+    "ime": "Marina Selec Raspić",
+    "stranka": "Nezavisni",
+    "spol": "z",
+    "funkcija": "Nezavisna političarka",
+    "opis": "Neovisan glas koji ne trpi stranačku stegu.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "milos-pupic",
+    "ime": "Miloš Pupić",
+    "stranka": "SDSS",
+    "spol": "m",
+    "funkcija": "Predsjednik SDSS-a",
+    "opis": "Najiskusniji manjinski pregovarač.",
+    "poznatost": 4,
+    "rizik": 3,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "anja-simpric",
+    "ime": "Anja Šimprić",
+    "stranka": "SDSS",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Govori o povratku, putovima i vodovodu u zaleđu.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "fulvio-radetti",
+    "ime": "Fulvio Radetti",
+    "stranka": "Manjine",
+    "spol": "m",
+    "funkcija": "Zastupnik talijanske manjine",
+    "opis": "Najdugovječniji zastupnik, traži stabilnost.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "dalija-oresic",
+    "ime": "Dalija Orešić",
+    "stranka": "DOSIP",
+    "spol": "z",
+    "funkcija": "Predsjednica DOSIP-a",
+    "opis": "Pravnica kojoj je sukob interesa životna tema.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "anka-mrakic-taris",
+    "ime": "Anka Mrakić Tariš",
+    "stranka": "GLAS",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica GLAS-a",
+    "opis": "Arhitektica, liberalni glas oporbe.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 6,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crvena",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "matej-posavac",
+    "ime": "Matej Posavac",
+    "stranka": "NPS",
+    "spol": "m",
+    "funkcija": "Čelnik Nezavisne platforme Sjevera",
+    "opis": "Traži projekte za Međimurje i sjever.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "darijo-hrebic",
+    "ime": "Darijo Hrebić",
+    "stranka": "HSLS",
+    "spol": "m",
+    "funkcija": "Predsjednik HSLS-a",
+    "opis": "Liberal desnog centra iz Bjelovara.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "kresimir-beljan",
+    "ime": "Krešimir Beljan",
+    "stranka": "HSS",
+    "spol": "m",
+    "funkcija": "Predsjednik HSS-a",
+    "opis": "Seljački glas s lijevom adresom.",
+    "poznatost": 3,
+    "rizik": 4,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "hrvoslav-zekic",
+    "ime": "Hrvoslav Zekić",
+    "stranka": "HDS",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik HDS-a",
+    "opis": "Desni partner koji voli jake riječi.",
+    "poznatost": 3,
+    "rizik": 4,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "zorislav-milanic",
+    "ime": "Zorislav Milanić",
+    "stranka": "Predsjednik",
+    "spol": "m",
+    "funkcija": "Predsjednik Republike",
+    "opis": "Protuteža Vladi, nepredvidiv i oštar na jeziku.",
+    "poznatost": 5,
+    "rizik": 3,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "antonio-zigic",
+    "ime": "Antonio Žigić",
+    "stranka": "HNB",
+    "spol": "m",
+    "funkcija": "Guverner HNB-a",
+    "opis": "Upozorava na inflaciju prije drugih.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "borislav-vujic",
+    "ime": "Borislav Vujić",
+    "stranka": "ESB",
+    "spol": "m",
+    "funkcija": "Potpredsjednik ESB-a",
+    "opis": "Glas iz Frankfurta, mjeri svaku riječ.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivo-turic",
+    "ime": "Ivo Turić",
+    "stranka": "DORH",
+    "spol": "m",
+    "funkcija": "Glavni državni odvjetnik",
+    "opis": "O istragama govori malo, a svi čekaju što će reći.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "aleksa-stancic",
+    "ime": "Aleksa Stančić",
+    "stranka": "HRT",
+    "spol": "m",
+    "funkcija": "Voditelj nedjeljnog intervjua",
+    "opis": "Pita dok ne dobije odgovor.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "katija-milic",
+    "ime": "Katija Milić",
+    "stranka": "HRT",
+    "spol": "z",
+    "funkcija": "Novinarka iz Sabora",
+    "opis": "Prva zna kad se broje ruke.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "drazan-ciglar",
+    "ime": "Dražan Ciglar",
+    "stranka": "Novi list",
+    "spol": "m",
+    "funkcija": "Politički novinar",
+    "opis": "Piše analize koalicijske matematike.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "tijana-tomec",
+    "ime": "Tijana Tomec",
+    "stranka": "Novi list",
+    "spol": "z",
+    "funkcija": "Politička novinarka",
+    "opis": "Kritička i temeljita.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crvena",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivko-ivanic",
+    "ime": "Ivko Ivanić",
+    "stranka": "Slobodna Dalmacija",
+    "spol": "m",
+    "funkcija": "Pisac i kolumnist",
+    "opis": "Ironija mu je radni alat.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "jerko-trogic",
+    "ime": "Jerko Trogić",
+    "stranka": "Analitičar",
+    "spol": "m",
+    "funkcija": "Politički analitičar",
+    "opis": "Objašnjava rezultate prije nego što se prebroje.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "zoran-sprajic",
+    "ime": "Zoran Šprajić",
+    "stranka": "RTL",
+    "spol": "m",
+    "funkcija": "Voditelj večernjeg intervjua",
+    "opis": "Kratka pitanja, dug pogled.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "davor-butic",
+    "ime": "Davor Butić",
+    "stranka": "Jutarnji list",
+    "spol": "m",
+    "funkcija": "Novinar i komentator",
+    "opis": "Komentari koje čitaju svi u Vladi.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "josko-dabric",
+    "ime": "Joško Dabrić",
+    "stranka": "bivši DP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Prebjeg čiji se glas nikad ne zna do kraja.",
+    "poznatost": 3,
+    "rizik": 5,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "ivan-mesar",
+    "ime": "Ivan Mesar",
+    "stranka": "bivši DP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Koleba se, pa se predomisli.",
+    "poznatost": 2,
+    "rizik": 3,
+    "jedinica": 4,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivica-kukec",
+    "ime": "Ivica Kukec",
+    "stranka": "DP",
+    "spol": "m",
+    "funkcija": "Predsjednik Kluba DP-a",
+    "opis": "Odan predsjedniku stranke.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "damir-bilos",
+    "ime": "Damir Biloš",
+    "stranka": "DOMiNO",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Jedan glas, jasna cijena.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "boska-banic",
+    "ime": "Boška Banić",
+    "stranka": "Nezavisni",
+    "spol": "z",
+    "funkcija": "Nezavisna zastupnica",
+    "opis": "Bivša socijaldemokratkinja uz vladajuću većinu.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "vesna-vucemic",
+    "ime": "Vesna Vučemić",
+    "stranka": "Nezavisni",
+    "spol": "z",
+    "funkcija": "Nezavisna zastupnica",
+    "opis": "Glasa za stabilnost, traži projekte za Osijek.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 4,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "orsat-miljak",
+    "ime": "Orsat Miljak",
+    "stranka": "Predsjednik",
+    "spol": "m",
+    "funkcija": "Predstojnik Ureda predsjednika",
+    "opis": "Pravnik koji prenosi poruke s Pantovčaka.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivan-matijas",
+    "ime": "Ivan Matijaš",
+    "stranka": "HDZ",
+    "spol": "m",
+    "funkcija": "Resor poljoprivrede",
+    "opis": "Privremeni ministar koji je ostao.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "sandro-dujak",
+    "ime": "Sandro Đujak",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Politički tajnik SDP-a",
+    "opis": "Strateg kampanje i pregovarač s Možemo!.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "goran-gledic",
+    "ime": "Goran Gledić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Predsjednik Središnjeg savjeta SDP-a",
+    "opis": "Profesor koji čuva unutarnji mir.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "misel-jakic",
+    "ime": "Mišel Jakić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Gradonačelnik Koprivnice",
+    "opis": "Lokalni lider s gospodarskim rezultatima.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "mirko-kricak",
+    "ime": "Mirko Kričak",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Glavni tajnik SDP-a",
+    "opis": "Drži stranačku mašineriju na terenu.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 6,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "arsen-baucic",
+    "ime": "Arsen Baučić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Saborski veteran",
+    "opis": "Poslovnik zna napamet, šalu također.",
+    "poznatost": 4,
+    "rizik": 1,
+    "jedinica": 10,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "iva-markulin",
+    "ime": "Iva Markulin",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Oštra govornica s mnogo opomena.",
+    "poznatost": 3,
+    "rizik": 3,
+    "jedinica": 6,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "denis-krajac",
+    "ime": "Denis Krajač",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Borben, voli konkretne primjere.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "mirjana-lugovic",
+    "ime": "Mirjana Lugović",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Glas SDP-a u raspravama o školstvu i financijama.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crvena",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivor-racic",
+    "ime": "Ivor Račić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Mlađi zastupnik s velikim naslijeđem.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 6,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "zlatan-komadic",
+    "ime": "Zlatan Komadić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Regionalni prvak Primorja.",
+    "poznatost": 4,
+    "rizik": 2,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "mihovil-zmajic",
+    "ime": "Mihovil Zmajić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Tih, ali poznaje okolišnu regulativu.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "anita-curic-kroll",
+    "ime": "Anita Curić Kroll",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Zastupnica koja voli teren.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "mateo-mostarcic",
+    "ime": "Mateo Mostarčić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Mlađi zastupnik u usponu.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 4,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "sonja-radolic",
+    "ime": "Sonja Radolić",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Glas Istre u SDP-u.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "martina-vlahic-iljic",
+    "ime": "Martina Vlahić Iljić",
+    "stranka": "SDP",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Glas Slavonije u SDP-u.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 5,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "darko-bernardin",
+    "ime": "Darko Bernardin",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Bivši predsjednik SDP-a",
+    "opis": "Stara garda s vlastitim vezama.",
+    "poznatost": 3,
+    "rizik": 3,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "damir-bakran",
+    "ime": "Damir Bakran",
+    "stranka": "Možemo!",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Matematičar koji piše socijalne zakone.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": true
+    }
+  },
+  {
+    "id": "jelena-milas",
+    "ime": "Jelena Milas",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Stručnjakinja za radnička prava.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 2,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "marin-zivic",
+    "ime": "Marin Živić",
+    "stranka": "Možemo!",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Aktivan u raspravama o obrani.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 6,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "luka-korlevic",
+    "ime": "Luka Korlević",
+    "stranka": "Možemo!",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Arhitekt, stručnjak za prostor i stanovanje.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "rada-borcic",
+    "ime": "Rada Borčić",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Dugogodišnja borkinja za prava žena.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "dusica-radojic",
+    "ime": "Dušica Radojić",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Ekologinja iz Istre, glas vjerodostojnosti.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 8,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "drazenka-polic",
+    "ime": "Draženka Polić",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Saborska zastupnica",
+    "opis": "Promet i sigurnost na cestama.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "crvena",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "gordan-bosancic",
+    "ime": "Gordan Bosančić",
+    "stranka": "Možemo!",
+    "spol": "m",
+    "funkcija": "Zastupnik u Europskom parlamentu",
+    "opis": "Glas Možemo! u Bruxellesu.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "danijela-dolencic",
+    "ime": "Danijela Dolenčić",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Članica vodstva Možemo!",
+    "opis": "Sveučilišna profesorica, programska glava stranke.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "miro-buljevic",
+    "ime": "Miro Buljević",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Najglasniji zastupnik iz Dalmatinske zagore.",
+    "poznatost": 5,
+    "rizik": 5,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "ivan-matesic",
+    "ime": "Ivan Matešić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Zastupnik iz Zadra.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ante-kujundic",
+    "ime": "Ante Kujunđić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Saborski zastupnik",
+    "opis": "Neumoran govornik u plenarnoj dvorani.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 4,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ivica-ledenic",
+    "ime": "Ivica Ledenić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Kadar Mosta iz Šibenika",
+    "opis": "Poznaje komunalne probleme obale.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 9,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "josip-jurcec",
+    "ime": "Josip Jurčec",
+    "stranka": "Nezavisni",
+    "spol": "m",
+    "funkcija": "Nezavisni zastupnik u klubu Mosta",
+    "opis": "Povjesničar, rekorder po javljanjima za riječ.",
+    "poznatost": 3,
+    "rizik": 4,
+    "jedinica": 7,
+    "izmisljen": false,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "lana-perkusic",
+    "ime": "Lana Perkušić",
+    "stranka": "HDZ",
+    "spol": "z",
+    "funkcija": "Glasnogovornica HDZ-a",
+    "opis": "Zna što će novinari pitati prije njih.",
+    "poznatost": 1,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "filip-ozanic",
+    "ime": "Filip Ožanić",
+    "stranka": "SDP",
+    "spol": "m",
+    "funkcija": "Glasnogovornik SDP-a",
+    "opis": "Nekadašnji radijski urednik.",
+    "poznatost": 1,
+    "rizik": 1,
+    "jedinica": 8,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "dora-lisak",
+    "ime": "Dora Lisak",
+    "stranka": "Možemo!",
+    "spol": "z",
+    "funkcija": "Glasnogovornica Možemo!",
+    "opis": "Vodi mreže i živce stranke.",
+    "poznatost": 1,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crna",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "toma-bekavcic",
+    "ime": "Toma Bekavčić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Glasnogovornik Mosta",
+    "opis": "Brz na poruci, sporiji na ispravku.",
+    "poznatost": 1,
+    "rizik": 2,
+    "jedinica": 10,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "hrvoje-loncarek",
+    "ime": "Hrvoje Lončarek",
+    "stranka": "Stručnjak",
+    "spol": "m",
+    "funkcija": "Ekonomist, resor financija ljevice",
+    "opis": "Nestranački ekonomist koji traži računicu za svako obećanje.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "tena-grubesic-vuk",
+    "ime": "Tena Grubešić Vuk",
+    "stranka": "Most",
+    "spol": "z",
+    "funkcija": "Pravna stručnjakinja Mosta",
+    "opis": "Odvjetnica koja piše antikorupcijske zakone.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "crna",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "slaven-orsolic",
+    "ime": "Slaven Oršolić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Kandidat Mosta u Slavoniji",
+    "opis": "Poduzetnik i ratar.",
+    "poznatost": 1,
+    "rizik": 2,
+    "jedinica": 5,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "marta-cindric-hum",
+    "ime": "Marta Cindrić Hum",
+    "stranka": "Most",
+    "spol": "z",
+    "funkcija": "Kandidatkinja Mosta na sjeveru",
+    "opis": "Liječnica obiteljske medicine.",
+    "poznatost": 1,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "bruno-kapetanic",
+    "ime": "Bruno Kapetanić",
+    "stranka": "Most",
+    "spol": "m",
+    "funkcija": "Kandidat Mosta u Zagrebu",
+    "opis": "Bivši revizor.",
+    "poznatost": 1,
+    "rizik": 1,
+    "jedinica": 2,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "livio-matosevic",
+    "ime": "Livio Matošević",
+    "stranka": "IDS",
+    "spol": "m",
+    "funkcija": "Čelnik IDS-a",
+    "opis": "Traži ulaganja i više ovlasti za Istru.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 8,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "krunoslav-baric",
+    "ime": "Krunoslav Barić",
+    "stranka": "Hrvatski suverenisti",
+    "spol": "m",
+    "funkcija": "Čelnik Hrvatskih suverenista",
+    "opis": "Euroskeptik koji visoko cijeni svoj glas.",
+    "poznatost": 2,
+    "rizik": 3,
+    "jedinica": 2,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "zdenko-krmpotar",
+    "ime": "Zdenko Krmpotar",
+    "stranka": "Lokalna politika",
+    "spol": "m",
+    "funkcija": "Načelnik općine Gornja Lipa",
+    "opis": "Načelnik izmišljene općine s previše natječaja.",
+    "poznatost": 1,
+    "rizik": 5,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "vedran-skok",
+    "ime": "Vedran Skok",
+    "stranka": "Konzultant",
+    "spol": "m",
+    "funkcija": "Kampanjski konzultant",
+    "opis": "Nudi prečace. Račun stiže poslije.",
+    "poznatost": 1,
+    "rizik": 5,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "crna",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "tibor-galunic",
+    "ime": "Tibor Galunić",
+    "stranka": "Državna uprava",
+    "spol": "m",
+    "funkcija": "Državni tajnik",
+    "opis": "Izmišljeni dužnosnik čiji potpis se nalazi svuda.",
+    "poznatost": 1,
+    "rizik": 5,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "renato-sostar",
+    "ime": "Renato Šoštar",
+    "stranka": "Javno poduzeće",
+    "spol": "m",
+    "funkcija": "Direktor javnog poduzeća",
+    "opis": "Menadžer kojem rokovi uvijek klize.",
+    "poznatost": 1,
+    "rizik": 4,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "jadranka-lovrek",
+    "ime": "Jadranka Lovrek",
+    "stranka": "Sindikat",
+    "spol": "z",
+    "funkcija": "Čelnica sindikata u školstvu",
+    "opis": "Pregovara tiho, a prosvjeduje glasno.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crvena",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "goran-safarek",
+    "ime": "Goran Šafarek",
+    "stranka": "Sindikat",
+    "spol": "m",
+    "funkcija": "Čelnik liječničkog sindikata",
+    "opis": "Kirurg s megafonom.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "stjepan-horvatek",
+    "ime": "Stjepan Horvatek",
+    "stranka": "Udruga umirovljenika",
+    "spol": "m",
+    "funkcija": "Predsjednik udruge umirovljenika",
+    "opis": "Predstavlja ljude koji uvijek izlaze na izbore.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "celava",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "igor-vranjesic",
+    "ime": "Igor Vranješić",
+    "stranka": "Poslodavci",
+    "spol": "m",
+    "funkcija": "Predsjednik udruge poslodavaca",
+    "opis": "Svaki porez mu je previsok.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "mato-bosnjakovic",
+    "ime": "Mato Bošnjaković",
+    "stranka": "Seljaci",
+    "spol": "m",
+    "funkcija": "Predstavnik seljačkih udruga",
+    "opis": "Traktorom dolazi brže nego dopisom.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "ema-vidak",
+    "ime": "Ema Vidak",
+    "stranka": "Udruga mladih",
+    "spol": "z",
+    "funkcija": "Voditeljica udruge mladih",
+    "opis": "Vratila se iz Dublina i broji tko je otišao.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "crvena",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "nika-soldo",
+    "ime": "Nika Soldo",
+    "stranka": "Udruga stanara",
+    "spol": "z",
+    "funkcija": "Predstavnica stanara i podstanara",
+    "opis": "Zna cijenu svakog kvadrata.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "crna",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "davorin-klaric",
+    "ime": "Davorin Klarić",
+    "stranka": "Civilna zaštita",
+    "spol": "m",
+    "funkcija": "Zapovjednik civilne zaštite",
+    "opis": "Kad zove noću, vijesti nisu dobre.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "elise-marchand",
+    "ime": "Elise Marchand",
+    "stranka": "Europska komisija",
+    "spol": "z",
+    "funkcija": "Europska povjerenica",
+    "opis": "Ljubazna, precizna i neumoljiva s rokovima.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "plava",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "luka-perisin",
+    "ime": "Luka Perišin",
+    "stranka": "Sport",
+    "spol": "m",
+    "funkcija": "Bivši rukometni reprezentativac",
+    "opis": "Lice s plakata i zlatna medalja.",
+    "poznatost": 4,
+    "rizik": 3,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "silvija-batur",
+    "ime": "Silvija Batur",
+    "stranka": "Europski parlament",
+    "spol": "z",
+    "funkcija": "Bivša stranačka dužnosnica",
+    "opis": "Izmišljena političarka stare garde.",
+    "poznatost": 1,
+    "rizik": 3,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "zeljko-mandusic",
+    "ime": "Željko Mandušić",
+    "stranka": "Saborski zastupnik",
+    "spol": "m",
+    "funkcija": "Nezadovoljni zastupnik",
+    "opis": "Osjeća se zapostavljeno u svom klubu.",
+    "poznatost": 1,
+    "rizik": 4,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "karmela-dujic",
+    "ime": "Karmela Dujić",
+    "stranka": "Saborska zastupnica",
+    "spol": "z",
+    "funkcija": "Zastupnica s otoka",
+    "opis": "Za trajektnu liniju spremna je na razgovor.",
+    "poznatost": 1,
+    "rizik": 3,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "pavao-kolarec",
+    "ime": "Pavao Kolarec",
+    "stranka": "Saborski zastupnik",
+    "spol": "m",
+    "funkcija": "Zastupnik bez potpore stranke",
+    "opis": "Neće više biti na listi i to zna.",
+    "poznatost": 1,
+    "rizik": 4,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "tamas-barta",
+    "ime": "Tamás Barta",
+    "stranka": "Manjine",
+    "spol": "m",
+    "funkcija": "Koordinator manjinskih zastupnika",
+    "opis": "Usklađuje pet malih mandata u jedan stav.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 0,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "stefica-vrbanek",
+    "ime": "Štefica Vrbanek",
+    "stranka": "HNS",
+    "spol": "z",
+    "funkcija": "Čelnica HNS-a",
+    "opis": "Iskusna u malim strankama i dugim pregovorima.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "vinko-maretic",
+    "ime": "Vinko Maretić",
+    "stranka": "Centar",
+    "spol": "m",
+    "funkcija": "Čelnik Centra",
+    "opis": "Splićanin koji se ne svrstava ni lijevo ni desno.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 10,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "dejan-klepec",
+    "ime": "Dejan Klepec",
+    "stranka": "Fokus",
+    "spol": "m",
+    "funkcija": "Čelnik Fokusa",
+    "opis": "Poduzetnik koji porez mjeri u satima.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "crna",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "veseljka-habek",
+    "ime": "Veseljka Habek",
+    "stranka": "HSU",
+    "spol": "z",
+    "funkcija": "Čelnica HSU-a",
+    "opis": "Zna broj svake umirovljeničke podružnice.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": true,
+    "avatar": {
+      "kosa": "bob",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  }
+]

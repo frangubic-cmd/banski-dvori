@@ -1,0 +1,42 @@
+import { D } from './data.js';
+
+export const party = (state) => D.stranka[state.stranka];
+
+// Character currently holding a role ("financije", "rival", "stozer" ...).
+export function roleHolder(state, role) {
+  if (role.startsWith('@')) return role.slice(1);
+  const p = party(state);
+  if (role === 'lider') return p.lider;
+  if (role === 'rival') return p.rival;
+  if (role === 'protivnik') return opponentLeader(state);
+  if (state.ekran?.uloge?.[role]) return state.ekran.uloge[role];
+  if (state.kabinet?.[role]) return state.kabinet[role];
+  return p.osoblje[role] || p.kabinet[role] || role;
+}
+
+// Once a party governs together with its former rival, the opponent changes.
+export function opponentLeader(state) {
+  const p = party(state);
+  if (state.stranka === 'MOST' && state.faza === 'vladanje') return 'sasa-hajdin-doncevic';
+  return p.protivnik;
+}
+
+export function vocative(state) {
+  const v = party(state).vokativ;
+  if (state.faza === 'vladanje') return state.premijer ? v.vlada : v.potpredsjednik;
+  if (!state.naVlasti) return v.oporba;
+  return state.premijer ? v.vlada : v.potpredsjednik;
+}
+
+// Replaces {Vok}, {L:m|f}, {@character-id}, {role} and custom tokens.
+export function fill(state, text, extra = {}) {
+  if (!text) return '';
+  const female = D.lik[party(state).lider].spol === 'z';
+  return text.replace(/\{([^{}]+)\}/g, (whole, key) => {
+    if (key === 'Vok') return vocative(state);
+    if (key.startsWith('L:')) return key.slice(2).split('|')[female ? 1 : 0];
+    if (extra[key] !== undefined) return extra[key];
+    const c = D.lik[roleHolder(state, key)];
+    return c ? c.ime : whole;
+  });
+}

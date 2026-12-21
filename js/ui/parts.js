@@ -1,0 +1,55 @@
+// Small building blocks shared by all screens.
+import { D } from '../engine/data.js';
+import { portrait } from './avatar.js';
+import { clock, parliamentHands } from '../engine/effects.js';
+import { quarterName, QUARTERS } from '../engine/government.js';
+import { party } from '../engine/text.js';
+
+export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const num = (v, digits = 0) => Number(v).toFixed(digits).replace('.', ',').replace('-', '−');
+export const signed = (v) => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : Math.abs(v * 10 % 1) > 0.01 ? 2 : 1);
+
+export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bruxelles: 'Bruxelles', partner: 'Partner' };
+const goodSign = (key, v) => (key === 'protivnik' ? v < 0 : v > 0);
+
+export function chips(changes) {
+  const items = Object.entries(changes || {}).filter(([k, v]) => LABEL[k] && Math.abs(v) >= 0.05);
+  if (!items.length) return '';
+  return `<div class="cipovi">${items.map(([k, v]) => `<span class="cip ${goodSign(k, v) ? 'plus' : 'minus'}">${LABEL[k]} <b>${signed(v)}</b></span>`).join('')}</div>`;
+}
+// Direction only: what an answer moves, without the exact amount.
+export function hints(effects) {
+  return `<span class="nagovjestaj">${Object.entries(effects).map(([k, v]) => `<i class="${goodSign(k, v) ? 'plus' : 'minus'}">${LABEL[k]} ${v > 0 ? '▲' : '▼'}</i>`).join('')}</span>`;
+}
+
+export const button = (label, action, value = '', cls = 'glavni', disabled = false) => `<button type="button" class="gumb ${cls}" data-a="${action}" data-v="${esc(value)}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+export const footer = (html) => `<div class="podnozje">${html}</div>`;
+
+function meter(label, value, percent, tone) {
+  return `<div class="mjerac ${tone}"><span>${label}</span><b>${value}</b><i><u style="width:${Math.max(3, Math.min(100, percent))}%"></u></i></div>`;
+}
+const tone = (v, low = 28, high = 60) => (v < low ? 'los' : v > high ? 'dobar' : '');
+
+export function header(state) {
+  if (!['kampanja', 'vladanje'].includes(state.faza)) return '';
+  let when;
+  let meters;
+  if (state.faza === 'kampanja') {
+    const diff = state.rejting - state.polazniRejting;
+    when = state.tjedan > 8 ? 'Sučeljavanje' : `Tjedan ${state.tjedan} od 8`;
+    meters = meter('Rejting', `${num(state.rejting, 1)} %`, state.rejting * 2, diff < -1 ? 'los' : diff > 1 ? 'dobar' : '')
+      + ['budzet', 'jedinstvo', 'imidz'].map((k) => meter(LABEL[k], num(state[k]), state[k], tone(state[k]))).join('');
+  } else {
+    const hands = parliamentHands(state);
+    when = `${quarterName(state)} · ${clock(state)}/${QUARTERS}`;
+    meters = meter('Sabor', hands, ((hands - 60) / 40) * 100, hands < 76 ? 'los' : hands > 80 ? 'dobar' : '')
+      + ['javnost', 'proracun', 'bruxelles'].map((k) => meter(LABEL[k], num(state.vlada[k]), state.vlada[k], tone(state.vlada[k]))).join('');
+  }
+  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when)}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci">${meters}</div></header>`;
+}
+
+export function person(id, extra = '') {
+  const c = D.lik[id];
+  return `<div class="osoba">${portrait(id, 'mali')}<div><strong>${esc(c.ime)}</strong><small>${esc(c.funkcija)}</small>${extra}</div></div>`;
+}
+export { portrait };

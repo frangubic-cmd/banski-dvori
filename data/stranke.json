@@ -1,0 +1,536 @@
+{
+  "igrive": [
+    {
+      "id": "HDZ",
+      "naziv": "HDZ",
+      "puniNaziv": "Hrvatska demokratska zajednica",
+      "lista": "HDZ",
+      "boja": "#1f4e8c",
+      "tezina": "Lagano",
+      "lider": "andrija-plencic",
+      "rival": "ivo-anusevic",
+      "naVlasti": true,
+      "opis": "Najveća stranka, ali iscrpljena dugom vlašću i aferama. Vodiš je kao aktualni premijer i braniš ono što si napravio.",
+      "vokativ": {
+        "vlada": "Premijeru",
+        "oporba": "Predsjedniče",
+        "potpredsjednik": "Potpredsjedniče"
+      },
+      "osoblje": {
+        "stozer": "oleg-butorac",
+        "glasnogovornik": "lana-perkusic",
+        "savjetnik": "marko-primozic",
+        "klub": "ante-sandric",
+        "sabor": "goran-jandric"
+      },
+      "kabinet": {
+        "financije": "tomislav-corak",
+        "policija": "davorin-bozinic",
+        "obrana": "ivo-anusevic",
+        "graditeljstvo": "branimir-bacelic",
+        "promet": "oleg-butorac",
+        "branitelji": "tomo-medvidovic",
+        "vanjski": "goran-grgic-rados",
+        "pravosudje": "damjan-habjanec",
+        "zdravstvo": "irena-hrastic",
+        "obrazovanje": "radoslav-fink",
+        "kultura": "ina-obulic-korzan",
+        "socijala": "alan-ruzman",
+        "eufondovi": "natalija-miksa-ziger",
+        "okolis": "marijana-vucetic",
+        "turizam": "tonko-glavinic",
+        "gospodarstvo": "anton-susnjevic",
+        "poljoprivreda": "ivan-matijas"
+      },
+      "protivnik": "sasa-hajdin-doncevic",
+      "protivnickaLista": "LIJEVI",
+      "polazno": {
+        "trosenje": 2,
+        "budzet": 75,
+        "jedinstvo": 62,
+        "imidz": 44
+      },
+      "afinitet": {
+        "cijene": 0,
+        "korupcija": -2,
+        "stanovanje": 0,
+        "zdravstvo": -1,
+        "mirovine": 2,
+        "mladi": -1,
+        "sigurnost": 2,
+        "energija": 1,
+        "gospodarstvo": 2,
+        "poljoprivreda": 1
+      }
+    },
+    {
+      "id": "SDP",
+      "naziv": "SDP",
+      "puniNaziv": "Socijaldemokratska partija",
+      "lista": "LIJEVI",
+      "boja": "#b3282d",
+      "tezina": "Srednje",
+      "lider": "sasa-hajdin-doncevic",
+      "rival": "predrag-grbac",
+      "naVlasti": false,
+      "opis": "Zajednička lista s Možemo! vodi u anketama, ali partneri se slažu oko svega osim oko redoslijeda. Kandidat si za premijera.",
+      "vokativ": {
+        "vlada": "Premijeru",
+        "oporba": "Predsjedniče",
+        "potpredsjednik": "Potpredsjedniče"
+      },
+      "osoblje": {
+        "stozer": "sandro-dujak",
+        "glasnogovornik": "filip-ozanic",
+        "savjetnik": "mirna-ahmedic",
+        "klub": "mirko-kricak",
+        "sabor": "sabrina-glasnac"
+      },
+      "kabinet": {
+        "financije": "hrvoje-loncarek",
+        "policija": "branko-ostovic",
+        "obrana": "marin-zivic",
+        "graditeljstvo": "luka-korlevic",
+        "promet": "drazenka-polic",
+        "branitelji": "damir-bakran",
+        "vanjski": "ljiljana-borzic",
+        "pravosudje": "arsen-baucic",
+        "zdravstvo": "boris-lalic",
+        "obrazovanje": "danijela-dolencic",
+        "kultura": "ursula-raukic-gamulic",
+        "socijala": "jelena-milas",
+        "eufondovi": "sonja-radolic",
+        "okolis": "dusica-radojic",
+        "turizam": "zlatan-komadic",
+        "gospodarstvo": "misel-jakic",
+        "poljoprivreda": "martina-vlahic-iljic"
+      },
+      "protivnik": "andrija-plencic",
+      "protivnickaLista": "HDZ",
+      "polazno": {
+        "trosenje": 2.5,
+        "budzet": 65,
+        "jedinstvo": 58,
+        "imidz": 52
+      },
+      "afinitet": {
+        "cijene": 2,
+        "korupcija": 1,
+        "stanovanje": 1,
+        "zdravstvo": 2,
+        "mirovine": 2,
+        "mladi": 1,
+        "sigurnost": -1,
+        "energija": 0,
+        "gospodarstvo": -1,
+        "poljoprivreda": 0
+      }
+    },
+    {
+      "id": "MOZEMO",
+      "naziv": "Možemo!",
+      "puniNaziv": "Možemo! – politička platforma",
+      "lista": "LIJEVI",
+      "boja": "#3f8f4f",
+      "tezina": "Teško",
+      "lider": "sanda-bencevic",
+      "rival": "ivna-kekic",
+      "naVlasti": false,
+      "opis": "Mlađi partner na zajedničkoj listi. Ako listu dovedeš do odličnog rezultata i pretekneš SDP, mjesto premijerke je tvoje.",
+      "vokativ": {
+        "vlada": "Premijerko",
+        "oporba": "Koordinatorice",
+        "potpredsjednik": "Potpredsjednice"
+      },
+      "osoblje": {
+        "stozer": "gordan-bosancic",
+        "glasnogovornik": "dora-lisak",
+        "savjetnik": "tomo-tomasic",
+        "klub": "rada-borcic",
+        "sabor": "sabrina-glasnac"
+      },
+      "kabinet": {
+        "financije": "hrvoje-loncarek",
+        "policija": "branko-ostovic",
+        "obrana": "marin-zivic",
+        "graditeljstvo": "luka-korlevic",
+        "promet": "drazenka-polic",
+        "branitelji": "damir-bakran",
+        "vanjski": "ljiljana-borzic",
+        "pravosudje": "arsen-baucic",
+        "zdravstvo": "boris-lalic",
+        "obrazovanje": "danijela-dolencic",
+        "kultura": "ursula-raukic-gamulic",
+        "socijala": "jelena-milas",
+        "eufondovi": "sonja-radolic",
+        "okolis": "dusica-radojic",
+        "turizam": "zlatan-komadic",
+        "gospodarstvo": "misel-jakic",
+        "poljoprivreda": "martina-vlahic-iljic"
+      },
+      "protivnik": "andrija-plencic",
+      "protivnickaLista": "HDZ",
+      "polazno": {
+        "trosenje": 2.8,
+        "budzet": 55,
+        "jedinstvo": 60,
+        "imidz": 56
+      },
+      "afinitet": {
+        "cijene": 1,
+        "korupcija": 2,
+        "stanovanje": 2,
+        "zdravstvo": 1,
+        "mirovine": 0,
+        "mladi": 2,
+        "sigurnost": -2,
+        "energija": 2,
+        "gospodarstvo": -1,
+        "poljoprivreda": -1
+      }
+    },
+    {
+      "id": "MOST",
+      "naziv": "Most",
+      "puniNaziv": "Most nezavisnih lista",
+      "lista": "MOST",
+      "boja": "#d08a1d",
+      "tezina": "Teško",
+      "lider": "niksa-grmic",
+      "rival": "bozidar-petric",
+      "naVlasti": false,
+      "opis": "Mali klub u usponu, protiv i jednih i drugih. U vladu možeš samo ako postaneš partner bez kojeg nitko ne može.",
+      "vokativ": {
+        "vlada": "Premijeru",
+        "oporba": "Predsjedniče",
+        "potpredsjednik": "Potpredsjedniče"
+      },
+      "osoblje": {
+        "stozer": "zvonko-troskic",
+        "glasnogovornik": "toma-bekavcic",
+        "savjetnik": "tena-grubesic-vuk",
+        "klub": "ante-kujundic",
+        "sabor": "goran-jandric"
+      },
+      "kabinet": {
+        "financije": "zvonko-troskic",
+        "policija": "miro-buljevic",
+        "obrana": "miro-buljevic",
+        "graditeljstvo": "ivica-ledenic",
+        "promet": "ivan-matesic",
+        "branitelji": "josip-jurcec",
+        "vanjski": "ivica-ledenic",
+        "pravosudje": "tena-grubesic-vuk",
+        "zdravstvo": "marta-cindric-hum",
+        "obrazovanje": "marino-miletovic",
+        "kultura": "josip-jurcec",
+        "socijala": "marino-miletovic",
+        "eufondovi": "ivan-matesic",
+        "okolis": "zvonko-troskic",
+        "turizam": "ivan-matesic",
+        "gospodarstvo": "bruno-kapetanic",
+        "poljoprivreda": "slaven-orsolic"
+      },
+      "protivnik": "andrija-plencic",
+      "protivnickaLista": "HDZ",
+      "polazno": {
+        "trosenje": 2.5,
+        "budzet": 42,
+        "jedinstvo": 60,
+        "imidz": 56
+      },
+      "afinitet": {
+        "cijene": 1,
+        "korupcija": 2,
+        "stanovanje": 0,
+        "zdravstvo": 0,
+        "mirovine": 0,
+        "mladi": 1,
+        "sigurnost": 2,
+        "energija": -1,
+        "gospodarstvo": 1,
+        "poljoprivreda": 1
+      }
+    }
+  ],
+  "liste": {
+    "HDZ": {
+      "naziv": "HDZ",
+      "boja": "#1f4e8c",
+      "anketa": 26.2,
+      "minimum": 45,
+      "sredina": 60,
+      "maksimum": 72,
+      "dijaspora": 3,
+      "partneri": [
+        "HSLS",
+        "HSU",
+        "HNS",
+        "HDS"
+      ],
+      "snagaPoJedinicama": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        5,
+        6,
+        4,
+        8,
+        7
+      ]
+    },
+    "LIJEVI": {
+      "naziv": "SDP + Možemo!",
+      "boja": "#b3282d",
+      "anketa": 30.5,
+      "minimum": 38,
+      "sredina": 64,
+      "maksimum": 74,
+      "dijaspora": 0,
+      "partneri": [
+        "Centar",
+        "GLAS",
+        "IDS",
+        "HSS",
+        "DOSIP",
+        "Fokus"
+      ],
+      "snagaPoJedinicama": [
+        9,
+        8,
+        7,
+        5,
+        4,
+        7,
+        7,
+        9,
+        3,
+        5
+      ],
+      "udioSDP": 55,
+      "najveciPomak": 10
+    },
+    "MOST": {
+      "naziv": "Most",
+      "boja": "#d08a1d",
+      "anketa": 10.4,
+      "minimum": 6,
+      "sredina": 15,
+      "maksimum": 28,
+      "dijaspora": 0,
+      "partneri": [
+        "SUVERENISTI",
+        "DOMINO",
+        "DP",
+        "NEZAVISNI"
+      ],
+      "snagaPoJedinicama": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        5
+      ]
+    }
+  },
+  "ostale": [
+    {
+      "id": "DP",
+      "naziv": "Domovinski pokret",
+      "boja": "#6b4a2b",
+      "mandati": 4,
+      "jaka": [
+        4,
+        5,
+        9
+      ],
+      "celnik": "ivo-penavic",
+      "kadar": [
+        "ivo-penavic",
+        "ivica-kukec"
+      ]
+    },
+    {
+      "id": "IDS",
+      "naziv": "IDS",
+      "boja": "#3aa6a0",
+      "mandati": 2,
+      "jaka": [
+        8
+      ],
+      "celnik": "livio-matosevic",
+      "kadar": [
+        "livio-matosevic"
+      ]
+    },
+    {
+      "id": "NPS",
+      "naziv": "Nezavisna platforma Sjevera",
+      "boja": "#7a9e3d",
+      "mandati": 2,
+      "jaka": [
+        3
+      ],
+      "celnik": "matej-posavac",
+      "kadar": [
+        "matej-posavac"
+      ]
+    },
+    {
+      "id": "SUVERENISTI",
+      "naziv": "Hrvatski suverenisti",
+      "boja": "#5b5470",
+      "mandati": 1,
+      "jaka": [
+        2,
+        10
+      ],
+      "celnik": "krunoslav-baric",
+      "kadar": [
+        "krunoslav-baric"
+      ]
+    },
+    {
+      "id": "HSLS",
+      "naziv": "HSLS",
+      "boja": "#d9b21f",
+      "mandati": 1,
+      "jaka": [
+        2
+      ],
+      "celnik": "darijo-hrebic",
+      "kadar": [
+        "darijo-hrebic"
+      ]
+    },
+    {
+      "id": "HSS",
+      "naziv": "HSS",
+      "boja": "#2f7d46",
+      "mandati": 1,
+      "jaka": [
+        7
+      ],
+      "celnik": "kresimir-beljan",
+      "kadar": [
+        "kresimir-beljan"
+      ]
+    },
+    {
+      "id": "NEZAVISNI",
+      "naziv": "Nezavisni zastupnici",
+      "boja": "#7d7d7d",
+      "mandati": 2,
+      "jaka": [
+        1,
+        4
+      ],
+      "celnik": "nino-raspic",
+      "kadar": [
+        "nino-raspic",
+        "vesna-vucemic"
+      ]
+    }
+  ],
+  "manjine": [
+    {
+      "id": "SDSS",
+      "naziv": "SDSS",
+      "boja": "#4a6fa5",
+      "mandati": 3,
+      "celnik": "milos-pupic",
+      "kadar": [
+        "anja-simpric",
+        "milos-pupic"
+      ]
+    },
+    {
+      "id": "MANJINE",
+      "naziv": "Ostale manjine",
+      "boja": "#8aa1b8",
+      "mandati": 5,
+      "celnik": "fulvio-radetti",
+      "kadar": [
+        "fulvio-radetti",
+        "tamas-barta"
+      ]
+    }
+  ],
+  "nespojivi": [
+    [
+      "MOST",
+      "SDSS"
+    ],
+    [
+      "DP",
+      "SDSS"
+    ],
+    [
+      "MOZEMO",
+      "MOST"
+    ],
+    [
+      "MOZEMO",
+      "DP"
+    ],
+    [
+      "MOZEMO",
+      "SUVERENISTI"
+    ],
+    [
+      "SUVERENISTI",
+      "SDSS"
+    ]
+  ],
+  "ispitivaci": {
+    "HDZ": [
+      "sabrina-glasnac",
+      "ivna-kekic",
+      "iva-markulin",
+      "arsen-baucic",
+      "dalija-oresic",
+      "anka-mrakic-taris",
+      "miro-buljevic",
+      "denis-krajac"
+    ],
+    "LIJEVI": [
+      "ante-sandric",
+      "ivo-anusevic",
+      "miro-buljevic",
+      "zvonko-troskic",
+      "stipe-mlinarevic",
+      "hrvoslav-zekic",
+      "goran-jandric"
+    ],
+    "MOST": [
+      "sabrina-glasnac",
+      "ivna-kekic",
+      "arsen-baucic",
+      "iva-markulin",
+      "stipe-mlinarevic",
+      "anka-mrakic-taris"
+    ]
+  },
+  "dodatniKandidati": {
+    "HDZ": [
+      "darijo-hrebic",
+      "hrvoslav-zekic",
+      "vesna-vucemic"
+    ],
+    "LIJEVI": [],
+    "MOST": [
+      "josip-jurcec",
+      "slaven-orsolic",
+      "marta-cindric-hum",
+      "bruno-kapetanic",
+      "tena-grubesic-vuk"
+    ]
+  }
+}

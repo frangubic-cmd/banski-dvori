@@ -1,0 +1,821 @@
+[
+  {
+    "id": "r-cijene",
+    "podrucje": "Reforma",
+    "naslov": "Košarica bez poreza",
+    "tema": "cijene",
+    "inacice": {
+      "sve": {
+        "donosi": "financije",
+        "situacija": "Na stolu je zakon koji ukida PDV na trideset osnovnih namirnica i uvodi nadzor marži.",
+        "pitanje": "{Vok}, idemo li do kraja ili po rubu?",
+        "odgovori": [
+          {
+            "tekst": "Do kraja: nulti PDV i nadzor marži.",
+            "odmah": {
+              "javnost": 6,
+              "proracun": -7,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": 1
+              },
+              "tekst": "Cijene osnovnih namirnica pale su i ostale dolje."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -5,
+              "tekst": "{financije} potpisuje rukom koja se malo opire."
+            }
+          },
+          {
+            "tekst": "Niža stopa samo na kruh, mlijeko i ulje.",
+            "odmah": {
+              "javnost": 2,
+              "proracun": -3,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Tri proizvoda pojeftinila su. Ostatak košarice nije."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": 2,
+              "tekst": "{@igor-vranjesic} tu mjeru naziva podnošljivom."
+            }
+          },
+          {
+            "tekst": "Odustati ove godine.",
+            "odmah": {
+              "proracun": 3,
+              "sabor": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -2,
+                "proracun": 1
+              },
+              "tekst": "Oporba svaki tjedan dolazi s vrećicom namirnica."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": -3,
+              "tekst": "{@katija-milic} pita jesu li cijene odgođene zajedno sa zakonom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-korupcija",
+    "podrucje": "Reforma",
+    "naslov": "Zakon o imovini i nabavi",
+    "tema": "korupcija",
+    "inacice": {
+      "sve": {
+        "donosi": "pravosudje",
+        "situacija": "Zakon traži podrijetlo imovine svakog dužnosnika, javne ugovore i neovisno povjerenstvo koje može kazniti i vas.",
+        "pitanje": "{Vok}, ako ga donesemo, vrijedi i za naše. Jeste li sigurni?",
+        "odgovori": [
+          {
+            "tekst": "Vrijedi za sve. Donosimo ga.",
+            "odmah": {
+              "javnost": 5,
+              "bruxelles": 5,
+              "sabor": -7,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 3,
+                "sabor": -1
+              },
+              "tekst": "Povjerenstvo je kaznilo dvoje oporbenih i jednog vašeg dužnosnika."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 6,
+              "tekst": "{pravosudje} kaže da ovakav potpis ide u udžbenik."
+            }
+          },
+          {
+            "tekst": "Donijeti ga bez povjerenstva.",
+            "odmah": {
+              "javnost": 2,
+              "bruxelles": 1,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -2,
+                "sabor": 1
+              },
+              "tekst": "Zakon bez povjerenstva poštuju oni koji bi ga i inače poštovali."
+            },
+            "reakcija": {
+              "lik": "@dalija-oresic",
+              "odnos": -4,
+              "tekst": "{@dalija-oresic} to zove alarmom bez zvona."
+            }
+          },
+          {
+            "tekst": "Odgoditi dok se većina ne umiri.",
+            "odmah": {
+              "sabor": 4,
+              "javnost": -4,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -2,
+                "sabor": 1
+              },
+              "tekst": "Većina se umirila. Zakona nema."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": -5,
+              "tekst": "{pravosudje} vraća nacrt u ladicu i ključ stavlja u džep."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-stanovanje",
+    "podrucje": "Reforma",
+    "naslov": "Nacionalni program stanovanja",
+    "tema": "stanovanje",
+    "inacice": {
+      "sve": {
+        "donosi": "graditeljstvo",
+        "situacija": "Program predviđa petnaest tisuća javnih stanova, porez na prazne nekretnine i zaštitu podstanara.",
+        "pitanje": "{Vok}, ovo će naljutiti vlasnike i obradovati djecu tih istih vlasnika. Krećemo li?",
+        "odgovori": [
+          {
+            "tekst": "Cijeli program, odmah.",
+            "odmah": {
+              "javnost": 6,
+              "proracun": -6,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 4,
+                "proracun": 1
+              },
+              "tekst": "Prvo naselje javnih stanova dobilo je i vrtić i autobus."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 7,
+              "tekst": "{@nika-soldo} prvi put dolazi bez transparenta."
+            }
+          },
+          {
+            "tekst": "Samo stanovi, bez poreza.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -5,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Stanovi se grade, a prazni i dalje čekaju vlasnike."
+            },
+            "reakcija": {
+              "lik": "graditeljstvo",
+              "odnos": 2,
+              "tekst": "{graditeljstvo} raduje se lopatama, manje računici."
+            }
+          },
+          {
+            "tekst": "Pilot-projekt u jednom gradu.",
+            "odmah": {
+              "proracun": 1,
+              "sabor": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Pilot-projekt uspio je. Ostali gradovi još ga gledaju."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": -4,
+              "tekst": "{@nika-soldo} pita koji je to grad i zašto ne svi."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-zdravstvo",
+    "podrucje": "Reforma",
+    "naslov": "Nova mreža bolnica",
+    "tema": "zdravstvo",
+    "inacice": {
+      "sve": {
+        "donosi": "zdravstvo",
+        "situacija": "Jedinstvena lista čekanja, bolje plaće i spajanje bolnica koje rade istu stvar na trideset kilometara razmaka.",
+        "pitanje": "{Vok}, svaka bolnica ima svog zastupnika. Tko će prvi zvati?",
+        "odgovori": [
+          {
+            "tekst": "Neka zovu svi. Reforma ide u cijelosti.",
+            "odmah": {
+              "bruxelles": 3,
+              "javnost": 3,
+              "sabor": -7,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 5,
+                "proracun": 2
+              },
+              "tekst": "Liste čekanja prvi su put kraće od devedeset dana."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": 7,
+              "tekst": "{zdravstvo} grli mapu i vraća se na posao."
+            }
+          },
+          {
+            "tekst": "Jedinstvena lista i plaće, bez spajanja.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -5,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -2
+              },
+              "tekst": "Liste su kraće, a troškovi dulji."
+            },
+            "reakcija": {
+              "lik": "@goran-safarek",
+              "odnos": 4,
+              "tekst": "{@goran-safarek} hvali plaće i ne spominje bolnice."
+            }
+          },
+          {
+            "tekst": "Osnovati povjerenstvo.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": -4,
+              "proracun": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -1,
+                "bruxelles": 1
+              },
+              "tekst": "Povjerenstvo je dovršilo izvješće. Preporučuje reformu."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": -5,
+              "tekst": "{zdravstvo} pamti već tri takva povjerenstva."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-mirovine",
+    "podrucje": "Reforma",
+    "naslov": "Mirovine koje prate život",
+    "tema": "mirovine",
+    "inacice": {
+      "sve": {
+        "donosi": "socijala",
+        "situacija": "Zakon veže mirovine uz plaće, podiže najniže i postupno zatvara povlaštene.",
+        "pitanje": "{Vok}, najniži će pljeskati, a povlašteni će zvati odvjetnike. Idemo?",
+        "odgovori": [
+          {
+            "tekst": "Idemo. I najniže i povlaštene.",
+            "odmah": {
+              "javnost": 5,
+              "proracun": -4,
+              "sabor": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 4,
+                "javnost": 2
+              },
+              "tekst": "Mirovinski sustav sada je pravedniji, a sudovi zaposleniji."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": 7,
+              "tekst": "{@stjepan-horvatek} predlaže vas za počasnog člana udruge."
+            }
+          },
+          {
+            "tekst": "Podići najniže, a povlaštene ostaviti.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -6,
+              "sabor": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": 1
+              },
+              "tekst": "Najniže mirovine su više, a trošak se vraća svaki mjesec."
+            },
+            "reakcija": {
+              "lik": "socijala",
+              "odnos": 2,
+              "tekst": "{socijala} kaže da je to pola reforme i cijeli račun."
+            }
+          },
+          {
+            "tekst": "Ostaviti sustav na miru.",
+            "odmah": {
+              "proracun": 3,
+              "sabor": 1,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": -1,
+                "proracun": -2
+              },
+              "tekst": "Sustav na miru ostario je još jednu godinu."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": -5,
+              "tekst": "{@stjepan-horvatek} vraća vam vaš predizborni letak."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-mladi",
+    "podrucje": "Reforma",
+    "naslov": "Zakon o prvom poslu i vrtiću",
+    "tema": "mladi",
+    "inacice": {
+      "sve": {
+        "donosi": "socijala",
+        "situacija": "Zakon jamči mjesto u vrtiću, porezno rasterećuje prvi posao i ograničava ugovore na određeno.",
+        "pitanje": "{Vok}, poslodavci su protiv, rokovi su kratki, a mladi pakiraju kofere. Što odlučujete?",
+        "odgovori": [
+          {
+            "tekst": "Sve troje, od iduće godine.",
+            "odmah": {
+              "javnost": 5,
+              "proracun": -5,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 4,
+                "proracun": 2
+              },
+              "tekst": "Prvi put nakon petnaest godina više se mladih vratilo nego otišlo."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": 8,
+              "tekst": "{@ema-vidak} otkazuje vlastiti let."
+            }
+          },
+          {
+            "tekst": "Vrtići da, ugovori poslije.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -4,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Vrtići su otvoreni, a ugovori i dalje traju po tri mjeseca."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": 2,
+              "tekst": "{@igor-vranjesic} odahne i pohvali vrtiće."
+            }
+          },
+          {
+            "tekst": "Porezna olakšica i ništa više.",
+            "odmah": {
+              "proracun": -1,
+              "sabor": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Olakšicu koriste oni koji su ionako ostali."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": -5,
+              "tekst": "{@ema-vidak} kaže da se obitelj ne osniva od olakšice."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-sigurnost",
+    "podrucje": "Reforma",
+    "naslov": "Policija i civilna zaštita",
+    "tema": "sigurnost",
+    "inacice": {
+      "sve": {
+        "donosi": "policija",
+        "situacija": "Dvije tisuće novih policajaca, nova oprema za civilnu zaštitu i nadzor granice uz neovisne promatrače.",
+        "pitanje": "{Vok}, promatrači smetaju jednima, a policajci drugima. Ostavljamo li oboje?",
+        "odgovori": [
+          {
+            "tekst": "Oboje. To je smisao zakona.",
+            "odmah": {
+              "bruxelles": 4,
+              "javnost": 4,
+              "proracun": -5,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 3,
+                "bruxelles": 1
+              },
+              "tekst": "Reakcija hitnih službi skraćena je za trećinu."
+            },
+            "reakcija": {
+              "lik": "@davorin-klaric",
+              "odnos": 6,
+              "tekst": "{@davorin-klaric} provodi vježbu u kojoj sve uspije iz prve."
+            }
+          },
+          {
+            "tekst": "Policajci i oprema, bez promatrača.",
+            "odmah": {
+              "javnost": 4,
+              "sabor": 2,
+              "proracun": -4,
+              "bruxelles": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -2,
+                "javnost": 1
+              },
+              "tekst": "Bez promatrača na granici Bruxelles redovito šalje pitanja."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": 4,
+              "tekst": "{policija} odmah raspisuje natječaj."
+            }
+          },
+          {
+            "tekst": "Samo oprema za civilnu zaštitu.",
+            "odmah": {
+              "javnost": 1,
+              "proracun": -1,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Nova vatrogasna vozila stigla su. Policajaca i dalje nedostaje."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": -4,
+              "tekst": "{policija} dijeli patrole na dvije županije."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-energija",
+    "podrucje": "Reforma",
+    "naslov": "Energija iz vlastitog krova",
+    "tema": "energija",
+    "inacice": {
+      "sve": {
+        "donosi": "okolis",
+        "situacija": "Zakon otvara mrežu malim elektranama, obnavlja zgrade i gasi najprljavije pogone za otpad.",
+        "pitanje": "{Vok}, veliki opskrbljivači nisu sretni. Jeste li vi?",
+        "odgovori": [
+          {
+            "tekst": "Potpuno otvaranje mreže i obnova.",
+            "odmah": {
+              "bruxelles": 6,
+              "javnost": 3,
+              "proracun": -6,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 4,
+                "proracun": 3
+              },
+              "tekst": "Računi za struju pali su, a krovovi proizvode više od jedne elektrane."
+            },
+            "reakcija": {
+              "lik": "okolis",
+              "odnos": 7,
+              "tekst": "{okolis} pušta kalkulator da svira."
+            }
+          },
+          {
+            "tekst": "Samo obnova javnih zgrada.",
+            "odmah": {
+              "bruxelles": 3,
+              "proracun": -3,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 3,
+                "javnost": 1
+              },
+              "tekst": "Škole i bolnice troše trećinu manje."
+            },
+            "reakcija": {
+              "lik": "okolis",
+              "odnos": 1,
+              "tekst": "{okolis} uzima što je ponuđeno i označava ostatak."
+            }
+          },
+          {
+            "tekst": "Pričekati jeftiniju tehnologiju.",
+            "odmah": {
+              "proracun": 2,
+              "sabor": 2,
+              "bruxelles": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -1,
+                "javnost": -1,
+                "proracun": 1
+              },
+              "tekst": "Tehnologija je pojeftinila, a red za nju je dulji."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -4,
+              "tekst": "{@elise-marchand} šalje usporedbu s Portugalom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-gospodarstvo",
+    "podrucje": "Reforma",
+    "naslov": "Država u trideset dana",
+    "tema": "gospodarstvo",
+    "inacice": {
+      "sve": {
+        "donosi": "gospodarstvo",
+        "situacija": "Sve dozvole u trideset dana, manji porez na rad i prodaja državnih tvrtki koje nemaju svrhu, ali imaju uprave.",
+        "pitanje": "{Vok}, uprave imaju prijatelje. Rušimo li to ili zaobilazimo?",
+        "odgovori": [
+          {
+            "tekst": "Rušimo. Sve tri mjere.",
+            "odmah": {
+              "proracun": 3,
+              "bruxelles": 3,
+              "sabor": -7,
+              "javnost": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 6,
+                "javnost": 2
+              },
+              "tekst": "Ulaganja rastu brže od prosjeka Unije."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": 6,
+              "tekst": "{@igor-vranjesic} traži riječ da pohvali Vladu i zbuni se."
+            }
+          },
+          {
+            "tekst": "Dozvole i porez, tvrtke ostaju.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -4,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 3,
+                "javnost": 1
+              },
+              "tekst": "Dozvole stižu brže. Uprave stižu na vrijeme na ručak."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": 2,
+              "tekst": "{gospodarstvo} zna gdje je ostao treći dio zakona."
+            }
+          },
+          {
+            "tekst": "Osnovati ured za ubrzanje postupaka.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": -3,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -1,
+                "sabor": 1
+              },
+              "tekst": "Ured za ubrzanje postupaka čeka uporabnu dozvolu."
+            },
+            "reakcija": {
+              "lik": "@renato-sostar",
+              "odnos": 4,
+              "tekst": "{@renato-sostar} javlja se na natječaj za ravnatelja ureda."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "r-poljoprivreda",
+    "podrucje": "Reforma",
+    "naslov": "Voda, zemlja i mladi ratari",
+    "tema": "poljoprivreda",
+    "inacice": {
+      "sve": {
+        "donosi": "poljoprivreda",
+        "situacija": "Zakon dijeli državnu zemlju mladima, gradi navodnjavanje i ograničava potpore najvećima.",
+        "pitanje": "{Vok}, najveći imaju najjače traktore i telefone. Držimo li se zakona?",
+        "odgovori": [
+          {
+            "tekst": "Držimo ga se do posljednjeg hektara.",
+            "odmah": {
+              "javnost": 4,
+              "bruxelles": 4,
+              "sabor": -6,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 4,
+                "proracun": 2
+              },
+              "tekst": "Mladi ratari obrađuju zemlju koja je deset godina bila pod korovom."
+            },
+            "reakcija": {
+              "lik": "@mato-bosnjakovic",
+              "odnos": 6,
+              "tekst": "{@mato-bosnjakovic} zove sina iz Münchena."
+            }
+          },
+          {
+            "tekst": "Navodnjavanje da, zemlja poslije.",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": 2,
+              "proracun": -5,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Kanali su puni. Zemlja je i dalje u starim rukama."
+            },
+            "reakcija": {
+              "lik": "poljoprivreda",
+              "odnos": 2,
+              "tekst": "{poljoprivreda} otvara prvu branu i drugi rok."
+            }
+          },
+          {
+            "tekst": "Povećati postojeće potpore.",
+            "odmah": {
+              "sabor": 4,
+              "proracun": -4,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -3,
+                "javnost": 1
+              },
+              "tekst": "Veće potpore završile su tamo gdje i prijašnje."
+            },
+            "reakcija": {
+              "lik": "@mato-bosnjakovic",
+              "odnos": -3,
+              "tekst": "{@mato-bosnjakovic} računa: za njega osamdeset eura više."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

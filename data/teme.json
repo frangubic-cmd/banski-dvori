@@ -1,0 +1,139 @@
+{
+  "teme": [
+    {
+      "id": "cijene",
+      "naziv": "Cijene i plaće",
+      "ikona": "košarica",
+      "obecanje": "Pojeftinit ćemo osnovne namirnice",
+      "izjava": "Tjedan u trgovinama i na tržnicama.",
+      "reforma": "r-cijene"
+    },
+    {
+      "id": "korupcija",
+      "naziv": "Borba protiv korupcije",
+      "ikona": "povećalo",
+      "obecanje": "Donijet ćemo zakon o podrijetlu imovine",
+      "izjava": "Tjedan ugovora, natječaja i neugodnih pitanja.",
+      "reforma": "r-korupcija"
+    },
+    {
+      "id": "stanovanje",
+      "naziv": "Stanovanje",
+      "ikona": "kuća",
+      "obecanje": "Izgradit ćemo tisuće javnih stanova",
+      "izjava": "Tjedan s podstanarima i mladim obiteljima.",
+      "reforma": "r-stanovanje"
+    },
+    {
+      "id": "zdravstvo",
+      "naziv": "Zdravstvo i školstvo",
+      "ikona": "križ",
+      "obecanje": "Skratit ćemo liste čekanja na 90 dana",
+      "izjava": "Tjedan u čekaonicama i zbornicama.",
+      "reforma": "r-zdravstvo"
+    },
+    {
+      "id": "mirovine",
+      "naziv": "Mirovine",
+      "ikona": "štap",
+      "obecanje": "Povećat ćemo najniže mirovine",
+      "izjava": "Tjedan u domovima umirovljenika.",
+      "reforma": "r-mirovine"
+    },
+    {
+      "id": "mladi",
+      "naziv": "Mladi i demografija",
+      "ikona": "putovnica",
+      "obecanje": "Zaustavit ćemo odlazak mladih",
+      "izjava": "Tjedan na fakultetima i u vrtićima.",
+      "reforma": "r-mladi"
+    },
+    {
+      "id": "sigurnost",
+      "naziv": "Sigurnost i granice",
+      "ikona": "štit",
+      "obecanje": "Ojačat ćemo policiju i civilnu zaštitu",
+      "izjava": "Tjedan s policajcima i vatrogascima.",
+      "reforma": "r-sigurnost"
+    },
+    {
+      "id": "energija",
+      "naziv": "Okoliš i energija",
+      "ikona": "sunce",
+      "obecanje": "Smanjit ćemo račune za energiju obnovom i suncem",
+      "izjava": "Tjedan na krovovima i uz rijeke.",
+      "reforma": "r-energija"
+    },
+    {
+      "id": "gospodarstvo",
+      "naziv": "Gospodarstvo i porezi",
+      "ikona": "zupčanik",
+      "obecanje": "Dozvole ćemo izdavati u trideset dana",
+      "izjava": "Tjedan u tvornicama i obrtima.",
+      "reforma": "r-gospodarstvo"
+    },
+    {
+      "id": "poljoprivreda",
+      "naziv": "Selo i poljoprivreda",
+      "ikona": "klas",
+      "obecanje": "Dovest ćemo vodu na polja i mlade na selo",
+      "izjava": "Tjedan na poljima Slavonije.",
+      "reforma": "r-poljoprivreda"
+    }
+  ],
+  "tonovi": [
+    {
+      "id": "pozitivan",
+      "naziv": "Pozitivan",
+      "opis": "Svaki tjedan Imidž +1. Snažniji ste u vlastitim temama, a protivnika ostavljate na miru."
+    },
+    {
+      "id": "napadacki",
+      "naziv": "Napadački",
+      "opis": "Protivniku svaki tjedan pada rejting, a vama Imidž −1."
+    },
+    {
+      "id": "smiren",
+      "naziv": "Smiren",
+      "opis": "Loši događaji štete vam nešto manje, ali i dobri vijesti teže stvaraju."
+    }
+  ],
+  "prljaviPotezi": [
+    {
+      "id": "curenje",
+      "naziv": "Curenje internog dokumenta",
+      "opis": "Protivnikov dokument stiže do novinara. Brz pad protivnika.",
+      "cijena": "Budžet −3. Ako se sazna, padaju Imidž i Rejting.",
+      "ucinci": {
+        "protivnik": -1.2,
+        "rejting": 0.5,
+        "budzet": -3
+      },
+      "dogadjaj": "x-curenje"
+    },
+    {
+      "id": "oglasi",
+      "naziv": "Negativni oglasi",
+      "opis": "Oglasi bez potpisa o protivnikovim promašajima.",
+      "cijena": "Budžet −6, Imidž −4 odmah.",
+      "ucinci": {
+        "protivnik": -1.3,
+        "rejting": 0.5,
+        "budzet": -6,
+        "imidz": -4
+      },
+      "dogadjaj": "x-oglasi"
+    },
+    {
+      "id": "portal",
+      "naziv": "Plaćeni “neovisni” portal",
+      "opis": "Jeftino i dugotrajno: do kraja kampanje svaki tjedan Rejting +0,3.",
+      "cijena": "Budžet −4. Ako pukne, puca u zadnjem tjednu.",
+      "ucinci": {
+        "rejting": 0.3,
+        "budzet": -4
+      },
+      "dogadjaj": "x-portal"
+    }
+  ]
+}

@@ -1,0 +1,730 @@
+[
+  {
+    "id": "d1",
+    "podrucje": "Uvod",
+    "naslov": "Uvodna riječ",
+    "inacice": {
+      "sve": {
+        "donosi": "@katija-milic",
+        "situacija": "Studio HRT-a, dva stola, crveno svjetlo na kameri. Imate šezdeset sekundi, a protivnik već nešto zapisuje.",
+        "pitanje": "Zašto baš vi?",
+        "odgovori": [
+          {
+            "tekst": "“Jer sam {L:naučio|naučila} slušati prije nego što odlučim.”",
+            "odmah": {
+              "imidz": 2,
+              "rejting": 0.2,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -1
+              },
+              "tekst": "Ljudi očekuju da ih zaista slušate, a partneri da odlučujete."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": 2,
+              "tekst": "{@katija-milic} gleda na sat. Deset sekundi ranije."
+            }
+          },
+          {
+            "tekst": "“Jer alternativa sjedi preko puta mene.”",
+            "odmah": {
+              "rejting": 0.5,
+              "protivnik": -0.4,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 2
+              },
+              "tekst": "Oštro sučeljavanje ostavilo je podijeljenu javnost i zadovoljnu stranku."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} prestaje pisati i podiže pogled."
+            }
+          },
+          {
+            "tekst": "“Jer imam plan koji stane na jednu stranicu.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": 1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -2
+              },
+              "tekst": "Stranica s planom visi u vašem uredu, a neke stavke već su prekrižene."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 2,
+              "tekst": "{financije} u publici provjerava drugu stranu papira."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d2",
+    "podrucje": "Gospodarstvo",
+    "naslov": "Cijene i plaće",
+    "inacice": {
+      "vlada": {
+        "donosi": "@antonio-zigic",
+        "situacija": "Snimljeno pitanje postavlja guverner. Na ekranu je košarica s kruhom, mlijekom i uljem, a cijena je ispisana crveno.",
+        "pitanje": "Košarica je u vašem mandatu poskupjela. Što ste propustili?",
+        "odgovori": [
+          {
+            "tekst": "“Trebali smo ranije zaštititi najslabije.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": 0.2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 3,
+                "proracun": -2
+              },
+              "tekst": "Priznanje o cijenama obvezalo vas je na veću zaštitu najslabijih."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 3,
+              "tekst": "{@antonio-zigic} cijeni odgovor bez izgovora."
+            }
+          },
+          {
+            "tekst": "“Plaće su rasle brže od cijena.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "rejting": 0.1,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -2,
+                "bruxelles": 2
+              },
+              "tekst": "Tablica s plaćama točna je, ali je nitko ne nosi u trgovinu."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -2,
+              "tekst": "{protivnik} vadi račun iz trgovine."
+            }
+          },
+          {
+            "tekst": "“Inflacija je došla izvana, a mi smo je ublažili.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": -2,
+              "jedinstvo": 1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": 2,
+                "javnost": -2
+              },
+              "tekst": "Vanjski uzroci inflacije uvjerili su Bruxelles više nego kupce."
+            },
+            "reakcija": {
+              "lik": "@borislav-vujic",
+              "odnos": 2,
+              "tekst": "{@borislav-vujic} iz Frankfurta potvrđuje polovicu rečenice."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "@antonio-zigic",
+        "situacija": "Snimljeno pitanje postavlja guverner. Na ekranu je košarica s kruhom, mlijekom i uljem, a cijena je ispisana crveno.",
+        "pitanje": "Kako ćete spustiti cijene, a da ne potrošite novac koji nemate?",
+        "odgovori": [
+          {
+            "tekst": "“Manji PDV na hranu, uz porez na ekstraprofit.”",
+            "odmah": {
+              "rejting": 0.6,
+              "imidz": 1,
+              "budzet": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -5,
+                "javnost": 3
+              },
+              "tekst": "Porezni zaokret pojeftinio je košaricu i olakšao blagajnu."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": -5,
+              "tekst": "{@igor-vranjesic} u publici prekriži ruke."
+            },
+            "obecanje": {
+              "tema": "cijene",
+              "tekst": "Niži PDV na hranu"
+            }
+          },
+          {
+            "tekst": "“Cijene ne spušta vlada, nego konkurencija.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.3,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": 2,
+                "bruxelles": 2,
+                "javnost": -2
+              },
+              "tekst": "Nadzor tržišnog natjecanja počeo je polako, bez brzih rezultata."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 5,
+              "tekst": "{@antonio-zigic} kima glavom, što se rijetko viđa."
+            }
+          },
+          {
+            "tekst": "“Prvo ćemo prestati bacati novac na loše projekte.”",
+            "odmah": {
+              "rejting": 0.4,
+              "protivnik": -0.3,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": 3,
+                "sabor": -2
+              },
+              "tekst": "Pregled projekata uštedio je novac i zaustavio dvije ceste vaših partnera."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -4,
+              "tekst": "{protivnik} traži da navedete barem jedan. Vi navodite tri."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d3",
+    "podrucje": "Korupcija",
+    "naslov": "Povjerenje u institucije",
+    "inacice": {
+      "vlada": {
+        "donosi": "@tijana-tomec",
+        "situacija": "Iz publike se javlja novinarka s popisom. Na njemu su imena dužnosnika iz vašeg mandata protiv kojih su vođene istrage.",
+        "pitanje": "Zašto bi vam itko vjerovao da ćete to promijeniti?",
+        "odgovori": [
+          {
+            "tekst": "“Zato što su procesuirani dok smo mi bili na vlasti.”",
+            "odmah": {
+              "rejting": 0.2,
+              "jedinstvo": 2,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "sabor": 2,
+                "javnost": -2
+              },
+              "tekst": "Argument o neovisnim istragama umirio je stranku, ali ne i birače."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -3,
+              "tekst": "{@tijana-tomec} okreće drugu stranicu popisa."
+            }
+          },
+          {
+            "tekst": "“Imate pravo sumnjati. Prvi zakon bit će o imovini dužnosnika.”",
+            "odmah": {
+              "imidz": 5,
+              "rejting": 0.3,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 4,
+                "sabor": -4
+              },
+              "tekst": "Zakon o imovini dužnosnika oduševio je javnost i uznemirio klub."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} pred ekranom prestaje jesti kikiriki."
+            },
+            "obecanje": {
+              "tema": "korupcija",
+              "tekst": "Zakon o imovini dužnosnika"
+            }
+          },
+          {
+            "tekst": "“I vaša strana ima svoj popis. Hoćemo li ga čitati?”",
+            "odmah": {
+              "rejting": 0.5,
+              "protivnik": -0.5,
+              "imidz": -4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -3,
+                "jedinstvo": 2
+              },
+              "tekst": "Čitanje tuđih popisa zabavilo je stranku, a javnosti dosadilo."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} predlaže da se čitaju oba."
+            }
+          }
+        ]
+      },
+      "oporba": {
+        "donosi": "@tijana-tomec",
+        "situacija": "Iz publike se javlja novinarka s popisom afera posljednjih dvaju mandata. Traje dvije minute, a stigla je do polovice.",
+        "pitanje": "Svi obećavaju borbu protiv korupcije. Što ćete vi napraviti prvog dana?",
+        "odgovori": [
+          {
+            "tekst": "“Objaviti svaki ugovor države iznad tisuću eura.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 4,
+                "sabor": -3
+              },
+              "tekst": "Javni ugovori svima su dostupni, a prva pitanja stigla su na vašu adresu."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 4,
+              "tekst": "{pravosudje} zapisuje: kupiti veći server."
+            },
+            "obecanje": {
+              "tema": "korupcija",
+              "tekst": "Javna objava svih državnih ugovora"
+            }
+          },
+          {
+            "tekst": "“Više novca i ljudi istražiteljima. Bez ijednog telefonskog poziva.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": 0.2,
+              "budzet": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -3,
+                "bruxelles": 4
+              },
+              "tekst": "Istražitelji su dobili ljude i opremu, a vi šutljiv telefon."
+            },
+            "reakcija": {
+              "lik": "@ivo-turic",
+              "odnos": 3,
+              "tekst": "{@ivo-turic} kratko poručuje da će vas držati za riječ."
+            }
+          },
+          {
+            "tekst": "“Očistiti ih. Od prvog do zadnjeg.”",
+            "odmah": {
+              "rejting": 0.7,
+              "protivnik": -0.4,
+              "imidz": -4
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "sabor": -3,
+                "javnost": 2
+              },
+              "tekst": "Obećano čišćenje pokrenulo je val smjena i tužbi za nezakoniti otkaz."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -7,
+              "tekst": "{protivnik} pita imate li već i metlu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d4",
+    "podrucje": "Stanovanje",
+    "naslov": "Prvi stan",
+    "inacice": {
+      "sve": {
+        "donosi": "@nika-soldo",
+        "situacija": "Pitanje postavlja mladi par iz Osijeka. Imaju dvije plaće, jedno dijete i odbijenicu banke.",
+        "pitanje": "Hoćemo li za četiri godine imati svoj stan?",
+        "odgovori": [
+          {
+            "tekst": "“Hoćete. Država će jamčiti za vaš prvi kredit.”",
+            "odmah": {
+              "rejting": 0.7,
+              "imidz": -2,
+              "budzet": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -5,
+                "javnost": 4
+              },
+              "tekst": "Državna jamstva za kredite pomogla su parovima i podignula cijene."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} u prvom redu prestaje trepkati."
+            },
+            "obecanje": {
+              "tema": "stanovanje",
+              "tekst": "Jamstvo za prvi kredit"
+            }
+          },
+          {
+            "tekst": "“Možda ne svoj, ali pristojan i siguran najam da.”",
+            "odmah": {
+              "imidz": 5,
+              "rejting": -0.1,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 3
+              },
+              "tekst": "Program javnog najma krenuo je u Osijeku."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 5,
+              "tekst": "{@nika-soldo} kaže da je to prvi odgovor bez bajke."
+            },
+            "obecanje": {
+              "tema": "stanovanje",
+              "tekst": "Javni i priuštivi najam"
+            }
+          },
+          {
+            "tekst": "“Ako vam pojednostavimo gradnju, stanova će biti.”",
+            "odmah": {
+              "rejting": 0.2,
+              "imidz": 1,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "bruxelles": -2
+              },
+              "tekst": "Brža gradnja donijela je kranove i dvije pritužbe zbog okoliša."
+            },
+            "reakcija": {
+              "lik": "graditeljstvo",
+              "odnos": 3,
+              "tekst": "{graditeljstvo} već broji kranove."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d5",
+    "podrucje": "Vanjska politika",
+    "naslov": "Dvije minute o svijetu",
+    "inacice": {
+      "sve": {
+        "donosi": "@borislav-vujic",
+        "situacija": "Videoveza s Frankfurtom. Pitanje je o sigurnosti Europe, a odgovor se prevodi uživo na tri jezika.",
+        "pitanje": "Koliko će Hrvatska trošiti na obranu i odakle će uzeti?",
+        "odgovori": [
+          {
+            "tekst": "“Koliko smo obećali saveznicima, do zadnjeg eura.”",
+            "odmah": {
+              "imidz": 3,
+              "jedinstvo": 1,
+              "rejting": -0.3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": 4,
+                "proracun": -4
+              },
+              "tekst": "Obveze prema saveznicima plaćene su na vrijeme."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": 4,
+              "tekst": "{obrana} skida jednu brigu s popisa."
+            }
+          },
+          {
+            "tekst": "“Ulagat ćemo u domaću industriju, a ne samo u tuđe hangare.”",
+            "odmah": {
+              "rejting": 0.4,
+              "imidz": 1,
+              "budzet": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -2,
+                "bruxelles": -1
+              },
+              "tekst": "Domaći proizvođači opreme dobili su prve ugovore."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": 3,
+              "tekst": "{gospodarstvo} nabraja tri tvornice napamet."
+            }
+          },
+          {
+            "tekst": "“Prvo bolnice, a zatim borbena vozila.”",
+            "odmah": {
+              "rejting": 0.6,
+              "imidz": -2,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "bruxelles": -4,
+                "javnost": 3
+              },
+              "tekst": "Saveznici traže objašnjenje zbog redoslijeda bolnica i vozila."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": -5,
+              "tekst": "{obrana} odmahuje glavom prema ekranu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d6",
+    "podrucje": "Protivnik",
+    "naslov": "Pitanje protivnika",
+    "inacice": {
+      "sve": {
+        "donosi": "protivnik",
+        "situacija": "Po pravilima, jedno pitanje postavlja protivnik. Publika utihne, a voditeljica se odmakne pola koraka.",
+        "pitanje": "Recite ljudima s kim ćete sastaviti vladu. Ili je to tajna?",
+        "odgovori": [
+          {
+            "tekst": "“Sa svima koji potpišu program. Bez trgovine foteljama.”",
+            "odmah": {
+              "imidz": 3,
+              "rejting": 0.1,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -3
+              },
+              "tekst": "Partneri vas podsjećaju da program nema dovoljno fotelja."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -2,
+              "tekst": "{protivnik} se smije: “Vidjet ćemo za mjesec dana.”"
+            }
+          },
+          {
+            "tekst": "“A vi ljudima recite s kim ste dosad vladali.”",
+            "odmah": {
+              "rejting": 0.5,
+              "protivnik": -0.4,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 2
+              },
+              "tekst": "Replika o partnerima postala je omiljena snimka vaših pristaša."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} traži repliku i ne dobiva je."
+            }
+          },
+          {
+            "tekst": "“Bit će pregovora i neće vam se svi svidjeti. To je demokracija.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.3,
+              "jedinstvo": 1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "sabor": 4,
+                "javnost": -1
+              },
+              "tekst": "Iskren odgovor o pregovorima olakšao vam je prve razgovore s partnerima."
+            },
+            "reakcija": {
+              "lik": "@milos-pupic",
+              "odnos": 3,
+              "tekst": "{@milos-pupic} pred televizorom kaže da se s tim može raditi."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "d7",
+    "podrucje": "Završnica",
+    "naslov": "Završna riječ",
+    "inacice": {
+      "sve": {
+        "donosi": "@katija-milic",
+        "situacija": "Ostalo je trideset sekundi. Protivnik je završio citatom, a studio čeka vas.",
+        "pitanje": "Vaša završna poruka?",
+        "odgovori": [
+          {
+            "tekst": "Gledate ravno u kameru: “Izađite na izbore. I ako ne glasate za mene.”",
+            "odmah": {
+              "imidz": 5,
+              "rejting": 0.1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 3,
+                "jedinstvo": -1
+              },
+              "tekst": "Izlaznost je bila veća od očekivane i dio ljudi pamti vaš poziv."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": 4,
+              "tekst": "{@katija-milic} jedva primjetno kima."
+            }
+          },
+          {
+            "tekst": "“Ne dajte da netko drugi odluči kako ćete živjeti.”",
+            "odmah": {
+              "rejting": 0.6,
+              "imidz": -2,
+              "jedinstvo": 1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 2
+              },
+              "tekst": "Velika završna rečenica podigla je i očekivanja."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 3,
+              "tekst": "{stozer} iza kulisa stišće šake."
+            }
+          },
+          {
+            "tekst": "“Pogriješit ću. Ali nikad vam to neću sakriti.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -2
+              },
+              "tekst": "Novinari vas svaki tjedan pitaju što ste ovaj put pogriješili."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -3,
+              "tekst": "{rival} pita tko je odobrio taj tekst."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

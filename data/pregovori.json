@@ -1,0 +1,703 @@
+{
+  "krugovi": 6,
+  "sastanakaPoKrugu": 2,
+  "prag": 60,
+  "pragProtivnika": 76,
+  "akteri": [
+    {
+      "id": "HDZ",
+      "lik": "andrija-plencic",
+      "interes": {
+        "MOST": -11
+      },
+      "protivnik": 0,
+      "uvod": "{@andrija-plencic} dočekuje vas s uredno složenim papirima: “Stabilnost ima cijenu. Vi, čini mi se, također.”",
+      "prihvat": "Potpis je suh i uredan. {@andrija-plencic} zatvara mapu i nudi kavu.",
+      "odbijanje": "{@andrija-plencic} gleda na sat. “Javite se kad budete imali prijedlog koji mogu objasniti stranci.”",
+      "zahtjevi": [
+        {
+          "id": "premijer",
+          "vrsta": "funkcija",
+          "tekst": "Mjesto premijera ostaje HDZ-u, a vama potpredsjednik Vlade",
+          "vrijednost": 26,
+          "ucinci": {
+            "jedinstvo": -4
+          },
+          "premijer": true
+        },
+        {
+          "id": "policija",
+          "vrsta": "ministarstvo",
+          "tekst": "Unutarnji poslovi i financije ostaju HDZ-u",
+          "vrijednost": 12,
+          "ucinci": {
+            "jedinstvo": -4,
+            "javnost": -2
+          }
+        },
+        {
+          "id": "imunitet",
+          "vrsta": "program",
+          "tekst": "Bez novih istražnih povjerenstava u prvoj godini",
+          "vrijednost": 14,
+          "ucinci": {
+            "javnost": -7,
+            "jedinstvo": -4
+          }
+        },
+        {
+          "id": "proracun",
+          "vrsta": "program",
+          "tekst": "Potpora fiskalnim pravilima u svakom proračunu",
+          "vrijednost": 10,
+          "ucinci": {
+            "proracun": 4,
+            "javnost": -3
+          }
+        },
+        {
+          "id": "stil",
+          "vrsta": "funkcija",
+          "tekst": "Zajednička priopćenja i kraj javnih napada",
+          "vrijednost": 8,
+          "ucinci": {
+            "javnost": -1,
+            "jedinstvo": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "SDP",
+      "lik": "sasa-hajdin-doncevic",
+      "interes": {
+        "LIJEVI": 38
+      },
+      "protivnik": 0,
+      "uvod": "{@sasa-hajdin-doncevic} dolazi s popisom dogovorenim još prije kampanje: “Partneri smo. Zato je bolje da sve piše.”",
+      "prihvat": "{@sasa-hajdin-doncevic} pruža ruku prije nalivpera.",
+      "odbijanje": "{@sasa-hajdin-doncevic} vraća papir. “Ovo moram odnijeti svojima, a znate kakvi su moji.”",
+      "zahtjevi": [
+        {
+          "id": "fin",
+          "vrsta": "ministarstvo",
+          "tekst": "SDP vodi financije, zdravstvo i unutarnje poslove",
+          "vrijednost": 16,
+          "ucinci": {
+            "jedinstvo": -4
+          }
+        },
+        {
+          "id": "place",
+          "vrsta": "program",
+          "tekst": "Rast plaća u javnim službama već prve godine",
+          "vrijednost": 12,
+          "ucinci": {
+            "proracun": -6,
+            "javnost": 3
+          }
+        },
+        {
+          "id": "grad",
+          "vrsta": "program",
+          "tekst": "Bez novih poreza na nekretnine u prvoj godini",
+          "vrijednost": 10,
+          "ucinci": {
+            "javnost": -3,
+            "jedinstvo": -3
+          }
+        },
+        {
+          "id": "sabor",
+          "vrsta": "funkcija",
+          "tekst": "SDP-ov predsjednik Sabora",
+          "vrijednost": 9,
+          "ucinci": {
+            "jedinstvo": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "MOZEMO",
+      "lik": "sanda-bencevic",
+      "interes": {
+        "LIJEVI": 38
+      },
+      "protivnik": 0,
+      "uvod": "{@sanda-bencevic} otvara prijenosno računalo i tablicu: “Program smo već potpisali. Danas potpisujemo rokove.”",
+      "prihvat": "{@sanda-bencevic} označava zadnju stavku zelenim i sklapa računalo.",
+      "odbijanje": "{@sanda-bencevic} ostavlja tablicu otvorenom. Tri su retka i dalje crvena.",
+      "zahtjevi": [
+        {
+          "id": "potpr",
+          "vrsta": "funkcija",
+          "tekst": "Mjesto prve potpredsjednice Vlade",
+          "vrijednost": 12,
+          "ucinci": {
+            "jedinstvo": -2
+          }
+        },
+        {
+          "id": "okolis",
+          "vrsta": "ministarstvo",
+          "tekst": "Možemo! vodi okoliš, graditeljstvo i socijalu",
+          "vrijednost": 14,
+          "ucinci": {
+            "jedinstvo": -4
+          }
+        },
+        {
+          "id": "stanovi",
+          "vrsta": "program",
+          "tekst": "Porez na prazne stanove u prvih sto dana",
+          "vrijednost": 12,
+          "ucinci": {
+            "proracun": 3,
+            "javnost": -4
+          }
+        },
+        {
+          "id": "nabava",
+          "vrsta": "program",
+          "tekst": "Javna objava svih ugovora države",
+          "vrijednost": 10,
+          "ucinci": {
+            "javnost": 3,
+            "sabor": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "MOST",
+      "lik": "niksa-grmic",
+      "interes": {
+        "HDZ": -6,
+        "LIJEVI": 0
+      },
+      "protivnik": 0,
+      "uvod": "{@niksa-grmic} ne sjeda. “Rekli smo da s vama nećemo. Uvjerite me da smo pogriješili.”",
+      "prihvat": "{@niksa-grmic} potpisuje i naglas čita članak o razvrgnuću.",
+      "odbijanje": "{@niksa-grmic} već na stubištu daje izjavu o tome zašto nije potpisao.",
+      "zahtjevi": [
+        {
+          "id": "pravosudje",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo pravosuđa, bez miješanja",
+          "vrijednost": 20,
+          "ucinci": {
+            "jedinstvo": -7
+          },
+          "resor": "pravosudje"
+        },
+        {
+          "id": "povjerenstvo",
+          "vrsta": "program",
+          "tekst": "Istražna povjerenstva o svim aferama proteklog mandata",
+          "vrijednost": 18,
+          "ucinci": {
+            "jedinstvo": -12,
+            "javnost": 5
+          }
+        },
+        {
+          "id": "porez",
+          "vrsta": "program",
+          "tekst": "Rezanje broja agencija i lokalnih uprava",
+          "vrijednost": 14,
+          "ucinci": {
+            "jedinstvo": -5,
+            "proracun": 4
+          }
+        },
+        {
+          "id": "policija",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo unutarnjih poslova",
+          "vrijednost": 16,
+          "ucinci": {
+            "jedinstvo": -7
+          },
+          "resor": "policija"
+        }
+      ]
+    },
+    {
+      "id": "DP",
+      "lik": "ivo-penavic",
+      "interes": {
+        "HDZ": 26,
+        "MOST": 40
+      },
+      "protivnik": 0,
+      "uvod": "{@ivo-penavic} dolazi sam. Klub mu se svakog tjedna smanji, a cijena ne.",
+      "prihvat": "{@ivo-penavic} potpisuje polako, kao da provjerava svako slovo.",
+      "odbijanje": "{@ivo-penavic} ustaje. “Jednom su nas već izbacili. Drugi put izlazimo sami.”",
+      "zahtjevi": [
+        {
+          "id": "polj",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo poljoprivrede",
+          "vrijednost": 18,
+          "ucinci": {
+            "jedinstvo": -4
+          },
+          "resor": "poljoprivreda"
+        },
+        {
+          "id": "bezsdss",
+          "vrsta": "program",
+          "tekst": "Jamstvo da SDSS nije dio većine",
+          "vrijednost": 16,
+          "ucinci": {
+            "bruxelles": -4
+          },
+          "blokira": "SDSS"
+        },
+        {
+          "id": "vukovar",
+          "vrsta": "novac",
+          "tekst": "Dvjesto milijuna eura za istok Slavonije",
+          "vrijednost": 12,
+          "ucinci": {
+            "proracun": -5
+          }
+        },
+        {
+          "id": "odbor",
+          "vrsta": "funkcija",
+          "tekst": "Vođenje Odbora za ratne veterane",
+          "vrijednost": 8,
+          "ucinci": {
+            "jedinstvo": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDS",
+      "lik": "livio-matosevic",
+      "interes": {
+        "HDZ": 30,
+        "LIJEVI": 42,
+        "MOST": 20
+      },
+      "protivnik": 30,
+      "uvod": "{@livio-matosevic} na stol stavlja kartu Istre i bocu ulja. Karta je važnija.",
+      "prihvat": "{@livio-matosevic} potpisuje i ostavlja ulje.",
+      "odbijanje": "{@livio-matosevic} sprema kartu. Ulje također.",
+      "zahtjevi": [
+        {
+          "id": "pula",
+          "vrsta": "novac",
+          "tekst": "Dovršetak pruge i nove bolničke ceste u Istri",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -4
+          }
+        },
+        {
+          "id": "autonomija",
+          "vrsta": "program",
+          "tekst": "Više prihoda ostaje županijama",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -4,
+            "jedinstvo": -3
+          }
+        },
+        {
+          "id": "turizam",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo turizma",
+          "vrijednost": 18,
+          "ucinci": {
+            "jedinstvo": -4
+          },
+          "resor": "turizam"
+        },
+        {
+          "id": "dvojez",
+          "vrsta": "program",
+          "tekst": "Jača zaštita dvojezičnosti",
+          "vrijednost": 8,
+          "ucinci": {
+            "jedinstvo": -2,
+            "bruxelles": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "NPS",
+      "lik": "matej-posavac",
+      "interes": {
+        "HDZ": 36,
+        "LIJEVI": 38,
+        "MOST": 30
+      },
+      "protivnik": 30,
+      "uvod": "{@matej-posavac} govori kratko: brza cesta, bolnica, željeznica. Tim redom.",
+      "prihvat": "{@matej-posavac} slika potpis i šalje ga u Čakovec.",
+      "odbijanje": "{@matej-posavac} pristojno zahvaljuje. Druga strana već je spomenula željeznicu.",
+      "zahtjevi": [
+        {
+          "id": "cesta",
+          "vrsta": "novac",
+          "tekst": "Brza cesta Varaždin – Ivanec i obnova čakovečke bolnice",
+          "vrijednost": 16,
+          "ucinci": {
+            "proracun": -4
+          }
+        },
+        {
+          "id": "fondovi",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo regionalnog razvoja",
+          "vrijednost": 18,
+          "ucinci": {
+            "jedinstvo": -5
+          },
+          "resor": "eufondovi"
+        },
+        {
+          "id": "odborr",
+          "vrsta": "funkcija",
+          "tekst": "Vođenje Odbora za regionalni razvoj",
+          "vrijednost": 9,
+          "ucinci": {
+            "jedinstvo": -1
+          }
+        },
+        {
+          "id": "decentr",
+          "vrsta": "program",
+          "tekst": "Zakon o decentralizaciji",
+          "vrijednost": 10,
+          "ucinci": {
+            "proracun": -2,
+            "sabor": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "SUVERENISTI",
+      "lik": "krunoslav-baric",
+      "interes": {
+        "HDZ": 24,
+        "MOST": 38
+      },
+      "protivnik": 0,
+      "uvod": "{@krunoslav-baric} počinje rečenicom o suverenosti, a završava brojem mjesta.",
+      "prihvat": "{@krunoslav-baric} potpisuje uz napomenu na margini.",
+      "odbijanje": "{@krunoslav-baric} poručuje da se načela ne mjere mandatima. Barem ne jednim.",
+      "zahtjevi": [
+        {
+          "id": "veto",
+          "vrsta": "program",
+          "tekst": "Čvršći stav u Vijeću EU-a",
+          "vrijednost": 16,
+          "ucinci": {
+            "bruxelles": -7
+          }
+        },
+        {
+          "id": "dem",
+          "vrsta": "program",
+          "tekst": "Veće naknade za obitelji s troje i više djece",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -4,
+            "javnost": 2
+          }
+        },
+        {
+          "id": "povj",
+          "vrsta": "funkcija",
+          "tekst": "Potpredsjednik Sabora",
+          "vrijednost": 12,
+          "ucinci": {
+            "jedinstvo": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "HSLS",
+      "lik": "darijo-hrebic",
+      "interes": {
+        "HDZ": 42,
+        "LIJEVI": 28,
+        "MOST": 32
+      },
+      "protivnik": 26,
+      "uvod": "{@darijo-hrebic} smatra da jedan mandat, dobro postavljen, vrijedi kao tri.",
+      "prihvat": "{@darijo-hrebic} potpisuje i traži zajedničku fotografiju.",
+      "odbijanje": "{@darijo-hrebic} ostavlja otvorena vrata i otvorene uvjete.",
+      "zahtjevi": [
+        {
+          "id": "obrt",
+          "vrsta": "program",
+          "tekst": "Niži porez za obrtnike i male tvrtke",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -3
+          }
+        },
+        {
+          "id": "gosp",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo gospodarstva",
+          "vrijednost": 20,
+          "ucinci": {
+            "jedinstvo": -5
+          },
+          "resor": "gospodarstvo"
+        },
+        {
+          "id": "bj",
+          "vrsta": "novac",
+          "tekst": "Dovršetak brze ceste do Bjelovara",
+          "vrijednost": 12,
+          "ucinci": {
+            "proracun": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "HSS",
+      "lik": "kresimir-beljan",
+      "interes": {
+        "HDZ": 20,
+        "LIJEVI": 42,
+        "MOST": 28
+      },
+      "protivnik": 34,
+      "uvod": "{@kresimir-beljan} pita gdje se u programu spominje selo. Stranica i odlomak.",
+      "prihvat": "{@kresimir-beljan} potpisuje i traži da odlomak bude masno otisnut.",
+      "odbijanje": "{@kresimir-beljan} zaključuje da je selo opet na kraju popisa.",
+      "zahtjevi": [
+        {
+          "id": "otp",
+          "vrsta": "novac",
+          "tekst": "Fond za male otkupljivače i zadruge",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -3
+          }
+        },
+        {
+          "id": "poljo",
+          "vrsta": "ministarstvo",
+          "tekst": "Ministarstvo poljoprivrede",
+          "vrijednost": 18,
+          "ucinci": {
+            "jedinstvo": -4
+          },
+          "resor": "poljoprivreda"
+        },
+        {
+          "id": "zemlja",
+          "vrsta": "program",
+          "tekst": "Zabrana prodaje velikih posjeda fondovima",
+          "vrijednost": 10,
+          "ucinci": {
+            "bruxelles": -3,
+            "javnost": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "NEZAVISNI",
+      "lik": "nino-raspic",
+      "interes": {
+        "HDZ": 26,
+        "LIJEVI": 28,
+        "MOST": 36
+      },
+      "protivnik": 28,
+      "uvod": "{@nino-raspic} odgovara na pitanje koje još niste postavili, a zatim i na vaše.",
+      "prihvat": "{@nino-raspic} potpisuje uz napomenu da time nije ništa obećano.",
+      "odbijanje": "{@nino-raspic} kaže da je ponuda zanimljiva kao pojava.",
+      "zahtjevi": [
+        {
+          "id": "sloboda",
+          "vrsta": "program",
+          "tekst": "Sloboda glasanja o svjetonazorskim zakonima",
+          "vrijednost": 14,
+          "ucinci": {
+            "sabor": -4
+          }
+        },
+        {
+          "id": "projekti",
+          "vrsta": "novac",
+          "tekst": "Projekti za Osijek i zagrebačke škole",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -3
+          }
+        },
+        {
+          "id": "odborn",
+          "vrsta": "funkcija",
+          "tekst": "Vođenje jednog saborskog odbora",
+          "vrijednost": 12,
+          "ucinci": {
+            "jedinstvo": -3
+          }
+        },
+        {
+          "id": "poslovnik",
+          "vrsta": "program",
+          "tekst": "Novi Poslovnik s više vremena za raspravu",
+          "vrijednost": 8,
+          "ucinci": {
+            "sabor": -2,
+            "javnost": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "SDSS",
+      "lik": "milos-pupic",
+      "interes": {
+        "HDZ": 32,
+        "LIJEVI": 33
+      },
+      "protivnik": 36,
+      "uvod": "{@milos-pupic} zna napamet sve sporazume od 2003. i koji članak nije ispunjen.",
+      "prihvat": "{@milos-pupic} potpisuje i traži da se datum provedbe napiše riječima.",
+      "odbijanje": "{@milos-pupic} kaže da su slične rečenice slušali i njegovi prethodnici.",
+      "zahtjevi": [
+        {
+          "id": "zakon",
+          "vrsta": "program",
+          "tekst": "Zakon o manjinskim pravima u prvoj godini",
+          "vrijednost": 18,
+          "ucinci": {
+            "jedinstvo": -5,
+            "bruxelles": 4
+          }
+        },
+        {
+          "id": "povratak",
+          "vrsta": "novac",
+          "tekst": "Vodovod, struja i ceste u povratničkim selima",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -3
+          }
+        },
+        {
+          "id": "potp",
+          "vrsta": "funkcija",
+          "tekst": "Potpredsjednik Vlade za ljudska prava",
+          "vrijednost": 14,
+          "ucinci": {
+            "jedinstvo": -5,
+            "javnost": -2
+          }
+        },
+        {
+          "id": "mediji",
+          "vrsta": "program",
+          "tekst": "Stabilno financiranje manjinskih medija",
+          "vrijednost": 9,
+          "ucinci": {
+            "proracun": -1,
+            "jedinstvo": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "MANJINE",
+      "lik": "fulvio-radetti",
+      "interes": {
+        "HDZ": 38,
+        "LIJEVI": 33,
+        "MOST": 30
+      },
+      "protivnik": 40,
+      "uvod": "{@fulvio-radetti} i {@tamas-barta} dolaze u ime petero zastupnika: “Mi ne rušimo vlade. Samo pamtimo koje su nas zvale prve.”",
+      "prihvat": "Pet potpisa stiže u istoj omotnici.",
+      "odbijanje": "{@fulvio-radetti} uljudno napominje da su razgovarali i s drugima.",
+      "zahtjevi": [
+        {
+          "id": "skole",
+          "vrsta": "novac",
+          "tekst": "Novac za manjinske škole i kulturne domove",
+          "vrijednost": 14,
+          "ucinci": {
+            "proracun": -3
+          }
+        },
+        {
+          "id": "zakonm",
+          "vrsta": "program",
+          "tekst": "Zajamčena mjesta u lokalnoj samoupravi",
+          "vrijednost": 12,
+          "ucinci": {
+            "jedinstvo": -3,
+            "bruxelles": 2
+          }
+        },
+        {
+          "id": "odborm",
+          "vrsta": "funkcija",
+          "tekst": "Vođenje Odbora za ljudska prava",
+          "vrijednost": 10,
+          "ucinci": {
+            "jedinstvo": -1
+          }
+        },
+        {
+          "id": "opcine",
+          "vrsta": "novac",
+          "tekst": "Cestovni program za pograničnih dvadeset općina",
+          "vrijednost": 12,
+          "ucinci": {
+            "proracun": -3
+          }
+        }
+      ]
+    }
+  ],
+  "prebjezi": [
+    {
+      "id": "zeljko-mandusic",
+      "ime": "zeljko-mandusic",
+      "sansa": 0.7,
+      "ucinci": {
+        "javnost": -4
+      },
+      "tekst": "Traži mjesto predsjednika odbora i da nitko ne pita zašto je prešao."
+    },
+    {
+      "id": "karmela-dujic",
+      "ime": "karmela-dujic",
+      "sansa": 0.8,
+      "ucinci": {
+        "proracun": -4,
+        "javnost": -1
+      },
+      "tekst": "Traži zimsku trajektnu liniju i novi brod za otok."
+    },
+    {
+      "id": "pavao-kolarec",
+      "ime": "pavao-kolarec",
+      "sansa": 0.6,
+      "ucinci": {
+        "javnost": -5,
+        "jedinstvo": -2
+      },
+      "tekst": "Zna da više neće biti na listi. Traži mjesto veleposlanika."
+    }
+  ]
+}

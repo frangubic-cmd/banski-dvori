@@ -1,0 +1,505 @@
+{
+  "napomena": "Interna datoteka. Igra je ne učitava. Povezuje stvarna imena iz podaci.xlsx s imenima u igri.",
+  "imena": [
+    {
+      "stvarnoIme": "Andrej Plenković",
+      "imeUIgri": "Andrija Plenčić",
+      "id": "andrija-plencic"
+    },
+    {
+      "stvarnoIme": "Gordan Jandroković",
+      "imeUIgri": "Goran Jandrić",
+      "id": "goran-jandric"
+    },
+    {
+      "stvarnoIme": "Davor Božinović",
+      "imeUIgri": "Davorin Božinić",
+      "id": "davorin-bozinic"
+    },
+    {
+      "stvarnoIme": "Tomislav Ćorić",
+      "imeUIgri": "Tomislav Ćorak",
+      "id": "tomislav-corak"
+    },
+    {
+      "stvarnoIme": "Ivan Anušić",
+      "imeUIgri": "Ivo Anušević",
+      "id": "ivo-anusevic"
+    },
+    {
+      "stvarnoIme": "Branko Bačić",
+      "imeUIgri": "Branimir Bačelić",
+      "id": "branimir-bacelic"
+    },
+    {
+      "stvarnoIme": "Oleg Butković",
+      "imeUIgri": "Oleg Butorac",
+      "id": "oleg-butorac"
+    },
+    {
+      "stvarnoIme": "Tomo Medved",
+      "imeUIgri": "Tomo Medvidović",
+      "id": "tomo-medvidovic"
+    },
+    {
+      "stvarnoIme": "Gordan Grlić-Radman",
+      "imeUIgri": "Goran Grgić-Radoš",
+      "id": "goran-grgic-rados"
+    },
+    {
+      "stvarnoIme": "Damir Habijan",
+      "imeUIgri": "Damjan Habjanec",
+      "id": "damjan-habjanec"
+    },
+    {
+      "stvarnoIme": "Irena Hrstić",
+      "imeUIgri": "Irena Hrastić",
+      "id": "irena-hrastic"
+    },
+    {
+      "stvarnoIme": "Radovan Fuchs",
+      "imeUIgri": "Radoslav Fink",
+      "id": "radoslav-fink"
+    },
+    {
+      "stvarnoIme": "Nina Obuljen Koržinek",
+      "imeUIgri": "Ina Obulić Koržan",
+      "id": "ina-obulic-korzan"
+    },
+    {
+      "stvarnoIme": "Alen Ružić",
+      "imeUIgri": "Alan Ružman",
+      "id": "alan-ruzman"
+    },
+    {
+      "stvarnoIme": "Nataša Mikuš Žigman",
+      "imeUIgri": "Natalija Mikša Žiger",
+      "id": "natalija-miksa-ziger"
+    },
+    {
+      "stvarnoIme": "Marija Vučković",
+      "imeUIgri": "Marijana Vučetić",
+      "id": "marijana-vucetic"
+    },
+    {
+      "stvarnoIme": "Tonči Glavina",
+      "imeUIgri": "Tonko Glavinić",
+      "id": "tonko-glavinic"
+    },
+    {
+      "stvarnoIme": "Ante Sanader",
+      "imeUIgri": "Ante Sandrić",
+      "id": "ante-sandric"
+    },
+    {
+      "stvarnoIme": "Marko Primorac",
+      "imeUIgri": "Marko Primožić",
+      "id": "marko-primozic"
+    },
+    {
+      "stvarnoIme": "Ivan Penava",
+      "imeUIgri": "Ivo Penavić",
+      "id": "ivo-penavic"
+    },
+    {
+      "stvarnoIme": "David Vlajčić",
+      "imeUIgri": "Davor Vlajić",
+      "id": "davor-vlajic"
+    },
+    {
+      "stvarnoIme": "Ante Šušnjar",
+      "imeUIgri": "Anton Šušnjević",
+      "id": "anton-susnjevic"
+    },
+    {
+      "stvarnoIme": "Ivan Šipić",
+      "imeUIgri": "Ivica Šipović",
+      "id": "ivica-sipovic"
+    },
+    {
+      "stvarnoIme": "Stipo Mlinarić",
+      "imeUIgri": "Stipe Mlinarević",
+      "id": "stipe-mlinarevic"
+    },
+    {
+      "stvarnoIme": "Siniša Hajdaš Dončić",
+      "imeUIgri": "Saša Hajdin Dončević",
+      "id": "sasa-hajdin-doncevic"
+    },
+    {
+      "stvarnoIme": "Sabina Glasovac",
+      "imeUIgri": "Sabrina Glasnac",
+      "id": "sabrina-glasnac"
+    },
+    {
+      "stvarnoIme": "Peđa Grbin",
+      "imeUIgri": "Predrag Grbac",
+      "id": "predrag-grbac"
+    },
+    {
+      "stvarnoIme": "Biljana Borzan",
+      "imeUIgri": "Ljiljana Borzić",
+      "id": "ljiljana-borzic"
+    },
+    {
+      "stvarnoIme": "Ranko Ostojić",
+      "imeUIgri": "Branko Ostović",
+      "id": "branko-ostovic"
+    },
+    {
+      "stvarnoIme": "Mirela Ahmetović",
+      "imeUIgri": "Mirna Ahmedić",
+      "id": "mirna-ahmedic"
+    },
+    {
+      "stvarnoIme": "Boris Lalovac",
+      "imeUIgri": "Boris Lalić",
+      "id": "boris-lalic"
+    },
+    {
+      "stvarnoIme": "Tomislav Tomašević",
+      "imeUIgri": "Tomo Tomašić",
+      "id": "tomo-tomasic"
+    },
+    {
+      "stvarnoIme": "Sandra Benčić",
+      "imeUIgri": "Sanda Benčević",
+      "id": "sanda-bencevic"
+    },
+    {
+      "stvarnoIme": "Ivana Kekin",
+      "imeUIgri": "Ivna Kekić",
+      "id": "ivna-kekic"
+    },
+    {
+      "stvarnoIme": "Urša Raukar-Gamulin",
+      "imeUIgri": "Uršula Raukić-Gamulić",
+      "id": "ursula-raukic-gamulic"
+    },
+    {
+      "stvarnoIme": "Nikola Grmoja",
+      "imeUIgri": "Nikša Grmić",
+      "id": "niksa-grmic"
+    },
+    {
+      "stvarnoIme": "Božo Petrov",
+      "imeUIgri": "Božidar Petrić",
+      "id": "bozidar-petric"
+    },
+    {
+      "stvarnoIme": "Marin Miletić",
+      "imeUIgri": "Marino Miletović",
+      "id": "marino-miletovic"
+    },
+    {
+      "stvarnoIme": "Zvonimir Troskot",
+      "imeUIgri": "Zvonko Troskić",
+      "id": "zvonko-troskic"
+    },
+    {
+      "stvarnoIme": "Nino Raspudić",
+      "imeUIgri": "Nino Raspić",
+      "id": "nino-raspic"
+    },
+    {
+      "stvarnoIme": "Marija Selak Raspudić",
+      "imeUIgri": "Marina Selec Raspić",
+      "id": "marina-selec-raspic"
+    },
+    {
+      "stvarnoIme": "Milorad Pupovac",
+      "imeUIgri": "Miloš Pupić",
+      "id": "milos-pupic"
+    },
+    {
+      "stvarnoIme": "Anja Šimpraga",
+      "imeUIgri": "Anja Šimprić",
+      "id": "anja-simpric"
+    },
+    {
+      "stvarnoIme": "Furio Radin",
+      "imeUIgri": "Fulvio Radetti",
+      "id": "fulvio-radetti"
+    },
+    {
+      "stvarnoIme": "Dalija Orešković",
+      "imeUIgri": "Dalija Orešić",
+      "id": "dalija-oresic"
+    },
+    {
+      "stvarnoIme": "Anka Mrak Taritaš",
+      "imeUIgri": "Anka Mrakić Tariš",
+      "id": "anka-mrakic-taris"
+    },
+    {
+      "stvarnoIme": "Matija Posavec",
+      "imeUIgri": "Matej Posavac",
+      "id": "matej-posavac"
+    },
+    {
+      "stvarnoIme": "Dario Hrebak",
+      "imeUIgri": "Darijo Hrebić",
+      "id": "darijo-hrebic"
+    },
+    {
+      "stvarnoIme": "Krešo Beljak",
+      "imeUIgri": "Krešimir Beljan",
+      "id": "kresimir-beljan"
+    },
+    {
+      "stvarnoIme": "Hrvoje Zekanović",
+      "imeUIgri": "Hrvoslav Zekić",
+      "id": "hrvoslav-zekic"
+    },
+    {
+      "stvarnoIme": "Zoran Milanović",
+      "imeUIgri": "Zorislav Milanić",
+      "id": "zorislav-milanic"
+    },
+    {
+      "stvarnoIme": "Ante Žigman",
+      "imeUIgri": "Antonio Žigić",
+      "id": "antonio-zigic"
+    },
+    {
+      "stvarnoIme": "Boris Vujčić",
+      "imeUIgri": "Borislav Vujić",
+      "id": "borislav-vujic"
+    },
+    {
+      "stvarnoIme": "Ivan Turudić",
+      "imeUIgri": "Ivo Turić",
+      "id": "ivo-turic"
+    },
+    {
+      "stvarnoIme": "Aleksandar Stanković",
+      "imeUIgri": "Aleksa Stančić",
+      "id": "aleksa-stancic"
+    },
+    {
+      "stvarnoIme": "Katja Miličić",
+      "imeUIgri": "Katija Milić",
+      "id": "katija-milic"
+    },
+    {
+      "stvarnoIme": "Dražen Ciglenečki",
+      "imeUIgri": "Dražan Ciglar",
+      "id": "drazan-ciglar"
+    },
+    {
+      "stvarnoIme": "Tihana Tomičić",
+      "imeUIgri": "Tijana Tomec",
+      "id": "tijana-tomec"
+    },
+    {
+      "stvarnoIme": "Ivica Ivanišević",
+      "imeUIgri": "Ivko Ivanić",
+      "id": "ivko-ivanic"
+    },
+    {
+      "stvarnoIme": "Jerko Trogrlić",
+      "imeUIgri": "Jerko Trogić",
+      "id": "jerko-trogic"
+    },
+    {
+      "stvarnoIme": "Zoran Šprajc",
+      "imeUIgri": "Zoran Šprajić",
+      "id": "zoran-sprajic"
+    },
+    {
+      "stvarnoIme": "Davor Butković",
+      "imeUIgri": "Davor Butić",
+      "id": "davor-butic"
+    },
+    {
+      "stvarnoIme": "Josip Dabro",
+      "imeUIgri": "Joško Dabrić",
+      "id": "josko-dabric"
+    },
+    {
+      "stvarnoIme": "Ivica Mesić",
+      "imeUIgri": "Ivan Mesar",
+      "id": "ivan-mesar"
+    },
+    {
+      "stvarnoIme": "Ivica Kukavica",
+      "imeUIgri": "Ivica Kukec",
+      "id": "ivica-kukec"
+    },
+    {
+      "stvarnoIme": "Damir Biloglav",
+      "imeUIgri": "Damir Biloš",
+      "id": "damir-bilos"
+    },
+    {
+      "stvarnoIme": "Boška Ban",
+      "imeUIgri": "Boška Banić",
+      "id": "boska-banic"
+    },
+    {
+      "stvarnoIme": "Vesna Vučemilović",
+      "imeUIgri": "Vesna Vučemić",
+      "id": "vesna-vucemic"
+    },
+    {
+      "stvarnoIme": "Orsat Miljenić",
+      "imeUIgri": "Orsat Miljak",
+      "id": "orsat-miljak"
+    },
+    {
+      "stvarnoIme": "Ivan Matijević",
+      "imeUIgri": "Ivan Matijaš",
+      "id": "ivan-matijas"
+    },
+    {
+      "stvarnoIme": "Saša Đujić",
+      "imeUIgri": "Sandro Đujak",
+      "id": "sandro-dujak"
+    },
+    {
+      "stvarnoIme": "Gordan Gledec",
+      "imeUIgri": "Goran Gledić",
+      "id": "goran-gledic"
+    },
+    {
+      "stvarnoIme": "Mišel Jakšić",
+      "imeUIgri": "Mišel Jakić",
+      "id": "misel-jakic"
+    },
+    {
+      "stvarnoIme": "Marko Krička",
+      "imeUIgri": "Mirko Kričak",
+      "id": "mirko-kricak"
+    },
+    {
+      "stvarnoIme": "Arsen Bauk",
+      "imeUIgri": "Arsen Baučić",
+      "id": "arsen-baucic"
+    },
+    {
+      "stvarnoIme": "Ivana Marković",
+      "imeUIgri": "Iva Markulin",
+      "id": "iva-markulin"
+    },
+    {
+      "stvarnoIme": "Denis Kralj",
+      "imeUIgri": "Denis Krajač",
+      "id": "denis-krajac"
+    },
+    {
+      "stvarnoIme": "Marija Lugarić",
+      "imeUIgri": "Mirjana Lugović",
+      "id": "mirjana-lugovic"
+    },
+    {
+      "stvarnoIme": "Ivan Račan",
+      "imeUIgri": "Ivor Račić",
+      "id": "ivor-racic"
+    },
+    {
+      "stvarnoIme": "Zlatko Komadina",
+      "imeUIgri": "Zlatan Komadić",
+      "id": "zlatan-komadic"
+    },
+    {
+      "stvarnoIme": "Mihael Zmajlović",
+      "imeUIgri": "Mihovil Zmajić",
+      "id": "mihovil-zmajic"
+    },
+    {
+      "stvarnoIme": "Anita Curiš Krok",
+      "imeUIgri": "Anita Curić Kroll",
+      "id": "anita-curic-kroll"
+    },
+    {
+      "stvarnoIme": "Matej Mostarac",
+      "imeUIgri": "Mateo Mostarčić",
+      "id": "mateo-mostarcic"
+    },
+    {
+      "stvarnoIme": "Sanja Radolović",
+      "imeUIgri": "Sonja Radolić",
+      "id": "sonja-radolic"
+    },
+    {
+      "stvarnoIme": "Martina Vlašić Iljkić",
+      "imeUIgri": "Martina Vlahić Iljić",
+      "id": "martina-vlahic-iljic"
+    },
+    {
+      "stvarnoIme": "Davor Bernardić",
+      "imeUIgri": "Darko Bernardin",
+      "id": "darko-bernardin"
+    },
+    {
+      "stvarnoIme": "Damir Bakić",
+      "imeUIgri": "Damir Bakran",
+      "id": "damir-bakran"
+    },
+    {
+      "stvarnoIme": "Jelena Miloš",
+      "imeUIgri": "Jelena Milas",
+      "id": "jelena-milas"
+    },
+    {
+      "stvarnoIme": "Marin Živković",
+      "imeUIgri": "Marin Živić",
+      "id": "marin-zivic"
+    },
+    {
+      "stvarnoIme": "Luka Korlaet",
+      "imeUIgri": "Luka Korlević",
+      "id": "luka-korlevic"
+    },
+    {
+      "stvarnoIme": "Rada Borić",
+      "imeUIgri": "Rada Borčić",
+      "id": "rada-borcic"
+    },
+    {
+      "stvarnoIme": "Dušica Radojčić",
+      "imeUIgri": "Dušica Radojić",
+      "id": "dusica-radojic"
+    },
+    {
+      "stvarnoIme": "Draženka Polović",
+      "imeUIgri": "Draženka Polić",
+      "id": "drazenka-polic"
+    },
+    {
+      "stvarnoIme": "Gordan Bosanac",
+      "imeUIgri": "Gordan Bosančić",
+      "id": "gordan-bosancic"
+    },
+    {
+      "stvarnoIme": "Danijela Dolenec",
+      "imeUIgri": "Danijela Dolenčić",
+      "id": "danijela-dolencic"
+    },
+    {
+      "stvarnoIme": "Miro Bulj",
+      "imeUIgri": "Miro Buljević",
+      "id": "miro-buljevic"
+    },
+    {
+      "stvarnoIme": "Ivan Matić",
+      "imeUIgri": "Ivan Matešić",
+      "id": "ivan-matesic"
+    },
+    {
+      "stvarnoIme": "Ante Kujundžić",
+      "imeUIgri": "Ante Kujunđić",
+      "id": "ante-kujundic"
+    },
+    {
+      "stvarnoIme": "Ivica Ledenko",
+      "imeUIgri": "Ivica Ledenić",
+      "id": "ivica-ledenic"
+    },
+    {
+      "stvarnoIme": "Josip Jurčević",
+      "imeUIgri": "Josip Jurčec",
+      "id": "josip-jurcec"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+[
+  {
+    "id": "b1",
+    "podrucje": "Proračun",
+    "naslov": "Posljednja noć prije proračuna",
+    "inacice": {
+      "sve": {
+        "donosi": "financije",
+        "situacija": "Ponoć je prošla, a prijedlog proračuna još ima rupu od tristo milijuna. Kava je hladna, a tri ministra čekaju u hodniku.",
+        "pitanje": "{Vok}, tko će platiti razliku?",
+        "odgovori": [
+          {
+            "tekst": "Zaduženje. Ljudi neka zimu prođu mirno.",
+            "odmah": {
+              "javnost": 3,
+              "sabor": 3,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 1
+              },
+              "tekst": "Dug iz proračunske noći došao je na naplatu, s kamatom."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} upisuje broj i gasi svjetlo bez pozdrava."
+            }
+          },
+          {
+            "tekst": "Linearni rez od dva posto, bez iznimke.",
+            "odmah": {
+              "proracun": 6,
+              "sabor": -4,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": 3,
+                "javnost": -1
+              },
+              "tekst": "Rez od dva posto pohvalila je Komisija. Resori su ga osjetili."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} prvi put te noći pije vruću kavu."
+            }
+          },
+          {
+            "tekst": "Veće trošarine na duhan, alkohol i luksuz.",
+            "odmah": {
+              "proracun": 4,
+              "javnost": -3,
+              "bruxelles": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 2,
+                "javnost": -1
+              },
+              "tekst": "Trošarine pune blagajnu, a kutija cigareta ulazi u svaki razgovor o politici."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": -3,
+              "tekst": "{@stjepan-horvatek} javlja da je i čašica luksuz, sudeći po cijeni."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b2",
+    "podrucje": "Proračun",
+    "naslov": "Amandmani u zadnji čas",
+    "inacice": {
+      "sve": {
+        "donosi": "klub",
+        "situacija": "Stiglo je sto četrdeset amandmana. Dvanaest ih je iz vaše vlastite većine, a svaki od njih ima ime sela.",
+        "pitanje": "{Vok}, bez tih dvanaest nema glasova. Prihvaćamo li?",
+        "odgovori": [
+          {
+            "tekst": "Prihvatiti svih dvanaest.",
+            "odmah": {
+              "sabor": 6,
+              "proracun": -4,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1,
+                "sabor": -1
+              },
+              "tekst": "Dvanaest sela dobilo je što je tražilo. Trinaesto piše pismo."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 5,
+              "tekst": "{klub} drži da je ovo najljepši popis sela dosad."
+            }
+          },
+          {
+            "tekst": "Prihvatiti samo škole i vodovode.",
+            "odmah": {
+              "sabor": 1,
+              "javnost": 3,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -1
+              },
+              "tekst": "Škole i vodovodi grade se. Jedan nogometni stadion ne gradi se."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -2,
+              "tekst": "{klub} objašnjava zastupniku da stadion nije vodovod."
+            }
+          },
+          {
+            "tekst": "Odbiti sve. Proračun nije popis želja.",
+            "odmah": {
+              "proracun": 4,
+              "bruxelles": 2,
+              "sabor": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 2,
+                "javnost": 1
+              },
+              "tekst": "Većina je zapamtila odbijenicu, ali i to da ste isto rekli svima."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -6,
+              "tekst": "{klub} ponovno broji ruke i dobiva manji broj."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b3",
+    "podrucje": "Proračun",
+    "naslov": "Rast plaća ili ulaganja",
+    "inacice": {
+      "sve": {
+        "donosi": "financije",
+        "situacija": "Prihodi su bolji od plana za dvjesto milijuna. O tome zna sedam ljudi, a do jutra će znati svi sindikati.",
+        "pitanje": "{Vok}, prvi put dijelimo višak. Kako?",
+        "odgovori": [
+          {
+            "tekst": "Jednokratni dodatak svima s najnižim plaćama.",
+            "odmah": {
+              "javnost": 6,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -1,
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Dodatak je potrošen do Božića, a zahtjev za novim stigao je na Stjepanje."
+            },
+            "reakcija": {
+              "lik": "@jadranka-lovrek",
+              "odnos": 5,
+              "tekst": "{@jadranka-lovrek} zahvaljuje i odmah pita za sljedeću godinu."
+            }
+          },
+          {
+            "tekst": "Sve u bolnice i pruge.",
+            "odmah": {
+              "bruxelles": 3,
+              "proracun": -2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 5,
+                "proracun": -1
+              },
+              "tekst": "Ulaganja iz viška napokon se vide: nova bolnička zgrada i brži vlak."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": 5,
+              "tekst": "{promet} ima suze u očima zbog prve prave proračunske stavke."
+            }
+          },
+          {
+            "tekst": "Vratiti dug.",
+            "odmah": {
+              "proracun": 6,
+              "javnost": -4,
+              "bruxelles": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 3,
+                "javnost": 1
+              },
+              "tekst": "Manji dug spustio je kamate. Ispalo je da se strpljenje isplati."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 6,
+              "tekst": "{financije} čuva ovu tablicu kao obiteljsku fotografiju."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b4",
+    "podrucje": "Proračun",
+    "naslov": "Županije traže svoje",
+    "inacice": {
+      "sve": {
+        "donosi": "eufondovi",
+        "situacija": "Pet župana čeka u predvorju. Svaki ima mapu, rok i priču o tome kako je susjed dobio više.",
+        "pitanje": "{Vok}, novca ima za dvije mape. Koje?",
+        "odgovori": [
+          {
+            "tekst": "Najsiromašnije županije, po indeksu razvijenosti.",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": 2,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Najslabije županije dobile su vodovod i prvi put niže iseljavanje."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": 4,
+              "tekst": "{eufondovi} brani indeks kao da je obiteljsko prezime."
+            }
+          },
+          {
+            "tekst": "One čiji zastupnici drže većinu.",
+            "odmah": {
+              "sabor": 6,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -2,
+                "sabor": 1
+              },
+              "tekst": "Raspodjela po većini otkrivena je na jednoj jednostavnoj karti."
+            },
+            "reakcija": {
+              "lik": "@drazan-ciglar",
+              "odnos": -5,
+              "tekst": "{@drazan-ciglar} crta tu kartu u dvije boje."
+            }
+          },
+          {
+            "tekst": "Svima po malo.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": 1,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "proracun": 1
+              },
+              "tekst": "Svih pet projekata započeto je. Nijedan nije dovršen."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": -3,
+              "tekst": "{eufondovi} zna da pola mosta nije most."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b5",
+    "podrucje": "Proračun",
+    "naslov": "Izborna godina",
+    "inacice": {
+      "sve": {
+        "donosi": "glasnogovornik",
+        "situacija": "Izbori se bliže, a svaki resor predlaže “malu” mjeru za birače. Zajedno iznose milijardu.",
+        "pitanje": "{Vok}, jesmo li Vlada ili Djed Mraz?",
+        "odgovori": [
+          {
+            "tekst": "Vlada. Ništa što ne bismo platili i nakon izbora.",
+            "odmah": {
+              "bruxelles": 4,
+              "proracun": 3,
+              "javnost": -3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 3,
+                "sabor": -1
+              },
+              "tekst": "Suzdržanost pred izbore iznenadila je i oporbu i analitičare."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 6,
+              "tekst": "{financije} dopušta si osmijeh od tri sekunde."
+            }
+          },
+          {
+            "tekst": "Vlada koja zna koji je datum.",
+            "odmah": {
+              "javnost": 5,
+              "sabor": 3,
+              "proracun": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -3,
+                "javnost": 1
+              },
+              "tekst": "Predizborne mjere prepoznali su birači, a Komisija izračunala."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": -4,
+              "tekst": "{@antonio-zigic} podsjeća da Djed Mraz ne izdaje obveznice."
+            }
+          },
+          {
+            "tekst": "Samo jedna mjera: besplatan obrok u svakoj školi.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -3,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Školski obrok ostao je najpopularnija odluka godine."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 5,
+              "tekst": "{obrazovanje} već ima jelovnik, bez variva petkom."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

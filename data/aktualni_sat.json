@@ -1,0 +1,1269 @@
+[
+  {
+    "id": "a1",
+    "podrucje": "Obećanja",
+    "naslov": "Neispunjeno obećanje",
+    "uvjet": "neispunjeno",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Za govornicom je {oporba}. Na papiru stoji vaše obećanje iz kampanje: “{obecanje}”.",
+        "pitanje": "Gdje je to obećanje? Je li ostalo na plakatu?",
+        "odgovori": [
+          {
+            "tekst": "“Nije ostalo. Rok je do kraja mandata i stoji.”",
+            "odmah": {
+              "javnost": 1,
+              "sabor": 1,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "sabor": 1
+              },
+              "tekst": "Oporba je na pročelje Sabora postavila sat koji odbrojava do vašeg roka."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -2,
+              "tekst": "{oporba} upisuje rok velikim brojkama."
+            }
+          },
+          {
+            "tekst": "“Okolnosti su se promijenile. To treba pošteno reći.”",
+            "odmah": {
+              "proracun": 3,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": 2,
+                "javnost": -1
+              },
+              "tekst": "Priznanje o odgođenom obećanju smirilo je financijaše i razočaralo birače."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 3,
+              "tekst": "{@antonio-zigic} poziva da se i ostala obećanja preračunaju."
+            }
+          },
+          {
+            "tekst": "“Za razliku od vas, mi smo imali što obećati.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "sabor": 1,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Klub je pljeskao. Pitanje je ostalo."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -5,
+              "tekst": "{oporba} traži povredu Poslovnika i dobiva opomenu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a2",
+    "podrucje": "Obećanja",
+    "naslov": "Ispunjeno obećanje",
+    "uvjet": "ispunjeno",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Obećanje “{obecanje}” je ispunjeno, a {oporba} drži račun u ruci.",
+        "pitanje": "Dobro, napravili ste to. A tko će to plaćati idućih deset godina?",
+        "odgovori": [
+          {
+            "tekst": "“Gospodarstvo koje raste jer smo to napravili.”",
+            "odmah": {
+              "javnost": 3,
+              "sabor": 1,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Rast je stigao, ali manji nego u vašem odgovoru."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -2,
+              "tekst": "{oporba} traži da se rečenica unese u zapisnik."
+            }
+          },
+          {
+            "tekst": "“Evo izračuna i izvora, za svaku godinu.”",
+            "odmah": {
+              "bruxelles": 3,
+              "proracun": 1,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Izračun je izdržao provjeru, ali partneri su u njemu pronašli vlastite rezove."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} prvi put uživa u Aktualnom satu."
+            }
+          },
+          {
+            "tekst": "“Oni kojima je pomoglo to ne pitaju.”",
+            "odmah": {
+              "javnost": 4,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -1,
+                "javnost": 1
+              },
+              "tekst": "Pljesak na galeriji bio je glasan. Komisija je poslala pitanje."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -3,
+              "tekst": "{oporba} pokazuje prema galeriji: pitaju i oni."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a3",
+    "podrucje": "Ranije odluke",
+    "naslov": "Vaše riječi od prije",
+    "uvjet": "ranije",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "{oporba} čita iz stenograma što ste odlučili ({ranijeKad}): “{ranije}”",
+        "pitanje": "Stojite li i danas iza toga?",
+        "odgovori": [
+          {
+            "tekst": "“Stojim. I ponovno bih isto.”",
+            "odmah": {
+              "sabor": 3,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Dosljednost je primijećena, a primijećene su i posljedice."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} pokreće pljesak s lijevog ruba dvorane."
+            }
+          },
+          {
+            "tekst": "“Danas bih {L:odlučio|odlučila} drukčije.”",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Priznanje pogreške iz Sabora obišlo je zemlju. Partneri pitaju što je sljedeće na redu."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": 3,
+              "tekst": "{oporba} na trenutak ostaje bez riječi."
+            }
+          },
+          {
+            "tekst": "“Čitajte do kraja. Izostavili ste posljednju rečenicu.”",
+            "odmah": {
+              "jedinstvo": 2,
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Posljednja rečenica pronađena je. Nije pomogla koliko ste mislili."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -4,
+              "tekst": "{oporba} čita i posljednju rečenicu, polako."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a4",
+    "podrucje": "Ranije odluke",
+    "naslov": "Isto pitanje, druga strana",
+    "uvjet": "ranije",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "{oporba} podiže novine. Naslov podsjeća na vašu odluku ({ranijeKad}): “{ranije}”",
+        "pitanje": "Jeste li ikad razgovarali s ljudima koje je to pogodilo?",
+        "odgovori": [
+          {
+            "tekst": "“Jesam. Neki su bili ljuti i imali su pravo.”",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Ljudi pogođeni odlukom dobili su pomoć o kojoj ste govorili."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": 2,
+              "tekst": "{oporba} spušta novine."
+            }
+          },
+          {
+            "tekst": "“Pozivam ih u Banske dvore sljedeći tjedan.”",
+            "odmah": {
+              "javnost": 2,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Sastanak u Banskim dvorima trajao je tri sata i završio zapisnikom."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -2,
+              "tekst": "{glasnogovornik} u hodniku traži slobodan termin."
+            }
+          },
+          {
+            "tekst": "“Teške odluke uvijek nekoga pogode.”",
+            "odmah": {
+              "sabor": 3,
+              "proracun": 1,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Rečenica o teškim odlukama postala je naslov."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -4,
+              "tekst": "{oporba} vraća se u klupu bez replike. Replika nije ni bila potrebna."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a5",
+    "podrucje": "Afera",
+    "naslov": "Sjena Gospića",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Afera s opasnim otpadom u Gospiću stara je dvije godine, ali bačve nisu.",
+        "pitanje": "Koliko je otpada još ondje i kad će ga odvesti?",
+        "odgovori": [
+          {
+            "tekst": "“Četvrtina. Rok je rujan, novac je osiguran.”",
+            "odmah": {
+              "javnost": 2,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "bruxelles": 1,
+                "proracun": -1
+              },
+              "tekst": "Otpad je odvezen do roka. Prvi put nitko nema potpitanje."
+            },
+            "reakcija": {
+              "lik": "okolis",
+              "odnos": 3,
+              "tekst": "{okolis} već ima ugovorene kamione."
+            }
+          },
+          {
+            "tekst": "“Istraga traje. Ne želim je ugroziti.”",
+            "odmah": {
+              "bruxelles": 1,
+              "sabor": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Istraga traje, a traju i bačve."
+            },
+            "reakcija": {
+              "lik": "@ivo-turic",
+              "odnos": 2,
+              "tekst": "{@ivo-turic} cijeni što netko ne komentira."
+            }
+          },
+          {
+            "tekst": "“Pitajte one koji su tada potpisivali dozvole.”",
+            "odmah": {
+              "javnost": 1,
+              "jedinstvo": 2,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "sabor": -1,
+                "javnost": 1
+              },
+              "tekst": "Potpisnici dozvola nalaze se i među ljudima vaših partnera."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -3,
+              "tekst": "{oporba} čita popis potpisnika, bez žurbe."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a6",
+    "podrucje": "Socijala",
+    "naslov": "Četrdeset eura",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "{oporba} donosi odrezak od mirovine na kojem piše 412 eura.",
+        "pitanje": "Možete li vi mjesec dana živjeti od ovoga?",
+        "odgovori": [
+          {
+            "tekst": "“Ne bih {L:mogao|mogla}. Zato dižemo najniže mirovine.”",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Najniže mirovine porasle su za četrdeset eura."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": 5,
+              "tekst": "{@stjepan-horvatek} na galeriji skida kapu."
+            }
+          },
+          {
+            "tekst": "“Mirovine su u četiri godine porasle za trećinu.”",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Trećina od malo ostala je malo."
+            },
+            "reakcija": {
+              "lik": "socijala",
+              "odnos": 2,
+              "tekst": "{socijala} dostavlja graf u boji."
+            }
+          },
+          {
+            "tekst": "“Najviše pomažemo onima koji imaju najmanje. Evo popisa mjera.”",
+            "odmah": {
+              "bruxelles": 1,
+              "javnost": 1,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Popis mjera pomogao je onima koji su ga pronašli."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -1,
+              "tekst": "{oporba} pita postoji li popis i velikim slovima."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a7",
+    "podrucje": "Imenovanja",
+    "naslov": "Rođak u upravi",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "U upravi luke zaposlen je rođak vašeg županijskog tajnika. Na vratima mu piše: savjetnik za strateško savjetovanje.",
+        "pitanje": "Što točno savjetuje savjetnik za savjetovanje?",
+        "odgovori": [
+          {
+            "tekst": "“Ništa. Od jutros više ne radi ondje.”",
+            "odmah": {
+              "javnost": 4,
+              "sabor": -2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Nestala su i tri slična radna mjesta, tiho i preko noći."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": 1,
+              "tekst": "{oporba} iznenađeno preskače pripremljeno potpitanje."
+            }
+          },
+          {
+            "tekst": "“Prošao je natječaj kao i svi drugi.”",
+            "odmah": {
+              "sabor": 2,
+              "jedinstvo": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Na natječaj se javio jedan kandidat."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -3,
+              "tekst": "{@tijana-tomec} traži zapisnik natječaja."
+            }
+          },
+          {
+            "tekst": "“Uvodimo javni registar imenovanja.”",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": 2,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -1
+              },
+              "tekst": "Registar imenovanja najčitaniji je državni dokument."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 3,
+              "tekst": "{pravosudje} upisuje prvi redak registra."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a8",
+    "podrucje": "Promet",
+    "naslov": "Cesta koja završava u kukuruzu",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Brza cesta u Podravini završava bez najave, usred kukuruza.",
+        "pitanje": "Je li kukuruz bio u projektu?",
+        "odgovori": [
+          {
+            "tekst": "“Nastavak kreće na proljeće. Novac je tu.”",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Cesta je stigla do sljedećeg sela, a kukuruz se povukao."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": 3,
+              "tekst": "{promet} pokazuje kartu na kojoj cesta ima kraj."
+            }
+          },
+          {
+            "tekst": "“Otkupi zemljišta traju. To je pravna država.”",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Otkup je završen po zakonu i bez ijedne tužbe."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 2,
+              "tekst": "{pravosudje} cijeni da je netko spomenuo zakon."
+            }
+          },
+          {
+            "tekst": "“Kukuruz je bio prije ceste. Poštujemo starije.”",
+            "odmah": {
+              "javnost": 1,
+              "jedinstvo": 1,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Dosjetka o kukuruzu nije ubrzala radove."
+            },
+            "reakcija": {
+              "lik": "@mato-bosnjakovic",
+              "odnos": 3,
+              "tekst": "{@mato-bosnjakovic} pohvaljuje poštovanje prema kukuruzu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a9",
+    "podrucje": "Zdravstvo",
+    "naslov": "Čekaonica",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "{oporba} donosi stolac iz čekaonice hitnog prijma. Ima tri noge.",
+        "pitanje": "Koliko sati ste vi čekali kad ste zadnji put bili kod liječnika?",
+        "odgovori": [
+          {
+            "tekst": "“Manje od drugih i to nije u redu.”",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Pravilo da i dužnosnici čekaju skratilo je red, a produljilo sjednice."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": 2,
+              "tekst": "{zdravstvo} preuzima stolac i traži četvrtu nogu."
+            }
+          },
+          {
+            "tekst": "“Kupili smo tisuću i dvjesto novih stolaca i pet magneta.”",
+            "odmah": {
+              "javnost": 1,
+              "sabor": 2,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Magneti rade dvije smjene. Stolci tri."
+            },
+            "reakcija": {
+              "lik": "@goran-safarek",
+              "odnos": -2,
+              "tekst": "{@goran-safarek} pita jeste li kupili i koga da uz njih radi."
+            }
+          },
+          {
+            "tekst": "“Stolac ste iznijeli iz bolnice. Tamo sad netko stoji.”",
+            "odmah": {
+              "sabor": 2,
+              "jedinstvo": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Stolac je vraćen u bolnicu uz pratnju triju kamera."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -5,
+              "tekst": "{oporba} sjeda na stolac s tri noge i uspijeva."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a10",
+    "podrucje": "Porezi",
+    "naslov": "Džepovi",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "{oporba} okreće prazne džepove prema kamerama. Ovo nije prvi put.",
+        "pitanje": "Kad ćete ljudima ostaviti više od njihove plaće?",
+        "odgovori": [
+          {
+            "tekst": "“Od siječnja povećavamo neoporezivi dio.”",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Veći neoporezivi dio vratio je novac u trgovine, a gradovi traže nadoknadu."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": 3,
+              "tekst": "{@igor-vranjesic} zadovoljan je, ali traži još."
+            }
+          },
+          {
+            "tekst": "“Kad smanjimo rashode. Imate li prijedlog što ukinuti?”",
+            "odmah": {
+              "proracun": 2,
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "sabor": -1
+              },
+              "tekst": "Oporba je zaista poslala popis. Dio je iskoristiv."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -1,
+              "tekst": "{oporba} obećava popis do petka."
+            }
+          },
+          {
+            "tekst": "“Prazni džepovi, a novi sako. Zanimljivo.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Rasprava o sakou trajala je dulje od rasprave o porezima."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -5,
+              "tekst": "{oporba} pokazuje etiketu: sniženje."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a11",
+    "podrucje": "Obrana",
+    "naslov": "Umirovljeni časnik pita",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Tema su vojarne s krovovima iz sedamdesetih i oprema iz budućnosti.",
+        "pitanje": "Zašto vojnik ima dron od milijun eura i krevet od prije trideset godina?",
+        "odgovori": [
+          {
+            "tekst": "“Imate pravo. Obnavljamo vojarne prije nove nabave.”",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "bruxelles": -1
+              },
+              "tekst": "Kreveti su novi. Dronovi čekaju."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": -3,
+              "tekst": "{obrana} otkazuje sajam i naručuje madrace."
+            }
+          },
+          {
+            "tekst": "“Obveze prema saveznicima imaju rok.”",
+            "odmah": {
+              "bruxelles": 3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": 1,
+                "javnost": -1
+              },
+              "tekst": "Rok prema saveznicima ispunjen je. Vojnici to čitaju iz starih kreveta."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": 3,
+              "tekst": "{obrana} zahvaljuje i šuti o krevetima."
+            }
+          },
+          {
+            "tekst": "“Oboje, uz veći proračun za obranu.”",
+            "odmah": {
+              "bruxelles": 1,
+              "javnost": 1,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Obrana je dobila i krevete i dronove, a ostali resori samo pitanja."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} briše znoj s kalkulatora."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a12",
+    "podrucje": "Stanovanje",
+    "naslov": "Ključ bez stana",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Na govornici je ključ na crvenoj vrpci.",
+        "pitanje": "Obećali ste stanove. Ovo je sve što su mladi dobili. Gdje su vrata?",
+        "odgovori": [
+          {
+            "tekst": "“Prvih osamsto vrata ugrađuje se na jesen.”",
+            "odmah": {
+              "javnost": 2,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Prvih osamsto stanova dobilo je vrata, i to s kvakama."
+            },
+            "reakcija": {
+              "lik": "graditeljstvo",
+              "odnos": 3,
+              "tekst": "{graditeljstvo} zove stolare."
+            }
+          },
+          {
+            "tekst": "“Gradovi ne daju zemljište. Pitajte svoje gradonačelnike.”",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "sabor": -1,
+                "javnost": 1
+              },
+              "tekst": "Dva grada zatim su dala zemljište, uz mnogo novinara."
+            },
+            "reakcija": {
+              "lik": "@tomo-tomasic",
+              "odnos": -4,
+              "tekst": "{@tomo-tomasic} odgovara popisom parcela koje država čuva."
+            }
+          },
+          {
+            "tekst": "“Predstavljamo zakon o praznim državnim zgradama.”",
+            "odmah": {
+              "bruxelles": 1,
+              "javnost": 2,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 3,
+                "proracun": -1
+              },
+              "tekst": "U praznoj vojarni danas živi šezdeset obitelji."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 4,
+              "tekst": "{@nika-soldo} donosi vlastiti popis praznih zgrada."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a13",
+    "podrucje": "Demografija",
+    "naslov": "Razred s troje djece",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "U Lici je otvorena škola s troje prvašića. {oporba} zna im imena.",
+        "pitanje": "Hoće li za četiri godine ovdje biti troje ili nijedno?",
+        "odgovori": [
+          {
+            "tekst": "“Škola ostaje i zbog jednoga.”",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Škola je ostala. Sada ima petero učenika i novi zvučnik."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 2,
+              "tekst": "{obrazovanje} potpisuje iznimku od pravila."
+            }
+          },
+          {
+            "tekst": "“Spajamo škole i plaćamo prijevoz. Djeca trebaju razred.”",
+            "odmah": {
+              "proracun": 3,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Djeca u spojenoj školi imaju momčad i dugu vožnju."
+            },
+            "reakcija": {
+              "lik": "@jadranka-lovrek",
+              "odnos": -3,
+              "tekst": "{@jadranka-lovrek} mjeri put autobusom."
+            }
+          },
+          {
+            "tekst": "“Obitelji koje se dosele dobivaju kuću za euro.”",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -2,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Jedanaest obitelji doselilo se u kuće za jedan euro. Krovovi su koštali više."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": 3,
+              "tekst": "{eufondovi} pronalazi novac za krovove."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a14",
+    "podrucje": "Mediji",
+    "naslov": "Tko vas savjetuje",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Vlada je na savjetnike i konzultante potrošila više nego lani.",
+        "pitanje": "Je li vam itko od njih savjetovao da ih bude manje?",
+        "odgovori": [
+          {
+            "tekst": "“Prepolovit ćemo ugovore do ljeta.”",
+            "odmah": {
+              "proracun": 2,
+              "javnost": 3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "sabor": -1
+              },
+              "tekst": "Broj savjetnika prepolovljen je. Druga polovica savjetuje kako dalje."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": -5,
+              "tekst": "{savjetnik} u publici broji do deset."
+            }
+          },
+          {
+            "tekst": "“Dobar savjet jeftiniji je od loše odluke.”",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Novinari traže popis dobrih savjeta."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 4,
+              "tekst": "{savjetnik} savjetuje da se to više ne ponavlja."
+            }
+          },
+          {
+            "tekst": "“Objavljujemo svaki ugovor i svaki savjet.”",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": 1,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "bruxelles": 1
+              },
+              "tekst": "Objavljeni savjeti pokazali su da ih je pola jednako."
+            },
+            "reakcija": {
+              "lik": "@dalija-oresic",
+              "odnos": 4,
+              "tekst": "{@dalija-oresic} traži da objava bude strojno čitljiva."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a15",
+    "podrucje": "Turizam",
+    "naslov": "More za sve",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "Plaža kod Trogira ograđena je lancem. Na lancu je cjenik.",
+        "pitanje": "Kome pripada more?",
+        "odgovori": [
+          {
+            "tekst": "“Svima. Lanac se danas skida.”",
+            "odmah": {
+              "javnost": 4,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Lanac je skinut. Koncesionar je tužio državu i sunce."
+            },
+            "reakcija": {
+              "lik": "turizam",
+              "odnos": -2,
+              "tekst": "{turizam} traži kliješta i pravnika."
+            }
+          },
+          {
+            "tekst": "“Koncesije donose novac općinama.”",
+            "odmah": {
+              "proracun": 2,
+              "sabor": 1,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Općina je novcem od koncesije popravila put do lanca."
+            },
+            "reakcija": {
+              "lik": "@ivko-ivanic",
+              "odnos": -4,
+              "tekst": "{@ivko-ivanic} plaća ulaz i traži račun za val."
+            }
+          },
+          {
+            "tekst": "“Trećina svake plaže mora ostati slobodna.”",
+            "odmah": {
+              "javnost": 2,
+              "bruxelles": 1,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Slobodna trećina uvijek je ona s kamenjem."
+            },
+            "reakcija": {
+              "lik": "turizam",
+              "odnos": 2,
+              "tekst": "{turizam} donosi metar i kartu obale."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "a16",
+    "podrucje": "Digitalno",
+    "naslov": "Pečat i aplikacija",
+    "inacice": {
+      "sve": {
+        "donosi": "oporba",
+        "situacija": "{oporba} pokazuje mobitel s državnom aplikacijom i papir s uputom da se “aplikaciju ispiše i ovjeri”.",
+        "pitanje": "Tko je ovo smislio?",
+        "odgovori": [
+          {
+            "tekst": "“Pečat se ukida. Od prvog u mjesecu.”",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": 1,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Pečat je ukinut, a uredi su ga čuvali još neko vrijeme."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 3,
+              "tekst": "{pravosudje} osobno zatvara zadnju tintu."
+            }
+          },
+          {
+            "tekst": "“Prijelazno razdoblje ima svoje bolesti.”",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "bruxelles": 1
+              },
+              "tekst": "Prijelazno razdoblje dobilo je produljenje."
+            },
+            "reakcija": {
+              "lik": "oporba",
+              "odnos": -1,
+              "tekst": "{oporba} pita treba li i produljenje ovjeriti."
+            }
+          },
+          {
+            "tekst": "“Građani će ocjenjivati svaki ured, javno.”",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1,
+                "sabor": 1
+              },
+              "tekst": "Ured u Metkoviću najbolji je u zemlji. Zagrebački traži popravni."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": 2,
+              "tekst": "{gospodarstvo} prvo provjerava ocjenu vlastitog ureda."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

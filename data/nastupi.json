@@ -1,0 +1,802 @@
+[
+  {
+    "id": "m1",
+    "podrucje": "Intervju",
+    "naslov": "Nedjeljni razgovor",
+    "inacice": {
+      "sve": {
+        "donosi": "@aleksa-stancic",
+        "situacija": "Studio HRT-a, dvije stolice i sat koji otkucava. {@aleksa-stancic} otvara bilježnicu na stranici s vašim imenom.",
+        "pitanje": "Navedite jednu svoju odluku koju danas ne biste ponovili.",
+        "odgovori": [
+          {
+            "tekst": "“Predugo sam {L:vjerovao|vjerovala} ljudima koji nisu radili svoj posao.”",
+            "odmah": {
+              "imidz": 3,
+              "rejting": 0.2,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -1,
+                "imidz": 1
+              },
+              "tekst": "U stranci se još pogađa na koga ste mislili."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} zove i pita je li rečenica imala adresu."
+            }
+          },
+          {
+            "tekst": "“Svaku bih ponovno {L:donio|donijela}. Odgovornost ne traži ispriku.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "rejting": 0.1,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.2,
+                "jedinstvo": 1
+              },
+              "tekst": "Dio gledatelja u odgovoru je vidio snagu, dio oholost."
+            },
+            "reakcija": {
+              "lik": "@aleksa-stancic",
+              "odnos": -3,
+              "tekst": "{@aleksa-stancic} u bilježnicu upisuje samo jednu riječ."
+            }
+          },
+          {
+            "tekst": "“Trebalo je prije progovoriti o cijenama stanova.”",
+            "odmah": {
+              "rejting": 0.4,
+              "imidz": 1,
+              "budzet": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 1,
+                "budzet": -1
+              },
+              "tekst": "Priznanje o stanovima otvorilo vam je vrata udruga podstanara."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 4,
+              "tekst": "{@nika-soldo} šalje poruku: “Bolje ikad.”"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m2",
+    "podrucje": "Gostovanje",
+    "naslov": "Večernji intervju",
+    "inacice": {
+      "sve": {
+        "donosi": "@zoran-sprajic",
+        "situacija": "RTL, udarni termin, sedam minuta uživo. Pitanje stiže prije nego što ste namjestili mikrofon.",
+        "pitanje": "S kim nećete u vladu, ma što se dogodilo?",
+        "odgovori": [
+          {
+            "tekst": "“Imena govorim odmah, bez skrivanja.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 2,
+              "budzet": -1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "sabor": -4,
+                "javnost": 2
+              },
+              "tekst": "Crvene linije iz kampanje suzile su prostor u većini."
+            },
+            "reakcija": {
+              "lik": "@zoran-sprajic",
+              "odnos": 4,
+              "tekst": "{@zoran-sprajic} prvi put dobiva odgovor iz prve."
+            }
+          },
+          {
+            "tekst": "“O tome će odlučiti birači.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "imidz": -3,
+              "rejting": 0.1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "sabor": 3,
+                "javnost": -1
+              },
+              "tekst": "Oprez iz kampanje ostavio je otvorena vrata partnerima."
+            },
+            "reakcija": {
+              "lik": "@zoran-sprajic",
+              "odnos": -3,
+              "tekst": "{@zoran-sprajic} pitanje ponavlja triput."
+            }
+          },
+          {
+            "tekst": "“Važnije je što ćemo raditi, a ne s kim.”",
+            "odmah": {
+              "rejting": 0.2,
+              "imidz": 1,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Izjava je bila dobra dok novinari nisu pronašli popis vaših partnera."
+            },
+            "reakcija": {
+              "lik": "@jerko-trogic",
+              "odnos": 1,
+              "tekst": "{@jerko-trogic} to naziva diplomatskom eskivažom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m3",
+    "podrucje": "Konferencija",
+    "naslov": "Pitanja iz zadnjeg reda",
+    "inacice": {
+      "sve": {
+        "donosi": "@katija-milic",
+        "situacija": "Konferencija za medije je pri kraju. {@katija-milic} diže ruku iz zadnjeg reda, a to rijetko znači nešto ugodno.",
+        "pitanje": "Koliko točno stoje sva vaša obećanja?",
+        "odgovori": [
+          {
+            "tekst": "“Izračun objavljujemo sutra, stavku po stavku.”",
+            "odmah": {
+              "imidz": 4,
+              "budzet": -3,
+              "rejting": 0.1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 1,
+                "rejting": -0.2
+              },
+              "tekst": "Izračun je objavljen. Dvije stavke bile su preskupe i to su svi primijetili."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} otkazuje večeru i pali računalo."
+            }
+          },
+          {
+            "tekst": "“Manje nego što nas stoji nerad.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.2
+              },
+              "tekst": "Dosjetka se svidjela skupovima, a ekonomistima nije."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": -3,
+              "tekst": "{@katija-milic} pita ima li nerad decimalu."
+            }
+          },
+          {
+            "tekst": "“Dio ćemo morati odgoditi i to pošteno kažem.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.4,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": 4,
+                "javnost": -1
+              },
+              "tekst": "Birači su upozoreni na odgodu dijela obećanja, pa je prvi proračun lakši."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 4,
+              "tekst": "{@antonio-zigic} pohvaljuje rijedak trenutak trijeznosti."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m4",
+    "podrucje": "Intervju",
+    "naslov": "Kava s komentatorom",
+    "inacice": {
+      "sve": {
+        "donosi": "@davor-butic",
+        "situacija": "Jutarnji list, jutarnja kava, diktafon na stolu. {@davor-butic} pita polako i sluša još polakše.",
+        "pitanje": "Što će vam biti teže: pobijediti ili vladati?",
+        "odgovori": [
+          {
+            "tekst": "“Vladati. Zato već slažem ljude.”",
+            "odmah": {
+              "imidz": 4,
+              "jedinstvo": -2,
+              "rejting": 0.1
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "sabor": 3,
+                "proracun": -1
+              },
+              "tekst": "Ljudi složeni prije izbora brzo su preuzeli posao."
+            },
+            "reakcija": {
+              "lik": "@davor-butic",
+              "odnos": 4,
+              "tekst": "{@davor-butic} odgovor stavlja u naslov."
+            }
+          },
+          {
+            "tekst": "“Pobijediti. Ostalo znamo.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "rejting": 0.2,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Komentatori vam vraćaju rečenicu da “ostalo znate”."
+            },
+            "reakcija": {
+              "lik": "@davor-butic",
+              "odnos": -3,
+              "tekst": "{@davor-butic} gasi diktafon s podignutom obrvom."
+            }
+          },
+          {
+            "tekst": "“Najteže će biti ostati ista osoba.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": 2,
+              "budzet": -1,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.2,
+                "jedinstvo": -1
+              },
+              "tekst": "Rečenica je završila na čestitkama i u jednoj satiri."
+            },
+            "reakcija": {
+              "lik": "@ivko-ivanic",
+              "odnos": -1,
+              "tekst": "{@ivko-ivanic} priznaje da mu je rečenica pokvarila kolumnu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m5",
+    "podrucje": "Gostovanje",
+    "naslov": "Analitičari u studiju",
+    "inacice": {
+      "sve": {
+        "donosi": "@jerko-trogic",
+        "situacija": "N1, uživo. {@jerko-trogic} pokazuje graf na kojem vaša crta ne ide tamo gdje biste htjeli.",
+        "pitanje": "Vaši birači stare. Tko će za vas glasati za deset godina?",
+        "odgovori": [
+          {
+            "tekst": "“Njihova djeca, ako im sad otvorimo vrata.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.2,
+                "jedinstvo": -1
+              },
+              "tekst": "Dvoje mladih kandidata dobilo je više prostora, a dvoje starijih manje."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": 3,
+              "tekst": "{@ema-vidak} pita koja su to točno vrata."
+            }
+          },
+          {
+            "tekst": "“Ankete su se varale i prije.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Analitičari su nabrojali kada su bili u pravu. Popis je bio dug."
+            },
+            "reakcija": {
+              "lik": "@jerko-trogic",
+              "odnos": -3,
+              "tekst": "{@jerko-trogic} sprema graf za izbornu noć."
+            }
+          },
+          {
+            "tekst": "“Umirovljenici zaslužuju stranku koja ih se ne srami.”",
+            "odmah": {
+              "rejting": 0.6,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.2,
+                "jedinstvo": 1
+              },
+              "tekst": "Umirovljenici su zadovoljni, a mladi su dobili još jedan razlog za šalu."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": 5,
+              "tekst": "{@stjepan-horvatek} snima izjavu s televizora."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m6",
+    "podrucje": "Konferencija",
+    "naslov": "Pitanje o prošlosti stranke",
+    "inacice": {
+      "sve": {
+        "donosi": "@tijana-tomec",
+        "situacija": "Novi list ima popis neispunjenih obećanja vaše stranke. {@tijana-tomec} ga je ispisala, uvezala i ponijela dva primjerka.",
+        "pitanje": "Koje od ovih petnaest obećanja vrijedi i danas?",
+        "odgovori": [
+          {
+            "tekst": "“Dajte mi primjerak. Odgovorit ću na svih petnaest.”",
+            "odmah": {
+              "imidz": 5,
+              "budzet": -2,
+              "rejting": 0.1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "rejting": 0.3,
+                "jedinstvo": -1
+              },
+              "tekst": "Odgovori na svih petnaest obećanja objavljeni su preko dvije stranice."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": 5,
+              "tekst": "{@tijana-tomec} pruža drugi primjerak. Računala je na to."
+            }
+          },
+          {
+            "tekst": "“Ono najvažnije, da radimo za ljude.”",
+            "odmah": {
+              "jedinstvo": 2,
+              "rejting": 0.2,
+              "imidz": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Popis je objavljen i bez vašeg odgovora."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -4,
+              "tekst": "{@tijana-tomec} izjavljuje da to nije bilo na popisu."
+            }
+          },
+          {
+            "tekst": "“Sedam ih se može ispuniti. Osam je bilo pogrešno.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": 0.2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -1
+              },
+              "tekst": "Popis od sedam obećanja postao je prva zadaća nove Vlade."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} traži da mu netko kaže kojih je to osam."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m7",
+    "podrucje": "Intervju",
+    "naslov": "Kolumnist s juga",
+    "inacice": {
+      "sve": {
+        "donosi": "@ivko-ivanic",
+        "situacija": "Split, riva, stol u sjeni. {@ivko-ivanic} iz Slobodne Dalmacije ne vodi bilješke, što je loš znak.",
+        "pitanje": "Recite, voli li vaša stranka Dalmaciju i u studenom?",
+        "odgovori": [
+          {
+            "tekst": "“Voli. Zato trajekti moraju voziti i zimi.”",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 1,
+              "budzet": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 2
+              },
+              "tekst": "Zimske trajektne linije vratile su se na red plovidbe."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": 2,
+              "tekst": "{promet} vadi red plovidbe i kalkulator."
+            }
+          },
+          {
+            "tekst": "“Dalmacija ne treba ljubav, nego investicije.”",
+            "odmah": {
+              "rejting": 0.2,
+              "imidz": 2,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.2,
+                "imidz": -1
+              },
+              "tekst": "Otočani pitaju znači li investicija još jedan hotel."
+            },
+            "reakcija": {
+              "lik": "turizam",
+              "odnos": 3,
+              "tekst": "{turizam} bilježi rečenicu za sajam."
+            }
+          },
+          {
+            "tekst": "“Volim je najviše u studenom. Tad se nađe parking.”",
+            "odmah": {
+              "imidz": 3,
+              "rejting": -0.2,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "rejting": 0.3,
+                "imidz": -1
+              },
+              "tekst": "Šala o parkingu obišla je Dalmaciju, uz nekoliko uvrijeđenih gradonačelnika."
+            },
+            "reakcija": {
+              "lik": "@ivko-ivanic",
+              "odnos": 5,
+              "tekst": "{@ivko-ivanic} plaća kavu. Svjedoci ne vjeruju."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m8",
+    "podrucje": "Gostovanje",
+    "naslov": "Debata mladih",
+    "inacice": {
+      "sve": {
+        "donosi": "@ema-vidak",
+        "situacija": "Puna dvorana studentskog centra. Prvo pitanje nije o mladima, nego o vama.",
+        "pitanje": "Kad ste zadnji put {L:tražio|tražila} stan?",
+        "odgovori": [
+          {
+            "tekst": "“Davno. Zato sam {L:doveo|dovela} dvoje koji ga traže danas.”",
+            "odmah": {
+              "rejting": 0.4,
+              "imidz": 3,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.2,
+                "jedinstvo": -1
+              },
+              "tekst": "Mladi iz publike pridružili su se kampanji i odmah tražili riječ."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": 5,
+              "tekst": "{@ema-vidak} ustupa im mikrofon."
+            }
+          },
+          {
+            "tekst": "“Znam cijene. Četiri tisuće eura po kvadratu i raste.”",
+            "odmah": {
+              "imidz": 3,
+              "rejting": 0.1,
+              "budzet": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Cijena je bila točna za Zagreb, a studenti iz Splita su se nasmijali."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 2,
+              "tekst": "{@nika-soldo} ispravlja iznos naviše."
+            }
+          },
+          {
+            "tekst": "“Nije važno kad sam {L:tražio|tražila}, nego što ću napraviti.”",
+            "odmah": {
+              "jedinstvo": 2,
+              "rejting": 0.2,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Dvorana je odgovor primila hladno, a stranka s olakšanjem."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": -4,
+              "tekst": "{@ema-vidak} kaže: “Dakle, davno.”"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m9",
+    "podrucje": "Konferencija",
+    "naslov": "Novac kampanje",
+    "inacice": {
+      "sve": {
+        "donosi": "@drazan-ciglar",
+        "situacija": "{@drazan-ciglar} je zbrojio vaše plakate između Rijeke i Zagreba. Izbrojio je sto osamdeset i sedam komada.",
+        "pitanje": "Tko to plaća?",
+        "odgovori": [
+          {
+            "tekst": "“Sve je na našoj stranici, do zadnjeg računa.”",
+            "odmah": {
+              "imidz": 4,
+              "budzet": -3,
+              "rejting": 0.1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": 1,
+                "budzet": -1
+              },
+              "tekst": "Računi su pregledani. Najviše je čitatelje začudila cijena balona."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 3,
+              "tekst": "{pravosudje} potvrđuje da su računi složeni po datumu."
+            }
+          },
+          {
+            "tekst": "“Članovi i donatori, po zakonu.”",
+            "odmah": {
+              "budzet": 2,
+              "jedinstvo": 1,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -1,
+                "budzet": 1
+              },
+              "tekst": "Popis donatora objavljen je na dan roka, u 23:58."
+            },
+            "reakcija": {
+              "lik": "@drazan-ciglar",
+              "odnos": -2,
+              "tekst": "{@drazan-ciglar} obećava da će brojiti i u drugom smjeru autoceste."
+            }
+          },
+          {
+            "tekst": "“Skidamo pola plakata. Novac ide u razgovore na terenu.”",
+            "odmah": {
+              "imidz": 3,
+              "rejting": 0.2,
+              "budzet": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "rejting": -0.2,
+                "budzet": 1
+              },
+              "tekst": "Protivnik je zauzeo vaša prazna mjesta za plakate."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -5,
+              "tekst": "{stozer} doznaje iz prijenosa uživo."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m10",
+    "podrucje": "Intervju",
+    "naslov": "Podcast ekonomista",
+    "inacice": {
+      "sve": {
+        "donosi": "@antonio-zigic",
+        "situacija": "Na panelu o eurozoni {@antonio-zigic} objašnjava zašto inflacija u Hrvatskoj ostaje viša od prosjeka. Zatim se okreće prema vama.",
+        "pitanje": "Koja vaša mjera neće povećati cijene?",
+        "odgovori": [
+          {
+            "tekst": "“Manji porezi na rad, uz rezanje troškova države.”",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": 3,
+                "sabor": -2
+              },
+              "tekst": "Najavljeno rezanje troškova države počelo je od ureda koji to nisu očekivali."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 5,
+              "tekst": "{@antonio-zigic} zadovoljno odlaže olovku."
+            }
+          },
+          {
+            "tekst": "“Guverner ima svoju tablicu, a ljudi svoj račun iz trgovine.”",
+            "odmah": {
+              "rejting": 0.6,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -1,
+                "rejting": 0.1
+              },
+              "tekst": "Rečenica o računu iz trgovine radi na skupovima, a na panelima ne."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": -5,
+              "tekst": "{@antonio-zigic} hladno napominje da i on ide u trgovinu."
+            }
+          },
+          {
+            "tekst": "“Više domaće proizvodnje hrane.”",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": 1,
+              "budzet": -2
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 2
+              },
+              "tekst": "Potpora domaćoj hrani popunila je nekoliko praznih plastenika."
+            },
+            "reakcija": {
+              "lik": "@mato-bosnjakovic",
+              "odnos": 4,
+              "tekst": "{@mato-bosnjakovic} dijeli snimku s tri traktora ispod teksta."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

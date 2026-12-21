@@ -1,0 +1,179 @@
+import { D, partyInfo } from './data.js';
+import { between, clamp, rand, round1 } from './rng.js';
+import { party, roleHolder } from './text.js';
+import { applyEffects, bumpPartner, changeRelation, parliamentHands } from './effects.js';
+
+export const QUARTERS = 16;
+const SEASONS = ['proljeće', 'ljeto', 'jesen', 'zima'];
+export function quarterName(state, q = state.vlada.tromjesecje) {
+  const season = q % 4; // quarter 1 is the summer right after a spring election
+  const year = 2028 + (state.mandat - 1) * 4 + Math.floor((q + 1) / 4) - (season === 3 ? 1 : 0);
+  return season === 3 ? `zima ${year}./${year + 1}.` : `${SEASONS[season]} ${year}.`;
+}
+
+export function startGovernment(state, gov) {
+  const old = state.vlada;
+  state.faza = 'vladanje';
+  state.vlada = {
+    tromjesecje: 0, vlastiti: gov.own, partneri: gov.partners, potpora: gov.support,
+    javnost: old ? clamp(old.javnost * 0.4 + 32) : 52,
+    proracun: old ? clamp(old.proracun * 0.7 + 16) : 54,
+    bruxelles: old ? clamp(old.bruxelles * 0.7 + 17) : 58,
+    zadnje: {}, povijest: [], rekonstrukcija: 0,
+  };
+  state.kabinet = gov.cabinet;
+  state.premijer = gov.premier;
+  state.naVlasti = true;
+  const total = {};
+  for (const c of gov.costs) {
+    // Coalition costs count at 60 %: part of the price is paid only in words.
+    const softened = Object.fromEntries(Object.entries(c.ucinci).map(([k, v]) => [k, round1(v * 0.6)]));
+    for (const [k, v] of Object.entries(applyEffects(state, softened, { soften: false }))) total[k] = round1((total[k] || 0) + v);
+  }
+  applyEffects(state, { jedinstvo: state.jedinstvoPregovora || 0 });
+  delete state.jedinstvoPregovora;
+  return total;
+}
+
+const partnerIds = (state) => Object.keys(state.vlada.partneri);
+
+// Quarterly drift: power wears down, and weak indicators hurt each other.
+export function closeQuarter(state) {
+  const v = state.vlada;
+  const notes = [];
+  const add = (tekst, effects) => notes.push({ tekst, promjene: applyEffects(state, effects, { soften: false }) });
+  const wear = -round1(between(state, 2.2, 4) + (state.mandat - 1) * 1.2 + Math.max(0, v.javnost - 55) * 0.05);
+  add('Trošenje na vlasti', { javnost: wear, sabor: -round1(between(state, 1.4, 3.2) + (state.mandat - 1) * 0.5) });
+  if (v.javnost < 25) add('Ulica je nezadovoljna, partneri nervozni', { sabor: -4 });
+  if (v.javnost > 65) add('Visok rejting smiruje partnere', { sabor: 2 });
+  if (v.bruxelles < 25) add('Zaustavljeni EU fondovi', { proracun: -4 });
+  if (v.bruxelles > 65) add('Uredne isplate iz EU fondova', { proracun: 1.5 });
+  if (v.proracun < 20) add('Kasne isplate iz državne riznice', { javnost: -2, bruxelles: -2 });
+  else if (v.proracun < 45) add('Rast poreznih prihoda', { proracun: 1.5 });
+  if (v.javnost < 40) add('Oporavak nakon loših vijesti', { javnost: 1 });
+  if (state.jedinstvo < 50) add('Stranka se sabire oko vlasti', { jedinstvo: 1 });
+  for (const id of partnerIds(state)) {
+    const p = v.partneri[id];
+    if (p.zadovoljstvo > 70) p.zadovoljstvo = round1(p.zadovoljstvo - 1.5);
+  }
+  v.povijest.push({ q: v.tromjesecje, javnost: v.javnost, proracun: v.proracun, bruxelles: v.bruxelles, ruke: parliamentHands(state) });
+  state.brojac.tromjesecja++;
+  return notes;
+}
+
+// Partners under 18 leave the majority for good.
+export function leavingPartners(state) {
+  const gone = partnerIds(state).filter((id) => state.vlada.partneri[id].zadovoljstvo < 18);
+  for (const id of gone) delete state.vlada.partneri[id];
+  return gone.map((id) => partyInfo(id).naziv);
+}
+
+// Picks a special event forced by the current situation, or null.
+export function pendingSpecial(state) {
+  const v = state.vlada;
+  const q = v.tromjesecje;
+  const ready = (key, wait) => q - (v.zadnje[key] ?? -99) >= wait;
+  const mark = (key) => { v.zadnje[key] = q; };
+  if (parliamentHands(state) < 76) return { id: 'x-nepovjerenje' };
+  if (state.jedinstvo < 22 && ready('puc', 5)) { mark('puc'); return { id: 'x-puc' }; }
+  const upset = partnerIds(state).filter((id) => v.partneri[id].zadovoljstvo < 32 && q - v.partneri[id].zadnjiUltimatum >= 3)
+    .sort((a, b) => v.partneri[a].zadovoljstvo - v.partneri[b].zadovoljstvo)[0];
+  if (upset && ready('partner', 1)) {
+    mark('partner'); v.partneri[upset].zadnjiUltimatum = q;
+    return { id: 'x-partner', partner: upset, roles: { partner: v.partneri[upset].lik }, tokens: { partnerIme: partyInfo(upset).naziv } };
+  }
+  if (v.javnost < 24 && ready('prosvjed', 4)) { mark('prosvjed'); return { id: 'x-prosvjed' }; }
+  if (v.proracun < 18 && ready('manjak', 4)) { mark('manjak'); return { id: 'x-manjak' }; }
+  if (v.bruxelles < 24 && ready('fondovi', 5)) { mark('fondovi'); return { id: 'x-fondovi' }; }
+  const people = [...new Set([...Object.values(state.kabinet), roleHolder(state, 'klub'), roleHolder(state, 'savjetnik')])];
+  const angry = people.find((id) => (state.odnosi[id] || 0) <= -16 && id !== party(state).rival);
+  if (angry && ready('ministar', 3)) { mark('ministar'); return { id: 'x-ministar', roles: { nezadovoljnik: angry } }; }
+  const friend = people.find((id) => (state.odnosi[id] || 0) >= 16);
+  if (friend && ready('saveznik', 5)) { mark('saveznik'); return { id: 'x-saveznik', roles: { saveznik: friend } }; }
+  return null;
+}
+
+// Vote of no confidence: missing hands can still be found one by one.
+export function confidenceVote(state) {
+  const v = state.vlada;
+  const missing = 76 - parliamentHands(state);
+  if (missing <= 0) return { prosla: true, ruke: parliamentHands(state), nadeno: 0 };
+  const chance = clamp(0.22 + v.javnost / 160 + state.jedinstvo / 500, 0.2, 0.8);
+  const tries = Math.min(8, missing + 3);
+  let found = 0;
+  for (let i = 0; i < tries && found < missing; i++) if (rand(state) < chance) found++;
+  const hands = parliamentHands(state) + found;
+  const ok = hands >= 76;
+  if (ok) v.potpora += found;
+  return { prosla: ok, ruke: hands, nadeno: found };
+}
+
+export const BUDGET_STEP = 2.2;
+export function budgetEffects(state, plan) {
+  const spend = D.resori.resori.reduce((s, r) => s + plan[r.id], 0);
+  let mood = 0;
+  for (const r of D.resori.resori) mood += plan[r.id] > 0 ? 1.3 : plan[r.id] < 0 ? -1.8 : 0;
+  const tax = plan.porezi;
+  const effects = { proracun: round1(1 - spend * BUDGET_STEP + tax * 5), javnost: round1(mood - tax * 4.5) };
+  const overspend = Math.max(0, spend - tax * 2);
+  effects.bruxelles = spend <= 0 ? 1.5 : overspend > 3 ? -3 : 0;
+  const partneri = {};
+  for (const id of partnerIds(state)) {
+    let d = 0;
+    for (const r of D.resori.resori) if (r.partneri.includes(id)) d += plan[r.id] * 5;
+    if (D.resori.porezi.partneriZaNize.includes(id)) d -= tax * 5;
+    partneri[id] = clamp(d, -10, 10);
+  }
+  return { ucinci: effects, partneri };
+}
+
+// Votes for the budget: a partner supports it with satisfaction 30 or more.
+export function budgetVotes(state, plan) {
+  const v = state.vlada;
+  const { partneri } = budgetEffects(state, plan);
+  const protiv = partnerIds(state).filter((id) => v.partneri[id].zadovoljstvo + partneri[id] < 30);
+  const minus = protiv.reduce((s, id) => s + v.partneri[id].mandati, 0);
+  return { za: parliamentHands(state) - minus, protiv: protiv.map((id) => partyInfo(id).naziv) };
+}
+
+export function passBudget(state, plan) {
+  const { ucinci, partneri } = budgetEffects(state, plan);
+  const changes = applyEffects(state, ucinci, { soften: false });
+  for (const [id, d] of Object.entries(partneri)) bumpPartner(state, id, d);
+  return changes;
+}
+
+// Reshuffle: one minister per quarter, only from the player's own quota.
+export function canReplace(state, resor) {
+  const id = state.kabinet[resor];
+  return !partnerIds(state).some((p) => state.vlada.partneri[p].lik === id || partyInfo(p).kadar?.includes(id));
+}
+export function replacements(state) {
+  const p = party(state);
+  const busy = new Set([...Object.values(state.kabinet), p.lider, p.rival, ...Object.values(p.osoblje)]);
+  const own = p.lista === 'LIJEVI' ? ['SDP', 'Možemo!'] : p.id === 'MOST' ? ['Most', 'HDZ'] : ['HDZ'];
+  return D.likovi.filter((c) => own.includes(c.stranka) && !busy.has(c.id) && c.poznatost > 1)
+    .sort((a, b) => a.rizik - b.rizik || b.poznatost - a.poznatost).slice(0, 8);
+}
+export function replaceMinister(state, resor, newId) {
+  const oldId = state.kabinet[resor];
+  const c = D.lik[newId];
+  state.kabinet[resor] = newId;
+  state.vlada.rekonstrukcija = state.vlada.tromjesecje;
+  const oldRelation = state.odnosi[oldId] || 0;
+  changeRelation(state, oldId, -30);
+  changeRelation(state, newId, 10);
+  // Removing an already unhappy minister pleases the public but feeds the rival.
+  const effects = { javnost: 2 + (c.poznatost - 3), sabor: -1, jedinstvo: oldRelation < 0 ? -3 : -5 };
+  return applyEffects(state, effects, { soften: false });
+}
+
+// Doing the full reform of a theme fulfils every promise about that theme.
+export function settlePromises(state, tema, odabir) {
+  if (odabir === 2) return [];
+  const status = odabir === 0 ? 'ispunjeno' : 'djelomicno';
+  const hit = state.obecanja.filter((o) => o.tema === tema && o.status !== 'ispunjeno');
+  hit.forEach((o) => { o.status = status; });
+  state.reforme.push({ tema, razina: odabir === 0 ? 1 : 0.5, mandat: state.mandat });
+  return hit.map((o) => o.tekst);
+}

@@ -1,0 +1,123 @@
+// Connects the engine and the screens: one click = one action = one redraw.
+import { D, loadData } from './engine/data.js';
+import * as Game from './engine/game.js';
+import * as S from './ui/screens.js';
+import * as Save from './save.js';
+import { header } from './ui/parts.js';
+import { upgradePortraits } from './ui/avatar.js';
+
+const app = document.getElementById('app');
+let state = null;
+let overlay = ['menu']; // pages above the running game; empty = the game itself
+let ui = {};
+
+function resetUi() {
+  const e = state?.ekran;
+  ui = {};
+  if (e?.vrsta === 'priprema') ui = { korak: 0, partneri: [], nositelji: { ...state.nositelji }, teme: [], ton: 'pozitivan' };
+  if (e?.vrsta === 'teren') ui = { plan: structuredClone(e.plan), jedinica: Math.max(0, e.plan.findIndex((p) => p.posjet)) };
+  if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
+}
+
+const PAGES = { menu: S.menu, pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
+const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, reforme: S.reforms, proracun: S.budget, tromjesecje: S.quarter, kraj: S.ending };
+
+function render(toTop = true) {
+  const page = overlay.at(-1);
+  const talking = !page && state.ekran.vrsta === 'pregovori' && ui.akter;
+  const body = page ? PAGES[page]() : (talking ? S.negotiation : SCREENS[state.ekran.vrsta])(state, ui);
+  app.innerHTML = `${page ? '' : header(state)}<main tabindex="-1" class="${toTop ? 'ulaz' : ''}">${body}</main>`;
+  if (toTop) { window.scrollTo(0, 0); app.querySelector('main').focus({ preventScroll: true }); }
+  upgradePortraits(app);
+}
+
+// Runs an engine step, saves the game and draws the new screen.
+function play(step) {
+  step();
+  Save.save('auto', state);
+  resetUi();
+  render();
+}
+const toggle = (list, id, max) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
+const open = (page) => { overlay.push(page); render(); };
+function begin(loaded) { state = loaded; overlay = []; resetUi(); render(); }
+
+const ACTIONS = {
+  // Menus
+  nastavi: () => begin(Save.load('auto').state),
+  nova: () => { overlay = ['menu', 'stranka']; render(); },
+  spremljeno: () => { ui.poruka = ''; ui.kod = ''; open('spremljeno'); },
+  pomoc: () => open('pomoc'),
+  izbornik: () => open('izbornik'),
+  stanje: () => { ui.promjene = null; open('stanje'); },
+  predaja: () => open('predaja'),
+  natrag: () => { overlay.pop(); render(); },
+  glavni: () => { overlay = ['menu']; render(); },
+  stranka: (id) => { overlay = []; play(() => { state = Game.newGame(id); }); },
+  predajaDa: () => { overlay = []; play(() => Game.giveUp(state)); },
+  spremi: (slot) => { ui.poruka = Save.save(slot, state) ? `Spremljeno na mjesto ${slot}.` : 'Preglednik ne dopušta spremanje.'; render(false); },
+  ucitaj: (slot) => { const d = Save.load(slot); if (d) { begin(d.state); Save.save('auto', state); } },
+  izvezi: () => { ui.kod = Save.toCode(state); ui.poruka = 'Kôd je spreman. Označi ga i kopiraj.'; render(false); const t = document.getElementById('kod'); t.focus(); t.select(); },
+  uvezi: () => { const code = document.getElementById('kod').value; const s = Save.fromCode(code); if (s) { begin(s); Save.save('auto', state); } else { ui.kod = code; ui.poruka = 'Kôd nije ispravan. Kopiraj ga cijelog.'; render(false); } },
+  // Preparation
+  korak: (n) => { ui.korak = Number(n); ui.biraj = 0; render(); },
+  partner: (id) => { ui.partneri = toggle(ui.partneri, id, D.partneri.najvise); render(false); },
+  biraj: (n) => { ui.biraj = Number(n); render(); },
+  nositelj: (id) => {
+    // If the person already leads another list, the two swap places.
+    const old = Object.keys(ui.nositelji).find((d) => ui.nositelji[d] === id);
+    if (old) ui.nositelji[old] = ui.nositelji[ui.biraj];
+    ui.nositelji[ui.biraj] = id; ui.biraj = 0; render();
+  },
+  glavnaTema: (id) => { ui.teme = toggle(ui.teme, id, 3); render(false); },
+  ton: (id) => { ui.ton = id; render(false); },
+  kreni: () => play(() => Game.startCampaign(state, ui)),
+  // Campaign
+  tema: (id) => { ui.tema = id; render(false); },
+  potez: (id) => { ui.potez = ui.potez === id ? null : id; render(false); },
+  potvrdiTemu: () => play(() => Game.pickTheme(state, ui.tema, ui.potez || null)),
+  odgovor: (i) => play(() => Game.answer(state, Number(i))),
+  nastaviKorak: () => play(() => Game.continueGame(state)),
+  dalje: () => play(() => Game.next(state)),
+  jedinica: (i) => { ui.jedinica = Number(i); render(false); },
+  posjet: (i) => { ui.plan[i].posjet = ui.plan[i].posjet ? 0 : 1; render(false); },
+  novacPlus: (i) => { ui.plan[i].novac++; render(false); },
+  novacMinus: (i) => { ui.plan[i].novac--; render(false); },
+  potvrdiTeren: () => play(() => Game.confirmTerrain(state, ui.plan)),
+  // Election and talks
+  jedinicaDalje: () => { state.ekran.otkriveno++; Save.save('auto', state); render(false); },
+  sveJedinice: () => { state.ekran.otkriveno = 10; Save.save('auto', state); render(false); },
+  pantovcak: () => play(() => Game.openPresident(state)),
+  akter: (id) => { ui.akter = id; ui.prihvat = []; render(); },
+  odustani: () => { ui.akter = null; render(); },
+  zahtjev: (id) => { ui.prihvat = toggle(ui.prihvat, id, 9); render(false); },
+  ponuda: () => play(() => Game.talk(state, ui.akter, ui.prihvat)),
+  prebjeg: (id) => play(() => Game.askDefector(state, id)),
+  zaStolSastanak: () => play(() => Game.backToTalks(state)),
+  zaStol: () => play(() => Game.toTalks(state)),
+  krug: () => play(() => Game.closeRound(state)),
+  vlast: () => play(() => Game.takeOffice(state)),
+  // Governing
+  reforma: (id) => play(() => Game.startReform(state, id || null)),
+  resor: (v) => { const [id, n] = v.split(':'); ui.proracun[id] = Number(n); render(false); },
+  glasajProracun: () => play(() => Game.submitBudget(state, ui.proracun)),
+  odaberiResor: (id) => { ui.resor = id || null; render(); },
+  zamijeni: (id) => { ui.promjene = Game.reshuffle(state, ui.resor, id); ui.resor = null; Save.save('auto', state); render(); },
+};
+
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]');
+  if (el && !el.disabled) ACTIONS[el.dataset.a]?.(el.dataset.v);
+});
+
+try {
+  await loadData(async (name) => {
+    const r = await fetch(`data/${name}.json`);
+    if (!r.ok) throw new Error(`data/${name}.json (${r.status})`);
+    try { return await r.json(); } catch (err) { throw new Error(`Greška u datoteci data/${name}.json: ${err.message}`); }
+  });
+  render();
+} catch (err) {
+  app.innerHTML = '<main class="list"><h1>Igra se ne može učitati</h1><p></p><p>Ako si upravo uređivao datoteke u mapi data, provjeri zareze i navodnike.</p></main>';
+  app.querySelector('p').textContent = err.message;
+}

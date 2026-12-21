@@ -1,0 +1,62 @@
+[
+  {
+    "naziv": "HRT",
+    "vrsta": "Javna televizija",
+    "ton": "sluzbeni"
+  },
+  {
+    "naziv": "Nova TV",
+    "vrsta": "Komercijalna televizija",
+    "ton": "popularni"
+  },
+  {
+    "naziv": "RTL",
+    "vrsta": "Komercijalna televizija",
+    "ton": "ostri"
+  },
+  {
+    "naziv": "N1 Hrvatska",
+    "vrsta": "Informativna televizija",
+    "ton": "ostri"
+  },
+  {
+    "naziv": "Index.hr",
+    "vrsta": "Portal",
+    "ton": "ostri"
+  },
+  {
+    "naziv": "Jutarnji list",
+    "vrsta": "Dnevne novine",
+    "ton": "analiticki"
+  },
+  {
+    "naziv": "Večernji list",
+    "vrsta": "Dnevne novine",
+    "ton": "analiticki"
+  },
+  {
+    "naziv": "Novi list",
+    "vrsta": "Dnevne novine",
+    "ton": "analiticki"
+  },
+  {
+    "naziv": "Slobodna Dalmacija",
+    "vrsta": "Dnevne novine",
+    "ton": "analiticki"
+  },
+  {
+    "naziv": "tportal",
+    "vrsta": "Portal",
+    "ton": "analiticki"
+  },
+  {
+    "naziv": "24sata",
+    "vrsta": "Dnevne novine / portal",
+    "ton": "popularni"
+  },
+  {
+    "naziv": "Hina",
+    "vrsta": "Novinska agencija",
+    "ton": "sluzbeni"
+  }
+]

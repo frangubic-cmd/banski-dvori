@@ -1,0 +1,1 @@
+{ "name": "Banski dvori", "short_name": "Banski dvori", "lang": "hr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#efe5d0", "theme_color": "#1c2333", "icons": [{ "src": "assets/ikona-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "assets/ikona-512.png", "sizes": "512x512", "type": "image/png" }] }

@@ -1,0 +1,82 @@
+{
+  "ocjene": [
+    {
+      "od": 0,
+      "naziv": "Predizborni plakat",
+      "opis": "Lice koje su ljudi vidjeli uz cestu i odvezli se dalje."
+    },
+    {
+      "od": 220,
+      "naziv": "Tehnički premijer",
+      "opis": "Držali ste ured otvorenim i svjetlo upaljenim."
+    },
+    {
+      "od": 400,
+      "naziv": "Krizni upravitelj",
+      "opis": "Gasili ste požare, od kojih neki nisu bili vaši."
+    },
+    {
+      "od": 560,
+      "naziv": "Vješt koalicionar",
+      "opis": "Znali ste brojiti do 76 i natrag."
+    },
+    {
+      "od": 760,
+      "naziv": "Reformator",
+      "opis": "Iza vas su ostali zakoni, a ne samo govori."
+    },
+    {
+      "od": 1050,
+      "naziv": "Državnik",
+      "opis": "O vama će se pisati i kad vas više ne budu mogli zvati za izjavu."
+    }
+  ],
+  "uzroci": {
+    "izbori": "Izborna noć nije ostavila put do 76 ruku.",
+    "pregovori": "Pregovori su propali, a šesti krug bio je i posljednji.",
+    "protivnik": "Dok ste pregovarali, protivnik je predao 76 potpisa.",
+    "puc": "Stranka je u ponoć izabrala novo vodstvo.",
+    "nepovjerenje": "Sabor je izglasao nepovjerenje.",
+    "proracun": "Proračun nije prošao, a s njim je pala i Vlada.",
+    "predaja": "Povukli ste se prije kraja."
+  },
+  "naslovi": {
+    "izbori": [
+      "Lijepa kampanja, kratka noć",
+      "Poraz bez opravdanja"
+    ],
+    "pregovori": [
+      "Šest krugova i nijedna vlada",
+      "Potpis koji je nedostajao"
+    ],
+    "protivnik": [
+      "Brži na Pantovčaku",
+      "Dok su jedni pregovarali, drugi su potpisali"
+    ],
+    "puc": [
+      "Udar u ponoć",
+      "Stranka je odlučila bez glasača"
+    ],
+    "nepovjerenje": [
+      "Većina koje više nema",
+      "Pao u petak"
+    ],
+    "proracun": [
+      "Srušeni tablicom",
+      "Proračun koji je srušio Vladu"
+    ],
+    "predaja": [
+      "Tihi odlazak"
+    ]
+  },
+  "stanje": {
+    "visoko": "Javnost, blagajna i europski partneri ostali su u boljem stanju nego što ih je zatekao novi mandat.",
+    "srednje": "Za sobom ostavlja državu koja funkcionira, uz nekoliko otvorenih računa.",
+    "nisko": "Nasljednika čeka prazna blagajna i još praznije povjerenje."
+  },
+  "reforme": {
+    "nula": "Velikih reformi nije bilo, a obećanja se i dalje mogu pročitati na starim lecima.",
+    "nekoliko": "Dio obećanja postao je zakon i to je više od prosjeka.",
+    "mnogo": "Popis provedenih reformi dulji je od popisa afera, a to se ovdje rijetko piše."
+  }
+}

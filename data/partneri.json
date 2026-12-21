@@ -1,0 +1,221 @@
+{
+  "najvise": 3,
+  "partneri": [
+    {
+      "id": "HSLS",
+      "lista": "HDZ",
+      "naziv": "HSLS",
+      "lik": "darijo-hrebic",
+      "minimum": 1,
+      "jedinica": 2,
+      "rejting": 0.4,
+      "jedinstvo": -2,
+      "ucinciVlade": {
+        "proracun": -3
+      },
+      "trazi": "Prolazno mjesto na listi i niži porez za obrtnike.",
+      "citat": "Mi ne donosimo mnogo glasova, ali donosimo onih nekoliko koji nedostaju."
+    },
+    {
+      "id": "HSU",
+      "lista": "HDZ",
+      "naziv": "HSU",
+      "lik": "veseljka-habek",
+      "minimum": 1,
+      "jedinica": 3,
+      "rejting": 0.5,
+      "jedinstvo": -1,
+      "ucinciVlade": {
+        "proracun": -5,
+        "javnost": 2
+      },
+      "trazi": "Veći dodatak na najniže mirovine.",
+      "citat": "Umirovljenici glasaju i kad pada kiša."
+    },
+    {
+      "id": "HNS",
+      "lista": "HDZ",
+      "naziv": "HNS",
+      "lik": "stefica-vrbanek",
+      "minimum": 1,
+      "jedinica": 3,
+      "rejting": 0.2,
+      "jedinstvo": -4,
+      "ucinciVlade": {
+        "bruxelles": 3,
+        "sabor": -2
+      },
+      "trazi": "Mjesto državnog tajnika i liberalniji školski program.",
+      "citat": "Partner traži malo, ali traži pismeno."
+    },
+    {
+      "id": "HDS",
+      "lista": "HDZ",
+      "naziv": "HDS",
+      "lik": "hrvoslav-zekic",
+      "minimum": 1,
+      "jedinica": 9,
+      "rejting": 0.5,
+      "jedinstvo": 2,
+      "ucinciVlade": {
+        "bruxelles": -4
+      },
+      "trazi": "Čvršći nacionalni program i vođenje saborskog odbora.",
+      "citat": "Šibenik zna tko smo. Vrijeme je da čuje i Zagreb."
+    },
+    {
+      "id": "Centar",
+      "lista": "LIJEVI",
+      "naziv": "Centar",
+      "lik": "vinko-maretic",
+      "minimum": 1,
+      "jedinica": 10,
+      "rejting": 0.5,
+      "jedinstvo": -3,
+      "ucinciVlade": {
+        "sabor": -2,
+        "proracun": 2
+      },
+      "trazi": "Prolazno mjesto u Dalmaciji i zakon o digitalnoj upravi.",
+      "citat": "Umjereni birači ne vole kad ih se zove ljevicom."
+    },
+    {
+      "id": "GLAS",
+      "lista": "LIJEVI",
+      "naziv": "GLAS",
+      "lik": "anka-mrakic-taris",
+      "minimum": 1,
+      "jedinica": 6,
+      "rejting": 0.4,
+      "jedinstvo": -1,
+      "ucinciVlade": {
+        "sabor": -2
+      },
+      "trazi": "Mjesto na listi i zakon o građanskim pravima.",
+      "citat": "Ja sam ovdje zbog zakona, a ne zbog fotelje. Ali i stolica bi dobro došla."
+    },
+    {
+      "id": "IDS",
+      "lista": "LIJEVI",
+      "naziv": "IDS",
+      "lik": "livio-matosevic",
+      "minimum": 2,
+      "jedinica": 8,
+      "rejting": 0.4,
+      "jedinstvo": -3,
+      "ucinciVlade": {
+        "proracun": -4
+      },
+      "trazi": "Više novca i ovlasti za Istru.",
+      "citat": "Istra daje više nego što dobiva. To bismo rado ispravili."
+    },
+    {
+      "id": "HSS",
+      "lista": "LIJEVI",
+      "naziv": "HSS",
+      "lik": "kresimir-beljan",
+      "minimum": 1,
+      "jedinica": 7,
+      "rejting": 0.4,
+      "jedinstvo": -3,
+      "ucinciVlade": {
+        "proracun": -3
+      },
+      "trazi": "Mjesto na listi i veće potpore malim gospodarstvima.",
+      "citat": "Selo ne glasa za one koji ga vide samo s autoceste."
+    },
+    {
+      "id": "DOSIP",
+      "lista": "LIJEVI",
+      "naziv": "DOSIP",
+      "lik": "dalija-oresic",
+      "minimum": 1,
+      "jedinica": 2,
+      "rejting": 0.5,
+      "jedinstvo": -4,
+      "ucinciVlade": {
+        "javnost": 3,
+        "sabor": -4
+      },
+      "trazi": "Pisano jamstvo za stroži zakon o sukobu interesa.",
+      "citat": "Potpisujem samo ako vrijedi i za vaše."
+    },
+    {
+      "id": "Fokus",
+      "lista": "LIJEVI",
+      "naziv": "Fokus",
+      "lik": "dejan-klepec",
+      "minimum": 1,
+      "jedinica": 1,
+      "rejting": 0.3,
+      "jedinstvo": -3,
+      "ucinciVlade": {
+        "proracun": -3,
+        "sabor": 1
+      },
+      "trazi": "Niže poreze za poduzetnike i mjesto u Zagrebačkoj županiji.",
+      "citat": "Poduzetnici će vas slušati, ako prestanete podizati prst."
+    },
+    {
+      "id": "SUVERENISTI",
+      "lista": "MOST",
+      "naziv": "Hrvatski suverenisti",
+      "lik": "krunoslav-baric",
+      "minimum": 2,
+      "jedinica": 2,
+      "rejting": 0.5,
+      "jedinstvo": -3,
+      "ucinciVlade": {
+        "bruxelles": -6
+      },
+      "trazi": "Dva prolazna mjesta i oštriji stav prema Bruxellesu.",
+      "citat": "Naš glas nije jeftin jer nije ni čest."
+    },
+    {
+      "id": "DOMINO",
+      "lista": "MOST",
+      "naziv": "DOMiNO",
+      "lik": "damir-bilos",
+      "minimum": 1,
+      "jedinica": 9,
+      "rejting": 0.3,
+      "jedinstvo": -2,
+      "ucinciVlade": {
+        "javnost": -2
+      },
+      "trazi": "Prolazno mjesto i konzervativniji program.",
+      "citat": "Jedan glas često odluči, a ja ga imam."
+    },
+    {
+      "id": "DP",
+      "lista": "MOST",
+      "naziv": "Ostatak Domovinskog pokreta",
+      "lik": "ivo-penavic",
+      "minimum": 3,
+      "jedinica": 5,
+      "rejting": 0.6,
+      "jedinstvo": -7,
+      "ucinciVlade": {
+        "javnost": -3,
+        "bruxelles": -3
+      },
+      "trazi": "Tri mjesta u Slavoniji i Ministarstvo poljoprivrede.",
+      "citat": "Stranka se smanjila, a zahtjevi nisu."
+    },
+    {
+      "id": "NEZAVISNI",
+      "lista": "MOST",
+      "naziv": "Nezavisni kandidati",
+      "lik": "josip-jurcec",
+      "minimum": 1,
+      "jedinica": 7,
+      "rejting": 0.3,
+      "jedinstvo": -1,
+      "ucinciVlade": {
+        "sabor": -2
+      },
+      "trazi": "Slobodu govora za govornicom, bez stege.",
+      "citat": "Ne tražim ništa. Osim vremena da završim misao."
+    }
+  ]
+}

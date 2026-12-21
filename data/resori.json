@@ -1,0 +1,97 @@
+{
+  "resori": [
+    {
+      "id": "zdravstvo",
+      "naziv": "Zdravstvo",
+      "partneri": [
+        "SDP",
+        "MANJINE"
+      ]
+    },
+    {
+      "id": "obrazovanje",
+      "naziv": "Obrazovanje",
+      "partneri": [
+        "MOZEMO",
+        "NEZAVISNI"
+      ]
+    },
+    {
+      "id": "mirovine",
+      "naziv": "Mirovine i socijala",
+      "partneri": [
+        "SDP",
+        "SDSS",
+        "MOZEMO"
+      ]
+    },
+    {
+      "id": "obrana",
+      "naziv": "Obrana i policija",
+      "partneri": [
+        "HDZ",
+        "DP",
+        "SUVERENISTI",
+        "MOST"
+      ]
+    },
+    {
+      "id": "poljoprivreda",
+      "naziv": "Poljoprivreda",
+      "partneri": [
+        "DP",
+        "HSS",
+        "NPS"
+      ]
+    },
+    {
+      "id": "promet",
+      "naziv": "Ceste i pruge",
+      "partneri": [
+        "HDZ",
+        "NPS",
+        "IDS",
+        "HSLS",
+        "MANJINE"
+      ]
+    },
+    {
+      "id": "stanovanje",
+      "naziv": "Stanovanje i regije",
+      "partneri": [
+        "MOZEMO",
+        "IDS",
+        "SDSS",
+        "HSS",
+        "NEZAVISNI"
+      ]
+    }
+  ],
+  "porezi": {
+    "naziv": "Porezi",
+    "partneriZaNize": [
+      "HSLS",
+      "MOST",
+      "SUVERENISTI"
+    ]
+  },
+  "ministarstva": {
+    "financije": "Financije",
+    "policija": "Unutarnji poslovi",
+    "obrana": "Obrana",
+    "graditeljstvo": "Graditeljstvo",
+    "promet": "More i promet",
+    "branitelji": "Branitelji",
+    "vanjski": "Vanjski poslovi",
+    "pravosudje": "Pravosuđe",
+    "zdravstvo": "Zdravstvo",
+    "obrazovanje": "Obrazovanje",
+    "kultura": "Kultura i mediji",
+    "socijala": "Rad i mirovine",
+    "eufondovi": "Regionalni razvoj i EU fondovi",
+    "okolis": "Okoliš i energetika",
+    "turizam": "Turizam",
+    "gospodarstvo": "Gospodarstvo",
+    "poljoprivreda": "Poljoprivreda"
+  }
+}

@@ -1,0 +1,31 @@
+// Saving in the browser (localStorage). Nothing is ever sent anywhere.
+import { VERSION } from './engine/game.js';
+const KEY = (slot) => `banski-dvori.${slot}`;
+export const SLOTS = ['1', '2', '3'];
+
+export function save(slot, state) {
+  try { localStorage.setItem(KEY(slot), JSON.stringify({ kad: Date.now(), state })); return true; } catch { return false; }
+}
+export function load(slot) {
+  try {
+    const data = JSON.parse(localStorage.getItem(KEY(slot)));
+    return valid(data) ? data : null;
+  } catch { return null; }
+}
+export function remove(slot) { try { localStorage.removeItem(KEY(slot)); } catch { /* storage is off */ } }
+const valid = (d) => Boolean(d?.state?.ekran?.vrsta && d.state.verzija === VERSION);
+
+// Text code for moving a game to another phone.
+export function toCode(state) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ kad: Date.now(), state }));
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(s);
+}
+export function fromCode(code) {
+  try {
+    const raw = atob(code.replace(/\s/g, ''));
+    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, (c) => c.charCodeAt(0))));
+    return valid(data) ? data.state : null;
+  } catch { return null; }
+}
