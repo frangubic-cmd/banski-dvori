@@ -32,6 +32,8 @@ export function startGovernment(state, gov) {
   }
   applyEffects(state, { jedinstvo: state.jedinstvoPregovora || 0 });
   delete state.jedinstvoPregovora;
+  // Winning office keeps the party together at first, so nobody falls before the first sitting.
+  state.jedinstvo = Math.max(32, state.jedinstvo);
   return total;
 }
 

@@ -29,7 +29,10 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
     } else if (key === 'budzet' || key === 'jedinstvo' || key === 'imidz') {
       state[key] = clamp(round1(state[key] + value));
     } else if (state.vlada) {
-      state.vlada[key] = clamp(round1(state.vlada[key] + value));
+      // The higher an indicator already is, the harder it is to push it further.
+      const now = state.vlada[key];
+      if (value > 0 && now > 62) value = round1(value * Math.max(0.2, 1 - (now - 62) / 40));
+      state.vlada[key] = clamp(round1(now + value));
     }
     shown[key] = round1((shown[key] || 0) + value);
   }

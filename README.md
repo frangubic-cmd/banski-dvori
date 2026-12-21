@@ -1,1 +1,107 @@
-# banski-dvori
+# Banski dvori
+
+Politička simulacija u pregledniku. Vodiš HDZ, SDP, Možemo! ili Most kroz kampanju, izbore, pregovore i vladanje.
+
+Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave su izmišljeni.
+
+## Kako pokrenuti igru
+
+### Na iPhoneu
+
+Kad je GitHub Pages uključen (upute su niže), otvori u Safariju:
+
+**https://frangubic-cmd.github.io/banski-dvori/**
+
+Savjet: u Safariju dodirni **Dijeli**, pa **Dodaj na početni zaslon**. Igra se tada otvara kao aplikacija.
+
+### Na računalu
+
+1. Instaliraj [Node.js](https://nodejs.org) (verzija 18 ili novija).
+2. Otvori terminal u mapi igre.
+3. Upiši:
+
+   ```
+   npm start
+   ```
+
+4. U pregledniku otvori `http://localhost:8000`. Za prekid pritisni `Ctrl + C`.
+
+Datoteka `index.html` ne radi ako je samo dvaput klikneš. Treba joj ova naredba ili GitHub Pages.
+
+## Kako uključiti GitHub Pages
+
+To se radi jednom:
+
+1. Na GitHubu otvori ovaj repozitorij i klikni **Settings**.
+2. Besplatni GitHub račun objavljuje stranice samo iz javnog repozitorija. Na dnu stranice **General** pronađi **Change visibility** i odaberi **Public**. Tada svi mogu vidjeti sve datoteke, i `podaci.xlsx` i `data/mapiranje_imena.json`.
+3. U izborniku lijevo klikni **Pages**.
+4. Pod **Source** odaberi **Deploy from a branch**, zatim granu **main** i mapu **/ (root)**, pa **Save**.
+5. Pričekaj minutu ili dvije i otvori link iznad.
+
+Poslije toga svaka promjena na grani `main` sama stiže u igru.
+
+## Spremanje
+
+Igra se sama sprema nakon svakog poteza, u pregledniku na tom uređaju. U izborniku postoje i tri mjesta za ručno spremanje. Safari može obrisati podatke stranice koju dugo ne otvaraš, pa za dulju stanku odaberi **Izradi kôd** i spremi taj tekst u Bilješke.
+
+## Kako urediti likove
+
+Otvori `data/likovi.json`. Svaki lik izgleda ovako:
+
+```json
+{
+  "id": "andrija-plencic",
+  "ime": "Andrija Plenčić",
+  "stranka": "HDZ",
+  "funkcija": "Predsjednik HDZ-a",
+  "poznatost": 5,
+  "rizik": 2,
+  "avatar": { "kosa": "kratka", "boja": "siva", "naocale": false, "brada": false }
+}
+```
+
+- Slobodno mijenjaj `ime`, `funkcija`, `opis`, `poznatost` (1 do 5) i `avatar`. Novo ime pojavit će se u cijeloj igri.
+- **Ne mijenjaj `id`**, jer ga koriste druge datoteke.
+- `kosa` može biti `kratka`, `razdjeljak`, `celava`, `bob` ili `duga`. `boja` može biti `siva`, `crna`, `tamna`, `smeđa`, `plava` ili `crvena`.
+
+## Kako urediti događaje
+
+| Datoteka u mapi `data` | Što sadrži |
+| --- | --- |
+| `kampanja_fiksni.json` | osam stalnih događaja kampanje |
+| `kampanja_nasumicni.json` | nasumični događaji kampanje |
+| `nastupi.json`, `debata.json` | intervjui i TV sučeljavanje |
+| `krize.json` | krize tijekom vladanja |
+| `konferencije.json`, `aktualni_sat.json` | pitanja novinara i oporbe |
+| `proracun.json`, `reforme.json` | proračun i velike reforme |
+| `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
+| `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
+| `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
+
+Jedan odgovor izgleda ovako:
+
+```json
+{
+  "tekst": "“Zamrzavamo cijene struje do kraja godine.”",
+  "odmah": { "rejting": 1.5, "imidz": -3, "jedinstvo": 2 },
+  "odgodjeno": { "uvjet": "pobjeda", "nakon": 1, "ucinci": { "proracun": -10 }, "tekst": "…" },
+  "reakcija": { "lik": "financije", "odnos": -10, "tekst": "{financije} nezadovoljno zatvara mapu…" }
+}
+```
+
+- `odmah` se događa odmah, a `odgodjeno` poslije `nakon` tjedana ili tromjesečja. `"uvjet": "pobjeda"` znači da vrijedi samo ako uđeš u vladu.
+- Riječi u vitičastim zagradama igra sama zamijeni: `{Vok}` je obraćanje igraču, `{financije}` trenutačni ministar, a `{@ivo-anusevic}` točno određeni lik.
+- Novi događaj najlakše je dodati tako da kopiraš postojeći i daš mu novi `id`.
+- Pazi na zareze i navodnike. Ako negdje pogriješiš, igra na početku napiše u kojoj je datoteci greška.
+
+Nakon izmjena možeš upisati `npm test`. To provjerava jesu li svi događaji potpuni i može li se igra odigrati do kraja.
+
+## Gdje staviti portrete
+
+U mapu `assets/portraits`, s imenom `id` lika, na primjer `andrija-plencic.png`. Vrijede `.png`, `.jpg` i `.webp`. Ako slike nema, igra koristi crtani portret.
+
+## Ostale datoteke
+
+- `GAME_DESIGN.md`: točna pravila i formule
+- `DECISIONS.md`: odluke donesene tijekom izrade
+- `data/mapiranje_imena.json`: popis stvarnih i izmišljenih imena, igra ga ne koristi

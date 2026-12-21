@@ -123,7 +123,7 @@
             "reakcija": {
               "lik": "financije",
               "odnos": 5,
-              "tekst": "{financije} je ponosno donijelo šezdeset stranica priloga. Pročitala ih je pola redakcije."
+              "tekst": "{financije} ponosno nosi šezdeset stranica priloga. Pola redakcije ih zaista čita."
             }
           },
           {
@@ -900,7 +900,7 @@
             "reakcija": {
               "lik": "@ema-vidak",
               "odnos": -4,
-              "tekst": "{@ema-vidak} kaže da mladima ne treba još jedan svađalica s mikrofonom."
+              "tekst": "{@ema-vidak} kaže da mladima ne treba još jedna svađalica s mikrofonom."
             }
           },
           {

@@ -1402,9 +1402,9 @@
               "tekst": "Ublaženi zakon nikoga nije zadovoljio. To se smatra kompromisom."
             },
             "reakcija": {
-              "lik": "@milos-pupic",
+              "lik": "@milan-pupic",
               "odnos": -2,
-              "tekst": "{@milos-pupic} kaže da je dobio pola čaše i cijeli račun."
+              "tekst": "{@milan-pupic} kaže da je dobio pola čaše i cijeli račun."
             }
           },
           {
@@ -1425,9 +1425,9 @@
               "tekst": "Odgođeni zakon vraća se na svaki sastanak koalicije."
             },
             "reakcija": {
-              "lik": "@milos-pupic",
+              "lik": "@milan-pupic",
               "odnos": -8,
-              "tekst": "{@milos-pupic} poručuje da strpljenje nije trajna manjinska obveza."
+              "tekst": "{@milan-pupic} poručuje da strpljenje nije trajna manjinska obveza."
             }
           }
         ]

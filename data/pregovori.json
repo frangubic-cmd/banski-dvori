@@ -565,15 +565,15 @@
     },
     {
       "id": "SDSS",
-      "lik": "milos-pupic",
+      "lik": "milan-pupic",
       "interes": {
         "HDZ": 32,
         "LIJEVI": 33
       },
       "protivnik": 36,
-      "uvod": "{@milos-pupic} zna napamet sve sporazume od 2003. i koji članak nije ispunjen.",
-      "prihvat": "{@milos-pupic} potpisuje i traži da se datum provedbe napiše riječima.",
-      "odbijanje": "{@milos-pupic} kaže da su slične rečenice slušali i njegovi prethodnici.",
+      "uvod": "{@milan-pupic} zna napamet sve sporazume od 2003. i koji članak nije ispunjen.",
+      "prihvat": "{@milan-pupic} potpisuje i traži da se datum provedbe napiše riječima.",
+      "odbijanje": "{@milan-pupic} kaže da su slične rečenice slušali i njegovi prethodnici.",
       "zahtjevi": [
         {
           "id": "zakon",

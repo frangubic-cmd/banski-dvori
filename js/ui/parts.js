@@ -45,7 +45,7 @@ export function header(state) {
     meters = meter('Sabor', hands, ((hands - 60) / 40) * 100, hands < 76 ? 'los' : hands > 80 ? 'dobar' : '')
       + ['javnost', 'proracun', 'bruxelles'].map((k) => meter(LABEL[k], num(state.vlada[k]), state.vlada[k], tone(state.vlada[k]))).join('');
   }
-  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when)}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci">${meters}</div></header>`;
+  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci">${meters}</div></header>`;
 }
 
 export function person(id, extra = '') {

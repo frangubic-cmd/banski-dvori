@@ -22,7 +22,7 @@ export function finish(state, uzrok) {
   const name = D.lik[party(state).lider].ime;
   const q = state.brojac.tromjesecja;
   const parts = [
-    q ? `${name} ${q < 5 ? 'kratko je bio dio vlasti'.replace('bio', D.lik[party(state).lider].spol === 'z' ? 'bila' : 'bio') : 'ostavlja iza sebe dugu priču'}: ${quartersText(q)} i ${state.brojac.izbori === 1 ? 'jedne izbore' : `${state.brojac.izbori} izborna ciklusa`}.`
+    q ? `${name} ${q < 5 ? 'kratko je bio dio vlasti'.replace('bio', D.lik[party(state).lider].spol === 'z' ? 'bila' : 'bio') : 'ostavlja iza sebe dugu priču'}: ${quartersText(q)} i ${state.brojac.izbori === 1 ? 'jedne izbore' : `${state.brojac.izbori} ${state.brojac.izbori < 5 ? 'izborna' : 'izbornih'} ciklusa`}.`
       : `${name} nije ${D.lik[party(state).lider].spol === 'z' ? 'dočekala' : 'dočekao'} prvu sjednicu Vlade.`,
     D.kraj.uzroci[uzrok],
   ];
@@ -36,9 +36,5 @@ export function finish(state, uzrok) {
   state.ekran = { vrsta: 'kraj', uzrok, bodovi: b, ocjena: grade, medij, naslov: heads[(q + state.brojac.mandati) % heads.length], clanak: parts };
 }
 export function quartersText(n) {
-  const d = n % 10;
-  const h = n % 100;
-  if (d === 1 && h !== 11) return `${n} tromjesečje`;
-  if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return `${n} tromjesečja`;
-  return `${n} tromjesečja`;
+  return `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'tromjesečje' : 'tromjesečja'}`;
 }
