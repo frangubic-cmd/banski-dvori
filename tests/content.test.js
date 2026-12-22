@@ -7,7 +7,7 @@ import { D, EVENT_POOLS } from '../js/engine/data.js';
 
 await load();
 const all = EVENT_POOLS.flatMap((pool) => D[pool].flatMap((ev) => Object.entries(ev.inacice).map(([k, v]) => ({ pool, ev, name: `${ev.id}/${k}`, v }))));
-const ROLES = ['stozer', 'glasnogovornik', 'savjetnik', 'klub', 'sabor', 'rival', 'protivnik', 'oporba', 'nezadovoljnik', 'saveznik', 'partner', ...Object.keys(D.resori.ministarstva)];
+const ROLES = ['stozer', 'glasnogovornik', 'savjetnik', 'klub', 'sabor', 'rival', 'protivnik', 'oporba', 'nezadovoljnik', 'saveznik', 'partner', 'predsjednik', ...Object.keys(D.resori.ministarstva)];
 
 test('required amount of content', () => {
   assert.equal(D.kampanja_fiksni.length, 8);
@@ -33,7 +33,7 @@ test('every answer has effects now, effects later, a reaction, a gain and a cost
     v.odgovori.forEach((a, i) => {
       const at = `${name} #${i + 1}`;
       if (!a.odmah || !a.odgodjeno?.tekst || !a.reakcija?.tekst || !a.reakcija.odnos) { problems.push(`${at}: missing part`); return; }
-      const good = [...Object.entries(a.odmah), ...Object.entries(a.odgodjeno.ucinci)].map(([k, n]) => (k === 'protivnik' ? -n : n));
+      const good = [...Object.entries(a.odmah), ...Object.entries(a.odgodjeno.ucinci)].map(([k, n]) => (['protivnik', 'delegati', 'deficit'].includes(k) ? -n : n));
       if (!good.some((n) => n > 0)) problems.push(`${at}: no gain`);
       if (!good.some((n) => n < 0)) problems.push(`${at}: no cost`);
     });
@@ -45,7 +45,7 @@ test('all people, roles and tokens exist', () => {
   const bad = [];
   const text = JSON.stringify(EVENT_POOLS.map((p) => D[p])) + JSON.stringify(D.pregovori);
   for (const [, key] of text.matchAll(/\{([^{}"]+)\}/g)) {
-    if (key.startsWith('@') ? !D.lik[key.slice(1)] : !(key.startsWith('L:') || key === 'Vok' || ROLES.includes(key) || ['obecanje', 'ranije', 'ranijeKad', 'partnerIme', 'ruke'].includes(key))) bad.push(key);
+    if (key.startsWith('@') ? !D.lik[key.slice(1)] : !(key.startsWith('L:') || key === 'Vok' || key === 'Predsjednik' || ROLES.includes(key) || ['obecanje', 'ranije', 'ranijeKad', 'partnerIme', 'ruke'].includes(key))) bad.push(key);
   }
   for (const { name, v } of all) for (const r of [v.donosi, ...v.odgovori.map((a) => a.reakcija.lik)]) if (r.startsWith('@') ? !D.lik[r.slice(1)] : !ROLES.includes(r)) bad.push(`${name}:${r}`);
   for (const p of D.stranke.igrive) for (const id of [p.lider, p.rival, p.protivnik, ...Object.values(p.osoblje), ...Object.values(p.kabinet)]) if (!D.lik[id]) bad.push(id);

@@ -14,7 +14,7 @@ export function candidatePool(state) {
   const p = party(state);
   const parties = p.lista === 'LIJEVI' ? ['SDP', 'Možemo!'] : [p.naziv];
   const extra = D.stranke.dodatniKandidati[p.lista];
-  return D.likovi.filter((c) => (parties.includes(c.stranka) && !c.izmisljen) || extra.includes(c.id));
+  return D.likovi.filter((c) => c.id !== state.predsjednik?.lik && ((parties.includes(c.stranka) && !c.izmisljen) || extra.includes(c.id)));
 }
 
 // Sensible default: everyone at home first, then the best known names.

@@ -5,7 +5,8 @@ import { fill, roleHolder } from './text.js';
 
 // Returns the next unused event id from a pool; refills when all were played.
 export function drawEvent(state, pool, filter = () => true) {
-  const candidates = D[pool].filter(filter);
+  // Some events need a president from another camp.
+  const candidates = D[pool].filter((e) => filter(e) && !(e.bezNasega && state.predsjednik?.odnos === 'nas'));
   let unused = candidates.filter((e) => !state.odigrano.includes(e.id));
   if (!unused.length) {
     const ids = candidates.map((e) => e.id);

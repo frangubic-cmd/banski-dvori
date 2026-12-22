@@ -4,6 +4,7 @@ import * as Game from './engine/game.js';
 import * as S from './ui/screens.js';
 import * as Save from './save.js';
 import { europeScreen, eurostatScreen, readChart } from './ui/europe.js';
+import * as Mid from './ui/midterm.js';
 import { header } from './ui/parts.js';
 import { upgradePortraits } from './ui/avatar.js';
 
@@ -21,7 +22,7 @@ function resetUi() {
 }
 
 const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
-const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, tromjesecje: S.quarter, kraj: S.ending };
+const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending };
 
 function render(toTop = true) {
   const page = overlay.at(-1);
@@ -108,6 +109,7 @@ const ACTIONS = {
   zaStol: () => play(() => Game.toTalks(state)),
   krug: () => play(() => Game.closeRound(state)),
   vlast: () => play(() => Game.takeOffice(state)),
+  kandidat: (id) => play(() => Game.chooseCandidate(state, id)),
   // Governing
   reforma: (id) => play(() => Game.startReform(state, id || null)),
   resor: (v) => { const [id, n] = v.split(':'); ui.proracun[id] = Number(n); render(false); },

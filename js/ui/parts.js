@@ -10,8 +10,9 @@ export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const num = (v, digits = 0) => Number(v).toFixed(digits).replace('.', ',').replace('-', '−');
 export const signed = (v) => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : Math.abs(v * 10 % 1) > 0.01 ? 2 : 1);
 
-export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bdp: 'BDP', bruxelles: 'Bruxelles', partner: 'Partner' };
-const goodSign = (key, v) => (key === 'protivnik' ? v < 0 : v > 0);
+export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bdp: 'BDP', bruxelles: 'Bruxelles', partner: 'Partner', kampanja: 'Kampanja', delegati: 'Delegati suparnika', predsjednik: 'Pantovčak' };
+const BAD = ['protivnik', 'delegati'];
+const goodSign = (key, v) => (BAD.includes(key) ? v < 0 : v > 0);
 
 export function chips(changes) {
   const items = Object.entries(changes || {}).filter(([k, v]) => LABEL[k] && Math.abs(v) >= 0.05);
@@ -50,6 +51,7 @@ export function header(state) {
   return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci ${state.faza}">${meters}</div></header>`;
 }
 
+export const successors = (list) => (list || []).map((x) => `<p class="obavijest"><b>Iz Vlade odlazi:</b> ${esc(D.lik[x.stari].ime)}. <b>Dolazi:</b> ${esc(D.lik[x.novi].ime)}, ${D.lik[x.novi].spol === 'z' ? 'ministrica' : 'ministar'} ${esc(D.resori.titule[x.resor])}.</p>`).join('');
 export function person(id, extra = '', job = D.lik[id].funkcija) {
   const c = D.lik[id];
   return `<div class="osoba">${portrait(id, 'mali')}<div><strong>${esc(c.ime)}</strong><small>${esc(job)}</small>${extra}</div></div>`;

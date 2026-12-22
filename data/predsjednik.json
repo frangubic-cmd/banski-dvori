@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "ko1",
+    "podrucje": "Pantovčak",
+    "naslov": "Zakon se vraća u omotnici",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "{predsjednik} s Pantovčaka vraća Saboru zakon o državnim službenicima, s deset stranica primjedbi. Rok za novo glasanje je kratak.",
+        "pitanje": "Zakon mora ponovno u Sabornicu. Kako ga vraćamo?",
+        "odgovori": [
+          {
+            "tekst": "Isti, do zadnjeg zareza.",
+            "odmah": {
+              "jedinstvo": 2,
+              "sabor": -3,
+              "predsjednik": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "proracun": 1
+              },
+              "tekst": "Zakon o službenicima stupio je na snagu, u drugom pokušaju."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -5,
+              "tekst": "{predsjednik} potpisuje i olovku ostavlja vidljivo."
+            }
+          },
+          {
+            "tekst": "Prihvatimo tri razumne primjedbe.",
+            "odmah": {
+              "javnost": 2,
+              "predsjednik": 5,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "proracun": -1
+              },
+              "tekst": "Izmijenjeni zakon o službenicima izdržao je i Ustavni sud."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 4,
+              "tekst": "{pravosudje} priznaje da su tri doista razumne."
+            }
+          },
+          {
+            "tekst": "Povlačimo ga na doradu.",
+            "odmah": {
+              "predsjednik": 3,
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": -1,
+                "sabor": 1
+              },
+              "tekst": "Dorada zakona o službenicima ušla je u treći krug."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} pita je li dorada isto što i ladica."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko2",
+    "podrucje": "Pantovčak",
+    "naslov": "Osamnaest praznih rezidencija",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "vanjski",
+        "situacija": "Predsjednički ured ne potpisuje vaš prijedlog veleposlanika. Osamnaest rezidencija ima vrtlara, ali nema veleposlanika.",
+        "pitanje": "Popustimo li, dijelimo popis na pola. Ne popustimo li, vrtlari i dalje predstavljaju zemlju.",
+        "odgovori": [
+          {
+            "tekst": "Pola vaših, pola naših. Potpišimo do petka.",
+            "odmah": {
+              "bruxelles": 3,
+              "predsjednik": 6,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bdp": 0.05,
+                "jedinstvo": -1
+              },
+              "tekst": "Veleposlanici su na mjestima, a gospodarski odjeli opet odgovaraju na pozive."
+            },
+            "reakcija": {
+              "lik": "vanjski",
+              "odnos": 5,
+              "tekst": "{vanjski} vadi karte svijeta iz ormara."
+            }
+          },
+          {
+            "tekst": "Šaljemo otpravnike poslova, bez predsjednika.",
+            "odmah": {
+              "jedinstvo": 2,
+              "bruxelles": -3,
+              "predsjednik": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Otpravnici poslova rade posao veleposlanika za pola protokola."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -6,
+              "tekst": "{predsjednik} podsjeća da otpravnik ne predaje vjerodajnice."
+            }
+          },
+          {
+            "tekst": "Predložimo diplomate koje nitko ne zna.",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": 1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": 2,
+                "sabor": -1
+              },
+              "tekst": "Nepoznati diplomati postali su poznati po rezultatima."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} pita čiji su to ljudi. To je upravo poanta."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko3",
+    "podrucje": "Sigurnost",
+    "naslov": "Služba bez ravnatelja",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "policija",
+        "situacija": "Mandat ravnatelju obavještajne službe istječe u nedjelju, a dva brda ne mogu se složiti ni o imenu ni o kavi.",
+        "pitanje": "Bez dva potpisa nema imenovanja. Tko će prvi nazvati?",
+        "odgovori": [
+          {
+            "tekst": "Ja. Služba je važnija od ponosa.",
+            "odmah": {
+              "javnost": 2,
+              "predsjednik": 6,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 2,
+                "sabor": -1
+              },
+              "tekst": "Novi ravnatelj službe dobio je povjerenje saveznika."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 6,
+              "tekst": "{predsjednik} javlja se na treće zvono."
+            }
+          },
+          {
+            "tekst": "Neka zamjenik vodi službu dok se ne umore.",
+            "odmah": {
+              "jedinstvo": 1,
+              "sabor": 1,
+              "bruxelles": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -2,
+                "sabor": 1
+              },
+              "tekst": "Vršitelj dužnosti vodi službu već devet mjeseci."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": -4,
+              "tekst": "{obrana} upozorava da vršitelji ne dobivaju sve depeše."
+            }
+          },
+          {
+            "tekst": "Tražimo javno saslušanje kandidata u Saboru.",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -2,
+              "predsjednik": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "bruxelles": -1
+              },
+              "tekst": "Javno saslušanje za ravnatelja službe postalo je praksa."
+            },
+            "reakcija": {
+              "lik": "sabor",
+              "odnos": 3,
+              "tekst": "{sabor} rezervira dvoranu bez mikrofona u stropu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko4",
+    "podrucje": "Pantovčak",
+    "naslov": "Izjava uz jutarnju kavu",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "{predsjednik} na otvorenju knjižnice uspoređuje Vladu s orkestrom koji svira iz različitih nota. Pljesak je bio dug.",
+        "pitanje": "Mediji čekaju. Sviramo li?",
+        "odgovori": [
+          {
+            "tekst": "Odgovorite istom mjerom.",
+            "odmah": {
+              "jedinstvo": 3,
+              "kampanja": 1,
+              "predsjednik": -7,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Prepirka dvaju brda potrošila je dva tjedna vijesti."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -6,
+              "tekst": "{predsjednik} ima pripremljenu drugu strofu."
+            }
+          },
+          {
+            "tekst": "Pošaljite Pantovčaku karte za koncert.",
+            "odmah": {
+              "javnost": 3,
+              "predsjednik": 2,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Zajednički odlazak na koncert potrajao je do pauze."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 5,
+              "tekst": "{glasnogovornik} bira program bez koračnica."
+            }
+          },
+          {
+            "tekst": "Bez komentara, Vlada radi.",
+            "odmah": {
+              "proracun": 1,
+              "predsjednik": 1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "delegati": 10
+              },
+              "tekst": "Šutnja o orkestru u stranci se čita kao slabost."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -3,
+              "tekst": "{rival} komentira umjesto vas."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko5",
+    "podrucje": "Obrana",
+    "naslov": "Vojnici i dva zapovjedna lanca",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "obrana",
+        "situacija": "Saveznici traže dvadeset časnika za misiju. Vlada je za, a {predsjednik} kao vrhovni zapovjednik ne daje suglasnost.",
+        "pitanje": "Ide li to u Sabor na dvije trećine?",
+        "odgovori": [
+          {
+            "tekst": "Da. Neka se svatko izjasni imenom.",
+            "odmah": {
+              "bruxelles": 3,
+              "sabor": -3,
+              "predsjednik": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": 1,
+                "javnost": -1
+              },
+              "tekst": "Glasanje o časnicima otkrilo je tko u Saboru čita prijedloge."
+            },
+            "reakcija": {
+              "lik": "sabor",
+              "odnos": -2,
+              "tekst": "{sabor} broji do sto jedan i uzdiše."
+            }
+          },
+          {
+            "tekst": "Tražimo zajedničku formulu: obuka da, bojište ne.",
+            "odmah": {
+              "predsjednik": 5,
+              "javnost": 2,
+              "bruxelles": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "sabor": -1
+              },
+              "tekst": "Časnici obučavaju kolege na sigurnoj udaljenosti od politike."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": 4,
+              "tekst": "{obrana} skida riječ “misija” s korica."
+            }
+          },
+          {
+            "tekst": "Odgađamo i javljamo saveznicima da razmišljamo.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": 1,
+              "bruxelles": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -1,
+                "sabor": 1
+              },
+              "tekst": "Saveznici su prestali pitati za časnike."
+            },
+            "reakcija": {
+              "lik": "vanjski",
+              "odnos": -5,
+              "tekst": "{vanjski} prevodi “razmišljamo” na pet jezika. Svugdje zvuči isto."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko6",
+    "podrucje": "Pantovčak",
+    "naslov": "Poziv na izvanrednu sjednicu",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "{predsjednik} traži izvanrednu sjednicu Vlade o cijenama i nudi se predsjedati. Ustav to dopušta, a dvorana ima premalo stolaca.",
+        "pitanje": "Donosimo li još jedan stolac?",
+        "odgovori": [
+          {
+            "tekst": "Da, i kamere. Neka svi čuju prijedloge.",
+            "odmah": {
+              "javnost": 3,
+              "predsjednik": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": 1
+              },
+              "tekst": "Dva prijedloga sa zajedničke sjednice završila su u proračunu."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 4,
+              "tekst": "{predsjednik} donosi vlastitu mapu i vlastitu vodu."
+            }
+          },
+          {
+            "tekst": "Da, ali bez kamera i s dnevnim redom od jedne točke.",
+            "odmah": {
+              "proracun": 1,
+              "jedinstvo": 1,
+              "predsjednik": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "bruxelles": 1
+              },
+              "tekst": "Zapisnik zajedničke sjednice ima pola stranice."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 3,
+              "tekst": "{savjetnik} dnevni red ispisuje slovima od tri centimetra."
+            }
+          },
+          {
+            "tekst": "Ne. Vlada zna kad je sjednica.",
+            "odmah": {
+              "jedinstvo": 3,
+              "predsjednik": -6,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Odbijena sjednica postala je tema svih sjednica."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": -3,
+              "tekst": "{@katija-milic} snima prazan stolac ispred dvorane."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko7",
+    "podrucje": "Pantovčak",
+    "naslov": "Savjetnik na dvije plaće",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Ured na Pantovčaku traži petinu više novca i trideset novih zaposlenih. Obrazloženje stane u jednu rečenicu: “Zbog posla.”",
+        "pitanje": "Odobrimo li, prigovara Sabor. Odbijemo li, prigovara Pantovčak.",
+        "odgovori": [
+          {
+            "tekst": "Odbijeno. Svi štede.",
+            "odmah": {
+              "proracun": 2,
+              "javnost": 1,
+              "predsjednik": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "predsjednik": -2
+              },
+              "tekst": "Pantovčak štedi javno, uz upaljene svijeće."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -5,
+              "tekst": "{predsjednik} prima goste uz jednu žarulju."
+            }
+          },
+          {
+            "tekst": "Pola, uz javni popis novih radnih mjesta.",
+            "odmah": {
+              "predsjednik": 3,
+              "javnost": 1,
+              "proracun": -1,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Popis radnih mjesta na Pantovčaku sada je javan. Kao i vaš."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 3,
+              "tekst": "{financije} uvodi stupac “zbog posla”."
+            }
+          },
+          {
+            "tekst": "Odobreno. Mir ima cijenu.",
+            "odmah": {
+              "predsjednik": 7,
+              "proracun": -3,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": -1,
+                "predsjednik": 3
+              },
+              "tekst": "Dobri odnosi s Pantovčakom drže, zajedno s računom."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} pita može li i on dobiti trideset ljudi."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ko8",
+    "podrucje": "Pantovčak",
+    "naslov": "Kandidat za prvog suca",
+    "vrsta": "kohabitacija",
+    "inacice": {
+      "vlada": {
+        "donosi": "pravosudje",
+        "situacija": "Predsjednički ured za čelo Vrhovnog suda predlaže profesora kojeg Sabor ne podupire. Sud je već pet mjeseci bez predsjednika.",
+        "pitanje": "Imamo ruke da odbijemo. Imamo li ime umjesto njega?",
+        "odgovori": [
+          {
+            "tekst": "Podupiremo ga. Struka je jača od potpisnika.",
+            "odmah": {
+              "bruxelles": 4,
+              "predsjednik": 6,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": 0.1,
+                "jedinstvo": -1
+              },
+              "tekst": "Vrhovni sud skratio je najstarije sporove za trećinu."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 5,
+              "tekst": "{pravosudje} izvlači spise ispod stola."
+            }
+          },
+          {
+            "tekst": "Odbijamo i tražimo novi natječaj.",
+            "odmah": {
+              "sabor": 3,
+              "jedinstvo": 1,
+              "bruxelles": -3,
+              "predsjednik": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": -1,
+                "sabor": 1
+              },
+              "tekst": "Drugi natječaj za prvog suca završio je kao i prvi."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -4,
+              "tekst": "{@elise-marchand} upisuje šesti mjesec bez predsjednika suda."
+            }
+          },
+          {
+            "tekst": "Nudimo razmjenu: sudac za veleposlanike.",
+            "odmah": {
+              "predsjednik": 4,
+              "sabor": 1,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "javnost": -1
+              },
+              "tekst": "Razmjena sudaca i veleposlanika prošla je. Naziv joj se nije svidio nikome."
+            },
+            "reakcija": {
+              "lik": "@drazan-ciglar",
+              "odnos": -3,
+              "tekst": "{@drazan-ciglar} pita po kojem je tečaju."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "na1",
+    "podrucje": "Pantovčak",
+    "naslov": "Telefon koji zvoni ujutro",
+    "vrsta": "naklonost",
+    "inacice": {
+      "vlada": {
+        "donosi": "predsjednik",
+        "situacija": "{predsjednik} zove prije sjednice Vlade. Sindikati bi se vratili za stol kad bi poziv stigao s Pantovčaka.",
+        "pitanje": "Mogu ih pozvati danas. Treba li vam to?",
+        "odgovori": [
+          {
+            "tekst": "Da, i dolazim i ja.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -2,
+              "predsjednik": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Sporazum potpisan na Pantovčaku drži već dva tromjesečja."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 4,
+              "tekst": "{predsjednik} rezervira najveći stol."
+            }
+          },
+          {
+            "tekst": "Da, ali bez mene. Neka to bude vaš uspjeh.",
+            "odmah": {
+              "javnost": 1,
+              "predsjednik": 5,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "delegati": 10
+              },
+              "tekst": "Sindikati hvale Pantovčak, a stranka pita gdje ste bili."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -2,
+              "tekst": "{glasnogovornik} skraćuje priopćenje na jednu rečenicu."
+            }
+          },
+          {
+            "tekst": "Hvala, rješavamo sami.",
+            "odmah": {
+              "jedinstvo": 2,
+              "proracun": 1,
+              "predsjednik": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "proracun": 1
+              },
+              "tekst": "Pregovori sa sindikatima završeni su kasnije i jeftinije."
+            },
+            "reakcija": {
+              "lik": "socijala",
+              "odnos": -3,
+              "tekst": "{socijala} ponovno bira broj koji zvoni u prazno."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "na2",
+    "podrucje": "Pantovčak",
+    "naslov": "Vrata koja se otvaraju u Berlinu",
+    "vrsta": "naklonost",
+    "inacice": {
+      "vlada": {
+        "donosi": "vanjski",
+        "situacija": "{predsjednik} u državnom posjetu ima slobodna dva mjesta u zrakoplovu i četrdeset minuta s njemačkim ulagačima.",
+        "pitanje": "Koga šaljemo s Pantovčakom?",
+        "odgovori": [
+          {
+            "tekst": "Ministra gospodarstva s tri gotova projekta.",
+            "odmah": {
+              "bruxelles": 2,
+              "proracun": -1,
+              "predsjednik": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "bdp": 0.15,
+                "sabor": -1
+              },
+              "tekst": "Jedan od triju projekata iz Berlina gradi se kraj Karlovca."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": 6,
+              "tekst": "{gospodarstvo} pakira projekte prije košulja."
+            }
+          },
+          {
+            "tekst": "Mlade znanstvenike umjesto političara.",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "bdp": 0.15,
+                "proracun": -1
+              },
+              "tekst": "Dva laboratorija iz Berlina otvorila su ured u Zagrebu."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 5,
+              "tekst": "{obrazovanje} prvi put ne traži mjesto za sebe."
+            }
+          },
+          {
+            "tekst": "Čelnike partnerskih stranaka. Zaslužili su put.",
+            "odmah": {
+              "sabor": 4,
+              "javnost": -2,
+              "bruxelles": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Fotografije s puta u Berlin objavljene su. Na jednoj su i ulagači."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} pita kad je sljedeći let."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "na3",
+    "podrucje": "Pantovčak",
+    "naslov": "Pomilovanje jednog zakona",
+    "vrsta": "naklonost",
+    "inacice": {
+      "vlada": {
+        "donosi": "pravosudje",
+        "situacija": "Oporba traži da se s Pantovčaka vrati vaš zakon o javnoj nabavi. {predsjednik} nudi potpis istoga dana, uz jednu molbu.",
+        "pitanje": "Molba glasi: objaviti sve ugovore iznad deset tisuća eura. Pristajemo li?",
+        "odgovori": [
+          {
+            "tekst": "Pristajemo.",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": 3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bdp": 0.1,
+                "jedinstvo": -1
+              },
+              "tekst": "Objavljeni ugovori otkrili su tri ista dobavljača i jednu uštedu."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 5,
+              "tekst": "{pravosudje} šalje popis prije kraja razgovora."
+            }
+          },
+          {
+            "tekst": "Pristajemo od iduće godine.",
+            "odmah": {
+              "sabor": 1,
+              "predsjednik": 1,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": -1,
+                "bruxelles": 1
+              },
+              "tekst": "Ugovori se objavljuju, s godinom zakašnjenja."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -3,
+              "tekst": "{@tijana-tomec} upisuje podsjetnik za iduću godinu."
+            }
+          },
+          {
+            "tekst": "Neka zakon radije ode na Ustavni sud.",
+            "odmah": {
+              "sabor": 3,
+              "predsjednik": -5,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": -1,
+                "sabor": 1
+              },
+              "tekst": "Ustavni sud zakon o nabavi još čita."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -5,
+              "tekst": "{predsjednik} vraća nalivpero u kutiju."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "na4",
+    "podrucje": "Obrana",
+    "naslov": "Zajednički obilazak",
+    "vrsta": "naklonost",
+    "inacice": {
+      "vlada": {
+        "donosi": "obrana",
+        "situacija": "{predsjednik} zove u zajednički obilazak vojske nakon poplave. Vojnici su iskopali pola sela iz mulja.",
+        "pitanje": "Idemo li zajedno i tko govori?",
+        "odgovori": [
+          {
+            "tekst": "Govore vojnici. Mi donosimo opremu.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Nova oprema za spašavanje stigla je prije sljedeće kiše."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": 5,
+              "tekst": "{obrana} provjerava ima li dovoljno čizama za sve."
+            }
+          },
+          {
+            "tekst": "Govorimo zajedno, kratko.",
+            "odmah": {
+              "javnost": 2,
+              "predsjednik": 3,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Zajednički govor prenijele su sve postaje. Partneri ga nisu našli u rasporedu."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 4,
+              "tekst": "{predsjednik} skraćuje svoj dio na dvije rečenice."
+            }
+          },
+          {
+            "tekst": "Šaljem ministra, ja ostajem na sjednici.",
+            "odmah": {
+              "proracun": 1,
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "proracun": 1
+              },
+              "tekst": "Sjednica Vlade bila je produktivna. Slika iz mulja bila je važnija."
+            },
+            "reakcija": {
+              "lik": "@ivko-ivanic",
+              "odnos": -3,
+              "tekst": "{@ivko-ivanic} piše kolumnu o suhim cipelama."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "na5",
+    "podrucje": "Pantovčak",
+    "naslov": "Savjet koji nitko nije tražio",
+    "vrsta": "naklonost",
+    "inacice": {
+      "vlada": {
+        "donosi": "predsjednik",
+        "situacija": "{predsjednik} nudi posredovanje između vas i nezadovoljnog partnera. Večera je već naručena.",
+        "pitanje": "Dolaze obje strane. Dolazite li i vi?",
+        "odgovori": [
+          {
+            "tekst": "Dolazim s prijedlogom koji partner želi čuti.",
+            "odmah": {
+              "sabor": 5,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Dogovor s večere na Pantovčaku pretvoren je u uredbu."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 4,
+              "tekst": "{predsjednik} naručuje i desert."
+            }
+          },
+          {
+            "tekst": "Dolazim slušati.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": 1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "delegati": 10
+              },
+              "tekst": "Partner kaže da ste ga prvi put saslušali. Stranka pita što ste rekli."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} traži zapisnik s večere."
+            }
+          },
+          {
+            "tekst": "Zahvalite. Koalicijske stvari rješavamo za svojim stolom.",
+            "odmah": {
+              "jedinstvo": 3,
+              "predsjednik": -4,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 1,
+                "sabor": -1
+              },
+              "tekst": "Otkazana večera pojedena je bez vas."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -4,
+              "tekst": "{predsjednik} jede s partnerom. Tema: vi."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

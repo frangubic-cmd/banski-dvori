@@ -10,6 +10,8 @@ import { runElection, majorities } from './election.js';
 import * as K from './coalition.js';
 import * as G from './government.js';
 import { eurostat, startEurope } from './europe.js';
+import { upgrade } from './upgrade.js';
+import * as M from './midterm.js';
 import { finish } from './ending.js';
 
 export const VERSION = 1;
@@ -30,7 +32,7 @@ export function newGame(partyId, seed = Date.now() % 2147483647) {
   resetCampaign(state);
   state.nositelji = C.suggestCandidates(state);
   startEurope(state);
-  return state;
+  return upgrade(state);
 }
 
 function resetCampaign(state) {
@@ -82,6 +84,12 @@ const STEPS = {
   kriza: (s) => openEvent(s, drawEvent(s, 'krize'), { kind: 'kriza' }),
   rast: (s) => openEvent(s, drawEvent(s, 'rast'), { kind: 'rast' }),
   eurostat: (s) => { s.ekran = eurostat(s); },
+  utrka: (s, st) => M.openRace(s, st.vrsta),
+  utrkaDogadjaj: (s, st) => M.raceEvent(s, st.vrsta),
+  utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
+  kandidat: (s) => M.openCandidates(s),
+  krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  predsjednik: (s, st) => openEvent(s, st.id, { kind: 'pantovcak' }),
   konferencija: (s) => openEvent(s, drawEvent(s, 'konferencije'), { kind: 'konferencija' }),
   aktualni: (s) => questionTime(s),
   reforma: (s) => { s.ekran = { vrsta: 'reforme' }; },
@@ -231,7 +239,11 @@ function startQuarter(state) {
   steps.push({ k: 'kriza' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
   if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
-  steps.push({ k: 'konferencija' }, { k: 'aktualni' });
+  const races = M.dueElections(state);
+  // Pantovčak takes the place of the press conference when it has something to say.
+  const fromPresident = races.includes('predsjednicki') ? null : M.presidentEvent(state, rand(state));
+  steps.push(fromPresident ? { k: 'predsjednik', id: fromPresident } : { k: 'konferencija' }, { k: 'aktualni' });
+  for (const vrsta of races) steps.push(...M.raceSteps(vrsta));
   if (q % 4 === 0) steps.push({ k: 'eurostat' });
   steps.push({ k: 'tromjesecje' });
   state.red = steps;
@@ -310,6 +322,7 @@ function endTerm(state) {
   state.nositelji = C.suggestCandidates(state);
   state.ekran = { vrsta: 'priprema', korak: 0, novi: true };
 }
-export { upgrade } from './europe.js';
+export { upgrade };
+export const chooseCandidate = M.chooseCandidate;
 export const giveUp = (state) => finish(state, 'predaja');
 export { shuffle };

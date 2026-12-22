@@ -23,6 +23,7 @@ export function startGovernment(state, gov) {
     zadnje: {}, povijest: [], rekonstrukcija: 0,
   };
   state.kabinet = gov.cabinet;
+  leaveCabinet(state, Object.keys(gov.cabinet).filter((r) => gov.cabinet[r] === state.predsjednik.lik));
   state.premijer = gov.premier;
   state.naVlasti = true;
   const total = {};
@@ -164,7 +165,7 @@ export function canReplace(state, resor) {
 // come first, people dismissed earlier come last, so the list never runs dry.
 export function replacements(state, resor) {
   const p = party(state);
-  const busy = new Set([...Object.values(state.kabinet), p.lider, p.rival, ...Object.values(p.osoblje)]);
+  const busy = new Set([...Object.values(state.kabinet), p.lider, p.rival, state.predsjednik.lik, ...Object.values(p.osoblje)]);
   const own = p.lista === 'LIJEVI' ? ['SDP', 'Možemo!'] : p.id === 'MOST' ? ['Most', 'HDZ'] : ['HDZ'];
   const fired = state.smijenjeni || [];
   const rank = (c) => (fired.includes(c.id) ? 2 : c.resori?.includes(resor) ? 0 : 1);

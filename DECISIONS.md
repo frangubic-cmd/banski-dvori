@@ -46,3 +46,10 @@
 | Losing index points costs no final points | The report and lost milestones already punish it. |
 | "Obrazovanje" and "Ceste i pruge" in the budget became "Obrazovanje i znanost" and "Infrastruktura" | Science and infrastructure needed a place without adding a longer form. |
 | Average play is measured with a bot that decides half sensibly and half at random | Purely random players rarely last two terms, so their result says little about 32 quarters. |
+| Local elections are played in the spring quarter, European ones in the following summer quarter | May and June would otherwise fall into the same, very long quarter. |
+| Base vote shares per county are our own estimates | They only need to look familiar; the file says so. |
+| European lists of SDP and Možemo! are separate, local ones are joint | The seats per party are more interesting, and the local table stays short. |
+| The president found in office is neutral and cannot run again | He has served two terms. Relations change only after the first presidential election. |
+| Older saves past 2030 hold the presidential election in their next winter | Nobody loses the feature, and the later calendar stays the official one. |
+| A clash with Pantovčak replaces the press conference | The quarter keeps its length. |
+| The party leader and the party rival cannot run for president | One would end the game, the other would remove the main opponent in the party. |

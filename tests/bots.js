@@ -4,11 +4,12 @@ import { readFile } from 'node:fs/promises';
 import * as Game from '../js/engine/game.js';
 import * as K from '../js/engine/coalition.js';
 import * as G from '../js/engine/government.js';
+import { startingShare } from '../js/engine/midterm.js';
 import { party } from '../js/engine/text.js';
 
 export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
 
-const W = { rejting: 6, protivnik: -2.5, imidz: 0.25, jedinstvo: 0.25, budzet: 0.08, sabor: 0.8, javnost: 0.7, proracun: 0.6, bruxelles: 0.5, partner: 0.6 };
+const W = { rejting: 6, protivnik: -2.5, imidz: 0.25, jedinstvo: 0.25, budzet: 0.08, sabor: 0.8, javnost: 0.7, proracun: 0.6, bruxelles: 0.5, partner: 0.6, kampanja: 1.5, delegati: -0.04, predsjednik: 0.15 };
 function value(state, effects) {
   let sum = 0;
   for (const [k, v] of Object.entries(effects)) {
@@ -79,6 +80,7 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep } = {}) {
         Game.startReform(s, open.length && rnd() < 0.8 ? open[0].id : null);
         break;
       }
+      case 'kandidat': Game.chooseCandidate(s, choose(e.kandidati, (c) => startingShare(c)).lik); break;
       case 'proracun': budget(s, style, rnd, growth); break;
       case 'kraj': return s;
       default: Game.next(s);

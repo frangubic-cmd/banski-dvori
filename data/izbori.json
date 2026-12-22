@@ -1,0 +1,369 @@
+{
+ "napomena": "Polazni udjeli lista po županijama procjena su igre, a ne stvarni rezultati.",
+ "zupanije": [
+  {
+   "kod": "DN",
+   "naziv": "Dubrovačko-neretvanska",
+   "jedinica": 10,
+   "udjeli": {
+    "HDZ": 42,
+    "LIJEVI": 20,
+    "MOST": 13,
+    "LOKALNI": 25
+   }
+  },
+  {
+   "kod": "SB",
+   "naziv": "Šibensko-kninska",
+   "jedinica": 9,
+   "udjeli": {
+    "HDZ": 41,
+    "LIJEVI": 27,
+    "MOST": 13,
+    "LOKALNI": 19
+   }
+  },
+  {
+   "kod": "SD",
+   "naziv": "Splitsko-dalmatinska",
+   "jedinica": 10,
+   "udjeli": {
+    "HDZ": 43,
+    "LIJEVI": 21,
+    "MOST": 18,
+    "LOKALNI": 18
+   }
+  },
+  {
+   "kod": "ZD",
+   "naziv": "Zadarska",
+   "jedinica": 9,
+   "udjeli": {
+    "HDZ": 46,
+    "LIJEVI": 17,
+    "MOST": 12,
+    "LOKALNI": 25
+   }
+  },
+  {
+   "kod": "KZ",
+   "naziv": "Krapinsko-zagorska",
+   "jedinica": 3,
+   "udjeli": {
+    "HDZ": 31,
+    "LIJEVI": 33,
+    "MOST": 6,
+    "LOKALNI": 30
+   }
+  },
+  {
+   "kod": "KA",
+   "naziv": "Karlovačka",
+   "jedinica": 7,
+   "udjeli": {
+    "HDZ": 43,
+    "LIJEVI": 26,
+    "MOST": 10,
+    "LOKALNI": 21
+   }
+  },
+  {
+   "kod": "LS",
+   "naziv": "Ličko-senjska",
+   "jedinica": 9,
+   "udjeli": {
+    "HDZ": 44,
+    "LIJEVI": 14,
+    "MOST": 10,
+    "LOKALNI": 32
+   }
+  },
+  {
+   "kod": "PG",
+   "naziv": "Primorsko-goranska",
+   "jedinica": 8,
+   "udjeli": {
+    "HDZ": 22,
+    "LIJEVI": 45,
+    "MOST": 9,
+    "LOKALNI": 24
+   }
+  },
+  {
+   "kod": "SM",
+   "naziv": "Sisačko-moslavačka",
+   "jedinica": 6,
+   "udjeli": {
+    "HDZ": 42,
+    "LIJEVI": 27,
+    "MOST": 11,
+    "LOKALNI": 20
+   }
+  },
+  {
+   "kod": "ZG",
+   "naziv": "Zagrebačka",
+   "jedinica": 6,
+   "udjeli": {
+    "HDZ": 41,
+    "LIJEVI": 27,
+    "MOST": 11,
+    "LOKALNI": 21
+   }
+  },
+  {
+   "kod": "GZ",
+   "naziv": "Grad Zagreb",
+   "jedinica": 1,
+   "udjeli": {
+    "HDZ": 21,
+    "LIJEVI": 45,
+    "MOST": 12,
+    "LOKALNI": 22
+   }
+  },
+  {
+   "kod": "IS",
+   "naziv": "Istarska",
+   "jedinica": 8,
+   "udjeli": {
+    "HDZ": 12,
+    "LIJEVI": 37,
+    "MOST": 6,
+    "LOKALNI": 45
+   }
+  },
+  {
+   "kod": "SP",
+   "naziv": "Brodsko-posavska",
+   "jedinica": 5,
+   "udjeli": {
+    "HDZ": 44,
+    "LIJEVI": 20,
+    "MOST": 14,
+    "LOKALNI": 22
+   }
+  },
+  {
+   "kod": "OB",
+   "naziv": "Osječko-baranjska",
+   "jedinica": 4,
+   "udjeli": {
+    "HDZ": 41,
+    "LIJEVI": 24,
+    "MOST": 15,
+    "LOKALNI": 20
+   }
+  },
+  {
+   "kod": "PK",
+   "naziv": "Požeško-slavonska",
+   "jedinica": 5,
+   "udjeli": {
+    "HDZ": 42,
+    "LIJEVI": 21,
+    "MOST": 13,
+    "LOKALNI": 24
+   }
+  },
+  {
+   "kod": "VS",
+   "naziv": "Vukovarsko-srijemska",
+   "jedinica": 5,
+   "udjeli": {
+    "HDZ": 46,
+    "LIJEVI": 18,
+    "MOST": 15,
+    "LOKALNI": 21
+   }
+  },
+  {
+   "kod": "VP",
+   "naziv": "Virovitičko-podravska",
+   "jedinica": 4,
+   "udjeli": {
+    "HDZ": 43,
+    "LIJEVI": 24,
+    "MOST": 11,
+    "LOKALNI": 22
+   }
+  },
+  {
+   "kod": "BB",
+   "naziv": "Bjelovarsko-bilogorska",
+   "jedinica": 2,
+   "udjeli": {
+    "HDZ": 40,
+    "LIJEVI": 25,
+    "MOST": 11,
+    "LOKALNI": 24
+   }
+  },
+  {
+   "kod": "KK",
+   "naziv": "Koprivničko-križevačka",
+   "jedinica": 2,
+   "udjeli": {
+    "HDZ": 26,
+    "LIJEVI": 38,
+    "MOST": 8,
+    "LOKALNI": 28
+   }
+  },
+  {
+   "kod": "ME",
+   "naziv": "Međimurska",
+   "jedinica": 3,
+   "udjeli": {
+    "HDZ": 21,
+    "LIJEVI": 27,
+    "MOST": 6,
+    "LOKALNI": 46
+   }
+  },
+  {
+   "kod": "VA",
+   "naziv": "Varaždinska",
+   "jedinica": 3,
+   "udjeli": {
+    "HDZ": 30,
+    "LIJEVI": 34,
+    "MOST": 7,
+    "LOKALNI": 29
+   }
+  }
+ ],
+ "gradovi": [
+  {
+   "kod": "zagreb",
+   "naziv": "Zagreb",
+   "udjeli": {
+    "HDZ": 21,
+    "LIJEVI": 45,
+    "MOST": 12,
+    "LOKALNI": 22
+   }
+  },
+  {
+   "kod": "split",
+   "naziv": "Split",
+   "udjeli": {
+    "HDZ": 31,
+    "LIJEVI": 30,
+    "MOST": 17,
+    "LOKALNI": 22
+   }
+  },
+  {
+   "kod": "rijeka",
+   "naziv": "Rijeka",
+   "udjeli": {
+    "HDZ": 20,
+    "LIJEVI": 39,
+    "MOST": 9,
+    "LOKALNI": 32
+   }
+  },
+  {
+   "kod": "osijek",
+   "naziv": "Osijek",
+   "udjeli": {
+    "HDZ": 38,
+    "LIJEVI": 29,
+    "MOST": 14,
+    "LOKALNI": 19
+   }
+  }
+ ],
+ "ucinak": {
+  "javnost": 0.2,
+  "sredina": 44,
+  "jedinstvo": 0.1,
+  "zalet": 0.9,
+  "granicaDobro": 2,
+  "granicaLose": -3
+ },
+ "lokalni": {
+  "prva": 2029,
+  "svakih": 4,
+  "dogadjaja": 3,
+  "dobro": {
+   "jedinstvo": 5,
+   "javnost": 3,
+   "delegati": -40
+  },
+  "osrednje": {
+   "jedinstvo": 1
+  },
+  "lose": {
+   "jedinstvo": -5,
+   "javnost": -2,
+   "delegati": 60
+  }
+ },
+ "europski": {
+  "prva": 2029,
+  "svakih": 5,
+  "dogadjaja": 2,
+  "mjesta": 12,
+  "prag": 5,
+  "liste": {
+   "HDZ": 31,
+   "SDP": 23,
+   "MOZEMO": 11,
+   "MOST": 9,
+   "DP": 6.5,
+   "NEZAVISNI": 7.5,
+   "HSS": 4.5,
+   "IDS": 3.5,
+   "OSTALI": 4
+  },
+  "dobro": {
+   "jedinstvo": 3,
+   "javnost": 3,
+   "bruxelles": 5,
+   "delegati": -30
+  },
+  "osrednje": {
+   "bruxelles": 1
+  },
+  "lose": {
+   "jedinstvo": -4,
+   "javnost": -2,
+   "bruxelles": -3,
+   "delegati": 45
+  }
+ },
+ "predsjednicki": {
+  "prva": 2029,
+  "svakih": 5,
+  "dogadjaja": 2,
+  "tabor": {
+   "HDZ": 31,
+   "LIJEVI": 32,
+   "MOST": 15
+  },
+  "treci": [
+   {
+    "lik": "marina-selec-raspic",
+    "udio": 11
+   },
+   {
+    "lik": "dalija-oresic",
+    "udio": 9
+   }
+  ],
+  "pobjeda": {
+   "jedinstvo": 5,
+   "javnost": 4,
+   "delegati": -50
+  },
+  "poraz": {
+   "jedinstvo": -4,
+   "javnost": -2,
+   "delegati": 40
+  },
+  "sansaKohabitacije": 0.45,
+  "sansaNaklonosti": 0.25
+ }
+}

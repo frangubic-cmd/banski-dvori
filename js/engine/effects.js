@@ -28,6 +28,12 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
       if (partner) bumpPartner(state, partner, value);
     } else if (key === 'budzet' || key === 'jedinstvo' || key === 'imidz') {
       state[key] = clamp(round1(state[key] + value));
+    } else if (key === 'kampanja') {
+      if (state.utrka) state.utrka.zalet += value;
+    } else if (key === 'delegati') {
+      state.delegati = clamp(Math.round(state.delegati + value), 0, 1000);
+    } else if (key === 'predsjednik') {
+      changeRelation(state, state.predsjednik.lik, value);
     } else if (key === 'bdp') {
       // National index, EU27 = 100. Small steps, so it keeps two decimals.
       state.bdp = round2(clamp(state.bdp + value, 30, 250));

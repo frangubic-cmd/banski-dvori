@@ -1186,7 +1186,7 @@
     "inacice": {
       "sve": {
         "donosi": "@katija-milic",
-        "situacija": "{@zorislav-milanic} je sjednicu Vlade nazvao “probom amaterskog kazališta”.",
+        "situacija": "{predsjednik} sjednicu Vlade naziva “probom amaterskog kazališta”.",
         "pitanje": "Hoćete li odgovoriti predsjedniku?",
         "odgovori": [
           {
@@ -1205,9 +1205,9 @@
               "tekst": "Dosjetka je imala dugu sezonu izvođenja."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": -4,
-              "tekst": "{@zorislav-milanic} traži kartu u prvom redu, za dvobojem."
+              "tekst": "{predsjednik} traži kartu u prvom redu, za dvobojem."
             }
           },
           {
@@ -1227,9 +1227,9 @@
               "tekst": "Suzdržanost je donijela jedan zajednički sastanak bez kamera."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": 4,
-              "tekst": "{@zorislav-milanic} iznenađeno mijenja temu."
+              "tekst": "{predsjednik} iznenađeno mijenja temu."
             }
           },
           {
@@ -1256,7 +1256,8 @@
           }
         ]
       }
-    }
+    },
+    "bezNasega": true
   },
   {
     "id": "p17",

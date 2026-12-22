@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "lo1",
+    "podrucje": "Lokalni izbori",
+    "naslov": "Tko nosi boje u Splitu",
+    "vrsta": "lokalni",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Dva kandidata žele biti gradonačelnik Splita za istu stranku. Jedan ima ankete, drugi ima ključeve gradskog odbora.",
+        "pitanje": "{Vok}, moramo odlučiti do petka. Ankete ili odbor?",
+        "odgovori": [
+          {
+            "tekst": "Ankete. Kandidat je onaj koji može pobijediti.",
+            "odmah": {
+              "kampanja": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "delegati": 15
+              },
+              "tekst": "Splitski odbor i dalje pamti odluku o kandidatu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} upozorava da odbor lijepi plakate, a ne ankete."
+            }
+          },
+          {
+            "tekst": "Odbor. Bez ljudi na terenu nema ni kampanje.",
+            "odmah": {
+              "jedinstvo": 3,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "delegati": -15,
+                "javnost": -1
+              },
+              "tekst": "Gradski odbor uzvraća uslugu na svakom sastanku."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -3,
+              "tekst": "{stozer} šutke okreće anketu licem prema stolu."
+            }
+          },
+          {
+            "tekst": "Neka glasaju svi članovi u gradu.",
+            "odmah": {
+              "kampanja": 1,
+              "javnost": 1,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 2,
+                "sabor": -1
+              },
+              "tekst": "Unutarnje glasanje u Splitu završeno je rukovanjem i trećim brojanjem."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 4,
+              "tekst": "{rival} hvali demokraciju i traži zapisnik."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lo2",
+    "podrucje": "Lokalni izbori",
+    "naslov": "Asfalt u svibnju",
+    "vrsta": "lokalni",
+    "inacice": {
+      "vlada": {
+        "donosi": "promet",
+        "situacija": "Četrdeset općina traži novi asfalt prije izbora. Strojevi su spremni, a natječaji nisu.",
+        "pitanje": "Ljudi pamte cestu koju su dobili u svibnju. Asfaltiramo li?",
+        "odgovori": [
+          {
+            "tekst": "Asfaltirajte sve što stignete.",
+            "odmah": {
+              "kampanja": 3,
+              "proracun": -4,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": 1
+              },
+              "tekst": "Revizija pita zašto je pola asfalta u državi položeno u šest tjedana."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} pita ima li cesta i u studenome."
+            }
+          },
+          {
+            "tekst": "Samo ceste koje već imaju natječaj.",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": 1,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "bdp": 0.05
+              },
+              "tekst": "Ceste s urednim natječajem dovršene su bez žalbi."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": 2,
+              "tekst": "{promet} kaže da je takvih cesta tri."
+            }
+          },
+          {
+            "tekst": "Prepustite asfalt načelnicima, a mi obećajmo zakon o financiranju.",
+            "odmah": {
+              "kampanja": 1,
+              "sabor": 1,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": -1,
+                "sabor": 2
+              },
+              "tekst": "Novi zakon dao je općinama više novca i manje izgovora."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} javlja da se načelnici već slikaju uz valjak."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lo3",
+    "podrucje": "Lokalni izbori",
+    "naslov": "Zagreb gleda u vas",
+    "vrsta": "lokalni",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Glavni grad bira gradsku vlast, a kampanja se vodi o otpadu, vrtićima i parkiranju. Novinari pitaju samo za Vladu.",
+        "pitanje": "Hoćemo li to pretvoriti u glasanje o vama, {Vok}?",
+        "odgovori": [
+          {
+            "tekst": "Da. Izlazim na svaki trg u gradu.",
+            "odmah": {
+              "kampanja": 2,
+              "javnost": 1,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "delegati": 15
+              },
+              "tekst": "Rezultat u Zagrebu svi sada tumače kao ocjenu Vlade."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -3,
+              "tekst": "{rival} bilježi svaki trg na kojem je bilo prazno."
+            }
+          },
+          {
+            "tekst": "Ne. Neka kandidat priča o vrtićima, a ja o državi.",
+            "odmah": {
+              "jedinstvo": 1,
+              "javnost": 1,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Obećani vrtići u Zagrebu dobili su i državni novac."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 3,
+              "tekst": "{glasnogovornik} briše riječ “referendum” iz priopćenja."
+            }
+          },
+          {
+            "tekst": "Ponudimo gradu zajednički plan za otpad, tko god pobijedio.",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": 2,
+              "proracun": -2,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "bdp": 0.05,
+                "proracun": -1
+              },
+              "tekst": "Zajednički centar za otpad radi. Obje strane tvrde da je njihov."
+            },
+            "reakcija": {
+              "lik": "okolis",
+              "odnos": 4,
+              "tekst": "{okolis} već ima nacrt, star deset godina i još točan."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lo4",
+    "podrucje": "Lokalni izbori",
+    "naslov": "Nezavisni s vašim plakatom",
+    "vrsta": "lokalni",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Dvanaest bivših članova stranke kandidira se kao nezavisni. Imaju iste boje, isti slogan i bolje odnose sa susjedima.",
+        "pitanje": "Što radimo s nezavisnima koji zavise samo o nama?",
+        "odgovori": [
+          {
+            "tekst": "Isključujemo ih i idemo punom snagom.",
+            "odmah": {
+              "jedinstvo": 2,
+              "kampanja": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "delegati": 20
+              },
+              "tekst": "Isključeni nezavisni našli su novog zaštitnika u stranci."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 3,
+              "tekst": "{rival} zove svu dvanaestoricu na kavu."
+            }
+          },
+          {
+            "tekst": "Pregovaramo prije drugog kruga.",
+            "odmah": {
+              "kampanja": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": -1,
+                "javnost": 1
+              },
+              "tekst": "Dogovori s nezavisnima donijeli su načelnike i dvanaest novih želja."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 3,
+              "tekst": "{stozer} otvara bilježnicu s njihovim željama."
+            }
+          },
+          {
+            "tekst": "Javno im zaželimo sreću.",
+            "odmah": {
+              "javnost": 2,
+              "kampanja": 1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -1,
+                "delegati": -10
+              },
+              "tekst": "Neki su nezavisni postali načelnici i ponovno zovu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} pita smije li si i on zaželjeti sreću."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lo5",
+    "podrucje": "Lokalni izbori",
+    "naslov": "Debata u Osijeku",
+    "vrsta": "lokalni",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Na sučeljavanju u Osijeku vaš je kandidat na pitanje o mostu odgovorio pitanjem “kojem”. Snimka ima pola milijuna pregleda.",
+        "pitanje": "Imamo još deset dana. Spašavamo li kandidata ili izbore?",
+        "odgovori": [
+          {
+            "tekst": "Sutra smo s kandidatom na tom mostu.",
+            "odmah": {
+              "kampanja": 2,
+              "javnost": -1,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": 2
+              },
+              "tekst": "Obećana obnova mosta u Osijeku je počela."
+            },
+            "reakcija": {
+              "lik": "@drazan-ciglar",
+              "odnos": -2,
+              "tekst": "{@drazan-ciglar} pita hoće li se i cesta do mosta sjetiti Osijeka."
+            }
+          },
+          {
+            "tekst": "Novi kandidat, večeras.",
+            "odmah": {
+              "kampanja": 1,
+              "jedinstvo": -3,
+              "javnost": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 1,
+                "delegati": 10
+              },
+              "tekst": "Zamjena kandidata u Osijeku prošla je bolje nego što je najavljivana."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -5,
+              "tekst": "{klub} mijenja tri tisuće plakata."
+            }
+          },
+          {
+            "tekst": "Šalimo se na svoj račun i dijelimo karte grada.",
+            "odmah": {
+              "javnost": 2,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Karte grada postale su suvenir."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} ucrtava most debelom crtom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eu1",
+    "podrucje": "Europski izbori",
+    "naslov": "Prvo ime na listi",
+    "vrsta": "europski",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Za europske izbore treba poredati dvanaest imena. Osmero ih želi prvo mjesto, a četvero sigurno.",
+        "pitanje": "Tko nosi listu: stručnjak kojeg nitko ne zna ili lice koje svi znaju?",
+        "odgovori": [
+          {
+            "tekst": "Poznato lice. Birači ne čitaju životopise.",
+            "odmah": {
+              "kampanja": 3,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -1,
+                "javnost": 1
+              },
+              "tekst": "Poznato lice u Bruxellesu ima najviše pratitelja i najmanje amandmana."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": -3,
+              "tekst": "{savjetnik} predlaže da se životopis barem priloži."
+            }
+          },
+          {
+            "tekst": "Stručnjakinja koja poznaje fondove u glavu.",
+            "odmah": {
+              "bruxelles": 4,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 2,
+                "javnost": -1
+              },
+              "tekst": "Zastupnica je izborila novac koji je već bio otpisan."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": 6,
+              "tekst": "{eufondovi} prvi put navija glasno."
+            }
+          },
+          {
+            "tekst": "Rival iz stranke. Dalek put čuva mir.",
+            "odmah": {
+              "delegati": -40,
+              "kampanja": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Dio suparnikovih ljudi preselio se u Bruxelles. Telefoni i dalje rade."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 6,
+              "tekst": "{rival} zahvaljuje, šalje svoje ljude i ostaje."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eu2",
+    "podrucje": "Europski izbori",
+    "naslov": "Plakat protiv Bruxellesa",
+    "vrsta": "europski",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Oporbena lista vodi kampanju protiv “diktata iz Bruxellesa”. Na plakatu je krastavac, ravan.",
+        "pitanje": "Odgovaramo li na krastavac?",
+        "odgovori": [
+          {
+            "tekst": "Da, brojkama: što smo dobili, a što dali.",
+            "odmah": {
+              "bruxelles": 3,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Računica o europskom novcu još visi u školama i ambulantama."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": 5,
+              "tekst": "{@elise-marchand} ispravlja samo jednu decimalu."
+            }
+          },
+          {
+            "tekst": "Da, svojim krastavcem. Domaćim.",
+            "odmah": {
+              "kampanja": 3,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "bruxelles": -1
+              },
+              "tekst": "Domaći krastavac postao je maskota, a u Bruxellesu i pitanje."
+            },
+            "reakcija": {
+              "lik": "poljoprivreda",
+              "odnos": 5,
+              "tekst": "{poljoprivreda} nudi dvije tone za kampanju."
+            }
+          },
+          {
+            "tekst": "Ne. Pričamo o cijenama i plaćama.",
+            "odmah": {
+              "javnost": 2,
+              "kampanja": 1,
+              "bruxelles": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": 1
+              },
+              "tekst": "Obećanje o cijenama iz europske kampanje stiglo je u proračun."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 2,
+              "tekst": "{stozer} sprema krastavac u ladicu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eu3",
+    "podrucje": "Europski izbori",
+    "naslov": "Trećina birača i plaža",
+    "vrsta": "europski",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Prognoza za nedjelju: trideset stupnjeva i izlaznost ispod trećine. Naši birači imaju karte za trajekt.",
+        "pitanje": "{Vok}, kako ljude vratiti s mora na biralište?",
+        "odgovori": [
+          {
+            "tekst": "Besplatan prijevoz za sve koji putuju glasati.",
+            "odmah": {
+              "kampanja": 2,
+              "javnost": 1,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -1,
+                "javnost": 1
+              },
+              "tekst": "Račun za besplatan prijevoz stigao je s popisom putnika. Pola ih je imalo ručnik."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": -2,
+              "tekst": "{promet} pita vrijedi li karta i za povratak s plaže."
+            }
+          },
+          {
+            "tekst": "Poziv lidera, od vrata do vrata.",
+            "odmah": {
+              "kampanja": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Kampanja od vrata do vrata umorila je stranku i podove."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} ima žuljeve i zapisnik o njima."
+            }
+          },
+          {
+            "tekst": "Neka odluče oni kojima je stalo.",
+            "odmah": {
+              "jedinstvo": 1,
+              "bruxelles": 1,
+              "kampanja": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Niska izlaznost pripala je onima koji su došli."
+            },
+            "reakcija": {
+              "lik": "@jerko-trogic",
+              "odnos": 2,
+              "tekst": "{@jerko-trogic} hvali iskrenost i oduzima postotke."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eu4",
+    "podrucje": "Europski izbori",
+    "naslov": "Pitanje o zajedničkom dugu",
+    "vrsta": "europski",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Na sučeljavanju će pitati podupire li Hrvatska zajedničko europsko zaduživanje za obranu. Partneri misle jedno, birači drugo, a tablica treće.",
+        "pitanje": "Treba nam odgovor od dvadeset sekundi.",
+        "odgovori": [
+          {
+            "tekst": "Za. Sigurnost je jeftinija kad se plaća zajedno.",
+            "odmah": {
+              "bruxelles": 4,
+              "sabor": -2,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "bruxelles": 2,
+                "proracun": -1
+              },
+              "tekst": "Zajednički obrambeni fond naručio je i u hrvatskim tvrtkama."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": 4,
+              "tekst": "{obrana} odmah šalje popis želja."
+            }
+          },
+          {
+            "tekst": "Protiv. Dugove vraćaju oni koji ih nisu potpisali.",
+            "odmah": {
+              "kampanja": 2,
+              "javnost": 1,
+              "bruxelles": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -1,
+                "proracun": 1
+              },
+              "tekst": "Hrvatska je ostala izvan prvog kruga zajedničkog zaduživanja."
+            },
+            "reakcija": {
+              "lik": "@borislav-vujic",
+              "odnos": -4,
+              "tekst": "{@borislav-vujic} objašnjava kamatu, uzalud."
+            }
+          },
+          {
+            "tekst": "Za, ali samo ako dio novca ostane u našim brodogradilištima.",
+            "odmah": {
+              "kampanja": 1,
+              "bruxelles": 1,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "bdp": 0.1,
+                "bruxelles": -1
+              },
+              "tekst": "Brodogradilište radi na europskom patrolnom brodu."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": 5,
+              "tekst": "{gospodarstvo} dodaje riječ “dio” podebljano."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pr1",
+    "podrucje": "Predsjednički izbori",
+    "naslov": "Kampanja bez vaše slike",
+    "vrsta": "predsjednicki",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Stožer predsjedničkog kandidata moli da Vlada bude “prisutna, ali ne na slici”. Ankete im daju za pravo.",
+        "pitanje": "Hoćete li pristati biti iza fotografa?",
+        "odgovori": [
+          {
+            "tekst": "Ne. Ako je naš kandidat, stojim uz njega.",
+            "odmah": {
+              "kampanja": -1,
+              "javnost": 1,
+              "jedinstvo": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Zajedničke fotografije ostale su i nakon izbora."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -2,
+              "tekst": "{stozer} traži širi objektiv."
+            }
+          },
+          {
+            "tekst": "Da. Važna je pobjeda, ne okvir.",
+            "odmah": {
+              "kampanja": 3,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "delegati": 15,
+                "javnost": 1
+              },
+              "tekst": "U stranci se prepričava da ste u kampanji bili iza fotografa."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 3,
+              "tekst": "{glasnogovornik} već ima popis stupova iza kojih se ne vidite."
+            }
+          },
+          {
+            "tekst": "Dolazim samo u gradove u kojima nas vole.",
+            "odmah": {
+              "kampanja": 1,
+              "jedinstvo": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Popis gradova u kojima Vladu vole procurio je. Kratak je."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} traži da se na popis doda njegov grad."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pr2",
+    "podrucje": "Predsjednički izbori",
+    "naslov": "Sporazum bez pečata",
+    "vrsta": "predsjednicki",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "Čelnik manje liste nudi potporu vašem kandidatu. Zauzvrat traži “razumijevanje” kod imenovanja, bez zapisnika.",
+        "pitanje": "Vrijedi tri posto. Koliko vrijedi razumijevanje?",
+        "odgovori": [
+          {
+            "tekst": "Prihvaćamo, ali javno i potpisano.",
+            "odmah": {
+              "kampanja": 2,
+              "sabor": -2,
+              "javnost": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": -1,
+                "javnost": 1
+              },
+              "tekst": "Javni sporazum s manjom listom drži, zajedno s cijenom."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 4,
+              "tekst": "{savjetnik} donosi pečat i svjedoke."
+            }
+          },
+          {
+            "tekst": "Prihvaćamo, bez zapisnika.",
+            "odmah": {
+              "kampanja": 3,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -3,
+                "sabor": 1
+              },
+              "tekst": "Dogovor bez zapisnika objavljen je, s točnim citatima."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -5,
+              "tekst": "{@tijana-tomec} pita kako se piše “razumijevanje”."
+            }
+          },
+          {
+            "tekst": "Hvala, ne. Glasove tražimo od birača.",
+            "odmah": {
+              "javnost": 3,
+              "kampanja": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Odbijena ponuda manje liste ispričana je kao primjer. Lista se uvrijedila."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 3,
+              "tekst": "{glasnogovornik} pakira rečenicu za naslovnicu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pr3",
+    "podrucje": "Predsjednički izbori",
+    "naslov": "Ovlasti na bilbordu",
+    "vrsta": "predsjednicki",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Protivnički kandidat obećava niže cijene, veće mirovine i kraće čekanje u bolnicama. Predsjednik Republike nema nijednu od tih ovlasti.",
+        "pitanje": "Ispravljamo li ga ili ga nadmašujemo?",
+        "odgovori": [
+          {
+            "tekst": "Ispravljamo: članak Ustava na svaki bilbord.",
+            "odmah": {
+              "javnost": 1,
+              "bruxelles": 1,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Članak Ustava s bilborda ušao je u školske udžbenike."
+            },
+            "reakcija": {
+              "lik": "@orsat-miljak",
+              "odnos": 4,
+              "tekst": "{@orsat-miljak} javlja da je citat točan, do zareza."
+            }
+          },
+          {
+            "tekst": "Nadmašujemo: Vlada odmah isplaćuje božićnicu.",
+            "odmah": {
+              "kampanja": 3,
+              "javnost": 2,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": -1
+              },
+              "tekst": "Božićnica je potrošena, a očekuje se i uskrsnica."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -5,
+              "tekst": "{financije} upisuje božićnicu pod “nepogode”."
+            }
+          },
+          {
+            "tekst": "Pitamo ga čime će platiti.",
+            "odmah": {
+              "kampanja": 1,
+              "proracun": 1,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Pitanje “čime ćete platiti” vratilo se i na vaš stol."
+            },
+            "reakcija": {
+              "lik": "@zoran-sprajic",
+              "odnos": 2,
+              "tekst": "{@zoran-sprajic} zapisuje pitanje za obojicu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pr4",
+    "podrucje": "Predsjednički izbori",
+    "naslov": "Vojska, zastave i zborovođa",
+    "vrsta": "predsjednicki",
+    "inacice": {
+      "vlada": {
+        "donosi": "branitelji",
+        "situacija": "Udruge pozivaju vašeg kandidata na svečanost. Program traje četiri sata, a u trećem se obično kaže nešto za naslovnicu.",
+        "pitanje": "Ide li naš kandidat i ostaje li do kraja?",
+        "odgovori": [
+          {
+            "tekst": "Ide i ostaje do kraja.",
+            "odmah": {
+              "kampanja": 2,
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Naslovnica iz trećeg sata svečanosti još kruži."
+            },
+            "reakcija": {
+              "lik": "branitelji",
+              "odnos": 5,
+              "tekst": "{branitelji} čuva mjesto u prvom redu."
+            }
+          },
+          {
+            "tekst": "Ide, govori prvi i odlazi na vlak.",
+            "odmah": {
+              "kampanja": 1,
+              "javnost": 1,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Kratak govor zapamćen je po tome što je bio kratak."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 3,
+              "tekst": "{stozer} provjerava vozni red."
+            }
+          },
+          {
+            "tekst": "Ne ide. Taj dan posjećuje rodilište.",
+            "odmah": {
+              "javnost": 2,
+              "kampanja": -1,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Rodilište je dobilo novi krov nakon predsjedničke kampanje."
+            },
+            "reakcija": {
+              "lik": "branitelji",
+              "odnos": -5,
+              "tekst": "{branitelji} prazni stolac ostavlja praznim, s pločicom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pr5",
+    "podrucje": "Predsjednički izbori",
+    "naslov": "Spot od jedne minute",
+    "vrsta": "predsjednicki",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Agencija nudi dva spota. U jednom kandidat šuti i gleda more. U drugom protivnik govori, a mi ponavljamo snimku.",
+        "pitanje": "More ili snimka?",
+        "odgovori": [
+          {
+            "tekst": "Snimka. Neka ga čuju još jednom.",
+            "odmah": {
+              "kampanja": 3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Protivnički tabor vratio je istu mjeru, s vašom snimkom."
+            },
+            "reakcija": {
+              "lik": "@davor-butic",
+              "odnos": -3,
+              "tekst": "{@davor-butic} spot ocjenjuje kao “montažu s dobrim srcem”."
+            }
+          },
+          {
+            "tekst": "More. Zemlji treba malo tišine.",
+            "odmah": {
+              "javnost": 2,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Tiha kampanja sada je primjer na fakultetu."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 2,
+              "tekst": "{glasnogovornik} pita smije li more barem šumjeti."
+            }
+          },
+          {
+            "tekst": "Nijedan. Novac ide na razgovore po županijama.",
+            "odmah": {
+              "kampanja": 1,
+              "jedinstvo": 2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "proracun": -1
+              },
+              "tekst": "Bilježnice s razgovora po županijama pune su. Netko ih mora i pročitati."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} naručuje dvadeset i jednu kavu i pola proračuna."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kr1",
+    "podrucje": "Drugi krug",
+    "naslov": "Glasovi trećeg kandidata",
+    "vrsta": "krug2",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Trećeplasirani traži pet stvari za svoju preporuku. Tri su nemoguće, a dvije skupe.",
+        "pitanje": "Drugi krug je za četrnaest dana. Kupujemo li?",
+        "odgovori": [
+          {
+            "tekst": "Uzimamo dvije skupe.",
+            "odmah": {
+              "kampanja": 3,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -2
+              },
+              "tekst": "Dvije skupe želje trećeplasiranog stigle su s računom."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} pita može li se glas otplaćivati."
+            }
+          },
+          {
+            "tekst": "Obraćamo se izravno njegovim biračima.",
+            "odmah": {
+              "kampanja": 1,
+              "javnost": 1,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Dio birača trećeg kandidata ostao je uz vas."
+            },
+            "reakcija": {
+              "lik": "@jerko-trogic",
+              "odnos": 3,
+              "tekst": "{@jerko-trogic} crta strelice između stupaca."
+            }
+          },
+          {
+            "tekst": "Odbijamo sve i čuvamo obraz.",
+            "odmah": {
+              "javnost": 2,
+              "jedinstvo": 1,
+              "kampanja": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "O odbijenoj trgovini drugog kruga još se govori s poštovanjem."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 3,
+              "tekst": "{savjetnik} stavlja obraz u zapisnik."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kr2",
+    "podrucje": "Drugi krug",
+    "naslov": "Posljednje sučeljavanje",
+    "vrsta": "krug2",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Vaš kandidat pita treba li na završnom sučeljavanju braniti Vladu ili sebe. Kamere se pale za sat.",
+        "pitanje": "Jedna rečenica savjeta, {Vok}. Koja?",
+        "odgovori": [
+          {
+            "tekst": "“Brani sebe. Mene će ionako napadati.”",
+            "odmah": {
+              "kampanja": 3,
+              "delegati": 15
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Rečenica o napadima na Vladu sada je dio folklora."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 5,
+              "tekst": "{stozer} zapisuje rečenicu i datum."
+            }
+          },
+          {
+            "tekst": "“Brani što smo napravili.”",
+            "odmah": {
+              "jedinstvo": 3,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Obrana postignuća podsjetila je ljude i na nedovršena."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} plješće ispred televizora."
+            }
+          },
+          {
+            "tekst": "“Pitaj ga za tri konkretne stvari.”",
+            "odmah": {
+              "kampanja": 2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Tri konkretne stvari sada svi traže i od Vlade."
+            },
+            "reakcija": {
+              "lik": "@aleksa-stancic",
+              "odnos": 3,
+              "tekst": "{@aleksa-stancic} preuzima sva tri pitanja."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kr3",
+    "podrucje": "Drugi krug",
+    "naslov": "Magla nad biralištima",
+    "vrsta": "krug2",
+    "inacice": {
+      "vlada": {
+        "donosi": "policija",
+        "situacija": "Snijeg i magla prijete nedjelji. Stožer traži ralice prvo u krajevima gdje vaš kandidat vodi.",
+        "pitanje": "Ralice imaju jedan raspored. Čiji?",
+        "odgovori": [
+          {
+            "tekst": "Raspored službe, bez iznimke.",
+            "odmah": {
+              "javnost": 2,
+              "bruxelles": 1,
+              "kampanja": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Raspored ralica pregledan je i pohvaljen. Stožer ga još pamti."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": 5,
+              "tekst": "{policija} s olakšanjem vraća staru kartu."
+            }
+          },
+          {
+            "tekst": "Neka krenu od većih mjesta, tamo nas vole.",
+            "odmah": {
+              "kampanja": 2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": -3,
+                "jedinstvo": 1
+              },
+              "tekst": "Objavljena je karta očišćenih cesta, obojena po anketama."
+            },
+            "reakcija": {
+              "lik": "@katija-milic",
+              "odnos": -5,
+              "tekst": "{@katija-milic} uspoređuje dvije karte i ne nalazi razlike."
+            }
+          },
+          {
+            "tekst": "Pozovimo volontere s lopatama, svih boja.",
+            "odmah": {
+              "javnost": 2,
+              "kampanja": 1,
+              "jedinstvo": -1,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Volonteri s lopatama traže da ih se zove i ljeti."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} pozira s lopatom. Snijega na njoj nema."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

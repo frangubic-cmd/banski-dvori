@@ -3039,7 +3039,7 @@
     "inacice": {
       "sve": {
         "donosi": "@orsat-miljak",
-        "situacija": "Trećina veleposlanstava je bez veleposlanika. Predsjednik {@zorislav-milanic} i Vlada već godinama ne potpisuju ista imena.",
+        "situacija": "Trećina veleposlanstava je bez veleposlanika. {Predsjednik} {predsjednik} i Vlada već godinama ne potpisuju ista imena.",
         "pitanje": "Predsjednik je spreman na zajednički popis. Koliko je imena vaših?",
         "odgovori": [
           {
@@ -3059,9 +3059,9 @@
               "tekst": "Veleposlanici su otputovali. Prvi put svi u istom mjesecu."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": 7,
-              "tekst": "{@zorislav-milanic} potpisuje i ne komentira. Vijest dana."
+              "tekst": "{predsjednik} potpisuje i ne komentira. Vijest dana."
             }
           },
           {
@@ -3082,9 +3082,9 @@
               "tekst": "Veleposlanstva su i dalje prazna, a načelo netaknuto."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": -7,
-              "tekst": "{@zorislav-milanic} odgovara dužim priopćenjem s kraćim rečenicama."
+              "tekst": "{predsjednik} odgovara dužim priopćenjem s kraćim rečenicama."
             }
           },
           {
@@ -3111,7 +3111,8 @@
           }
         ]
       }
-    }
+    },
+    "bezNasega": true
   },
   {
     "id": "k39",

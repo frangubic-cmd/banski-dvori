@@ -111,6 +111,22 @@ Only games that lasted all 32 quarters count. Purely random players seldom do.
 
 **Older saves** get the economy on loading, from the quarter they are in.
 
+## 7a. Elections between parliamentary ones
+
+Rules in `js/engine/midterm.js`, numbers in `data/izbori.json`, events in `medjuizbori.json` and `predsjednik.json`.
+
+| Election | When | Player decides | Good / poor result |
+| --- | --- | --- | --- |
+| Local | spring 2029, 2033, every 4 years | 3 events | unity +5 / −5, public +3 / −2, rival delegates −40 / +60 |
+| European | summer 2029, 2034, every 5 years | 2 events | unity +3 / −4, public +3 / −2, Brussels +5 / −3, delegates −30 / +45 |
+| President | winter 2029/30, 2034/35, every 5 years | candidate, 2 events, 1 more before a run-off | win: unity +5, public +4, delegates −50; loss: −4, −2, +40 |
+
+**Swing** (points of vote) = 0.2 × (public − 44) + 0.1 × (unity − 50) + 0.9 × campaign momentum ± 1.5, limited to ± 13. A swing of 2 or more is good, −3 or less is poor. It moves the player's share in every county and city, smaller lists move less. European seats: 12, D'Hondt, 5 % threshold.
+
+**President.** First-round share = strength of the camp + 3 × (fame − 4) + swing. Without a majority the best two go on: 50 + 0.55 × first-round gap + momentum ± 3. Until the first vote the president found in office stays and is neutral. An opposing president starts **cohabitation**: each quarter a 45 % chance of a clash (returned laws, ambassadors, security heads, public attacks). A friendly one brings a favour with 25 %. These events replace the press conference.
+
+**Rival delegates** (0 to 1000, start 280) are the party rival's support.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

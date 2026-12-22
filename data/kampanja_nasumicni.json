@@ -1872,7 +1872,7 @@
     "inacice": {
       "sve": {
         "donosi": "vanjski",
-        "situacija": "Predsjednik {@zorislav-milanic} na otvorenju sajma izjavio je da su “svi programi za ove izbore pisani na istoj salveti”. Snimka je već prevedena u tri europske agencije.",
+        "situacija": "{Predsjednik} {predsjednik} na otvorenju sajma izjavljuje da su “svi programi za ove izbore pisani na istoj salveti”. Snimka je već prevedena u tri europske agencije.",
         "pitanje": "{Vok}, odgovaramo li Pantovčaku?",
         "odgovori": [
           {
@@ -1892,9 +1892,9 @@
               "tekst": "Predsjednik nije zaboravio dosjetku. Suradnja s Pantovčakom počinje hladno."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": -9,
-              "tekst": "{@zorislav-milanic} već ima pripremljen odgovor. I odgovor na odgovor."
+              "tekst": "{predsjednik} već ima pripremljen odgovor. I odgovor na odgovor."
             }
           },
           {
@@ -1936,14 +1936,15 @@
               "tekst": "Zbog suzdržanosti u kampanji razgovori s Pantovčakom teku bez napetosti."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": 4,
-              "tekst": "{@zorislav-milanic} primjećuje da netko prvi put nije zagrizao mamac."
+              "tekst": "{predsjednik} primjećuje da netko prvi put nije zagrizao mamac."
             }
           }
         ]
       }
-    }
+    },
+    "bezNasega": true
   },
   {
     "id": "n16",

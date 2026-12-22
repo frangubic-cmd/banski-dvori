@@ -896,8 +896,8 @@
     "naslov": "Prvi susret na Pantovčaku",
     "inacice": {
       "sve": {
-        "donosi": "@zorislav-milanic",
-        "situacija": "Dan nakon izbora {@zorislav-milanic} prima predsjednike lista. Mandat će dati onome tko donese 76 potpisa, a dotad dijeli savjete.",
+        "donosi": "predsjednik",
+        "situacija": "Dan nakon izbora {predsjednik} prima predsjednike lista. Mandat će dati onome tko donese 76 potpisa, a dotad dijeli savjete.",
         "pitanje": "Svi mi dolaze s brojkama. Imate li vi potpise ili samo samopouzdanje?",
         "odgovori": [
           {
@@ -916,9 +916,9 @@
               "tekst": "Dobar odnos s Pantovčakom pomogao je u prvim tjednima Vlade."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": 6,
-              "tekst": "{@zorislav-milanic} iznenađeno nabraja troje ljudi i njihove slabosti."
+              "tekst": "{predsjednik} iznenađeno nabraja troje ljudi i njihove slabosti."
             }
           },
           {
@@ -937,9 +937,9 @@
               "tekst": "Odlučan nastup na Pantovčaku zapamtili su i partneri i protivnici."
             },
             "reakcija": {
-              "lik": "@zorislav-milanic",
+              "lik": "predsjednik",
               "odnos": -7,
-              "tekst": "{@zorislav-milanic} odgovara da olovka zna i presušiti."
+              "tekst": "{predsjednik} odgovara da olovka zna i presušiti."
             }
           },
           {

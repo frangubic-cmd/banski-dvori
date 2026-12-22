@@ -8,6 +8,7 @@ export function roleHolder(state, role) {
   const p = party(state);
   if (role === 'lider') return p.lider;
   if (role === 'rival') return p.rival;
+  if (role === 'predsjednik') return state.predsjednik.lik;
   if (role === 'protivnik') return opponentLeader(state);
   if (state.ekran?.uloge?.[role]) return state.ekran.uloge[role];
   if (state.kabinet?.[role]) return state.kabinet[role];
@@ -17,8 +18,10 @@ export function roleHolder(state, role) {
 // Job shown under a name: the ministry a person leads now, not the one from the character file.
 export function jobTitle(state, id) {
   const c = D.lik[id];
-  if (!state.kabinet) return c.funkcija;
   const woman = c.spol === 'z';
+  if (id === state.predsjednik.lik) return woman ? 'Predsjednica Republike' : 'Predsjednik Republike';
+  if (id === 'zorislav-milanic') return 'Bivši predsjednik Republike';
+  if (!state.kabinet) return c.funkcija;
   const held = Object.keys(state.kabinet).filter((r) => state.kabinet[r] === id);
   if (held.length) return `${woman ? 'Ministrica' : 'Ministar'} ${held.map((r) => D.resori.titule[r]).join(', ')}`;
   return c.funkcija.startsWith('Resor ') ? (woman ? 'Bivša ministrica' : 'Bivši ministar') : c.funkcija;
@@ -44,6 +47,7 @@ export function fill(state, text, extra = {}) {
   const female = D.lik[party(state).lider].spol === 'z';
   return text.replace(/\{([^{}]+)\}/g, (whole, key) => {
     if (key === 'Vok') return vocative(state);
+    if (key === 'Predsjednik') return D.lik[state.predsjednik.lik].spol === 'z' ? 'Predsjednica' : 'Predsjednik';
     if (key.startsWith('L:')) return key.slice(2).split('|')[female ? 1 : 0];
     if (extra[key] !== undefined) return extra[key];
     const c = D.lik[roleHolder(state, key)];
