@@ -56,7 +56,7 @@ export function eligible(state, resor, partner = null) {
     const out = [p.lider, p.protivnik, ...(p.lista === 'LIJEVI' ? [D.stranka.SDP.lider] : []), ...['klub', 'sabor', 'glasnogovornik'].map((r) => p.osoblje[r])];
     list = [...D.likovi.filter((c) => (own.includes(c.stranka) || c.stranka === 'Nestranački' || Object.values(p.kabinet).includes(c.id)) && c.poznatost > 1).map((c) => c.id)].filter((id) => !out.includes(id));
   }
-  return list.filter((id) => id !== state.predsjednik.lik).sort((a, b) => total(state, b, resor) - total(state, a, resor));
+  return list.filter((id) => id !== state.predsjednik.lik && !(state.napustili || []).includes(id)).sort((a, b) => total(state, b, resor) - total(state, a, resor));
 }
 
 // First proposal: the usual team, with nobody leading two ministries.

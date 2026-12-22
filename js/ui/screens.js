@@ -11,6 +11,7 @@ import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load, names } from '../save.js';
 import { candidateCard, traitLine } from './cabinet.js';
 import { chronicleList } from './chronicle.js';
+import { delegates } from './leadership.js';
 import { feed } from './feed.js';
 import { nightMap, supportMap } from './map.js';
 import { button, chips, esc, footer, hints, num, person, portrait, signed, successors } from './parts.js';
@@ -100,7 +101,7 @@ export function theme(s, ui) {
   ${D.teme.prljaviPotezi.map((m) => `<button type="button" class="kartica izbor ${ui.potez === m.id ? 'on' : ''}" aria-pressed="${ui.potez === m.id}" data-a="potez" data-v="${m.id}" ${(m.id === 'portal' && used.includes('portal')) || s.budzet < -m.ucinci.budzet ? 'disabled' : ''}><strong>${esc(m.naziv)}</strong><small>${esc(m.opis)}</small><small class="minus">${esc(m.cijena)}</small></button>`).join('')}</details></div>${footer(button(ui.potez ? 'Potvrdi temu i prečac' : 'Potvrdi temu', 'potvrdiTemu', '', ui.potez ? 'opasni' : 'glavni', !ui.tema))}`;
 }
 
-const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo' };
+const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori' };
 export function event(s) {
   const e = s.ekran;
   const c = D.lik[e.donosi];
@@ -256,6 +257,7 @@ export function overview(s, ui) {
   }
   return `<div class="list">${title('Stanje Vlade', `${parliamentHands(s)} ruku u Saboru, potrebno 76.`)}${ui.novi ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.novi].ime)}</b>: ${esc(jobTitle(s, ui.novi))}</p>` : ''}${ui.promjene ? chips(ui.promjene) : ''}
   ${s.izbori?.jedinice ? `<h2>Potpora po regijama</h2>${supportMap(s)}` : ''}
+  ${delegates(s)}
   <h2>Koalicija</h2><div class="kartica"><div class="stavka"><span>Vaša stranka<small>Jedinstvo ${num(s.jedinstvo)}/100</small></span><b>${s.vlada.vlastiti}</b></div>${Object.entries(s.vlada.partneri).map(([id, p]) => `<div class="stavka"><span>${esc(partyInfo(id).naziv)}<small class="${p.zadovoljstvo < 35 ? 'minus' : ''}">${mood(p.zadovoljstvo)} · ${num(p.zadovoljstvo)}/100</small></span><b>${p.mandati}</b></div>`).join('')}${s.vlada.potpora ? `<div class="stavka"><span>Pojedinačna potpora</span><b>${s.vlada.potpora}</b></div>` : ''}</div>
   ${button(`Hrvatska u Europi<small>BDP po stanovniku: ${num(s.bdp, 1)} (EU = 100)</small>`, 'europa', '', 'sporedni')}
   <h2>Obećanja</h2><div class="kartica">${promises}</div>

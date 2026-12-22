@@ -1,0 +1,814 @@
+[
+  {
+    "id": "vo1",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Delegati se broje i noću",
+    "vrsta": "uoci",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "Bliže se izbori za vodstvo stranke. Suparnik {rival} ima {delegati} od 1000 delegata i vrlo dobro raspoloženje.",
+        "pitanje": "Jedno ministarstvo ili jedna bitka. Što nudimo?",
+        "odgovori": [
+          {
+            "tekst": "Ministarstvo. Tko sjedi za stolom, ne ruši stol.",
+            "odmah": {
+              "delegati": -150,
+              "jedinstvo": 4,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "delegati": -20,
+                "sabor": -1
+              },
+              "tekst": "Suparnik ima svoj ured, svoj pečat i manje vremena za kavu s delegatima."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 14,
+              "tekst": "{rival} pita gleda li ured na trg."
+            },
+            "oznaka": "ministar"
+          },
+          {
+            "tekst": "Ništa. Neka delegati odluče.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Dva kandidata za čelo stranke obišla su iste dvorane, u razmaku od sat vremena."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} pruža ruku i broji prste."
+            },
+            "oznaka": "bitka"
+          },
+          {
+            "tekst": "Izlaz iz stranke, još danas.",
+            "odmah": {
+              "delegati": -120,
+              "jedinstvo": -6,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Nakon odlaska suparnika u središnjici je tiše. Neki kažu i praznije."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -30,
+              "tekst": "{rival} uzima kaput i pet brojeva telefona."
+            },
+            "oznaka": "izgon"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vo2",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Stolica pokraj vaše",
+    "vrsta": "uoci",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Suparnik {rival} obilazi odbore i ima {delegati} od 1000 delegata. Na skupovima se već pljeske mjeri štopericom.",
+        "pitanje": "Mjesto potpredsjednika Vlade moglo bi sve smiriti. Ili naljutiti ostale. Dajemo li ga?",
+        "odgovori": [
+          {
+            "tekst": "Dajemo. Neka i suparnik nosi dio krivnje.",
+            "odmah": {
+              "delegati": -170,
+              "sabor": 1,
+              "jedinstvo": -3,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "delegati": -20,
+                "javnost": -1
+              },
+              "tekst": "Novi potpredsjednik Vlade dijeli zasluge ravnopravno, a krivnju nešto manje."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 16,
+              "tekst": "{rival} naručuje posjetnice prije kave."
+            },
+            "oznaka": "potpredsjednikVlade"
+          },
+          {
+            "tekst": "Ne dajemo. Idemo na izbore.",
+            "odmah": {
+              "javnost": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Unutarstranačka kampanja potrošila je više kave nego papira."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} otvara stožer u prostoriji iznad vašeg."
+            },
+            "oznaka": "bitka"
+          },
+          {
+            "tekst": "Mjesto dajemo nekomu trećem, a suparnika na vrata.",
+            "odmah": {
+              "delegati": -130,
+              "jedinstvo": -5,
+              "bruxelles": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Treća osoba sjedi mirno. Vrata još škripe."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -30,
+              "tekst": "{rival} zatvara vrata polako, da svi čuju."
+            },
+            "oznaka": "izgon"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vo3",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Pismo pedesetorice",
+    "vrsta": "uoci",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Pedeset načelnika potpisalo je pismo za promjenu na vrhu stranke. Suparnik {rival}, s {delegati} od 1000 delegata, tvrdi da ga nije ni vidio.",
+        "pitanje": "Pismo je lijepo napisano. Odgovaramo li mjestom, borbom ili sječom?",
+        "odgovori": [
+          {
+            "tekst": "Mjestom potpredsjednika stranke. Zajednička slika sutra u podne.",
+            "odmah": {
+              "delegati": -140,
+              "jedinstvo": 3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "delegati": -20,
+                "jedinstvo": -1
+              },
+              "tekst": "Zajednička slika obišla je sve odbore. Na njoj se smiju samo pozadinski."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 12,
+              "tekst": "{rival} staje na sredinu slike."
+            },
+            "oznaka": "potpredsjednikStranke"
+          },
+          {
+            "tekst": "Borbom, i to pred kamerama.",
+            "odmah": {
+              "javnost": 4,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Otvoreno sučeljavanje u stranci gledalo je više ljudi nego nogomet."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -3,
+              "tekst": "{rival} bira kravatu u bojama stranke."
+            },
+            "oznaka": "bitka"
+          },
+          {
+            "tekst": "Sječom. Stegovni sud zasjeda u petak.",
+            "odmah": {
+              "delegati": -140,
+              "jedinstvo": -7,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Stegovni sud zasjedao je sedam minuta. Zapisnik ima jednu stranicu."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -34,
+              "tekst": "{rival} dolazi s unaprijed napisanom izjavom."
+            },
+            "oznaka": "izgon"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vk1",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Dvorana u Slavonskom Brodu",
+    "vrsta": "bitka",
+    "inacice": {
+      "vlada": {
+        "donosi": "stozer",
+        "situacija": "Tristo delegata sjedi u sportskoj dvorani i čeka da im netko kaže nešto novo. Razglas pišti.",
+        "pitanje": "Suparnik je obećao svakom odboru kombi. Što obećavamo mi?",
+        "odgovori": [
+          {
+            "tekst": "Slušanje. Dva sata pitanja, bez govora.",
+            "odmah": {
+              "delegati": -45,
+              "javnost": 1,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": 1,
+                "proracun": -1
+              },
+              "tekst": "Bilješke iz dvorane pretočene su u tri odluke i jednu novu slavinu."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -3,
+              "tekst": "{rival} ne razumije tko još sluša dva sata."
+            }
+          },
+          {
+            "tekst": "Više mjesta na listama za lokalne ljude.",
+            "odmah": {
+              "delegati": -60,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "jedinstvo": 1,
+                "sabor": -1
+              },
+              "tekst": "Lokalni ljudi podsjećaju na mjesta na listama. Svaki tjedan."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -5,
+              "tekst": "{klub} pita čija su to mjesta bila."
+            }
+          },
+          {
+            "tekst": "Dva kombija po odboru.",
+            "odmah": {
+              "delegati": -70,
+              "proracun": -3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Kombiji za odbore stigli su, s vrlo vidljivim naljepnicama."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} traži račun na ime stranke."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vk2",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Sučeljavanje bez publike",
+    "vrsta": "bitka",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Stranačko sučeljavanje održava se iza zatvorenih vrata. Snimka će procuriti za sat vremena, možda dva.",
+        "pitanje": "Prvo je pitanje: zašto baš vi, i dalje?",
+        "odgovori": [
+          {
+            "tekst": "“Zato što znam što nismo dobro napravili.”",
+            "odmah": {
+              "delegati": -50,
+              "javnost": 3,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Rečenica iz zatvorene dvorane ispisana je na majicama."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -4,
+              "tekst": "{rival} zapisuje i odlučuje to ne ponoviti."
+            }
+          },
+          {
+            "tekst": "“Zato što pobjeđujem.”",
+            "odmah": {
+              "delegati": -40,
+              "jedinstvo": 3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Pobjednička rečenica vrijedi do sljedećih izbora."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} plješće prije kraja rečenice."
+            }
+          },
+          {
+            "tekst": "“A zašto baš moj suparnik?”",
+            "odmah": {
+              "delegati": -65,
+              "javnost": -2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -1,
+                "javnost": 1
+              },
+              "tekst": "Protupitanje je pokvarilo večer i dvije stare dobre veze."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -10,
+              "tekst": "{rival} odgovara dulje nego što je planirao."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vk3",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Anketa među članovima",
+    "vrsta": "bitka",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Članovi traže da o vodstvu odluče svi, a ne samo delegati. Delegati misle da je to zanimljiva teorija.",
+        "pitanje": "Mogu preporučiti hrabrost ili oprez. Ne oboje.",
+        "odgovori": [
+          {
+            "tekst": "Hrabrost: savjetodavno glasanje svih članova.",
+            "odmah": {
+              "javnost": 5,
+              "delegati": -20,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Glas svih članova sada je običaj. Delegati se još privikavaju."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 2,
+              "tekst": "{rival} hvali prijedlog koji je planirao predložiti."
+            }
+          },
+          {
+            "tekst": "Oprez: pravila ostaju ista.",
+            "odmah": {
+              "delegati": -55,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Ista pravila donijela su istu kavu i iste delegate."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 5,
+              "tekst": "{klub} pravila zna napamet."
+            }
+          },
+          {
+            "tekst": "Sredina: članovi postavljaju pitanja, delegati glasaju.",
+            "odmah": {
+              "delegati": -35,
+              "javnost": 2,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Pitanja članova bila su bolja od većine odgovora."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 4,
+              "tekst": "{savjetnik} dobiva obje strane u istoj prostoriji."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vk4",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Večera s neodlučnima",
+    "vrsta": "bitka",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "Šezdeset neodlučnih delegata sjelo je za isti stol. Neodlučni su i oko predjela.",
+        "pitanje": "Traže jamstvo da nitko neće ostati bez posla ako navija za drugog.",
+        "odgovori": [
+          {
+            "tekst": "Jamstvo imaju, i to javno.",
+            "odmah": {
+              "delegati": -50,
+              "jedinstvo": 3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": 1,
+                "delegati": 10
+              },
+              "tekst": "Javno jamstvo delegatima drži se. Neki ga nose u novčaniku."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 3,
+              "tekst": "{rival} nudi isto jamstvo, sitnijim slovima."
+            }
+          },
+          {
+            "tekst": "Jamstvo ne dajem. Pamtim.",
+            "odmah": {
+              "delegati": -65,
+              "jedinstvo": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "delegati": 20,
+                "jedinstvo": 1
+              },
+              "tekst": "Neodlučni su se odlučili. I oni pamte."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -6,
+              "tekst": "{klub} predlaže da se pamćenje ne spominje uz juhu."
+            }
+          },
+          {
+            "tekst": "Večeru plaćam ja, a o jamstvima sutra.",
+            "odmah": {
+              "delegati": -40,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Račun za večeru obišao je mreže, sa stavkom “vino, neodlučno”."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -3,
+              "tekst": "{glasnogovornik} objašnjava stavku po stavku."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vk5",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Pjesma za skup",
+    "vrsta": "bitka",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Suparnik {rival} ima himnu kampanje, zastavice i mladež u istim majicama. Vi imate posao u Banskim dvorima.",
+        "pitanje": "Delegati vole vidjeti lice. Vlada voli vidjeti potpis. Kamo idemo?",
+        "odgovori": [
+          {
+            "tekst": "Na teren. Vlada može i telefonom.",
+            "odmah": {
+              "delegati": -60,
+              "proracun": -2,
+              "bruxelles": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "proracun": -1
+              },
+              "tekst": "Vlada je tri tjedna vođena telefonom, uglavnom iz automobila."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 5,
+              "tekst": "{stozer} puni spremnik i popis."
+            }
+          },
+          {
+            "tekst": "Ostajemo raditi. Rezultati su kampanja.",
+            "odmah": {
+              "proracun": 2,
+              "javnost": 2,
+              "delegati": 15
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "delegati": -15
+              },
+              "tekst": "Rezultati su stigli do delegata, s malim zakašnjenjem."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 2,
+              "tekst": "{rival} pjeva drugu kiticu."
+            }
+          },
+          {
+            "tekst": "Šaljemo ministre na sve strane.",
+            "odmah": {
+              "delegati": -45,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "bruxelles": -1
+              },
+              "tekst": "Ministri su se vratili s terena s kulenom i zahtjevima."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -3,
+              "tekst": "{financije} dijeli ključeve službenih vozila, nevoljko."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vk6",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "Glasina u ponoć",
+    "vrsta": "bitka",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "U tisku kruži popis kojim suparnik, navodno, već dijeli mjesta. Nitko ne zna tko ga je sastavio, ali svi znaju tko je na njemu.",
+        "pitanje": "Možemo popis podijeliti, provjeriti ili zaboraviti. Vrijeme je do jutra.",
+        "odgovori": [
+          {
+            "tekst": "Provjeriti. Ako je lažan, to i kažemo.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": 2,
+              "delegati": 10
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "delegati": -25,
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Popis je bio lažan. Poštenje je vrijedilo dvadesetak delegata."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 8,
+              "tekst": "{rival} zahvaljuje kratko i iskreno iznenađeno."
+            }
+          },
+          {
+            "tekst": "Podijeliti. Delegati neka sami prosude.",
+            "odmah": {
+              "delegati": -70,
+              "javnost": -3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -2,
+                "delegati": 15
+              },
+              "tekst": "Otkriveno je tko je popis dijelio. Delegati su sami prosudili."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -12,
+              "tekst": "{rival} objavljuje vrijeme slanja poruke."
+            }
+          },
+          {
+            "tekst": "Zaboraviti. Imamo državu.",
+            "odmah": {
+              "javnost": 1,
+              "bruxelles": 1,
+              "delegati": 10
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "delegati": -10
+              },
+              "tekst": "Popis je zaboravljen. Čak i oni s njega."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 2,
+              "tekst": "{savjetnik} briše poruku, pa još jednom."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vr1",
+    "podrucje": "Vodstvo stranke",
+    "naslov": "“Novi stol” za iste ljude",
+    "vrsta": "raskol",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "Suparnik je osnovao stranku “Novi stol”. S njim odlazi {ljudi}, a u klubu nedostaju i dvije stolice.",
+        "pitanje": "Još ih nekoliko razmišlja glasno. Kako čuvamo ostale?",
+        "odgovori": [
+          {
+            "tekst": "Razgovorom. Jednoga možemo vratiti danas.",
+            "odmah": {
+              "sabor": 3,
+              "jedinstvo": -2,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": 1,
+                "sabor": -1
+              },
+              "tekst": "Povratnik iz “Novog stola” donio je i svoju stolicu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 5,
+              "tekst": "{klub} čeka na stubištu s dvije kave."
+            },
+            "oznaka": "vrati"
+          },
+          {
+            "tekst": "Stegom. Tko razmišlja glasno, razmišlja vani.",
+            "odmah": {
+              "jedinstvo": 5,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Stega drži. U klubu se misli tiho."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} provjerava popis, pa i vlastito ime."
+            }
+          },
+          {
+            "tekst": "Čestitamo novoj stranci i radimo dalje.",
+            "odmah": {
+              "javnost": 4,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Čestitka “Novom stolu” dobila je više pohvala od njihova programa."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} šalje cvijeće, bez podsjetnice."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -79,3 +79,7 @@
 | Harm from answers and later growth do not depend on difficulty | GDP stays realistic on every level. |
 | The final score is multiplied and the level is written next to it | A result on hard should be worth more. |
 | Games saved before this feature continue on normal | Nothing changes for them. |
+| The new party is called "Novi stol" | An invented, harmless name that does not resemble any existing party. |
+| The old "x-puc" event stays for a party whose unity collapses | It is about the whole party, the contest is about the rival. |
+| "Novi stol" is not a partner in coalition talks | A rival who has just left would not sign. |
+| Party elections take the place of the growth event and question time | The quarter keeps its length. |

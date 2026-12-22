@@ -68,6 +68,7 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
       case 'ishod': Game.continueGame(s); break;
       case 'izbornaNoc': Game.openPresident(s); break;
       case 'pregovori': talks(s, style, rnd); break;
+      case 'stranacki': Game.continueGame(s); break;
       case 'sastav': {
         let cabinet = { ...e.gov.cabinet };
         if (style !== 'nasumican') for (const r of Object.keys(cabinet)) {

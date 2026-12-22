@@ -34,6 +34,7 @@ details.kartica summary{font-weight:650;min-height:32px;padding:4px 0}
 .kron{margin:0 0 18px}.kron h3{margin:14px 0 4px;font-size:15px}.kron p{margin:0;padding:8px 0;border-top:1px solid #d9ceb4;font-size:15px;line-height:1.4}.kron p b{display:block;font-size:12px;color:#5a5f6e}.kron b.vrsta-afera,.kron b.vrsta-kraj{color:var(--red)}.kron b.vrsta-izbori,.kron b.vrsta-reforma{color:var(--green)}
 .postignuce{display:flex;gap:12px;padding:10px 0;border-top:1px solid #e4d9c0;opacity:.72}.postignuce:first-child{border-top:0}.postignuce.ima{opacity:1}.postignuce i{font-style:normal;font-size:24px;line-height:1;color:#a87412}.postignuce small{display:block}
 @media (prefers-reduced-motion:reduce){#dojava{transition:none}}
+.delegati{position:relative;height:16px;margin:8px 0;border-radius:4px;background:#8b8676;overflow:hidden}.delegati i{display:block;height:100%}.delegati u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fffaf0}.dva-broja{display:flex;justify-content:space-between;margin-top:8px}.veliki-broj{font-size:22px}
 /* buttons */
 .gumb{display:block;width:100%;min-height:50px;padding:11px 16px;border-radius:8px;border:2px solid var(--ink);font-weight:650;background:var(--card);margin:0 0 10px}
 .gumb small{color:inherit;opacity:.85;font-weight:400}

@@ -168,5 +168,15 @@
   "id": "tesko",
   "naziv": "Bez pomoćnih kotača",
   "opis": "Dovrši puni mandat na težini “Teško”."
+ },
+ {
+  "id": "vodstvo",
+  "naziv": "Dvorana je vaša",
+  "opis": "Pobijedi na izborima za vodstvo stranke."
+ },
+ {
+  "id": "raskol",
+  "naziv": "Stol s manje stolica",
+  "opis": "Dovrši mandat nakon raskola u stranci."
  }
 ]

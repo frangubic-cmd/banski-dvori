@@ -38,7 +38,8 @@
     "puc": "Stranka je u ponoć izabrala novo vodstvo.",
     "nepovjerenje": "Sabor je izglasao nepovjerenje.",
     "proracun": "Proračun nije prošao, a s njim je pala i Vlada.",
-    "predaja": "Povukli ste se prije kraja."
+    "predaja": "Povukli ste se prije kraja.",
+    "vodstvo": "Delegati su izabrali novo vodstvo stranke, a s njim i novo lice Vlade."
   },
   "naslovi": {
     "izbori": [
@@ -67,6 +68,10 @@
     ],
     "predaja": [
       "Tihi odlazak"
+    ],
+    "vodstvo": [
+      "Delegati su prebrojani",
+      "Poraz u vlastitoj dvorani"
     ]
   },
   "stanje": {

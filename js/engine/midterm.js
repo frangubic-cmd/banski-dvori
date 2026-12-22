@@ -4,6 +4,7 @@ import { between, clamp, pick, round1 } from './rng.js';
 import { applyEffects, changeRelation } from './effects.js';
 import { candidatePool } from './campaign.js';
 import { drawEvent, openEvent } from './events.js';
+import { splitActive } from './leadership.js';
 import { note } from './chronicle.js';
 import { leaveCabinet } from './government.js';
 import { party, roleHolder } from './text.js';
@@ -46,7 +47,8 @@ export function raceEvent(state, vrsta) {
 export function swing(state) {
   const u = D.izbori.ucinak;
   const v = state.vlada;
-  return clamp((v.javnost - u.sredina) * u.javnost + (state.jedinstvo - 50) * u.jedinstvo + state.utrka.zalet * u.zalet + between(state, -1.5, 1.5), -13, 13);
+  const split = splitActive(state) ? D.vodstvo_pravila.raskol.swing : 0;
+  return clamp(split + (v.javnost - u.sredina) * u.javnost + (state.jedinstvo - 50) * u.jedinstvo + state.utrka.zalet * u.zalet + between(state, -1.5, 1.5), -13, 13);
 }
 const grade = (d) => (d >= D.izbori.ucinak.granicaDobro ? 'dobro' : d <= D.izbori.ucinak.granicaLose ? 'lose' : 'osrednje');
 
@@ -112,7 +114,7 @@ const pool = (list) => D.likovi.filter((c) => (list === 'LIJEVI' ? ['SDP', 'Mož
 
 export function candidates(state) {
   const p = party(state);
-  const taken = [p.lider, p.rival, state.predsjednik.lik];
+  const taken = [p.lider, p.rival, state.predsjednik.lik, ...(state.napustili || [])];
   const own = candidatePool(state).filter((c) => !c.izmisljen && !taken.includes(c.id)).sort((a, b) => b.poznatost - a.poznatost || a.rizik - b.rizik)
     .slice(0, 5).map((c) => ({ lik: c.id, tabor: p.lista }));
   // A coalition partner may offer a common candidate.

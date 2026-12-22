@@ -91,6 +91,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `odjeci.json` | predlošci za naslovnice i komentare na mrežama |
 | `postignuca.json` | nazivi i opisi postignuća |
 | `tezine.json` | brojke za lako, normalno i teško |
+| `vodstvo.json`, `vodstvo_pravila.json` | stranački izbori, delegati i raskol |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |

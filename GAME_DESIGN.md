@@ -192,6 +192,16 @@ Rules in `js/engine/population.js`, numbers in `data/stanovnistvo.json`, 10 even
 | Partners: loss of satisfaction, threshold to sign | × 0.8, −4 | × 1, 0 | × 1.2, +3 |
 | Final score | × 0.8 | × 1 | × 1.3 |
 
+## 7k. Party leadership
+
+Rules in `js/engine/leadership.js`, numbers in `data/vodstvo_pravila.json`, events in `vodstvo.json`.
+
+- **Delegates** (1000). Each quarter the rival gains 10 + 0.6 × (58 − public) + 0.9 × (46 − unity) + 0.05 × (360 − delegates) ± 6, at least −16, at most +48. With a post the gain is × 0.6. Elections between the parliamentary ones and many answers move it too.
+- **Contest** in the 12th quarter of every term, or early when the rival has 560 delegates and 7 quarters have passed.
+- **First choice**: a post (minister, deputy prime minister or party vice-president), a fight, or pushing the rival out. A fight brings two campaign events.
+- **Vote**: delegates ± 45. More than 500 for the rival ends the game. A win gives unity +5 and public +2, and the rival keeps 75 % of the votes.
+- **Split**: a rival pushed out (75 %) or beaten below 300 (leaves with 60 %) may found "Novi stol". It takes 1 to 4 MPs now, about 4 seats and 4 points of the campaign score for the next two elections. Another known member of the party becomes the new rival, with 240 delegates.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

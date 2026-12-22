@@ -47,7 +47,7 @@ test('all people, roles and tokens exist', () => {
   const bad = [];
   const text = JSON.stringify(EVENT_POOLS.map((p) => D[p])) + JSON.stringify(D.pregovori);
   for (const [, key] of text.matchAll(/\{([^{}"]+)\}/g)) {
-    if (key.startsWith('@') ? !D.lik[key.slice(1)] : !(key.startsWith('L:') || key === 'Vok' || key === 'Predsjednik' || ROLES.includes(key) || ['obecanje', 'ranije', 'ranijeKad', 'partnerIme', 'ruke'].includes(key))) bad.push(key);
+    if (key.startsWith('@') ? !D.lik[key.slice(1)] : !(key.startsWith('L:') || key === 'Vok' || key === 'Predsjednik' || ROLES.includes(key) || ['obecanje', 'ranije', 'ranijeKad', 'delegati', 'ljudi', 'partnerIme', 'ruke'].includes(key))) bad.push(key);
   }
   for (const { name, v } of all) for (const r of [v.donosi, ...v.odgovori.map((a) => a.reakcija.lik)]) if (r.startsWith('@') ? !D.lik[r.slice(1)] : !ROLES.includes(r)) bad.push(`${name}:${r}`);
   for (const p of D.stranke.igrive) for (const id of [p.lider, p.rival, p.protivnik, ...Object.values(p.osoblje), ...Object.values(p.kabinet)]) if (!D.lik[id]) bad.push(id);

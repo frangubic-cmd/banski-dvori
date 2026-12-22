@@ -1,6 +1,7 @@
 import { D, partyInfo } from './data.js';
 import { apportion, between, round1 } from './rng.js';
 import { party } from './text.js';
+import { splitActive } from './leadership.js';
 import { campaignScore } from './campaign.js';
 
 const DISTRICT_SEATS = 14;
@@ -30,6 +31,7 @@ export function runElection(state) {
     weights[id] = l.sredina * change * between(state, 0.96, 1.04);
   }
   for (const o of D.stranke.ostale) {
+    if (o.raskol && !splitActive(state)) continue;
     if (!state.partneri.includes(o.id)) weights[o.id] = o.mandati * between(state, 0.85, 1.15);
   }
   const totals = { [p.lista]: seats, ...apportion(140 - seats, weights) };

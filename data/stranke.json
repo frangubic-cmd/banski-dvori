@@ -437,6 +437,19 @@
         "nino-raspic",
         "vesna-vucemic"
       ]
+    },
+    {
+      "id": "NOVISTOL",
+      "naziv": "Novi stol",
+      "boja": "#b06a8f",
+      "mandati": 4,
+      "jaka": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "raskol": true
     }
   ],
   "manjine": [

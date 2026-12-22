@@ -5,6 +5,7 @@ import { closeCabinet, eligible } from './cabinet.js';
 import { closeEconomy } from './europe.js';
 import { budgetDeficit, closeFinance, procedureCost } from './finance.js';
 import { closePopulation } from './population.js';
+import { closeDelegates } from './leadership.js';
 import { level } from './difficulty.js';
 import { note } from './chronicle.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
@@ -66,6 +67,7 @@ export function closeQuarter(state) {
     const p = v.partneri[id];
     if (p.zadovoljstvo > 70) p.zadovoljstvo = round1(p.zadovoljstvo - 1.5);
   }
+  notes.push({ tekst: `Delegati uz suparnika: ${D.lik[party(state).rival].ime}`, promjene: closeDelegates(state) });
   notes.push(...closeCabinet(state, Object.keys(state.kabinet).filter((r) => canReplace(state, r))));
   const before = state.bdp;
   notes.push({ tekst: 'Gospodarstvo (EU = 100)', promjene: closeEconomy(state) });
@@ -192,6 +194,12 @@ function appoint(state, resor, newId) {
   state.vlada.smjene = (state.vlada.smjene || 0) + 1;
 }
 // Ministers who leave because of an answer in an event. Returns their successors.
+// A chosen person takes over a ministry, without the usual fight about a reshuffle.
+export function putInCabinet(state, resor, novi) {
+  const stari = state.kabinet[resor];
+  appoint(state, resor, novi);
+  return [{ resor, stari, novi }];
+}
 export function leaveCabinet(state, resori) {
   return resori.map((resor) => {
     const stari = state.kabinet[resor];

@@ -14,6 +14,7 @@ import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
+import * as L from './leadership.js';
 import { mark, note } from './chronicle.js';
 import { level } from './difficulty.js';
 import { finish } from './ending.js';
@@ -103,6 +104,10 @@ const STEPS = {
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  vodstvo: (s, st) => L.openLeadership(s, st.vrsta),
+  vodstvoBitka: (s) => L.openFight(s),
+  vodstvoGlasanje: (s) => L.vote(s),
+  raskol: (s, st) => L.openSplit(s, st.ruke),
   afera: (s) => openAffair(s),
   fiskalno: (s, st) => openEvent(s, st.id, { kind: 'fiskalno' }),
   predsjednik: (s, st) => openEvent(s, st.id, { kind: 'pantovcak' }),
@@ -153,6 +158,7 @@ export function confirmTerrain(state, plan) {
 export function answer(state, index) {
   const { id, podvrsta, uloge } = state.ekran;
   answerEvent(state, index);
+  if (podvrsta === 'vodstvo') state.ekran.novi = L.afterLeadershipAnswer(state, id, index);
   if (podvrsta === 'afera') state.ekran.novi = afterAffairAnswer(state, id, index);
   // Answers that dismiss ministers really change the cabinet.
   if (index === 1 && id === 'x-ministar') state.ekran.novi = G.leaveCabinet(state, G.ministriesOf(state, uloge.nezadovoljnik));
@@ -160,7 +166,7 @@ export function answer(state, index) {
   if (podvrsta === 'reforma') state.ekran.ispunjeno = G.settlePromises(state, D.dogadjaj[id].tema, index);
   if (id === 'x-puc') state.red.unshift({ k: 'provjera' });
   else if (id === 'x-nepovjerenje') state.ekran.glasanje = true;
-  else if (!state.red.some((r) => r.k === 'provjera')) state.red.unshift({ k: 'provjera' });
+  else if (!state.red.some((r) => r.k === 'provjera') && podvrsta !== 'vodstvo') state.red.unshift({ k: 'provjera' });
 }
 
 // After every event: does the party or the majority still stand?
@@ -184,6 +190,7 @@ function checkSituation(state) {
 }
 
 export function continueGame(state) {
+  if (state.ekran.vrsta === 'stranacki' && !state.ekran.pobjeda) return finish(state, 'vodstvo');
   if (state.ekran.glasanje) {
     const vote = G.confidenceVote(state);
     if (!vote.prosla) { finish(state, 'nepovjerenje'); state.ekran.ruke = vote.ruke; return undefined; }
@@ -270,7 +277,10 @@ function startQuarter(state) {
   if (!l.mirnaCetvrt || rand(state) >= l.mirnaCetvrt) steps.push({ k: 'kriza' });
   if (l.dodatnaKriza && rand(state) < l.dodatnaKriza) steps.push({ k: 'kriza' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
-  if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
+  // Party elections take the place of the growth event and question time.
+  const contest = L.contestDue(state);
+  if (contest) steps.push({ k: 'vodstvo', vrsta: contest });
+  else if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
   if (q % 4 === 0) steps.push({ k: 'demografija' });
   const races = M.dueElections(state);
   // Pantovčak takes the place of the press conference when it has something to say.
@@ -281,7 +291,7 @@ function startQuarter(state) {
   else steps.push(fromPresident ? { k: 'predsjednik', id: fromPresident } : { k: 'konferencija' });
   // Summits and neighbours twice a year. A quarter that is already full skips question time.
   if (abroad) steps.push({ k: 'vanjska' });
-  if (!abroad || !(affair || fromPresident)) steps.push({ k: 'aktualni' });
+  if (!contest && (!abroad || !(affair || fromPresident))) steps.push({ k: 'aktualni' });
   for (const vrsta of races) steps.push(...M.raceSteps(vrsta));
   if (q % 4 === 0) steps.push({ k: 'eurostat' });
   steps.push({ k: 'tromjesecje' });

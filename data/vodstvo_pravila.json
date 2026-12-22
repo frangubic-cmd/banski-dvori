@@ -1,0 +1,41 @@
+{
+ "pocetak": 280,
+ "kretanje": {
+  "osnova": 10,
+  "javnost": 0.6,
+  "sredinaJavnosti": 58,
+  "jedinstvo": 0.9,
+  "sredinaJedinstva": 46,
+  "granice": [
+   -16,
+   48
+  ],
+  "uVladi": 0.6,
+  "sidro": 360,
+  "poVezi": 0.05
+ },
+ "redovni": 12,
+ "rani": 560,
+ "razmak": 7,
+ "izbori": {
+  "nesigurnost": 45,
+  "ponizenje": 300,
+  "odlazak": 0.6
+ },
+ "pobjeda": {
+  "jedinstvo": 5,
+  "javnost": 2
+ },
+ "slaganje": 0.75,
+ "noviSuparnik": 240,
+ "raskol": {
+  "ime": "Novi stol",
+  "najmanje": 250,
+  "poRuci": 220,
+  "najviseRuku": 4,
+  "rejting": -1.5,
+  "ocjena": -4,
+  "swing": -1,
+  "trajanje": 2
+ }
+}

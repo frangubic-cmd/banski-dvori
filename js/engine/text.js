@@ -1,6 +1,10 @@
 import { D } from './data.js';
 
-export const party = (state) => D.stranka[state.stranka];
+export function party(state) {
+  const p = D.stranka[state.stranka];
+  // After a split somebody else becomes the rival.
+  return state.suparnik ? { ...p, rival: state.suparnik } : p;
+}
 
 // Character currently holding a role ("financije", "rival", "stozer" ...).
 export function roleHolder(state, role) {
@@ -23,6 +27,8 @@ export function jobTitle(state, id) {
   if (id === 'zorislav-milanic') return 'Bivši predsjednik Republike';
   if (!state.kabinet) return c.funkcija;
   const held = Object.keys(state.kabinet).filter((r) => state.kabinet[r] === id);
+  if (state.raskol?.lik === id) return woman ? 'Predsjednica stranke “Novi stol”' : 'Predsjednik stranke “Novi stol”';
+  if (state.vodstvo?.duznost && party(state).rival === id && !held.length) return `${woman ? 'Potpredsjednica' : 'Potpredsjednik'} ${state.vodstvo.duznost}`;
   if (held.length) return `${woman ? 'Ministrica' : 'Ministar'} ${held.map((r) => D.resori.titule[r]).join(', ')}`;
   return c.funkcija.startsWith('Resor ') ? (woman ? 'Bivša ministrica' : 'Bivši ministar') : c.funkcija;
 }
