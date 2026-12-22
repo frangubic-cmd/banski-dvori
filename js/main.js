@@ -1,5 +1,5 @@
 // Connects the engine and the screens: one click = one action = one redraw.
-import { D, loadData } from './engine/data.js';
+import { D, applyNames, loadData } from './engine/data.js';
 import * as Game from './engine/game.js';
 import * as S from './ui/screens.js';
 import * as Save from './save.js';
@@ -19,7 +19,7 @@ function resetUi() {
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
-const PAGES = { menu: S.menu, pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
+const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
 const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, reforme: S.reforms, proracun: S.budget, tromjesecje: S.quarter, kraj: S.ending };
 
 function render(toTop = true) {
@@ -48,6 +48,15 @@ const ACTIONS = {
   nova: () => { overlay = ['menu', 'stranka']; render(); },
   spremljeno: () => { ui.poruka = ''; ui.kod = ''; open('spremljeno'); },
   pomoc: () => open('pomoc'),
+  imena: () => { ui.poruka = ''; ui.imena = Save.names(); open('imena'); },
+  spremiImena: () => {
+    ui.imena = document.getElementById('imena').value;
+    const saved = Save.names(ui.imena.trim());
+    const r = applyNames(ui.imena);
+    ui.poruka = `Promijenjeno imena: ${r.promijenjeno}.${r.nepoznato.length ? ` Nije prepoznato: ${r.nepoznato.slice(0, 5).join('; ')}${r.nepoznato.length > 5 ? ' …' : ''}.` : ''}${saved ? '' : ' Preglednik ne dopušta spremanje, pa vrijedi samo dok je stranica otvorena.'}`;
+    render();
+  },
+  vratiImena: () => { Save.names(''); applyNames(''); ui.imena = ''; ui.poruka = 'Vraćena su izvorna imena.'; render(); },
   izbornik: () => open('izbornik'),
   stanje: () => { ui.promjene = null; ui.novi = null; open('stanje'); },
   predaja: () => open('predaja'),
@@ -116,6 +125,7 @@ try {
     if (!r.ok) throw new Error(`data/${name}.json (${r.status})`);
     try { return await r.json(); } catch (err) { throw new Error(`Greška u datoteci data/${name}.json: ${err.message}`); }
   });
+  applyNames(Save.names());
   render();
 } catch (err) {
   app.innerHTML = '<main class="list"><h1>Igra se ne može učitati</h1><p></p><p>Ako si upravo uređivao datoteke u mapi data, provjeri zareze i navodnike.</p></main>';

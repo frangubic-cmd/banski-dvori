@@ -65,6 +65,10 @@ Otvori `data/likovi.json`. Svaki lik izgleda ovako:
 - **Ne mijenjaj `id`**, jer ga koriste druge datoteke.
 - `kosa` može biti `kratka`, `razdjeljak`, `celava`, `bob` ili `duga`. `boja` može biti `siva`, `crna`, `tamna`, `smeđa`, `plava` ili `crvena`.
 
+### Vlastita imena samo na tvom uređaju
+
+U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, znak `=` i svoje ime, pa dodirni **Spremi imena**. Drugi igrači to ne vide.
+
 ## Kako urediti događaje
 
 | Datoteka u mapi `data` | Što sadrži |

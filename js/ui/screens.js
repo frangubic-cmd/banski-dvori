@@ -8,7 +8,7 @@ import { parliamentHands } from '../engine/effects.js';
 import { fill, jobTitle, party } from '../engine/text.js';
 import { quartersText } from '../engine/ending.js';
 import { SCENES, coat, hemicycle, sceneFor } from './art.js';
-import { SLOTS, load } from '../save.js';
+import { SLOTS, load, names } from '../save.js';
 import { button, chips, esc, footer, hints, num, person, portrait, signed } from './parts.js';
 
 const title = (t, sub = '') => `<div class="naslov"><h1>${esc(t)}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
@@ -19,8 +19,8 @@ export function menu() {
   const auto = load('auto');
   return `<div class="izbornik">${SCENES.dvori()}<div class="izbornik-tijelo">${coat}<h1>Banski dvori</h1><p class="podnaslov">Kampanja, koalicija i vlast.<br>Do izbora je osam tjedana.</p>
   ${auto ? button(`Nastavi igru<small>${esc(D.stranka[auto.state.stranka].naziv)} · ${when(auto.kad)}</small>`, 'nastavi') : ''}
-  ${button('Nova igra', 'nova', '', auto ? 'sporedni' : 'glavni')}${button('Spremljene igre', 'spremljeno', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'tekst')}
-  <p class="napomena">Ovo je fikcija. Likovi su izmišljeni i nadahnuti javnim ulogama, a događaji, afere i izjave nisu stvarni.</p></div></div>`;
+  ${button('Nova igra', 'nova', '', auto ? 'sporedni' : 'glavni')}${button('Spremljene igre', 'spremljeno', '', 'sporedni')}${button('Vlastita imena', 'imena', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'tekst')}
+  <p class="napomena">${names() ? 'Ovo je fikcija. Imena su promijenjena samo na ovom uređaju, a događaji, afere i izjave su izmišljeni.' : 'Ovo je fikcija. Likovi su izmišljeni i nadahnuti javnim ulogama, a događaji, afere i izjave nisu stvarni.'}</p></div></div>`;
 }
 export function help() {
   return `<div class="list">${title('Kako se igra')}
@@ -39,6 +39,13 @@ export function saves(ui, state) {
   <h2>Prijenos na drugi uređaj</h2><p>Kopiraj kôd i zalijepi ga u igru na drugom uređaju.</p>
   <textarea id="kod" rows="4" aria-label="Kôd spremljene igre" placeholder="Ovdje zalijepi kôd">${ui.kod ? esc(ui.kod) : ''}</textarea>
   <div class="dvoje">${state ? button('Izradi kôd', 'izvezi', '', 'sporedni') : ''}${button('Učitaj kôd', 'uvezi', '', 'sporedni')}</div>${ui.poruka ? `<p class="obavijest" role="status">${esc(ui.poruka)}</p>` : ''}</div>${footer(button('Natrag', 'natrag'))}`;
+}
+export function ownNames(ui) {
+  return `<div class="list">${title('Vlastita imena', 'Likovima možeš dati druga imena. Vide se samo u ovom pregledniku, a spremljena igra ostaje ista.')}
+  ${ui.poruka ? `<p class="obavijest" role="status">${esc(ui.poruka)}</p>` : ''}
+  <p>Svako ime ide u svoj red: ime iz igre, znak =, pa tvoje ime.</p>
+  <textarea id="imena" rows="10" aria-label="Popis imena" autocapitalize="words" spellcheck="false" placeholder="Vedran Skok = Pero Perić">${esc(ui.imena)}</textarea>
+  ${button('Spremi imena', 'spremiImena')}${button('Vrati izvorna imena', 'vratiImena', '', 'sporedni')}</div>${footer(button('Natrag', 'natrag', '', 'sporedni'))}`;
 }
 export function gameMenu() {
   return `<div class="list">${title('Izbornik')}${button('Nastavi', 'natrag')}${button('Spremi ili učitaj', 'spremljeno', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'sporedni')}${button('Glavni izbornik', 'glavni', '', 'sporedni')}${button('Povuci se iz politike', 'predaja', '', 'tekst')}</div>`;

@@ -13,6 +13,14 @@ export function load(slot) {
   } catch { return null; }
 }
 export function remove(slot) { try { localStorage.removeItem(KEY(slot)); } catch { /* storage is off */ } }
+// The player's own character names. Kept on this device, never part of a saved game.
+export function names(text) {
+  try {
+    if (text === undefined) return localStorage.getItem('banski-dvori.imena') || '';
+    if (text) localStorage.setItem('banski-dvori.imena', text); else localStorage.removeItem('banski-dvori.imena');
+    return true;
+  } catch { return text === undefined ? '' : false; }
+}
 const valid = (d) => Boolean(d?.state?.ekran?.vrsta && d.state.verzija === VERSION);
 
 // Text code for moving a game to another phone.

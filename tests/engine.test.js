@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { load, play } from './bots.js';
-import { D } from '../js/engine/data.js';
+import { D, applyNames } from '../js/engine/data.js';
 import * as G from '../js/engine/government.js';
 import * as Game from '../js/engine/game.js';
 import { openEvent } from '../js/engine/events.js';
@@ -85,4 +85,12 @@ test('a dismissed minister always has a successor, also in saves made before the
     } });
     assert.ok(seen, p);
   }
+});
+
+test('own names change only the shown name and can be taken back', () => {
+  const c = D.lik['vedran-skok'];
+  assert.deepEqual(applyNames('vedran skok =  Pero   Perić\n\nNetko Treći = X\nbez znaka'), { promijenjeno: 1, nepoznato: ['Netko Treći = X', 'bez znaka'] });
+  assert.equal(c.ime, 'Pero Perić');
+  applyNames('');
+  assert.equal(c.ime, 'Vedran Skok');
 });

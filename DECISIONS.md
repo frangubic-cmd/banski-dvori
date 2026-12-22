@@ -25,6 +25,7 @@
 | Three defectors are fictional | Buying a seat is an accusation no real-inspired character should carry. |
 | Party unity continues to matter in government, shown in the overview | The rival needs a way to act during the term. |
 | Fourteen fictional non-party experts can become ministers in any government | HDZ had no free characters left, so its ministers could not really be replaced. |
+| The player can enter their own character names, stored only on the device | Private renaming works on the public page without changing what others see, and saves stay valid. |
 | One major reform a year | Gives promises a concrete way to be kept. |
 | The budget falls in autumn and has two readings | Matches the political calendar and gives one chance to repair a mistake. |
 | Later terms wear faster | Without this a careful player would never lose. |
