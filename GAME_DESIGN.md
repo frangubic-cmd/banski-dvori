@@ -6,7 +6,7 @@ This file turns `dizajn.md` into rules the code follows. Numbers come from `poda
 
 `preparation → 8 weeks → debate → election night → talks (6 rounds) → 16 quarters → new preparation …`
 
-The game ends on failed talks, a rival who reaches 76 first, a lost confidence vote, a budget rejected twice, or a party coup. `js/engine/game.js` holds a queue of steps (`state.red`) and the open screen (`state.ekran`). The state is plain JSON and is saved after each step.
+Failed talks, a rival who reaches 76 first, a lost confidence vote or a budget rejected twice put the player in opposition (7q). A party coup, a lost party leadership or giving up ends the game. `js/engine/game.js` holds a queue of steps (`state.red`) and the open screen (`state.ekran`). The state is plain JSON and is saved after each step.
 
 ## 2. Indicators
 
@@ -263,9 +263,33 @@ Rules in `js/engine/followups.js`, 42 follow-up events in `data/nastavci.json`.
 - **Priority.** One sequel per quarter comes before affairs, crises and other everyday events, two when more than two wait.
 - **Fewer repeats.** An event returns only after all others of its kind were played, and then only one of the third played longest ago. Special events, the opponent's moves, budget nights, obstruction, vetoes and letters from the Commission got 34 more events, because those repeated most.
 
+## 7q. Life in opposition
+
+Rules in `js/engine/opposition.js`, numbers and texts in `data/oporba.json`, 29 events in `data/oporba_dogadjaji.json`.
+
+- **When**: lost election, failed talks, a rival who signs 76 first, a lost confidence vote or a budget rejected twice. The screen offers two ways: go on in opposition, or end the game with the score shown. A lost party leadership, a party coup and giving up still end the game.
+- **Cost of defeat**: rival +80 delegates (+45 when the government falls inside a term), and 130 more for a second defeat in a row, which also opens a leadership contest at once. At 560 delegates the rival can call one at any time.
+- **A quarter** (4 to 6 screens): moves, their result, one or two events, the report. Strength grows by 3 a quarter up to 7, at most two moves.
+
+| Move | Strength / budget | What it does |
+| --- | --- | --- |
+| Attack a minister | 2 / 2 | rating up, government support and its partners down; may backfire |
+| Own law | 2 / 3 | better chance with unhappy or courted partners and a good image |
+| Court a partner | 2 / 1 | partner −5 to −9 towards the government, warmer to the player; unity −2 |
+| Visit the regions | 1 / 4 | rating +0.7, unity +2, rival −12 delegates |
+| Shadow cabinet (4 steps) | 1 / 2 | image, delegates; +2 public support a step after the return |
+| Programme (4 chapters) | 2 / 3 | +1.4 campaign score each |
+| No-confidence vote | 4 / 3 | once in 4 quarters; hands and odds are shown before |
+
+- **The other government** gets a coalition from the real seats of the last election. Every quarter it makes one of 18 decisions, picked by its weakest indicator, and GDP, deficit, debt and population move by the same formulas as for the player. Partners under 20 leave.
+- **When it falls** the player may talk to parties in the same Sabor (three rounds of the usual talks, courted parties are warmer) or ask for early elections. A new majority inherits the rest of the term. Failed talks give the same party a second government. Early elections are always held next spring, so seasons stay in step; the first quarter of each term is in `state.pocetci`.
+- **Way back**: campaign bonus = −3 + (50 − government support) × 0.3 + (rating − base poll) × 0.8 + programme + 1.5 per goal, from −12 to 11. The wear of long rule (`state.niz`) starts again from zero. Laws, reforms, growth decisions and follow-ups stay.
+- **Two goals** out of five offered. Points: 4 a quarter, 8 per law, 12 per goal, 20 for a government brought down, 30 for a return. A quarter in power is worth 12.
+- Local, European and presidential elections in these years are one line in the report.
+
 ## 8. New term
 
-Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.
+Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per term governed in a row + result of the goals − the programme of the opponent. After opposition see 7q.
 
 ## 9. Final score
 
@@ -274,61 +298,83 @@ Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 4
 | Seats | 2 per seat won in every election |
 | Governing | 12 per quarter |
 | Legacy | 25 per full reform, 12.5 per partial, 15 per fulfilled promise, 7 per partly fulfilled, 10 per index point of `bdp` gained in office (a loss gives 0), 15 per growth milestone |
-| State of the country | (public + budget + Brussels) / 2 |
+| Opposition | 4 per quarter, 8 per own law, 12 per goal, 20 per government brought down, 30 per return |
+| State of the country | (public + budget + Brussels) / 2, from the last government the player led |
 
 Grades: 0 Predizborni plakat, 220 Tehnički premijer, 400 Krizni upravitelj, 560 Vješt koalicionar, 760 Reformator, 1050 Državnik.
 
-## 10. Balance
+## 10. Balance and pace
 
-100 automatic games per row, after all twelve features. "Careful" always picks the best visible effects, "random" picks blindly, "poor" picks the worst. Quarters are the average length of a government. Run it with `node tools/simulate.js 100 normalno HDZ`.
+"Careful" always picks the best visible effects, "average" does so half of the time, "random" picks blindly, "poor" picks the worst.
 
-### Easy
+### Finished the first term
 
-| Party | Play | Reached government | Finished a full term | Quarters | First campaign score |
+50 automatic games per number, order HDZ / SDP / Možemo! / Most, in percent.
+
+| Level | Careful | Target | Average | Random | Poor |
 | --- | --- | --- | --- | --- | --- |
-| HDZ | careful | 100% | 100% | 106.7 | 98.0 |
-| HDZ | random | 96% | 94% | 39.6 | 58.8 |
-| HDZ | poor | 77% | 4% | 6.1 | 6.1 |
-| SDP | careful | 100% | 100% | 62.2 | 92.0 |
-| SDP | random | 100% | 92% | 22.8 | 65.2 |
-| SDP | poor | 0% | 0% | - | 31.3 |
-| Možemo! | careful | 100% | 100% | 54.4 | 86.7 |
-| Možemo! | random | 98% | 87% | 18.0 | 58.8 |
-| Možemo! | poor | 0% | 0% | - | 23.3 |
-| Most | careful | 100% | 100% | 67.4 | 87.8 |
-| Most | random | 100% | 88% | 25.4 | 62.8 |
-| Most | poor | 94% | 0% | 2.5 | 36.4 |
+| Easy | 100 / 100 / 100 / 98 | 97 to 100 | 100 / 98 / 100 / 100 | 84 / 68 / 58 / 76 | 0 |
+| Normal | 98 / 96 / 96 / 100 | 88 to 96 | 62 / 54 / 64 / 54 | 20 / 12 / 6 / 12 | 0 |
+| Hard | 70 / 76 / 80 / 78 | 65 to 85 | 6 / 12 / 6 / 22 | 4 / 0 / 0 / 0 | 0 |
 
-### Normal
+Careful play on normal is one to four points above the target for HDZ and Most.
 
-| Party | Play | Reached government | Finished a full term | Quarters | First campaign score |
-| --- | --- | --- | --- | --- | --- |
-| HDZ | careful | 100% | 100% | 80.8 | 88.6 |
-| HDZ | random | 89% | 79% | 24.1 | 51.9 |
-| HDZ | poor | 22% | 0% | 3.3 | 2.8 |
-| SDP | careful | 100% | 100% | 47.5 | 78.9 |
-| SDP | random | 90% | 50% | 12.3 | 56.3 |
-| SDP | poor | 0% | 0% | - | 25.5 |
-| Možemo! | careful | 100% | 100% | 42.2 | 73.6 |
-| Možemo! | random | 72% | 39% | 12.1 | 49.9 |
-| Možemo! | poor | 0% | 0% | - | 15.1 |
-| Most | careful | 100% | 100% | 53.0 | 72.7 |
-| Most | random | 92% | 45% | 12.8 | 52.3 |
-| Most | poor | 73% | 0% | 2.1 | 37.0 |
+### Opposition
 
-### Hard
+`node tools/opposition.js 10 normalno`, 10 long games per row. "Returned" includes new majorities inside a term; "ended there" are games lost in a party vote in opposition.
 
-| Party | Play | Reached government | Finished a full term | Quarters | First campaign score |
-| --- | --- | --- | --- | --- | --- |
-| HDZ | careful | 100% | 98% | 49.2 | 78.5 |
-| HDZ | random | 62% | 24% | 11.5 | 44.7 |
-| HDZ | poor | 8% | 0% | 3.6 | 0.6 |
-| SDP | careful | 100% | 100% | 27.6 | 64.2 |
-| SDP | random | 46% | 6% | 6.5 | 46.5 |
-| SDP | poor | 0% | 0% | - | 16.7 |
-| Možemo! | careful | 100% | 100% | 23.0 | 58.5 |
-| Možemo! | random | 14% | 0% | 3.9 | 39.1 |
-| Možemo! | poor | 0% | 0% | - | 7.3 |
-| Most | careful | 100% | 98% | 31.4 | 54.7 |
-| Most | random | 50% | 6% | 7.5 | 41.5 |
-| Most | poor | 53% | 0% | 1.8 | 38.3 |
+| Level | Party | Play | Went into opposition | Returned | Governments fell | Party votes | Ended there | Screens / quarter | Quarters governing / opposition per game |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Easy | HDZ | careful | 2 | 0% | 1 | 0 | 0 | 4.6 | 88 / 3 |
+| Easy | HDZ | average | 6 | 100% | 0 | 0 | 0 | 4.6 | 87 / 5 |
+| Easy | HDZ | random | 22 | 91% | 14 | 0 | 0 | 4.7 | 70 / 19 |
+| Easy | SDP | careful | 10 | 100% | 3 | 0 | 0 | 4.6 | 80 / 16 |
+| Easy | SDP | average | 13 | 92% | 2 | 0 | 0 | 4.6 | 76 / 19 |
+| Easy | SDP | random | 31 | 90% | 14 | 0 | 0 | 4.6 | 58 / 35 |
+| Easy | Možemo! | careful | 11 | 100% | 4 | 0 | 0 | 4.6 | 78 / 17 |
+| Easy | Možemo! | average | 18 | 83% | 2 | 0 | 0 | 4.6 | 69 / 27 |
+| Easy | Možemo! | random | 32 | 91% | 24 | 1 | 0 | 4.7 | 53 / 40 |
+| Easy | Most | careful | 10 | 100% | 0 | 0 | 0 | 4.5 | 79 / 16 |
+| Easy | Most | average | 11 | 91% | 1 | 0 | 0 | 4.6 | 77 / 18 |
+| Easy | Most | random | 30 | 70% | 21 | 5 | 0 | 4.7 | 45 / 33 |
+| Normal | HDZ | careful | 12 | 75% | 2 | 2 | 1 | 4.9 | 73 / 5 |
+| Normal | HDZ | average | 21 | 76% | 2 | 1 | 0 | 4.6 | 65 / 17 |
+| Normal | HDZ | random | 30 | 77% | 13 | 4 | 3 | 4.7 | 47 / 26 |
+| Normal | SDP | careful | 22 | 86% | 9 | 0 | 0 | 4.5 | 65 / 30 |
+| Normal | SDP | average | 40 | 88% | 10 | 1 | 1 | 4.6 | 54 / 40 |
+| Normal | SDP | random | 46 | 83% | 26 | 4 | 3 | 4.7 | 34 / 40 |
+| Normal | Možemo! | careful | 29 | 93% | 13 | 0 | 0 | 4.6 | 57 / 42 |
+| Normal | Možemo! | average | 37 | 84% | 7 | 1 | 1 | 4.6 | 48 / 37 |
+| Normal | Možemo! | random | 50 | 72% | 23 | 9 | 5 | 4.7 | 27 / 40 |
+| Normal | Most | careful | 16 | 75% | 4 | 2 | 1 | 4.6 | 55 / 22 |
+| Normal | Most | average | 33 | 94% | 6 | 2 | 1 | 4.6 | 51 / 32 |
+| Normal | Most | random | 36 | 67% | 14 | 12 | 6 | 4.8 | 22 / 28 |
+| Hard | HDZ | careful | 15 | 93% | 1 | 3 | 1 | 4.7 | 53 / 12 |
+| Hard | HDZ | average | 28 | 82% | 6 | 3 | 2 | 4.7 | 43 / 24 |
+| Hard | HDZ | random | 36 | 75% | 15 | 8 | 7 | 4.8 | 30 / 29 |
+| Hard | SDP | careful | 33 | 91% | 14 | 2 | 1 | 4.6 | 50 / 39 |
+| Hard | SDP | average | 44 | 82% | 5 | 6 | 4 | 4.7 | 37 / 35 |
+| Hard | SDP | random | 51 | 61% | 31 | 13 | 7 | 4.8 | 17 / 44 |
+| Hard | Možemo! | careful | 28 | 93% | 6 | 4 | 1 | 4.6 | 44 / 39 |
+| Hard | Možemo! | average | 49 | 82% | 7 | 7 | 1 | 4.7 | 42 / 43 |
+| Hard | Možemo! | random | 56 | 45% | 36 | 23 | 6 | 4.8 | 13 / 53 |
+| Hard | Most | careful | 18 | 72% | 2 | 3 | 2 | 4.6 | 33 / 17 |
+| Hard | Most | average | 24 | 79% | 4 | 3 | 2 | 4.6 | 26 / 25 |
+| Hard | Most | random | 42 | 38% | 16 | 21 | 8 | 4.8 | 12 / 36 |
+
+### Pace
+
+`node tools/pace.js 8 normalno`. Before the five changes: about 15 screens per quarter, 120 before government, repeats 6 to 10 / 23 / 60 %.
+
+| Party | Play | Screens / quarter | Events / quarter | Before government | Repeated, 1st term | 2nd | 3rd | Opposition screens / quarter |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HDZ | careful | 7.8 | 4.5 | 55.3 | 1% | 7% | 30% | 4.7 |
+| HDZ | average | 8.3 | 4.6 | 55.4 | 0% | 6% | 23% | 4.7 |
+| SDP | careful | 7.5 | 4.2 | 57.0 | 0% | 7% | 11% | 4.6 |
+| SDP | average | 8.0 | 4.4 | 58.0 | 1% | 9% | 9% | 4.6 |
+| Možemo! | careful | 7.3 | 4.0 | 58.0 | 0% | 6% | 8% | 4.6 |
+| Možemo! | average | 8.2 | 4.6 | 58.3 | 1% | 2% | 12% | 4.6 |
+| Most | careful | 7.8 | 4.4 | 57.0 | 0% | 7% | 8% | 4.6 |
+| Most | average | 8.3 | 4.5 | 56.5 | 1% | 8% | 13% | 4.6 |
+
+Targets: 8 to 9 screens (met or a little shorter), at most 80 before government (met), under 10 % repeats in the second term (met), under 25 % in the third (met except for HDZ with careful play, about 30 %, because HDZ stays in power without a break).

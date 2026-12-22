@@ -12,7 +12,7 @@ for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) for (const style of ['dobar', 
   for (let i = 1; i <= n; i++) {
     const seen = new Set();
     let last = null; let started = false;
-    play(p, i, style, { level, maxSteps: 2500, onStep: (s) => {
+    play(p, i, style, { level, maxSteps: 2500, oporba: true, onStep: (s) => {
       const e = s.ekran;
       if (e === last || s.mandat > 3) return;
       last = e;

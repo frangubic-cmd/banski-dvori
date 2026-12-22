@@ -120,7 +120,7 @@ export function closeWeek(state) {
   const before = state.anketa.at(-1);
   const notes = [];
   const wear = party(state).polazno.trosenje;
-  const drift = -round1(between(state, wear - 0.4, wear + 0.4) + (state.mandat - 1) * 0.15);
+  const drift = -round1(between(state, wear - 0.4, wear + 0.4) + state.niz * 0.15);
   applyEffects(state, { rejting: drift }, { soften: false });
   notes.push({ tekst: 'Protivnička kampanja i umor birača', promjene: { rejting: drift } });
   // Headlines fade: image slowly returns to the middle, unity to its usual level.

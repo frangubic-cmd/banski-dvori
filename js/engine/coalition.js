@@ -27,7 +27,7 @@ export function startTalks(state) {
     let interest = base + (state.odnosi[a.lik] || 0) / 4;
     if (a.id === 'HDZ') interest += (r.vlastiti - 15) * 0.9;
     // Every extra term in power makes partners more careful.
-    interest -= 3 * (state.mandat - 1);
+    interest -= 3 * state.niz;
     // A strong result makes the winner more attractive to everybody.
     interest += clamp((r.ocjena - 50) * 0.3, -14, 10);
     t.akteri[a.id] = { mandati: seats, interes: round1(interest), protivnik: a.protivnik ? round1(a.protivnik + between(state, -4, 6)) : 0, status: 'otvoren', prihvaceno: [] };

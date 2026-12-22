@@ -19,6 +19,11 @@ Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave
 - **Stranački izbori**: suparnik skuplja delegate. Ako izgubiš vodstvo, igra je gotova.
 - **Zakoni u Saboru**: skupljaš 76 glasova i nudiš ustupke. I reforme prolaze kroz glasanje.
 
+- **Ciljevi mandata**: biraš tri cilja, a birači ih na kraju ocjenjuju.
+- **Pravi protivnik**: vođa oporbe sprema poteze, a ti čuješ što se šuška i odgovaraš.
+- **Odluke koje se vraćaju**: važna odluka može se javiti i nakon nekoliko godina.
+- **Život u oporbi**: poraz nije kraj. Vodiš oporbu, rušiš Vladu i vraćaš se na vlast.
+
 ## Kako pokrenuti igru
 
 ### Na iPhoneu
@@ -112,6 +117,8 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `ciljevi.json` | ciljevi mandata, njihova težina i nagrade |
 | `protivnik.json`, `potezi.json` | protivnikova pravila, najave i potezi |
 | `nastavci.json` | događaji koji se vraćaju zbog starih odluka |
+| `oporba.json` | pravila oporbe, potezi, odluke druge Vlade i ciljevi |
+| `oporba_dogadjaji.json` | događaji dok si u oporbi |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |

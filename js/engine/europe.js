@@ -2,6 +2,7 @@
 // Numbers and headlines live in data/bdp.json. The 2025 values are real, the rest is a game projection.
 import { D } from './data.js';
 import { labourGrowth } from './population.js';
+import { absolute, running } from './time.js';
 import { mark, note } from './chronicle.js';
 import { applyEffects } from './effects.js';
 import { between, clamp, pick, round1, round2 } from './rng.js';
@@ -25,7 +26,7 @@ export function startEurope(state, quarters = 0) {
 // Older saves have no economy yet.
 export function upgrade(state) {
   if (state.europa) return state;
-  const done = (state.mandat - 1) * 16 + (state.faza === 'vladanje' ? state.vlada.tromjesecje : 0);
+  const done = absolute(state);
   startEurope(state, done);
   return state;
 }
@@ -41,7 +42,7 @@ const behind = (state) => { const list = ranking(state); return list.slice(rank(
 
 function remember(state) {
   const e = state.europa;
-  e.povijest.push({ m: state.mandat, q: state.faza === 'vladanje' ? state.vlada.tromjesecje : 0, v: e.redoslijed.map((k) => Math.round(valueOf(state, k) * 10)) });
+  e.povijest.push({ m: state.mandat, q: running(state) ? state.vlada.tromjesecje : 0, v: e.redoslijed.map((k) => Math.round(valueOf(state, k) * 10)) });
 }
 
 // Growth of one quarter without the player's decisions, which arrive as delayed effects.

@@ -2,6 +2,7 @@ import { D } from './data.js';
 import { clamp, round1, round2 } from './rng.js';
 import { changePopulation } from './population.js';
 import { level } from './difficulty.js';
+import { running } from './time.js';
 import { party, roleHolder } from './text.js';
 
 export const CAMPAIGN = ['rejting', 'budzet', 'jedinstvo', 'imidz', 'protivnik'];
@@ -73,10 +74,10 @@ export function bumpPartner(state, id, delta) {
 export function scheduleDelayed(state, delayed, source) {
   if (!delayed) return;
   const item = { ucinci: delayed.ucinci, tekst: delayed.tekst, izvor: source };
-  if (delayed.uvjet === 'pobjeda') state.odgode.push({ ...item, faza: 'vladanje', kad: delayed.nakon });
+  if (delayed.uvjet === 'pobjeda') state.odgode.push({ ...item, faza: 'vladanje', kad: delayed.nakon, pobjeda: true });
   else state.odgode.push({ ...item, faza: state.faza, kad: clock(state) + delayed.nakon });
 }
-export const clock = (state) => (state.faza === 'vladanje' ? state.vlada.tromjesecje : state.tjedan);
+export const clock = (state) => (running(state) ? state.vlada.tromjesecje : state.tjedan);
 
 export function takeDueDelayed(state, now = clock(state)) {
   const due = state.odgode.filter((o) => o.faza === state.faza && o.kad <= now);

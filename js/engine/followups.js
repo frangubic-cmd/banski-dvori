@@ -4,9 +4,10 @@ import { D } from './data.js';
 import { openEvent } from './events.js';
 import { rand } from './rng.js';
 import { mark } from './chronicle.js';
+import { absolute } from './time.js';
 
 const LIMIT = 24; // quarters
-export const today = (state) => (state.mandat - 1) * 16 + (state.vlada?.tromjesecje || 0);
+export const today = absolute;
 const variant = (ev, index) => Object.keys(ev.inacice).find((k) => k === 'sve' || k.split('+').includes(String(index)));
 const children = (id) => D.nastavci.filter((e) => e.od === id);
 export const hasFollowUp = (id) => children(id).length > 0;

@@ -12,6 +12,7 @@ import { partyVote } from './ui/leadership.js';
 import { law, lawList, lawVote } from './ui/laws.js';
 import { chooseGoals, judgement } from './ui/goals.js';
 import * as Mid from './ui/midterm.js';
+import * as Opp from './ui/opposition.js';
 import { header } from './ui/parts.js';
 import { upgradePortraits } from './ui/avatar.js';
 
@@ -26,13 +27,15 @@ function resetUi() {
   if (e?.vrsta === 'priprema') ui = { korak: 0, partneri: [], nositelji: { ...state.nositelji }, teme: [], ton: 'pozitivan' };
   if (e?.vrsta === 'sastav') ui = { kabinet: { ...e.gov.cabinet }, biraj: null };
   if (e?.vrsta === 'ciljevi') ui = { ciljevi: [] };
+  if (e?.vrsta === 'oporbaPocetak') ui = { ciljevi: [] };
+  if (e?.vrsta === 'oporbaRad') ui = { rad: [] };
   if (e?.vrsta === 'zakon') ui = { ustupci: [] };
   if (e?.vrsta === 'teren') ui = { plan: structuredClone(e.plan), jedinica: Math.max(0, e.plan.findIndex((p) => p.posjet)) };
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
 const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), stanje: () => S.overview(state, ui) };
-const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, ciljevi: chooseGoals, ocjenaMandata: judgement, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending };
+const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, ciljevi: chooseGoals, ocjenaMandata: judgement, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending, poraz: Opp.defeat, oporbaPocetak: Opp.start, oporbaRad: Opp.work, oporbaIshod: Opp.workResult, tromjesecjeOporbe: Opp.quarter, padVlade: Opp.fallen, ocjenaOporbe: Opp.judged };
 
 function render(toTop = true) {
   const page = overlay.at(-1);
@@ -146,6 +149,20 @@ const ACTIONS = {
   cilj: (id) => { ui.ciljevi = toggle(ui.ciljevi, id, D.ciljevi.pravila.bira); render(false); },
   potvrdiCiljeve: () => play(() => Game.chooseGoals(state, ui.ciljevi)),
   uPripremu: () => play(() => Game.toPreparation(state)),
+  // Opposition
+  uOporbu: () => play(() => Game.enterOpposition(state)),
+  zavrsiOvdje: () => play(() => Game.endHere(state)),
+  ciljOporbe: (id) => { ui.ciljevi = toggle(ui.ciljevi, id, D.oporba.ciljeva); render(false); },
+  potvrdiOporbu: () => play(() => Game.oppositionGoals(state, ui.ciljevi)),
+  radOporbe: (id) => {
+    if (ui.rad.some((x) => x.id === id)) ui.rad = ui.rad.filter((x) => x.id !== id);
+    else ui.rad.push({ id, cilj: { zakon: D.teme.teme[0].id, partner: Object.keys(state.oporba.partneri)[0] }[id] });
+    render(false);
+  },
+  metaPoteza: (v) => { const [id, cilj] = v.split(':'); ui.rad.find((x) => x.id === id).cilj = cilj; render(false); },
+  kreniOporba: () => play(() => Game.oppositionWork(state, ui.rad)),
+  novaVecina: () => play(() => Game.newMajority(state)),
+  raniIzbori: () => play(() => Game.earlyElection(state)),
   reforma: (id) => play(() => Game.startReform(state, id || null)),
   predloziZakon: (id) => play(() => Game.proposeLaw(state, id || null)),
   ustupak: (k) => { ui.ustupci = toggle(ui.ustupci, k, 3); render(false); },

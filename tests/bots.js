@@ -8,6 +8,7 @@ import { availableLaws, forecast } from '../js/engine/laws.js';
 import { startingShare } from '../js/engine/midterm.js';
 import { assign, eligible } from '../js/engine/cabinet.js';
 import { party } from '../js/engine/text.js';
+import * as X from '../js/engine/opposition.js';
 
 export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
 
@@ -27,10 +28,11 @@ function value(state, effects) {
   return sum;
 }
 
+// `oporba`: after losing power the bot goes into opposition instead of ending the game.
 // style: 'dobar' looks at visible effects, 'nasumican' is random, 'los' picks the worst.
 // 'prosjecan' answers half of the events well, with some regard for later growth, and half at random.
 // 'rast' plays well and also looks at later growth, 'protiv' plays well but ignores the harm to growth.
-export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'normalno' } = {}) {
+export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'normalno', oporba = false } = {}) {
   const growth = { rast: 14, protiv: -14, prosjecan: 5 }[plan] || 0;
   const style = growth ? 'dobar' : plan;
   const s = Game.newGame(partyId, seed, level);
@@ -122,12 +124,27 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
       }
       case 'kandidat': Game.chooseCandidate(s, choose(e.kandidati, (c) => startingShare(c)).lik); break;
       case 'proracun': budget(s, style, rnd, growth); break;
+      case 'poraz': if (oporba) Game.enterOpposition(s); else Game.endHere(s); break;
+      case 'oporbaPocetak': Game.oppositionGoals(s, style === 'dobar' ? [...e.ponuda].sort((a, b) => ['sjena', 'program', 'regije', 'rejting', 'delegati'].indexOf(b.id) - ['sjena', 'program', 'regije', 'rejting', 'delegati'].indexOf(a.id)).slice(0, 2).map((g) => g.id) : e.ponuda.slice(0, 2).map((g) => g.id)); break;
+      case 'oporbaRad': Game.oppositionWork(s, oppositionPlan(s, style, rnd)); break;
+      case 'ocjenaOporbe': Game.toPreparation(s); break;
+      case 'padVlade': if (!e.kasno && style !== 'los' && rnd() < 0.5) Game.newMajority(s); else Game.earlyElection(s); break;
       case 'kraj': return s;
       default: Game.next(s);
     }
   }
   s.ekran.beskonacno = true;
   return s;
+}
+
+function oppositionPlan(s, style, rnd) {
+  if (style === 'los') return [];
+  const free = D.oporba.potezi.map((p) => p.id).filter((id) => !X.blocked(s, id));
+  if (style === 'nasumican') return [...free].sort(() => rnd() - 0.5).slice(0, 2).map((id) => ({ id }));
+  const o = s.oporba;
+  const worth = { nepovjerenje: X.noConfidenceOdds(s).sansa >= 0.4 ? 9 : -1, regije: s.delegati > 350 ? 4 : 2.5, program: 3.2, sjena: 3, ministar: 2.6, zakon: X.lawChance(s) * 6, partner: s.jedinstvo > 40 ? 2.7 : 0 };
+  let left = o.snaga;
+  return free.sort((a, b) => worth[b] - worth[a]).filter((id) => { const c = X.move(id).snaga; if (worth[id] < 0 || c > left) return false; left -= c; return true; }).slice(0, 2).map((id) => ({ id }));
 }
 
 function talks(s, style, rnd) {

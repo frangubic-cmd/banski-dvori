@@ -39,7 +39,8 @@
     "nepovjerenje": "Sabor je izglasao nepovjerenje.",
     "proracun": "Proračun nije prošao, a s njim je pala i Vlada.",
     "predaja": "Povukli ste se prije kraja.",
-    "vodstvo": "Delegati su izabrali novo vodstvo stranke, a s njim i novo lice Vlade."
+    "vodstvo": "Delegati su izabrali novo vodstvo stranke, a s njim i novo lice Vlade.",
+    "vodstvoOporba": "Delegati su odlučili da u sljedeću kampanju ide netko drugi."
   },
   "naslovi": {
     "izbori": [
@@ -72,6 +73,10 @@
     "vodstvo": [
       "Delegati su prebrojani",
       "Poraz u vlastitoj dvorani"
+    ],
+    "vodstvoOporba": [
+      "Oporba mijenja vozača",
+      "Dva poraza i jedna dvorana"
     ]
   },
   "stanje": {

@@ -10,7 +10,7 @@ const PARTIES = ['HDZ', 'SDP', 'MOZEMO', 'MOST'];
 
 test('election calendar follows the real one', () => {
   const seen = { lokalni: [], europski: [], predsjednicki: [] };
-  const s = { mandat: 1, vlada: { tromjesecje: 0 }, predsjednik: { sljedeci: 2029 } };
+  const s = { faza: 'vladanje', mandat: 1, vlada: { tromjesecje: 0 }, predsjednik: { sljedeci: 2029 } };
   for (s.mandat = 1; s.mandat <= 2; s.mandat++) for (let q = 1; q <= 16; q++) {
     s.vlada.tromjesecje = q;
     for (const v of M.dueElections(s)) { seen[v].push(M.summerYear(s) + (v === 'lokalni' ? 1 : 0)); if (v === 'predsjednicki') s.predsjednik.sljedeci += 5; }

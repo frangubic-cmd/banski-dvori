@@ -40,12 +40,12 @@ function strip(state) {
   return `<button type="button" class="traka" data-a="europa" aria-label="Deficit ${num(state.deficit, 1)} posto, dug ${num(state.dug, 1)} posto BDP-a. Otvori Hrvatska u Europi">${cell('Deficit', `${num(state.deficit, 1)} %`, state.deficit > 3.04)}${cell('Dug', `${num(state.dug, 1)} %`, state.dug > 60)}${cell('Stanovnici', `${num(state.stanovnistvo.broj / 1000, 2)} mil.`)}</button>`;
 }
 export function header(state) {
-  if (!['kampanja', 'vladanje'].includes(state.faza)) return '';
+  if (!['kampanja', 'vladanje', 'oporba'].includes(state.faza)) return '';
   let when;
   let meters;
-  if (state.faza === 'kampanja') {
+  if (state.faza !== 'vladanje') {
     const diff = state.rejting - state.polazniRejting;
-    when = state.tjedan > 8 ? 'Sučeljavanje' : `Tjedan ${state.tjedan} od 8`;
+    when = state.faza === 'oporba' ? `${quarterName(state)} · oporba` : state.tjedan > 8 ? 'Sučeljavanje' : `Tjedan ${state.tjedan} od 8`;
     meters = meter('Rejting', `${num(state.rejting, 1)} %`, state.rejting * 2, diff < -1 ? 'los' : diff > 1 ? 'dobar' : '')
       + ['budzet', 'jedinstvo', 'imidz'].map((k) => meter(LABEL[k], num(state[k]), state[k], tone(state[k]))).join('');
   } else {
@@ -55,7 +55,7 @@ export function header(state) {
       + ['javnost', 'proracun', 'bruxelles'].map((k) => meter(LABEL[k], num(state.vlada[k]), state.vlada[k], tone(state.vlada[k]))).join('')
       + `<button type="button" class="mjerac bdp" data-a="europa" aria-label="BDP po stanovniku ${num(state.bdp, 1)}, ${rank(state)}. u EU-u. Otvori Hrvatska u Europi"><span>BDP</span><b>${num(state.bdp, 1)}</b><em>${rank(state)}. u EU ›</em></button>`;
   }
-  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci ${state.faza}">${meters}</div>${state.faza === 'vladanje' ? strip(state) : ''}</header>`;
+  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci ${state.faza}">${meters}</div>${state.faza !== 'kampanja' ? strip(state) : ''}</header>`;
 }
 
 export const successors = (list) => (list || []).map((x) => `<p class="obavijest"><b>Iz Vlade odlazi:</b> ${esc(D.lik[x.stari].ime)}. <b>Dolazi:</b> ${esc(D.lik[x.novi].ime)}, ${D.lik[x.novi].spol === 'z' ? 'ministrica' : 'ministar'} ${esc(D.resori.titule[x.resor])}.</p>`).join('');

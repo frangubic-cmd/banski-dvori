@@ -6,7 +6,6 @@ import { quarterName } from './government.js';
 import { startPopulation } from './population.js';
 import { startFinance } from './finance.js';
 
-export const quartersBefore = (state) => (state.mandat - 1) * 16;
 export function upgrade(state) {
   upgradeEurope(state);
   // Party delegates behind the rival, out of 1000.
@@ -30,6 +29,12 @@ export function upgrade(state) {
   // Older saves only remember the decisions of the current game.
   state.kronika ??= state.dnevnik.map((d) => ({ vrsta: 'odluka', kad: quarterName({ mandat: d.mandat }, d.kad), tekst: d.tekst }));
   state.utrka ??= null;
+  // Opposition: first quarter of each term, terms governed in a row, terms lost in a row.
+  state.pocetci ??= {};
+  state.niz ??= state.mandat - 1;
+  state.oporba ??= null;
+  state.oporbaZaredom ??= 0;
+  for (const k of ['oporba', 'oporbaZakoni', 'oporbaCiljevi', 'srusene', 'povratci']) state.brojac[k] ??= 0;
   state.medjuizbori ??= [];
   return state;
 }

@@ -101,3 +101,12 @@
 | Repeats are avoided by order of playing, not by a date | One list is enough, and older saves already have it. |
 | The opponent prefers kinds of moves whose events were not played yet | Fewer repeats without more events. |
 | An ally offers help at most every nine quarters (was five) | It was the most repeated event of all. |
+| Defeat is a choice screen, not an automatic change | The player keeps the old ending and sees the score first. |
+| The other government lives in `state.vlada` with the mark `tudja`, its parties in `state.oporba` | Economy, finance and population need no second copy of the rules. |
+| Early elections wait for spring | Budgets, laws and the real election calendar depend on the season. |
+| Wear counts terms in a row (`state.niz`), not the number of the term | A party back from opposition should not carry the wear of its predecessors. |
+| Losing the party vote, a party coup and giving up still end the game | Asked for in the task; a coup is a lost leadership too. |
+| Ministers under attack are named only by department | Other parties' people are inspired by real politicians, so nothing is claimed about a person. |
+| Open promises are dropped after a lost election, but broken after a fall inside the term | Without power nobody could keep them. |
+| Growth of the other government's decisions was halved | Long opposition made the country richer than careful play. |
+| Follow-ups wait during opposition and are still forgotten after 24 quarters | Their texts speak to the government. |

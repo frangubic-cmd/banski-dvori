@@ -1,217 +1,50 @@
 [
- {
-  "id": "prisega",
-  "naziv": "Ključevi u ruci",
-  "opis": "Sastavi vladu."
- },
- {
-  "id": "premijer",
-  "naziv": "Prvi među jednakima",
-  "opis": "Vodi vladu kao predsjednik ili predsjednica Vlade."
- },
- {
-  "id": "mandat",
-  "naziv": "Do zadnjeg petka",
-  "opis": "Dovrši puni mandat."
- },
- {
-  "id": "dvaMandata",
-  "naziv": "I opet mi",
-  "opis": "Dovrši dva puna mandata."
- },
- {
-  "id": "dinastija",
-  "naziv": "Trajna adresa",
-  "opis": "Dovrši četiri puna mandata."
- },
- {
-  "id": "bezSmjene",
-  "naziv": "Nitko ne ustaje",
-  "opis": "Dovrši mandat bez rekonstrukcije Vlade."
- },
- {
-  "id": "bezPostupka",
-  "naziv": "Uredne bilježnice",
-  "opis": "Dovrši mandat bez postupka Europske komisije."
- },
- {
-  "id": "slovenija",
-  "naziv": "Preko Sutle",
-  "opis": "Prestigni Sloveniju po BDP-u po stanovniku."
- },
- {
-  "id": "prestigla",
-  "naziv": "Lijevi trak",
-  "opis": "Prestigni jednu državu EU-a."
- },
- {
-  "id": "petDrzava",
-  "naziv": "Pet zastavica",
-  "opis": "Prestigni pet država EU-a."
- },
- {
-  "id": "bdp85",
-  "naziv": "Osamdeset pet",
-  "opis": "Dovedi BDP na 85 posto prosjeka EU-a."
- },
- {
-  "id": "bdp90",
-  "naziv": "Nadomak prosjeka",
-  "opis": "Dovedi BDP na 90 posto prosjeka EU-a."
- },
- {
-  "id": "nepovjerenje",
-  "naziv": "Sedamdeset i šest ruku",
-  "opis": "Preživi glasanje o povjerenju."
- },
- {
-  "id": "triNepovjerenja",
-  "naziv": "Mačka s Markova trga",
-  "opis": "Preživi tri glasanja o povjerenju."
- },
- {
-  "id": "izlaz",
-  "naziv": "Zatvorena mapa",
-  "opis": "Izađi iz postupka zbog prekomjernog deficita."
- },
- {
-  "id": "malaRupa",
-  "naziv": "Mala rupa",
-  "opis": "Smanji deficit na 2 posto BDP-a."
- },
- {
-  "id": "dug",
-  "naziv": "Lakši ruksak",
-  "opis": "Smanji javni dug na 52 posto BDP-a."
- },
- {
-  "id": "pantovcak",
-  "naziv": "Pogled s Pantovčaka",
-  "opis": "Pobijedi na predsjedničkim izborima."
- },
- {
-  "id": "lokalni",
-  "naziv": "Naš načelnik",
-  "opis": "Ostvari dobar rezultat na lokalnim izborima."
- },
- {
-  "id": "europski",
-  "naziv": "Karta za Strasbourg",
-  "opis": "Ostvari dobar rezultat na europskim izborima."
- },
- {
-  "id": "sviIzbori",
-  "naziv": "Čista godina",
-  "opis": "Ostvari dobar rezultat na lokalnim, europskim i predsjedničkim izborima."
- },
- {
-  "id": "kohabitacija",
-  "naziv": "Dva brda, jedan grad",
-  "opis": "Dovrši mandat uz predsjednika iz drugog tabora."
- },
- {
-  "id": "afera",
-  "naziv": "Zadnje poglavlje",
-  "opis": "Dočekaj presudu u jednoj aferi."
- },
- {
-  "id": "triAfere",
-  "naziv": "Stalna sudska kronika",
-  "opis": "Prođi kroz tri afere i ostani na vlasti."
- },
- {
-  "id": "ljubimac",
-  "naziv": "Pljesak na placu",
-  "opis": "Dovedi Javnost na 75."
- },
- {
-  "id": "jedinstvo",
-  "naziv": "Jednoglasno",
-  "opis": "Dovedi jedinstvo stranke na 65."
- },
- {
-  "id": "bruxelles",
-  "naziv": "Omiljeni učenik",
-  "opis": "Dovedi Bruxelles na 80."
- },
- {
-  "id": "triReforme",
-  "naziv": "Tri rezna mjesta",
-  "opis": "Provedi tri reforme."
- },
- {
-  "id": "osamReformi",
-  "naziv": "Zemlja na popravku",
-  "opis": "Provedi osam reformi."
- },
- {
-  "id": "obecanja",
-  "naziv": "Riječ je riječ",
-  "opis": "Ispuni pet obećanja."
- },
- {
-  "id": "proracuni",
-  "naziv": "Iz prvog čitanja",
-  "opis": "Izglasaj četiri proračuna u prvom čitanju."
- },
- {
-  "id": "povratak",
-  "naziv": "Puni autobusi prema jugu",
-  "opis": "Dovedi neto useljavanje na 24 tisuće na godinu."
- },
- {
-  "id": "rekord",
-  "naziv": "Sedamdeset plus",
-  "opis": "Osvoji 70 ili više mandata na izborima."
- },
- {
-  "id": "tesko",
-  "naziv": "Bez pomoćnih kotača",
-  "opis": "Dovrši puni mandat na težini “Teško”."
- },
- {
-  "id": "vodstvo",
-  "naziv": "Dvorana je vaša",
-  "opis": "Pobijedi na izborima za vodstvo stranke."
- },
- {
-  "id": "raskol",
-  "naziv": "Stol s manje stolica",
-  "opis": "Dovrši mandat nakon raskola u stranci."
- },
- {
-  "id": "petZakona",
-  "naziv": "Narodne novine",
-  "opis": "Izglasaj pet zakona."
- },
- {
-  "id": "zakonodavac",
-  "naziv": "Knjiga na polici",
-  "opis": "Izglasaj petnaest zakona."
- },
- {
-  "id": "cilj",
-  "naziv": "Precrtano s popisa",
-  "opis": "Ispuni jedan cilj mandata."
- },
- {
-  "id": "sviCiljevi",
-  "naziv": "Tri od tri",
-  "opis": "Ispuni sva tri cilja u jednom mandatu."
- },
- {
-  "id": "tezakCilj",
-  "naziv": "Visoka letvica",
-  "opis": "Ispuni težak cilj mandata."
- },
- {
-  "id": "otetaTema",
-  "naziv": "To je bila naša ideja",
-  "opis": "Triput preuzmi temu oporbi."
- },
- {
-  "id": "nastavak",
-  "naziv": "Dugo pamćenje",
-  "opis": "Pet puta riješi posljedicu svoje stare odluke."
- }
+  {"id": "prisega", "naziv": "Ključevi u ruci", "opis": "Sastavi vladu."},
+  {"id": "premijer", "naziv": "Prvi među jednakima", "opis": "Vodi vladu kao predsjednik ili predsjednica Vlade."},
+  {"id": "mandat", "naziv": "Do zadnjeg petka", "opis": "Dovrši puni mandat."},
+  {"id": "dvaMandata", "naziv": "I opet mi", "opis": "Dovrši dva puna mandata."},
+  {"id": "dinastija", "naziv": "Trajna adresa", "opis": "Dovrši četiri puna mandata."},
+  {"id": "bezSmjene", "naziv": "Nitko ne ustaje", "opis": "Dovrši mandat bez rekonstrukcije Vlade."},
+  {"id": "bezPostupka", "naziv": "Uredne bilježnice", "opis": "Dovrši mandat bez postupka Europske komisije."},
+  {"id": "slovenija", "naziv": "Preko Sutle", "opis": "Prestigni Sloveniju po BDP-u po stanovniku."},
+  {"id": "prestigla", "naziv": "Lijevi trak", "opis": "Prestigni jednu državu EU-a."},
+  {"id": "petDrzava", "naziv": "Pet zastavica", "opis": "Prestigni pet država EU-a."},
+  {"id": "bdp85", "naziv": "Osamdeset pet", "opis": "Dovedi BDP na 85 posto prosjeka EU-a."},
+  {"id": "bdp90", "naziv": "Nadomak prosjeka", "opis": "Dovedi BDP na 90 posto prosjeka EU-a."},
+  {"id": "nepovjerenje", "naziv": "Sedamdeset i šest ruku", "opis": "Preživi glasanje o povjerenju."},
+  {"id": "triNepovjerenja", "naziv": "Mačka s Markova trga", "opis": "Preživi tri glasanja o povjerenju."},
+  {"id": "izlaz", "naziv": "Zatvorena mapa", "opis": "Izađi iz postupka zbog prekomjernog deficita."},
+  {"id": "malaRupa", "naziv": "Mala rupa", "opis": "Smanji deficit na 2 posto BDP-a."},
+  {"id": "dug", "naziv": "Lakši ruksak", "opis": "Smanji javni dug na 52 posto BDP-a."},
+  {"id": "pantovcak", "naziv": "Pogled s Pantovčaka", "opis": "Pobijedi na predsjedničkim izborima."},
+  {"id": "lokalni", "naziv": "Naš načelnik", "opis": "Ostvari dobar rezultat na lokalnim izborima."},
+  {"id": "europski", "naziv": "Karta za Strasbourg", "opis": "Ostvari dobar rezultat na europskim izborima."},
+  {"id": "sviIzbori", "naziv": "Čista godina", "opis": "Ostvari dobar rezultat na lokalnim, europskim i predsjedničkim izborima."},
+  {"id": "kohabitacija", "naziv": "Dva brda, jedan grad", "opis": "Dovrši mandat uz predsjednika iz drugog tabora."},
+  {"id": "afera", "naziv": "Zadnje poglavlje", "opis": "Dočekaj presudu u jednoj aferi."},
+  {"id": "triAfere", "naziv": "Stalna sudska kronika", "opis": "Prođi kroz tri afere i ostani na vlasti."},
+  {"id": "ljubimac", "naziv": "Pljesak na placu", "opis": "Dovedi Javnost na 75."},
+  {"id": "jedinstvo", "naziv": "Jednoglasno", "opis": "Dovedi jedinstvo stranke na 65."},
+  {"id": "bruxelles", "naziv": "Omiljeni učenik", "opis": "Dovedi Bruxelles na 80."},
+  {"id": "triReforme", "naziv": "Tri rezna mjesta", "opis": "Provedi tri reforme."},
+  {"id": "osamReformi", "naziv": "Zemlja na popravku", "opis": "Provedi osam reformi."},
+  {"id": "obecanja", "naziv": "Riječ je riječ", "opis": "Ispuni pet obećanja."},
+  {"id": "proracuni", "naziv": "Iz prvog čitanja", "opis": "Izglasaj četiri proračuna u prvom čitanju."},
+  {"id": "povratak", "naziv": "Puni autobusi prema jugu", "opis": "Dovedi neto useljavanje na 24 tisuće na godinu."},
+  {"id": "rekord", "naziv": "Sedamdeset plus", "opis": "Osvoji 70 ili više mandata na izborima."},
+  {"id": "tesko", "naziv": "Bez pomoćnih kotača", "opis": "Dovrši puni mandat na težini “Teško”."},
+  {"id": "vodstvo", "naziv": "Dvorana je vaša", "opis": "Pobijedi na izborima za vodstvo stranke."},
+  {"id": "raskol", "naziv": "Stol s manje stolica", "opis": "Dovrši mandat nakon raskola u stranci."},
+  {"id": "petZakona", "naziv": "Narodne novine", "opis": "Izglasaj pet zakona."},
+  {"id": "zakonodavac", "naziv": "Knjiga na polici", "opis": "Izglasaj petnaest zakona."},
+  {"id": "cilj", "naziv": "Precrtano s popisa", "opis": "Ispuni jedan cilj mandata."},
+  {"id": "sviCiljevi", "naziv": "Tri od tri", "opis": "Ispuni sva tri cilja u jednom mandatu."},
+  {"id": "tezakCilj", "naziv": "Visoka letvica", "opis": "Ispuni težak cilj mandata."},
+  {"id": "otetaTema", "naziv": "To je bila naša ideja", "opis": "Triput preuzmi temu oporbi."},
+  {"id": "nastavak", "naziv": "Dugo pamćenje", "opis": "Pet puta riješi posljedicu svoje stare odluke."},
+  {"id": "oporba", "naziv": "S druge strane sabornice", "opis": "Odradi godinu dana u oporbi."},
+  {"id": "srusena", "naziv": "Stolci se miču", "opis": "Sruši Vladu iz oporbe."},
+  {"id": "zakonOporbe", "naziv": "Naš, a njihov", "opis": "Provedi vlastiti zakon iz oporbe."},
+  {"id": "izOporbe", "naziv": "Natrag u Dvore", "opis": "Vrati se iz oporbe na vlast."},
+  {"id": "ciljOporbe", "naziv": "Oporba s planom", "opis": "Ispuni oba cilja u oporbi."}
 ]

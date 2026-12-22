@@ -27,7 +27,7 @@ export function jobTitle(state, id) {
   const woman = c.spol === 'z';
   if (id === state.predsjednik.lik) return woman ? 'Predsjednica Republike' : 'Predsjednik Republike';
   if (id === 'zorislav-milanic') return 'Bivši predsjednik Republike';
-  if (!state.kabinet) return c.funkcija;
+  if (!state.kabinet) return state.faza === 'oporba' && c.funkcija.startsWith('Resor ') ? `${woman ? 'Ministrica' : 'Ministar'} u sjeni` : c.funkcija;
   const held = Object.keys(state.kabinet).filter((r) => state.kabinet[r] === id);
   if (state.raskol?.lik === id) return woman ? 'Predsjednica stranke “Novi stol”' : 'Predsjednik stranke “Novi stol”';
   if (state.vodstvo?.duznost && party(state).rival === id && !held.length) return `${woman ? 'Potpredsjednica' : 'Potpredsjednik'} ${state.vodstvo.duznost}`;
@@ -39,7 +39,7 @@ export function jobTitle(state, id) {
 export function opponentLeader(state) {
   const p = party(state);
   if (state.stranka === 'MOST' && state.faza === 'vladanje') return 'sasa-hajdin-doncevic';
-  return p.protivnik;
+  return state.oporba?.premijer || p.protivnik;
 }
 
 export function vocative(state) {

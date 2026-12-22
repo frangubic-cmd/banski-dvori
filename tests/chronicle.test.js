@@ -13,7 +13,7 @@ test('at least 25 achievements, each with its rule', () => {
 test('the chronicle follows the game and most achievements can be reached', () => {
   const all = new Set();
   for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) for (let i = 1; i <= 8; i++) {
-    const s = play(p, i, ['dobar', 'rast', 'nasumican', 'prosjecan'][i % 4], { maxSteps: 1500, level: ['normalno', 'lako', 'tesko', 'lako'][(i >> 1) % 4], onStep: (x) => { for (const id of reached(x)) all.add(id); } });
+    const s = play(p, i, ['dobar', 'rast', 'nasumican', 'prosjecan'][i % 4], { maxSteps: 1500, level: ['normalno', 'lako', 'tesko', 'lako'][(i >> 1) % 4], oporba: true, onStep: (x) => { for (const id of reached(x)) all.add(id); } });
     assert.ok(s.kronika.length > 0);
     for (const x of s.kronika) assert.ok(x.tekst && x.kad && !/[{}]|undefined|null/.test(x.tekst + x.kad), JSON.stringify(x));
     if (s.brojac.tromjesecja > 8) assert.ok(s.kronika.some((x) => x.vrsta === 'izbori') && s.kronika.some((x) => x.vrsta === 'sabor'));

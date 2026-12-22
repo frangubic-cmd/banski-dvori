@@ -9,9 +9,11 @@ import { remember } from './opponent.js';
 import { note } from './chronicle.js';
 import { leaveCabinet } from './government.js';
 import { party, roleHolder } from './text.js';
+import { absolute } from './time.js';
+
+export { absolute };
 
 // Quarter 1 of the first term is the summer of 2028.
-export const absolute = (state) => (state.mandat - 1) * 16 + state.vlada.tromjesecje;
 export const summerYear = (state) => 2028 + Math.floor((absolute(state) - 1) / 4);
 
 // Which elections fall into this quarter. Real calendar: local in May, European in June,
@@ -202,3 +204,33 @@ export function presidentEvent(state, roll) {
   return drawEvent(state, 'predsjednik', (x) => x.vrsta === vrsta);
 }
 export const presidentTitle = (state) => (D.lik[roleHolder(state, 'predsjednik')].spol === 'z' ? 'Predsjednica' : 'Predsjednik');
+
+// While the player is in opposition these elections are only a line in the quarterly report.
+export function autoRaces(state) {
+  const out = [];
+  const own = D.stranke.liste[party(state).lista];
+  for (const vrsta of dueElections(state)) {
+    if (vrsta === 'predsjednicki') {
+      const e = D.izbori.predsjednicki;
+      const ours = between(state, 0, 1) < 0.5 + (50 - state.vlada.javnost) / 100;
+      const list = ours ? party(state).lista : rivals(state);
+      const people = pool(list).filter((c) => c.poznatost >= 4 && ![party(state).lider, party(state).rival, party(state).protivnik, state.predsjednik.lik, ...Object.values(party(state).osoblje)].includes(c.id));
+      if (!people.length) continue;
+      const lik = pick(state, people).id;
+      const year = summerYear(state);
+      state.predsjednik = { lik, odnos: ours ? 'nas' : 'kohabitacija', sljedeci: year + e.svakih - ((year - e.prva) % e.svakih) };
+      note(state, 'izbori', `Predsjednički izbori: na Pantovčak ide ${D.lik[lik].ime}.`);
+      out.push({ tekst: `Predsjednički izbori: na Pantovčak ide ${D.lik[lik].ime}${ours ? ', uz vašu potporu. Čestitka je poslana prva' : '. Vaš kandidat čestita iz automobila'}.`, promjene: applyEffects(state, { rejting: ours ? 0.8 : -0.4, jedinstvo: ours ? 2 : -1 }, { soften: false }) });
+      continue;
+    }
+    const u = D.izbori.ucinak;
+    const delta = (state.rejting - own.anketa) * 1.2 + (48 - state.vlada.javnost) * 0.15 + between(state, -3, 3);
+    const ocjena = delta >= u.granicaDobro ? 'dobro' : delta <= u.granicaLose ? 'lose' : 'osrednje';
+    state.medjuizbori.push({ vrsta, ocjena, mandat: state.mandat, q: state.vlada.tromjesecje });
+    const ime = vrsta === 'lokalni' ? 'Lokalni izbori' : 'Europski izbori';
+    const opis = { dobro: 'dobar rezultat. Ulagači u plakate opet se javljaju', osrednje: 'rezultat je kakav je bio i prije', lose: 'loš rezultat. Stožer krivi vrijeme' }[ocjena];
+    note(state, 'izbori', `${ime} iz oporbe: ${{ dobro: 'dobar', osrednje: 'osrednji', lose: 'loš' }[ocjena]} rezultat.`);
+    out.push({ tekst: `${ime}: ${opis}.`, promjene: applyEffects(state, { dobro: { rejting: 1, jedinstvo: 3 }, osrednje: { rejting: 0.2, jedinstvo: -1 }, lose: { rejting: -0.8, jedinstvo: -3 } }[ocjena], { soften: false }) });
+  }
+  return out;
+}

@@ -8,13 +8,14 @@ import { closePopulation } from './population.js';
 import { closeDelegates } from './leadership.js';
 import { level } from './difficulty.js';
 import { note } from './chronicle.js';
+import { before } from './time.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
 
 export const QUARTERS = 16;
 const SEASONS = ['proljeće', 'ljeto', 'jesen', 'zima'];
 export function quarterName(state, q = state.vlada.tromjesecje) {
   const season = q % 4; // quarter 1 is the summer right after a spring election
-  const year = 2028 + (state.mandat - 1) * 4 + Math.floor((q + 1) / 4) - (season === 3 ? 1 : 0);
+  const year = 2028 + Math.floor((before(state) + q + 1) / 4) - (season === 3 ? 1 : 0);
   return season === 3 ? `zima ${year}./${year + 1}.` : `${SEASONS[season]} ${year}.`;
 }
 
@@ -22,8 +23,8 @@ export function startGovernment(state, gov) {
   const old = state.vlada;
   state.faza = 'vladanje';
   state.vlada = {
-    tromjesecje: 0, vlastiti: gov.own, partneri: gov.partners, potpora: gov.support,
-    javnost: old ? clamp(old.javnost * 0.4 + 32) : 52,
+    tromjesecje: gov.od || 0, vlastiti: gov.own, partneri: gov.partners, potpora: gov.support,
+    javnost: old && !old.tudja ? clamp(old.javnost * 0.4 + 32) : 52,
     proracun: old ? clamp(old.proracun * 0.7 + 16) : 54,
     bruxelles: old ? clamp(old.bruxelles * 0.7 + 17) : 58,
     zadnje: {}, povijest: [], rekonstrukcija: 0, resoriPartnera: gov.fromPartners || {}, smjene: 0,
@@ -53,8 +54,8 @@ export function closeQuarter(state) {
   const v = state.vlada;
   const notes = [];
   const add = (tekst, effects) => notes.push({ tekst, promjene: applyEffects(state, effects, { soften: false }) });
-  const wear = -round1(between(state, 2.2, 4) + (state.mandat - 1) * 1.2 + Math.max(0, v.javnost - 55) * 0.05);
-  add('Trošenje na vlasti', { javnost: wear, sabor: -round1(between(state, 1.4, 3.2) + (state.mandat - 1) * 0.5) });
+  const wear = -round1(between(state, 2.2, 4) + state.niz * 1.2 + Math.max(0, v.javnost - 55) * 0.05);
+  add('Trošenje na vlasti', { javnost: wear, sabor: -round1(between(state, 1.4, 3.2) + state.niz * 0.5) });
   if (v.javnost < 25) add('Ulica je nezadovoljna, partneri nervozni', { sabor: -4 });
   if (v.javnost > 65) add('Visok rejting smiruje partnere', { sabor: 2 });
   if (v.bruxelles < 25) add('Zaustavljeni EU fondovi', { proracun: -4 });

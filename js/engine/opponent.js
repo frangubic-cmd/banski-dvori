@@ -7,10 +7,11 @@ import { applyEffects, bumpPartner, parliamentHands } from './effects.js';
 import { drawEvent, openEvent } from './events.js';
 import { level } from './difficulty.js';
 import { mark, note } from './chronicle.js';
+import { absolute } from './time.js';
 
 const R = () => D.protivnik;
 export const freshOpponent = () => ({ snaga: R().pocetak, plan: null, zadnji: null, zadnjeGlasanje: -9, pamti: [], opstrukcija: 0, program: 0 });
-const now = (state) => (state.mandat - 1) * 16 + (state.vlada?.tromjesecje || 0);
+const now = absolute;
 const skill = (state) => level(state).protivnik;
 const strength = (state, by) => { state.suprotna.snaga = clamp(round1(state.suprotna.snaga + by), 0, R().najvise); };
 

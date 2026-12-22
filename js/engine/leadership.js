@@ -6,9 +6,10 @@ import { applyEffects } from './effects.js';
 import { drawEvent, openEvent } from './events.js';
 import { canReplace, leaveCabinet, putInCabinet, weakestMinistries } from './government.js';
 import { mark, note } from './chronicle.js';
+import { absolute } from './time.js';
 
 const R = () => D.vodstvo_pravila;
-const now = (state) => (state.mandat - 1) * 16 + (state.vlada?.tromjesecje || 0);
+const now = absolute;
 export const rivalOf = (state) => party(state).rival;
 
 // Quarterly drift: weak support and a divided party push delegates to the rival.
@@ -43,7 +44,7 @@ export const openFight = (state) => openEvent(state, drawEvent(state, 'vodstvo',
 
 // What the chosen answer really does. Returns ministers who changed.
 export function afterLeadershipAnswer(state, id, index) {
-  const tag = D.dogadjaj[id].inacice.vlada.odgovori[index].oznaka;
+  const tag = D.dogadjaj[id].inacice.vlada?.odgovori[index].oznaka; // events from opposition have none
   const rival = rivalOf(state);
   let changed = [];
   if (tag === 'ministar') { const r = weakestMinistries(state, 1)[0]; if (r) changed = putInCabinet(state, r, rival); }
@@ -97,7 +98,7 @@ export function vote(state) {
     mark(state, 'vodstvo');
     state.delegati = Math.round(theirs * r.slaganje);
     // A crushing defeat in an open contest may drive the rival out.
-    if (theirs < r.izbori.ponizenje && !state.vodstvo.duznost && !Object.values(state.kabinet).includes(rival) && rand(state) < r.izbori.odlazak) {
+    if (theirs < r.izbori.ponizenje && !state.vodstvo.duznost && state.kabinet && !Object.values(state.kabinet).includes(rival) && rand(state) < r.izbori.odlazak) {
       state.delegati = Math.max(theirs, r.raskol.najmanje);
       screen.odlazi = true;
       screen.novi = removeRival(state, false);

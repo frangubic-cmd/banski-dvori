@@ -4,6 +4,7 @@ import { level } from './difficulty.js';
 import { goalScore } from './goals.js';
 import { note } from './chronicle.js';
 import { party } from './text.js';
+import { oppositionScore } from './opposition.js';
 
 export function computeScore(state) {
   const seats = state.brojac.mandati * 2;
@@ -14,11 +15,13 @@ export function computeScore(state) {
   const exits = (state.fiskalno?.izlazi || 0) * D.financije.postupak.bodovi;
   const legacy = Math.round(state.reforme.reduce((s, r) => s + r.razina * 25, 0) + kept * 15 + half * 7) + growth.bodovi + exits + goalScore(state);
   const v = state.vlada;
-  const country = v ? Math.round((v.javnost + v.proracun + v.bruxelles) / 2) : 0;
-  return { mandati: seats, vladanje: quarters, nasljedstvo: legacy, rast: growth, stanje: country, tezina: level(state).naziv, mnozitelj: level(state).bodovi, ukupno: Math.round((seats + quarters + legacy + country) * level(state).bodovi) };
+  const country = v?.tudja ? state.stanjeOdlaska || 0 : v ? Math.round((v.javnost + v.proracun + v.bruxelles) / 2) : 0;
+  const oporba = oppositionScore(state);
+  return { oporba, mandati: seats, vladanje: quarters, nasljedstvo: legacy, rast: growth, stanje: country, tezina: level(state).naziv, mnozitelj: level(state).bodovi, ukupno: Math.round((seats + quarters + legacy + country + oporba) * level(state).bodovi) };
 }
 
 export function finish(state, uzrok) {
+  if (state.faza === 'poraz') state.faza = state.ekran.faza;
   const b = computeScore(state);
   const grade = [...D.kraj.ocjene].reverse().find((o) => b.ukupno >= o.od);
   const v = state.vlada;
@@ -42,6 +45,7 @@ export function finish(state, uzrok) {
     parts.push(reforms === 0 ? D.kraj.reforme.nula : reforms < 4 ? D.kraj.reforme.nekoliko : D.kraj.reforme.mnogo);
     parts.push(avg > 58 ? D.kraj.stanje.visoko : avg > 38 ? D.kraj.stanje.srednje : D.kraj.stanje.nisko);
   }
+  if (state.brojac.oporba) parts.push(`U oporbi: ${quartersText(state.brojac.oporba)}, vlastitih zakona ${state.brojac.oporbaZakoni}, srušenih vlada ${state.brojac.srusene}. ${state.brojac.povratci ? 'Povratak u Banske dvore uspio je.' : 'Do povratka u Banske dvore nije došlo.'}`);
   const medij = D.mediji[(q + state.brojac.mandati) % D.mediji.length].naziv;
   note(state, 'kraj', heads[(q + state.brojac.mandati) % heads.length]);
   state.faza = 'kraj';

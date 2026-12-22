@@ -39,6 +39,10 @@ details.kartica summary{font-weight:650;min-height:32px;padding:4px 0}
 .dogadjaj .ishod{margin-top:14px}.tvoj-odgovor{scroll-margin-top:170px;outline:0}.podsjetnik{border-left:3px solid #b98a2f;padding-left:10px;color:#5a5344;font-size:14.5px}
 .dogadjaj .tvoj-odgovor{border:2px solid var(--ink,#1f2433);border-radius:8px;padding:10px 14px;background:#f6e3b0;font-size:17px}.list>.novine{margin-bottom:12px}
 .letvica{display:block;font-size:13px;color:#8a6420;letter-spacing:.5px;margin-bottom:2px}
+/* opposition */
+.kartica.snaga-stranke{display:flex;justify-content:space-between;align-items:center}.snaga-stranke b{letter-spacing:3px;color:var(--blue);font-size:19px}
+.potez .kartica{width:100%;margin:0}.potez .cijena{display:block;font-size:13px;color:#8a6420;margin-top:2px}
+.mete{display:flex;flex-wrap:wrap;gap:6px;padding:8px 2px 4px}.mete small{flex-basis:100%}.mete button{border:1.5px solid var(--ink);border-radius:8px;background:none;padding:9px 11px;font:inherit;font-size:14px;min-height:40px}.mete button.on{background:var(--ink);color:#fff}
 /* buttons */
 .gumb{display:block;width:100%;min-height:50px;padding:11px 16px;border-radius:8px;border:2px solid var(--ink);font-weight:650;background:var(--card);margin:0 0 10px}
 .gumb small{color:inherit;opacity:.85;font-weight:400}

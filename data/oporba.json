@@ -1,0 +1,622 @@
+{
+ "snaga": {
+  "pocetak": 4,
+  "prihod": 3,
+  "najvise": 7
+ },
+ "potezaPoTromjesecju": 2,
+ "poraz": {
+  "delegati": 80,
+  "jedinstvo": -5,
+  "budzet": 30,
+  "imidz": 3,
+  "zaredom": 130
+ },
+ "padVlade": {
+  "delegati": 45,
+  "jedinstvo": -4
+ },
+ "potezi": [
+  {
+   "id": "ministar",
+   "naziv": "Napadni ministra",
+   "snaga": 2,
+   "budzet": 2,
+   "opis": "Cilja najslabije područje Vlade. Ako uspije, Vlada i njezina stranka gube potporu."
+  },
+  {
+   "id": "zakon",
+   "naziv": "Predloži svoj zakon",
+   "snaga": 2,
+   "budzet": 3,
+   "opis": "Većina je njihova, ali nezadovoljni partneri znaju glasati i za dobar prijedlog."
+  },
+  {
+   "id": "partner",
+   "naziv": "Udvaraj se partneru Vlade",
+   "snaga": 2,
+   "budzet": 1,
+   "opis": "Partner se hladi prema Vladi i grije prema vama. Vaši to ne vole gledati."
+  },
+  {
+   "id": "regije",
+   "naziv": "Obiđi regije",
+   "snaga": 1,
+   "budzet": 4,
+   "opis": "Najsigurniji put do rejtinga. I do slavonskih ručkova."
+  },
+  {
+   "id": "sjena",
+   "naziv": "Gradi kabinet u sjeni",
+   "snaga": 1,
+   "budzet": 2,
+   "opis": "Ljudi za svaki resor. Diže imidž i olakšava povratak na vlast."
+  },
+  {
+   "id": "program",
+   "naziv": "Piši program",
+   "snaga": 2,
+   "budzet": 3,
+   "opis": "Svako poglavlje vrijedi u sljedećoj kampanji."
+  },
+  {
+   "id": "nepovjerenje",
+   "naziv": "Zatraži nepovjerenje Vladi",
+   "snaga": 4,
+   "budzet": 3,
+   "opis": "Ako Vlada izgubi većinu, pada. Ako preživi, ojačat će."
+  }
+ ],
+ "ucinci": {
+  "ministar": {
+   "sansa": 0.62,
+   "uspjeh": {
+    "rejting": 0.7,
+    "protivnik": -0.8
+   },
+   "javnost": -3,
+   "partneri": -3,
+   "neuspjeh": {
+    "imidz": -3,
+    "rejting": -0.2
+   }
+  },
+  "zakon": {
+   "sansa": 0.18,
+   "poNezadovoljnom": 0.2,
+   "poDogovoru": 0.07,
+   "uspjeh": {
+    "rejting": 1.1,
+    "imidz": 4,
+    "jedinstvo": 2
+   },
+   "neuspjeh": {
+    "rejting": 0.3,
+    "jedinstvo": -1
+   }
+  },
+  "partner": {
+   "zadovoljstvo": [
+    -9,
+    -5
+   ],
+   "naklonost": 1,
+   "cijena": {
+    "jedinstvo": -2
+   }
+  },
+  "regije": {
+   "rejting": 0.7,
+   "jedinstvo": 2,
+   "delegati": -12
+  },
+  "sjena": {
+   "imidz": 3,
+   "delegati": -8,
+   "najvise": 4,
+   "povratak": 2
+  },
+  "program": {
+   "imidz": 1,
+   "rejting": 0.2,
+   "najvise": 4,
+   "kampanja": 1.4
+  },
+  "nepovjerenje": {
+   "razmak": 4,
+   "prag": 41,
+   "raspon": 26,
+   "poNaklonosti": 5,
+   "prezivio": {
+    "jedinstvo": -3,
+    "rejting": -0.6
+   },
+   "partneri": 5,
+   "uspjeh": {
+    "rejting": 1.2,
+    "jedinstvo": 5
+   }
+  }
+ },
+ "vlada": {
+  "javnost": 54,
+  "trosenje": [
+   2.0,
+   3.6
+  ],
+  "partneri": [
+   0.8,
+   2.6
+  ],
+  "odlazak": 20,
+  "zakrpa": 0.45,
+  "zadovoljstvo": [
+   50,
+   68
+  ],
+  "oporavak": 2.2,
+  "cilj": [
+   44,
+   56
+  ]
+ },
+ "rejting": {
+  "javnost": 0.16,
+  "brzina": 0.12,
+  "slucajno": 0.35
+ },
+ "stranka": {
+  "jedinstvo": 50,
+  "brzina": 0.06,
+  "budzet": 6,
+  "budzetDo": 60
+ },
+ "delegati": {
+  "osnova": 5,
+  "rejting": 5,
+  "jedinstvo": 0.8,
+  "granice": [
+   -22,
+   36
+  ],
+  "pragIzbora": 560,
+  "razmak": 7
+ },
+ "kampanja": {
+  "javnost": 0.3,
+  "rejting": 0.8,
+  "najmanje": -12,
+  "najvise": 11,
+  "osnova": -3
+ },
+ "bodovi": {
+  "tromjesecje": 4,
+  "zakon": 8,
+  "cilj": 12,
+  "pad": 20,
+  "povratak": 30
+ },
+ "slabosti": {
+  "javnost": [
+   "zdravstva",
+   "unutarnjih poslova",
+   "obrazovanja",
+   "rada"
+  ],
+  "proracun": [
+   "financija",
+   "gospodarstva",
+   "graditeljstva"
+  ],
+  "bruxelles": [
+   "regionalnog razvoja",
+   "poljoprivrede",
+   "vanjskih poslova"
+  ]
+ },
+ "tekst": {
+  "ministarDa": [
+   "Interpelacija o radu ministra {resor} trajala je do ponoći. Ministar je ostao, ali bez sna i bez dva pomoćnika.",
+   "Ministar {resor} odgovorio je na jedanaest pitanja, od kojih nijedno nije bilo postavljeno. Snimku su gledali svi.",
+   "Tablica o radu ministra {resor} stala je na jednu stranicu. Nije ju osporio nitko, ni on."
+  ],
+  "ministarNe": [
+   "Ministar {resor} došao je spreman, s brojkama i kolačima. Naš govor odjednom je zvučao gladno.",
+   "Napad na ministra {resor} promašio je za jedan resor. Isprika je poslana na pravu adresu."
+  ],
+  "zakonDa": [
+   "Naš zakon prošao je sa {ruke} glasova: {tema}. Vladin klub tvrdi da je to njihova ideja, što je najveća pohvala.",
+   "{tema}: prijedlog je prošao sa {ruke} glasova. U Saboru se prvi put pitalo tko je predlagatelj."
+  ],
+  "zakonNe": [
+   "Zakon je odbijen, ali rasprava nije: {tema}. Skupio je {ruke} glasova i tri uvodnika.",
+   "{tema}: {ruke} glasova za, premalo. Vlada obećava vlastiti prijedlog, uskoro, i to dugo."
+  ],
+  "partner": [
+   "{partner}: kava, pa ručak, pa zajednička izjava o cestama. Vlada je zvala triput tijekom juhe.",
+   "{partner} javno kaže da “razgovara sa svima”. Svi znaju tko su ti svi."
+  ],
+  "regije": [
+   "Pet gradova u tri dana. Rukovanja: 1.140. Odgovori na pitanje o rodi iznad pošte: jedan.",
+   "Od Vukovara do Pule. U Puli su pitali zašto tako kasno, u Vukovaru zašto tako rano.",
+   "Obišli smo sela u koja navigacija ne ide. Ljudi idu, i to pamte."
+  ],
+  "sjena": [
+   "Još četiri resora imaju svoje ljude u sjeni. Dvoje se već ponaša kao da ima vozača.",
+   "Kabinet u sjeni održao je sjednicu. Trajala je kraće od Vladine i imala je zaključak."
+  ],
+  "program": [
+   "Poglavlje je gotovo. Ima brojke, izvor novca i samo jednu metaforu.",
+   "Još jedno poglavlje programa. Lektorica je izbacila “iskorak” na šest mjesta."
+  ],
+  "nepovjerenjeNe": [
+   "Vlada je preživjela: protiv nje {ruke} ruku, trebalo je 76. Partneri su se slikali zajedno, prvi put od ljeta."
+  ],
+  "nepovjerenjeDa": [
+   "Sabor je izglasao nepovjerenje Vladi sa {ruke} glasova. U ministarstvima se traže kutije."
+  ]
+ },
+ "odluke": [
+  {
+   "id": "d1",
+   "za": "javnost",
+   "naslov": "Jednokratna pomoć",
+   "tekst": "Vlada isplaćuje pomoć za račune. Hvale je svi osim kalkulatora.",
+   "ucinci": {
+    "javnost": 4,
+    "proracun": -4,
+    "deficit": 0.15
+   },
+   "partneri": 0
+  },
+  {
+   "id": "d2",
+   "za": "javnost",
+   "naslov": "Veće plaće liječnicima",
+   "tekst": "Vlada povisuje plaće u bolnicama. Liječnici se vraćaju, liste čekanja još razmišljaju.",
+   "ucinci": {
+    "javnost": 3.5,
+    "proracun": -3,
+    "deficit": 0.1
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "bdp": 0.06
+    },
+    "tekst": "Bolnice s dovoljno liječnika znače i manje bolovanja."
+   }
+  },
+  {
+   "id": "d3",
+   "za": "javnost",
+   "naslov": "Zamrznute cijene",
+   "tekst": "Vlada ograničava cijene trideset proizvoda. Trgovci su pronašli trideset prvi.",
+   "ucinci": {
+    "javnost": 4,
+    "bruxelles": -3
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 3,
+    "ucinci": {
+     "bdp": -0.06
+    },
+    "tekst": "Ograničene cijene usporile su ulaganja u trgovini."
+   }
+  },
+  {
+   "id": "d4",
+   "za": "javnost",
+   "naslov": "Vrtići bez čekanja",
+   "tekst": "Vlada gradi vrtiće u osam gradova. Djeca su već veća, ali dobro će doći.",
+   "ucinci": {
+    "javnost": 3,
+    "proracun": -2.5,
+    "natalitet": 0.1
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 6,
+    "ucinci": {
+     "bdp": 0.07
+    },
+    "tekst": "Više vrtića znači više roditelja na poslu."
+   }
+  },
+  {
+   "id": "d5",
+   "za": "proracun",
+   "naslov": "Rezovi u ministarstvima",
+   "tekst": "Vlada reže svima po pet posto. Ministarstva režu olovke.",
+   "ucinci": {
+    "proracun": 5,
+    "javnost": -3,
+    "deficit": -0.2
+   },
+   "partneri": 0
+  },
+  {
+   "id": "d6",
+   "za": "proracun",
+   "naslov": "Porez na nekretnine",
+   "tekst": "Uvodi se porez na treći stan. Prijavljena su tri treća stana.",
+   "ucinci": {
+    "proracun": 4,
+    "javnost": -2,
+    "deficit": -0.2
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "bdp": 0.04
+    },
+    "tekst": "Dio praznih stanova napokon je na tržištu."
+   }
+  },
+  {
+   "id": "d7",
+   "za": "proracun",
+   "naslov": "Prodaja državnih udjela",
+   "tekst": "Država prodaje udjele u hotelima. Hoteli nisu primijetili, gosti jesu.",
+   "ucinci": {
+    "proracun": 6,
+    "javnost": -2.5,
+    "deficit": -0.25
+   },
+   "partneri": 0
+  },
+  {
+   "id": "d8",
+   "za": "proracun",
+   "naslov": "Viši PDV za dio robe",
+   "tekst": "PDV raste na robu koju, tvrdi Vlada, nitko ne kupuje. Do jučer.",
+   "ucinci": {
+    "proracun": 5,
+    "javnost": -4,
+    "deficit": -0.3
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 3,
+    "ucinci": {
+     "bdp": -0.07
+    },
+    "tekst": "Viši PDV usporio je potrošnju."
+   }
+  },
+  {
+   "id": "d9",
+   "za": "bruxelles",
+   "naslov": "Ubrzani EU fondovi",
+   "tekst": "Vlada povlači fondove prije roka. U Bruxellesu provjeravaju kalendar.",
+   "ucinci": {
+    "bruxelles": 5,
+    "javnost": -1,
+    "proracun": 1
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.12
+    },
+    "tekst": "Projekti iz fondova napokon su dovršeni."
+   }
+  },
+  {
+   "id": "d10",
+   "za": "bruxelles",
+   "naslov": "Mjere za postupak",
+   "tekst": "Vlada šalje Komisiji plan štednje. Ima graf i uzdah.",
+   "ucinci": {
+    "bruxelles": 4,
+    "proracun": 2,
+    "javnost": -2.5,
+    "deficit": -0.25
+   },
+   "partneri": 0
+  },
+  {
+   "id": "d11",
+   "za": "bruxelles",
+   "naslov": "Zajednička nabava",
+   "tekst": "Hrvatska se pridružuje zajedničkoj nabavi lijekova. Cijena pada, papir raste.",
+   "ucinci": {
+    "bruxelles": 4,
+    "proracun": 1,
+    "javnost": -0.5
+   },
+   "partneri": 0
+  },
+  {
+   "id": "d12",
+   "za": "rast",
+   "naslov": "Porezna olakšica za ulaganja",
+   "tekst": "Tko gradi tvornicu, ne plaća porez pet godina. Jedna kava već se zove tvornica.",
+   "ucinci": {
+    "proracun": -3,
+    "javnost": -0.5,
+    "deficit": 0.15
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.17
+    },
+    "tekst": "Nove tvornice zaposlile su prve radnike."
+   }
+  },
+  {
+   "id": "d13",
+   "za": "rast",
+   "naslov": "Nova pruga",
+   "tekst": "Potpisan je ugovor za prugu do Rijeke. Potpis je stigao autocestom.",
+   "ucinci": {
+    "proracun": -3,
+    "javnost": 1.5,
+    "deficit": 0.15
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 6,
+    "ucinci": {
+     "bdp": 0.17
+    },
+    "tekst": "Dio nove pruge vozi, i to po voznom redu."
+   }
+  },
+  {
+   "id": "d14",
+   "za": "rast",
+   "naslov": "Kvota za strane radnike",
+   "tekst": "Vlada povećava kvotu za strane radnike. Gradilišta slave, jezik se uči na skeli.",
+   "ucinci": {
+    "radnici": 8,
+    "javnost": -2,
+    "proracun": 1
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 3,
+    "ucinci": {
+     "bdp": 0.06
+    },
+    "tekst": "Gradilišta više ne stoje zbog manjka ljudi."
+   }
+  },
+  {
+   "id": "d15",
+   "za": "rast",
+   "naslov": "Program povratka",
+   "tekst": "Vlada nudi olakšice povratnicima iz Irske. Prvi je pitao kakvo je vrijeme.",
+   "ucinci": {
+    "migracije": 0.6,
+    "proracun": -2,
+    "javnost": 1.5
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 6,
+    "ucinci": {
+     "bdp": 0.07
+    },
+    "tekst": "Povratnici su otvorili prve tvrtke."
+   }
+  },
+  {
+   "id": "d16",
+   "za": "javnost",
+   "naslov": "Uskrsnica i božićnica",
+   "tekst": "Umirovljenici dobivaju dodatak. Vlada je pismo potpisala velikim slovima.",
+   "ucinci": {
+    "javnost": 3.5,
+    "proracun": -3.5,
+    "deficit": 0.12
+   },
+   "partneri": 0
+  },
+  {
+   "id": "d17",
+   "za": "bruxelles",
+   "naslov": "Digitalni šalteri",
+   "tekst": "Komisija hvali digitalne šaltere. Građani hvale gospođu na šalteru 4, koja ih objašnjava.",
+   "ucinci": {
+    "bruxelles": 3,
+    "javnost": 1,
+    "proracun": -2
+   },
+   "partneri": 0,
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.06
+    },
+    "tekst": "Dozvole sada stižu za tjedan dana umjesto za godinu."
+   }
+  },
+  {
+   "id": "d18",
+   "za": "proracun",
+   "naslov": "Lov na utaju poreza",
+   "tekst": "Inspektori obilaze obalu. Računi su prvi put stigli prije jela.",
+   "ucinci": {
+    "proracun": 4,
+    "javnost": -1.5,
+    "deficit": -0.15
+   },
+   "partneri": 0
+  }
+ ],
+ "ciljevi": [
+  {
+   "id": "rejting",
+   "naziv": "Rejting barem {n} %",
+   "mjeri": "rejting",
+   "plus": 4,
+   "smjer": 1
+  },
+  {
+   "id": "zakoni",
+   "naziv": "Dva naša zakona prođu u Saboru",
+   "mjeri": "zakoni",
+   "n": 2,
+   "smjer": 1
+  },
+  {
+   "id": "program",
+   "naziv": "Napiši tri poglavlja programa",
+   "mjeri": "program",
+   "n": 3,
+   "smjer": 1
+  },
+  {
+   "id": "sjena",
+   "naziv": "Složi tri dijela kabineta u sjeni",
+   "mjeri": "sjena",
+   "n": 3,
+   "smjer": 1
+  },
+  {
+   "id": "regije",
+   "naziv": "Obiđi regije pet puta",
+   "mjeri": "regije",
+   "n": 5,
+   "smjer": 1
+  },
+  {
+   "id": "pad",
+   "naziv": "Vlada pada prije kraja mandata",
+   "mjeri": "pad",
+   "n": 1,
+   "smjer": 1
+  },
+  {
+   "id": "jedinstvo",
+   "naziv": "Jedinstvo stranke na kraju barem 58",
+   "mjeri": "jedinstvo",
+   "n": 58,
+   "smjer": 1
+  },
+  {
+   "id": "delegati",
+   "naziv": "Suparnik na kraju ima najviše 300 delegata",
+   "mjeri": "delegati",
+   "n": 300,
+   "smjer": -1
+  },
+  {
+   "id": "imidz",
+   "naziv": "Imidž na kraju barem 60",
+   "mjeri": "imidz",
+   "n": 60,
+   "smjer": 1
+  }
+ ],
+ "ciljeva": 2,
+ "ponuda": 5,
+ "ciljKampanja": 1.5
+}

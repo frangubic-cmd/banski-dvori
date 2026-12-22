@@ -2,10 +2,11 @@
 import { D } from './data.js';
 import { party } from './text.js';
 import { quarterName } from './government.js';
+import { before, running } from './time.js';
 
-const election = (state) => `proljeće ${2028 + (state.mandat - 1) * 4}.`;
+const election = (state) => `proljeće ${2028 + before(state) / 4}.`;
 export function calendar(state) {
-  if (state.faza === 'vladanje') return quarterName(state);
+  if (running(state)) return quarterName(state);
   return state.faza === 'kampanja' && state.tjedan <= 8 ? `${election(state)}, ${state.tjedan}. tjedan kampanje` : election(state);
 }
 
@@ -67,6 +68,11 @@ export const RULES = {
   tezakCilj: (s) => f(s, 'tezakCilj') > 0,
   otetaTema: (s) => f(s, 'potez-preuzmi') > 2,
   nastavak: (s) => f(s, 'nastavak') >= 5,
+  oporba: (s) => f(s, 'godinaOporbe') > 0,
+  srusena: (s) => f(s, 'srusena') > 0,
+  zakonOporbe: (s) => f(s, 'zakonOporbe') > 0,
+  izOporbe: (s) => f(s, 'izOporbe') > 0,
+  ciljOporbe: (s) => f(s, 'ciljOporbe') > 0,
   tesko: (s) => s.tezina === 'tesko' && f(s, 'mandat') > 0,
   rekord: (s) => s.izbori && (party(s).lista === 'LIJEVI' ? s.izbori.mandati.LIJEVI : s.izbori.vlastiti) >= 70,
 };

@@ -1,5 +1,6 @@
 // Affairs that run over several quarters. The accused are always invented officials,
 // a minister can only feel the political pressure.
+import { absolute } from './time.js';
 import { D, partyInfo } from './data.js';
 import { note } from './chronicle.js';
 import { rand } from './rng.js';
@@ -9,7 +10,7 @@ import { remember } from './opponent.js';
 import { openEvent } from './events.js';
 
 const WEIGHT = { nizak: 1, srednji: 2.5, visok: 5 };
-const now = (state) => (state.mandat - 1) * 16 + state.vlada.tromjesecje;
+const now = absolute;
 const chapter = (id, n) => D.afere.find((e) => e.afera === id && e.poglavlje === n);
 const ministry = (id) => D.resori.afere[id].resor;
 

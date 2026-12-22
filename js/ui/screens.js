@@ -13,6 +13,7 @@ import { SLOTS, load, names } from '../save.js';
 import { candidateCard, traitLine } from './cabinet.js';
 import { chronicleList } from './chronicle.js';
 import { goalCard, goalRows } from './goals.js';
+import { overview as oppositionOverview } from './opposition.js';
 import { opponentCard, opponentNews } from './opponent.js';
 import { delegates } from './leadership.js';
 import { feed } from './feed.js';
@@ -37,7 +38,9 @@ export function help() {
   <h2>Vladanje</h2><p>Mandat traje 16 tromjesečja. Pazi na Sabor, Javnost, Proračun i Bruxelles. BDP pokazuje koliko je Hrvatska blizu prosjeku EU-a (100). Oznaka “Rast kasnije” znači da će odluka za jednu do dvije godine ubrzati ili usporiti gospodarstvo. Dodirni BDP na vrhu za usporedbu s drugim državama. Dodirni datum na vrhu ekrana za pregled partnera, ministara i obećanja.</p>
   <h2>Zakoni</h2><p>Reforme i zakoni trebaju 76 glasova. Prije glasanja vidiš tko je za, tko protiv, a tko neodlučan. Ustupci donose glasove, ali koštaju.</p>
   <h2>Stranka</h2><p>Suparnik u stranci skuplja delegate kad su Javnost i jedinstvo niski. Izbori za vodstvo su svake četiri godine, a mogu doći i ranije. Broj delegata vidiš u pregledu stanja.</p>
-  <h2>Kraj</h2><p>Partija traje dok si na vlasti. Bodove nose mandati, tromjesečja, reforme, ispunjena obećanja i stanje države.</p>
+  <h2>Ciljevi, protivnik i stare odluke</h2><p>Na početku mandata biraš tri cilja, a na kraju ih birači ocjenjuju. Vođa oporbe sprema poteze: u pregledu stanja piše što se šuška. Važne odluke vraćaju se godinama kasnije, uz podsjetnik što je odlučeno.</p>
+  <h2>Oporba</h2><p>Izgubljeni izbori, propali pregovori ili izglasano nepovjerenje nisu kraj. Iz oporbe napadaš ministre, predlažeš zakone, udvaraš se partnerima Vlade i pišeš program. Potezi troše snagu stranke. Druga Vlada za to vrijeme mijenja državu koju ćeš naslijediti. Nakon dva poraza zaredom stranka bira vodstvo.</p>
+  <h2>Kraj</h2><p>Partiju završavaš sam ili je završava poraz u stranci. Bodove nose mandati, tromjesečja na vlasti, reforme, ispunjena obećanja, ciljevi i stanje države. Oporba nosi manje.</p>
   <h2>Spremanje</h2><p>Igra se sama sprema u ovom pregledniku nakon svakog poteza.</p></div>${footer(button('Natrag', 'natrag'))}`;
 }
 export function saves(ui, state) {
@@ -106,7 +109,7 @@ export function theme(s, ui) {
   ${D.teme.prljaviPotezi.map((m) => `<button type="button" class="kartica izbor ${ui.potez === m.id ? 'on' : ''}" aria-pressed="${ui.potez === m.id}" data-a="potez" data-v="${m.id}" ${(m.id === 'portal' && used.includes('portal')) || s.budzet < -m.ucinci.budzet ? 'disabled' : ''}><strong>${esc(m.naziv)}</strong><small>${esc(m.opis)}</small><small class="minus">${esc(m.cijena)}</small></button>`).join('')}</details></div>${footer(button(ui.potez ? 'Potvrdi temu i prečac' : 'Potvrdi temu', 'potvrdiTemu', '', ui.potez ? 'opasni' : 'glavni', !ui.tema))}`;
 }
 
-const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon', potez: 'Potez oporbe', nastavak: 'Stara odluka se vraća' };
+const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon', potez: 'Potez oporbe', nastavak: 'Stara odluka se vraća', oporba: 'Oporba' };
 const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
 // The upper part of an event: who came, what happened and what is asked.
 function question(s, e) {
@@ -276,6 +279,7 @@ const mood = (v) => (v < 30 ? 'Prijeti izlaskom' : v < 45 ? 'Nezadovoljan' : v <
 export function overview(s, ui) {
   const status = { otvoreno: 'Otvoreno', ispunjeno: 'Ispunjeno', djelomicno: 'Djelomično', iznevjereno: 'Iznevjereno' };
   const promises = s.obecanja.length ? s.obecanja.map((o) => `<div class="stavka"><span>${esc(o.tekst)}<small>${esc(D.tema[o.tema].naziv)}</small></span><b class="${o.status === 'ispunjeno' ? 'plus' : o.status === 'iznevjereno' ? 'minus' : ''}">${status[o.status]}</b></div>`).join('') : '<p>Još ništa niste obećali.</p>';
+  if (s.faza === 'oporba') return oppositionOverview(s);
   if (s.faza !== 'vladanje') {
     return `<div class="list">${title('Pregled kampanje')}<div class="kartica"><div class="stavka"><span>Polazna anketa</span><b>${num(s.polazniRejting, 1)} %</b></div><div class="stavka"><span>Protivnik sada</span><b>${num(s.protivnik, 1)} %</b></div><div class="stavka"><span>Ton</span><b>${esc(D.teme.tonovi.find((t) => t.id === s.ton).naziv)}</b></div></div><h2>Obećanja</h2><div class="kartica">${promises}</div><h2>Rival u stranci</h2><div class="kartica">${person(party(s).rival, `<small>Odnos: ${signed(s.odnosi[party(s).rival] || 0)}</small>`)}</div></div>${footer(button('Natrag', 'natrag'))}`;
   }
@@ -301,5 +305,5 @@ export function ending(s) {
   const row = (n, v, d) => `<div class="stavka"><span>${n}<small>${d}</small></span><b>${v}</b></div>`;
   return `<div class="list"><div class="novine kraj"><p class="rubrika">${esc(e.medij)} · izmišljeni članak</p><h1>${esc(e.naslov)}</h1>${portrait(party(s).lider, 'veliki')}${e.clanak.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   <div class="kartica ocjena"><small>Ocjena vladavine</small><h1>${esc(e.ocjena.naziv)}</h1><p>${esc(e.ocjena.opis)}</p><p class="velika-brojka">${b.ukupno}<small> bodova</small></p>${b.tezina ? `<p>Težina: <b>${esc(b.tezina)}</b>${b.mnozitelj !== 1 ? ` (bodovi × ${num(b.mnozitelj, 1)})` : ''}</p>` : ''}</div>
-  <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}${s.ciljevi?.povijest.length ? `ciljevi mandata: ${s.ciljevi.povijest.reduce((a, c) => a + c.bodovi, 0)} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div><details class="kartica"><summary>Kronika ove partije</summary>${chronicleList(s, 'vazno')}</details>${button('Cijela kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}</div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
+  <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}${s.ciljevi?.povijest.length ? `ciljevi mandata: ${s.ciljevi.povijest.reduce((a, c) => a + c.bodovi, 0)} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${b.oporba ? row('Oporba', b.oporba, `${quartersText(s.brojac.oporba)}, zakona: ${s.brojac.oporbaZakoni}, povrataka na vlast: ${s.brojac.povratci}`) : ''}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div><details class="kartica"><summary>Kronika ove partije</summary>${chronicleList(s, 'vazno')}</details>${button('Cijela kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}</div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
 }
