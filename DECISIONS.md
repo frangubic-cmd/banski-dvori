@@ -64,3 +64,5 @@
 | The accused in affairs are eight invented officials who exist only in the story text | No character of the game, and nobody inspired by a real person, is ever suspected. A test checks it. |
 | Only one affair runs at a time, in place of the press conference | The story stays easy to follow and the quarter does not grow. |
 | The same affair returns only after all eight were played | Variety across several terms. |
+| Foreign leaders appear only as "Ljubljana", "Beograd" or "saveznici" | No words are put in the mouth of a real foreign politician. |
+| Foreign events are written without a final verdict on open disputes | The game shows the price of each path and does not pick a side. |

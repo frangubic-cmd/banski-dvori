@@ -83,6 +83,12 @@ const STEPS = {
   debataUvod: (s) => { s.ekran = { vrsta: 'poruka', slika: 'studio', naslov: 'Završno TV sučeljavanje', tekst: fill(s, 'Sedam pitanja, dva stola i cijela zemlja pred ekranom. Preko puta vas je {protivnik}. Nakon ovoga više nema popravka.'), gumb: 'U studio' }; },
   debata: (s, st) => openEvent(s, st.id, { kind: 'debata' }),
   izbori: (s) => holdElection(s),
+  vanjska: (s) => {
+    const id = drawEvent(s, 'vanjska');
+    // With an opposing president some matters have two voices.
+    const variant = s.predsjednik.odnos === 'kohabitacija' && D.dogadjaj[id].inacice.sukob ? 'sukob' : 'vlada';
+    openEvent(s, id, { kind: 'vanjska', variant });
+  },
   kriza: (s) => openEvent(s, drawEvent(s, 'krize'), { kind: 'kriza' }),
   rast: (s) => openEvent(s, drawEvent(s, 'rast'), { kind: 'rast' }),
   eurostat: (s) => { s.ekran = eurostat(s); },
@@ -253,9 +259,13 @@ function startQuarter(state) {
   const races = M.dueElections(state);
   // Pantovčak takes the place of the press conference when it has something to say.
   const fromPresident = races.includes('predsjednicki') ? null : M.presidentEvent(state, rand(state));
-  if (affairDue(state)) steps.push({ k: 'afera' });
+  const affair = affairDue(state);
+  const abroad = q % 2 === 1;
+  if (affair) steps.push({ k: 'afera' });
   else steps.push(fromPresident ? { k: 'predsjednik', id: fromPresident } : { k: 'konferencija' });
-  steps.push({ k: 'aktualni' });
+  // Summits and neighbours twice a year. A quarter that is already full skips question time.
+  if (abroad) steps.push({ k: 'vanjska' });
+  if (!abroad || !(affair || fromPresident)) steps.push({ k: 'aktualni' });
   for (const vrsta of races) steps.push(...M.raceSteps(vrsta));
   if (q % 4 === 0) steps.push({ k: 'eurostat' });
   steps.push({ k: 'tromjesecje' });

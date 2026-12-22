@@ -10,6 +10,7 @@ const all = EVENT_POOLS.flatMap((pool) => D[pool].flatMap((ev) => Object.entries
 const ROLES = ['stozer', 'glasnogovornik', 'savjetnik', 'klub', 'sabor', 'rival', 'protivnik', 'oporba', 'nezadovoljnik', 'saveznik', 'partner', 'predsjednik', ...Object.keys(D.resori.ministarstva)];
 
 test('required amount of content', () => {
+  assert.ok(D.vanjska.length >= 15);
   assert.equal(D.kampanja_fiksni.length, 8);
   assert.ok(D.kampanja_nasumicni.length >= 25);
   assert.equal(D.debata.length, 7);

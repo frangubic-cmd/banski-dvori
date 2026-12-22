@@ -87,7 +87,7 @@ Partners raise the minimum by their full value and the middle by half of it. The
 
 **Croatia per quarter** = base + decisions ± 0.04.
 
-- Base: 0.08 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
+- Base: 0.045 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
 - Budget below 32: −0.05, below 20: −0.09.
 - Brussels below 38: −0.05, below 25: −0.09, above 60: +0.04, above 75: +0.07.
 - Public support below 25 (strikes): −0.04.
@@ -151,6 +151,10 @@ Rules in `js/engine/affairs.js`, stories in `data/afere.json`. Eight affairs, on
 - **Start**: from the third quarter, at least 4 quarters after the last one ended. Chance each quarter 0.12 + 0.07 × average risk weight (low 1, medium 2.5, high 5). Risky ministries are drawn more often.
 - **Choices**: dismiss the official, inquiry, silence, defence; in chapter 3 the minister can leave for political reasons. After a dismissal or an inquiry, public losses in later chapters are 30 % smaller. Each inquiry adds 10 % to the 55 % chance of a conviction.
 - **Partners**: until somebody is dismissed the least satisfied partner demands it: +4 for a dismissal, −4 for anything else.
+
+## 7e. Foreign policy
+
+18 events in `data/vanjska.json`: EU and NATO summits, Slovenia, Serbia, Bosnia and Herzegovina, Hungary, Italy, the Western Balkans, migration, energy, defence. One is played every summer and winter quarter. Four of them have a second version for cohabitation, brought by the president, whose answers also change the relation with Pantovčak. A quarter with an affair or a president's event skips question time, so its length stays the same.
 
 ## 8. New term
 
