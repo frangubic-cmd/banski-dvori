@@ -6,6 +6,8 @@ import * as Save from './save.js';
 import { europeScreen, eurostatScreen, readChart } from './ui/europe.js';
 import { forming } from './ui/cabinet.js';
 import { assign } from './engine/cabinet.js';
+import { achievementList, chronicle } from './ui/chronicle.js';
+import { reached } from './engine/chronicle.js';
 import * as Mid from './ui/midterm.js';
 import { header } from './ui/parts.js';
 import { upgradePortraits } from './ui/avatar.js';
@@ -24,7 +26,7 @@ function resetUi() {
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
-const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
+const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
 const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending };
 
 function render(toTop = true) {
@@ -42,6 +44,17 @@ function play(step) {
   Save.save('auto', state);
   resetUi();
   render();
+  celebrate(Save.achievements(reached(state)).novo);
+}
+// Short message at the top when an achievement is reached for the first time on this device.
+let timer;
+function celebrate(ids) {
+  if (!ids?.length) return;
+  const box = document.getElementById('dojava');
+  box.textContent = `★ ${ids.length > 1 ? 'Postignuća' : 'Postignuće'}: ${ids.map((id) => D.postignuca.find((p) => p.id === id).naziv).join(', ')}`;
+  box.className = 'vidi';
+  clearTimeout(timer);
+  timer = setTimeout(() => { box.className = ''; }, 5000);
 }
 const toggle = (list, id, max) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
 const open = (page) => { overlay.push(page); render(); };
@@ -65,6 +78,9 @@ const ACTIONS = {
   izbornik: () => open('izbornik'),
   stanje: () => { ui.promjene = null; ui.novi = null; open('stanje'); },
   europa: () => open('europa'),
+  kronika: () => { ui.filtar = ''; open('kronika'); },
+  filtar: (f) => { ui.filtar = f || ''; render(false); },
+  postignuca: () => open('postignuca'),
   predaja: () => open('predaja'),
   natrag: () => { overlay.pop(); render(); },
   glavni: () => { overlay = ['menu']; render(); },

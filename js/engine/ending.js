@@ -1,5 +1,6 @@
 import { D } from './data.js';
 import { growthScore, rank } from './europe.js';
+import { note } from './chronicle.js';
 import { party } from './text.js';
 
 export function computeScore(state) {
@@ -40,6 +41,7 @@ export function finish(state, uzrok) {
     parts.push(avg > 58 ? D.kraj.stanje.visoko : avg > 38 ? D.kraj.stanje.srednje : D.kraj.stanje.nisko);
   }
   const medij = D.mediji[(q + state.brojac.mandati) % D.mediji.length].naziv;
+  note(state, 'kraj', heads[(q + state.brojac.mandati) % heads.length]);
   state.faza = 'kraj';
   state.red = [];
   state.ekran = { vrsta: 'kraj', uzrok, bodovi: b, ocjena: grade, medij, naslov: heads[(q + state.brojac.mandati) % heads.length], clanak: parts };

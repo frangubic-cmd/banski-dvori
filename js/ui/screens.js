@@ -10,6 +10,7 @@ import { quartersText } from '../engine/ending.js';
 import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load, names } from '../save.js';
 import { candidateCard, traitLine } from './cabinet.js';
+import { chronicleList } from './chronicle.js';
 import { feed } from './feed.js';
 import { nightMap, supportMap } from './map.js';
 import { button, chips, esc, footer, hints, num, person, portrait, signed, successors } from './parts.js';
@@ -22,7 +23,7 @@ export function menu() {
   const auto = load('auto');
   return `<div class="izbornik">${SCENES.dvori()}<div class="izbornik-tijelo">${coat}<h1>Banski dvori</h1><p class="podnaslov">Kampanja, koalicija i vlast.<br>Do izbora je osam tjedana.</p>
   ${auto ? button(`Nastavi igru<small>${esc(D.stranka[auto.state.stranka].naziv)} · ${when(auto.kad)}</small>`, 'nastavi') : ''}
-  ${button('Nova igra', 'nova', '', auto ? 'sporedni' : 'glavni')}${button('Spremljene igre', 'spremljeno', '', 'sporedni')}${button('Vlastita imena', 'imena', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'tekst')}
+  ${button('Nova igra', 'nova', '', auto ? 'sporedni' : 'glavni')}${button('Spremljene igre', 'spremljeno', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}${button('Vlastita imena', 'imena', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'tekst')}
   <p class="napomena">${names() ? 'Ovo je fikcija. Imena su promijenjena samo na ovom uređaju, a događaji, afere i izjave su izmišljeni.' : 'Ovo je fikcija. Likovi su izmišljeni i nadahnuti javnim ulogama, a događaji, afere i izjave nisu stvarni.'}</p></div></div>`;
 }
 export function help() {
@@ -51,7 +52,7 @@ export function ownNames(ui) {
   ${button('Spremi imena', 'spremiImena')}${button('Vrati izvorna imena', 'vratiImena', '', 'sporedni')}</div>${footer(button('Natrag', 'natrag', '', 'sporedni'))}`;
 }
 export function gameMenu() {
-  return `<div class="list">${title('Izbornik')}${button('Nastavi', 'natrag')}${button('Spremi ili učitaj', 'spremljeno', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'sporedni')}${button('Glavni izbornik', 'glavni', '', 'sporedni')}${button('Povuci se iz politike', 'predaja', '', 'tekst')}</div>`;
+  return `<div class="list">${title('Izbornik')}${button('Nastavi', 'natrag')}${button('Kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}${button('Spremi ili učitaj', 'spremljeno', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'sporedni')}${button('Glavni izbornik', 'glavni', '', 'sporedni')}${button('Povuci se iz politike', 'predaja', '', 'tekst')}</div>`;
 }
 export function confirmQuit() {
   return `<div class="list">${title('Povlačiš se?', 'Partija završava i odmah dobivaš završnu ocjenu.')}${button('Da, povlačim se', 'predajaDa', '', 'opasni')}${button('Ostajem', 'natrag', '', 'sporedni')}</div>`;
@@ -266,5 +267,5 @@ export function ending(s) {
   const row = (n, v, d) => `<div class="stavka"><span>${n}<small>${d}</small></span><b>${v}</b></div>`;
   return `<div class="list"><div class="novine kraj"><p class="rubrika">${esc(e.medij)} · izmišljeni članak</p><h1>${esc(e.naslov)}</h1>${portrait(party(s).lider, 'veliki')}${e.clanak.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   <div class="kartica ocjena"><small>Ocjena vladavine</small><h1>${esc(e.ocjena.naziv)}</h1><p>${esc(e.ocjena.opis)}</p><p class="velika-brojka">${b.ukupno}<small> bodova</small></p></div>
-  <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div></div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
+  <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div><details class="kartica"><summary>Kronika ove partije</summary>${chronicleList(s, 'vazno')}</details>${button('Cijela kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}</div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
 }

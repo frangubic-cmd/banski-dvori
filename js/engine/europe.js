@@ -2,6 +2,7 @@
 // Numbers and headlines live in data/bdp.json. The 2025 values are real, the rest is a game projection.
 import { D } from './data.js';
 import { labourGrowth } from './population.js';
+import { mark, note } from './chronicle.js';
 import { applyEffects } from './effects.js';
 import { between, clamp, pick, round1, round2 } from './rng.js';
 
@@ -86,6 +87,9 @@ export function eurostat(state) {
   const naslov = (last ? last.naslov : pick(state, b.naslovi[kind]))
     .replace('{popis}', names(prestigla, 'akuzativ')).replace('{iza}', names(prestigla, 'naziv')).replace('{rang}', rang);
   const promjene = javnost ? applyEffects(state, { javnost }, { soften: false }) : {};
+  for (const k of prestigla) mark(state, `prestigla-${k}`);
+  if (prestigla.length) { mark(state, 'prestigla', prestigla.length); note(state, 'europa', `Hrvatska je prestigla ${names(prestigla, 'akuzativ')} i sada je ${rang}. u EU-u.`); }
+  if (prestignuta.length) note(state, 'europa', `Hrvatsku ${prestignuta.length > 1 ? 'su prestigle' : 'je prestigla'} ${names(prestignuta, 'naziv')}.`);
   e.zadnje = { bdp: state.bdp, rang, iza };
   return {
     vrsta: 'eurostat', medij: pick(state, D.mediji).naziv, naslov, rang, prije: old.rang, bdp: round1(state.bdp), promjena: change,

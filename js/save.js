@@ -37,3 +37,15 @@ export function fromCode(code) {
     return valid(data) ? data.state : null;
   } catch { return null; }
 }
+
+// Achievements belong to the device, not to one game: { id: time }.
+export function achievements(add = []) {
+  let mine = {};
+  try { mine = JSON.parse(localStorage.getItem('banski-dvori.postignuca')) || {}; } catch { /* first time or storage is off */ }
+  const fresh = add.filter((id) => !mine[id]);
+  if (fresh.length) {
+    for (const id of fresh) mine[id] = Date.now();
+    try { localStorage.setItem('banski-dvori.postignuca', JSON.stringify(mine)); } catch { return { ...mine, novo: [] }; }
+  }
+  return add.length ? { ...mine, novo: fresh } : mine;
+}

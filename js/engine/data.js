@@ -1,6 +1,6 @@
 // Game content. All text and numbers live in /data as JSON files.
 export const FILES = [
-  'likovi', 'stranke', 'partneri', 'pregovori', 'teme', 'jedinice', 'mediji', 'resori', 'kraj', 'izborna_noc', 'bdp', 'izbori', 'financije', 'stanovnistvo', 'karta', 'odjeci',
+  'likovi', 'stranke', 'partneri', 'pregovori', 'teme', 'jedinice', 'mediji', 'resori', 'kraj', 'izborna_noc', 'bdp', 'izbori', 'financije', 'stanovnistvo', 'karta', 'odjeci', 'postignuca',
   'kampanja_fiksni', 'kampanja_nasumicni', 'nastupi', 'debata', 'krize', 'konferencije',
   'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere', 'vanjska', 'demografija',
 ];

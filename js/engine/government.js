@@ -5,6 +5,7 @@ import { closeCabinet, eligible } from './cabinet.js';
 import { closeEconomy } from './europe.js';
 import { budgetDeficit, closeFinance, procedureCost } from './finance.js';
 import { closePopulation } from './population.js';
+import { note } from './chronicle.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
 
 export const QUARTERS = 16;
@@ -184,6 +185,7 @@ export function replacements(state, resor) {
 }
 function appoint(state, resor, newId) {
   state.smijenjeni = [...(state.smijenjeni || []).filter((id) => id !== newId), state.kabinet[resor]];
+  note(state, 'koalicija', `${D.resori.ministarstva[resor]}: ${D.lik[state.kabinet[resor]].ime} odlazi, dolazi ${D.lik[newId].ime}.`);
   state.kabinet[resor] = newId;
   state.vlada.smjene = (state.vlada.smjene || 0) + 1;
 }

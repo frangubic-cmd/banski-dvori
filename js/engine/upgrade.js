@@ -1,6 +1,7 @@
 // Fields added after the first release. New games and older saves both go through here,
 // so a saved game always has everything the rules need.
 import { upgrade as upgradeEurope } from './europe.js';
+import { quarterName } from './government.js';
 import { startPopulation } from './population.js';
 import { startFinance } from './finance.js';
 
@@ -14,6 +15,9 @@ export function upgrade(state) {
   if (!state.stanovnistvo) startPopulation(state);
   // Affairs: running one, the ones already told, and the verdicts.
   state.afere ??= { sada: null, bile: [], sve: [], zadnja: -9 };
+  state.oznake ??= {};
+  // Older saves only remember the decisions of the current game.
+  state.kronika ??= state.dnevnik.map((d) => ({ vrsta: 'odluka', kad: quarterName({ mandat: d.mandat }, d.kad), tekst: d.tekst }));
   state.utrka ??= null;
   state.medjuizbori ??= [];
   return state;

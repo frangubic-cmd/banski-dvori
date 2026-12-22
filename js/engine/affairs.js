@@ -1,6 +1,7 @@
 // Affairs that run over several quarters. The accused are always invented officials,
 // a minister can only feel the political pressure.
 import { D, partyInfo } from './data.js';
+import { note } from './chronicle.js';
 import { rand } from './rng.js';
 import { traits } from './cabinet.js';
 import { canReplace, leaveCabinet } from './government.js';
@@ -32,7 +33,10 @@ export function affairDue(state) {
 
 export function openAffair(state) {
   const a = state.afere.sada;
-  if (!a.ishod && a.poglavlje === 4) a.ishod = rand(state) < 0.55 + 0.1 * a.istraga ? 'osudjen' : 'osloboden';
+  if (!a.ishod && a.poglavlje === 4) {
+    a.ishod = rand(state) < 0.55 + 0.1 * a.istraga ? 'osudjen' : 'osloboden';
+    note(state, 'afera', `Presuda u aferi “${D.resori.afere[a.id].naziv}”: ${a.ishod === 'osudjen' ? 'osuda' : 'oslobađajuća presuda'}.`);
+  }
   const e = chapter(a.id, a.poglavlje);
   openEvent(state, e.id, { kind: 'afera', variant: a.poglavlje === 4 ? a.ishod : 'vlada' });
   state.ekran.afera = { naziv: D.resori.afere[a.id].naziv, poglavlje: a.poglavlje };

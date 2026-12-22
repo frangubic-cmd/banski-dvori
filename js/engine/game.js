@@ -1,6 +1,6 @@
 // State machine. `red` is a queue of steps; next() opens the following one.
 // The whole game is one plain object, so it can be saved as JSON at any time.
-import { D } from './data.js';
+import { D, partyInfo } from './data.js';
 import { rand, shuffle, round1, clamp } from './rng.js';
 import { party, fill } from './text.js';
 import { applyEffects, takeDueDelayed, parliamentHands } from './effects.js';
@@ -14,6 +14,7 @@ import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
+import { mark, note } from './chronicle.js';
 import { finish } from './ending.js';
 
 export const VERSION = 1;
@@ -165,6 +166,7 @@ function checkSituation(state) {
     const gone = G.leavingPartners(state);
     if (gone.length) {
       state.red.unshift({ k: 'provjera' });
+      note(state, 'koalicija', `Koaliciju napušta: ${gone.join(', ')}.`);
       state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Partner napušta većinu', tekst: `${gone.join(', ')}: suradnja je završena. U Sabornici se premještaju stolci, a novinari ponovno broje ruke.`, gumb: 'Dalje' };
       return undefined;
     }
@@ -181,6 +183,8 @@ export function continueGame(state) {
   if (state.ekran.glasanje) {
     const vote = G.confidenceVote(state);
     if (!vote.prosla) { finish(state, 'nepovjerenje'); state.ekran.ruke = vote.ruke; return undefined; }
+    mark(state, 'prezivio');
+    note(state, 'sabor', `Vlada je preživjela glasanje o povjerenju s ${vote.ruke} ruku.`);
     state.red.unshift({ k: 'provjera' });
     state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Vlada je preživjela', tekst: `Za povjerenje je glasalo ${vote.ruke} zastupnika. ${vote.nadeno ? `Pronađeno je još ${vote.nadeno} ruku izvan koalicije.` : 'Većina se ipak okupila.'} Do sljedećeg petka.`, gumb: 'Dalje' };
     return undefined;
@@ -195,6 +199,8 @@ function holdElection(state) {
   state.prvaOcjena ??= state.izbori.ocjena;
   state.brojac.mandati += party(state).lista === 'LIJEVI' ? state.izbori[party(state).id] : state.izbori.vlastiti;
   state.faza = 'izbori';
+  const lista = state.izbori.mandati[party(state).lista];
+  note(state, 'izbori', `Parlamentarni izbori: ${D.stranke.liste[party(state).lista].naziv} osvaja ${lista} mandata.`);
   state.red = [];
   state.ekran = { vrsta: 'izbornaNoc', otkriveno: 0, vecine: majorities(state.izbori) };
 }
@@ -239,6 +245,8 @@ export function confirmCabinet(state, cabinet) {
   const costs = G.startGovernment(state, { ...gov, cabinet });
   state.pregovori = null;
   state.red = [];
+  mark(state, 'vlada');
+  note(state, 'koalicija', `Prisega nove Vlade. Partneri: ${Object.keys(state.vlada.partneri).map((x) => partyInfo(x).naziv).join(', ') || 'nema ih'}.`);
   const title = state.premijer ? (D.lik[party(state).lider].spol === 'z' ? 'premijerka' : 'premijer') : (D.lik[party(state).lider].spol === 'z' ? 'potpredsjednica Vlade' : 'potpredsjednik Vlade');
   state.ekran = { vrsta: 'poruka', slika: 'dvori', naslov: 'Prisega u Saboru', tekst: `${D.lik[party(state).lider].ime}, ${title}. Većina broji ${parliamentHands(state)} ruku. Na stolu vas čekaju ključevi, čestitke i popis svega što ste obećali.`, promjene: costs, gumb: 'Preuzmi dužnost' };
 }
@@ -309,6 +317,8 @@ export const availableReforms = (state) => D.teme.teme.filter((t) => !state.refo
 export function submitBudget(state, plan) {
   const vote = G.budgetVotes(state, plan);
   if (vote.za >= 76) {
+    if (state.ekran.citanje === 1) mark(state, 'proracunIzPrve');
+    note(state, 'sabor', `Proračun je prošao s ${vote.za} glasova${state.ekran.citanje === 2 ? ' u drugom čitanju' : ''}.`);
     const changes = G.passBudget(state, plan);
     state.red.unshift({ k: 'provjera' });
     state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Proračun je prošao', tekst: `Za je glasalo ${vote.za} zastupnika. Ministri čestitaju jedni drugima, a zatim odmah traže rebalans.`, promjene: changes, gumb: 'Dalje' };
@@ -326,6 +336,11 @@ function endTerm(state) {
   const v = state.vlada;
   const p = party(state);
   const own = D.stranke.liste[p.lista];
+  mark(state, 'mandat');
+  if (!v.smjene) mark(state, 'bezSmjene');
+  if (!state.fiskalno.postupak && !state.oznake['postupakUMandatu' + state.mandat]) mark(state, 'bezPostupka');
+  if (state.predsjednik.odnos === 'kohabitacija') mark(state, 'kohabitacija');
+  note(state, 'izbori', `Kraj ${state.mandat}. mandata. Javnost ${Math.round(v.javnost)}, BDP ${String(round1(state.bdp)).replace('.', ',')} % prosjeka EU-a.`);
   const mood = v.javnost - 48;
   state.mandat++;
   state.faza = 'priprema';

@@ -175,6 +175,10 @@ Rules in `js/engine/population.js`, numbers in `data/stanovnistvo.json`, 10 even
 
 `js/ui/feed.js` builds 1 to 3 headlines and 2 to 4 comments after every decision from `data/odjeci.json`: a set of templates for every indicator, up and down, strongest effect first. It has its own dice made from the event and the current random state, so redrawing gives the same text and the game's own dice are not touched.
 
+## 7i. Chronicle and achievements
+
+`js/engine/chronicle.js`: `note()` writes one line with its date (decisions, elections, governments, affairs, budgets, countries overtaken, procedures), `mark()` counts events for achievements. The chronicle is open from the menu and on the last screen, up to 600 lines. 33 achievements (`data/postignuca.json`) are checked after every move and kept on the device for all games together.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

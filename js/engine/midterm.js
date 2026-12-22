@@ -4,6 +4,7 @@ import { between, clamp, pick, round1 } from './rng.js';
 import { applyEffects, changeRelation } from './effects.js';
 import { candidatePool } from './campaign.js';
 import { drawEvent, openEvent } from './events.js';
+import { note } from './chronicle.js';
 import { leaveCabinet } from './government.js';
 import { party, roleHolder } from './text.js';
 
@@ -67,6 +68,8 @@ function finishRace(state, vrsta, ocjena, extra) {
   const promjene = applyEffects(state, D.izbori[vrsta][ocjena], { soften: false });
   if (ocjena === 'lose') changeRelation(state, party(state).rival, -5);
   state.medjuizbori.push({ vrsta, ocjena, mandat: state.mandat, q: state.vlada.tromjesecje, ...extra.zapis });
+  const local = vrsta === 'lokalni';
+  note(state, 'izbori', `${local ? 'Lokalni izbori' : 'Europski izbori'}: osvojeno ${extra.osvojeno} od ${local ? '21 županije' : '12 mjesta'} (${{ dobro: 'dobar rezultat', osrednje: 'osrednji rezultat', lose: 'loš rezultat' }[ocjena]}).`);
   state.utrka = null;
   state.ekran = { vrsta: 'izboriRezultat', izbori: vrsta, ocjena, promjene, ...extra };
 }
@@ -180,6 +183,7 @@ function elect(state, lik, redom, krug) {
   state.predsjednik = { lik, odnos: won ? 'nas' : 'kohabitacija', sljedeci: year + e.svakih - ((year - e.prva) % e.svakih) };
   const promjene = applyEffects(state, won ? e.pobjeda : e.poraz, { soften: false });
   state.medjuizbori.push({ vrsta: 'predsjednicki', ocjena: won ? 'dobro' : 'lose', mandat: state.mandat, q: state.vlada.tromjesecje, lik, pobjeda: won });
+  note(state, 'izbori', `Predsjednički izbori: na Pantovčak ide ${D.lik[lik].ime}${won ? ', kandidat Vladina tabora' : ''}.`);
   state.utrka = null;
   state.ekran = { vrsta: 'krug', krug, redom, kraj: true, pobjeda: won, protivnik: opponent, promjene, novi };
 }

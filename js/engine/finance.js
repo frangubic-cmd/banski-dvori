@@ -1,6 +1,7 @@
 // Public finances under EU rules: deficit and debt as % of GDP and the excessive deficit procedure.
 import { D } from './data.js';
 import { between, clamp, round1, round2 } from './rng.js';
+import { mark, note } from './chronicle.js';
 import { applyEffects } from './effects.js';
 
 export function startFinance(state) {
@@ -39,7 +40,7 @@ export function review(state) {
   if (f.postupak) {
     const p = f.postupak;
     if (p.mandat === state.mandat && p.q === q) return null;
-    if (!over(state)) { f.postupak = null; f.upozorenja = 0; f.izlazi++; applyEffects(state, D.financije.postupak.izlaz, { soften: false }); return event('izlaz'); }
+    if (!over(state)) { f.postupak = null; f.upozorenja = 0; f.izlazi++; note(state, 'europa', 'Zatvoren je postupak zbog prekomjernog deficita.'); applyEffects(state, D.financije.postupak.izlaz, { soften: false }); return event('izlaz'); }
     p.korak++;
     return p.korak >= D.financije.postupak.korakSankcije ? event('sankcija') : event('mjere', p.korak - 1);
   }
@@ -47,6 +48,8 @@ export function review(state) {
   if (!over(state)) { f.upozorenja = 0; return null; }
   f.upozorenja++;
   if (f.upozorenja === 1) return event('upozorenje');
+  mark(state, 'postupakUMandatu' + state.mandat);
+  note(state, 'europa', 'Komisija je otvorila postupak zbog prekomjernog deficita.');
   f.postupak = { mandat: state.mandat, q, korak: 0 };
   return event('otvaranje');
 }

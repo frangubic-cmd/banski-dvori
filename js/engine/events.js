@@ -2,6 +2,7 @@ import { D } from './data.js';
 import { pick, shuffle } from './rng.js';
 import { applyEffects, changeRelation, scheduleDelayed, clock } from './effects.js';
 import { fill, roleHolder } from './text.js';
+import { note } from './chronicle.js';
 import { byCompetence, traits } from './cabinet.js';
 
 // Returns the next unused event id from a pool; refills when all were played.
@@ -55,6 +56,9 @@ export function answerEvent(state, index) {
   if (a.obecanje) addPromise(state, a.obecanje);
   if (['kriza', 'reforma', 'proracun', 'rast'].includes(s.podvrsta)) {
     state.dnevnik.push({ tekst: a.tekst.replace(/^“|”$/g, ''), kad: clock(state), mandat: state.mandat });
+  }
+  if (state.faza === 'vladanje' && !['konferencija', 'aktualni', 'pantovcak', 'utrka'].includes(s.podvrsta)) {
+    note(state, { afera: 'afera', fiskalno: 'europa', vanjska: 'svijet', reforma: 'reforma' }[s.podvrsta] || 'odluka', `${s.naslov}: ${a.tekst.replace(/^“|”$/g, '')}`);
   }
   state.ekran = {
     vrsta: 'ishod', naslov: s.naslov, odgovor: a.tekst, promjene: changes, reakcija: a.reakcija,

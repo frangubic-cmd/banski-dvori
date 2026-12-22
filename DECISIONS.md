@@ -74,3 +74,5 @@
 | Districts 1, 2, 6 and 7 are repeated in an enlarged Zagreb circle | They would be a few pixels wide otherwise. |
 | Comments come only from invented citizens and commentators | Nobody inspired by a real person is quoted. |
 | Headlines name real media from `mediji.json` but only describe the effect in general words | No invented facts or accusations under a real newspaper's name. |
+| Achievements are stored apart from saved games | They belong to the player, not to one game; deleting a save keeps them. |
+| A game saved before this feature starts its chronicle with the decisions it still remembers | Older elections and affairs were not recorded. |
