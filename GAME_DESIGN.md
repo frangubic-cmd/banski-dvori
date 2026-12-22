@@ -87,7 +87,7 @@ Partners raise the minimum by their full value and the middle by half of it. The
 
 **Croatia per quarter** = base + decisions ± 0.04.
 
-- Base: 0.03 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
+- Base: 0.005 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
 - Budget below 32: −0.05, below 20: −0.09.
 - Brussels below 38: −0.05, below 25: −0.09, above 60: +0.04, above 75: +0.07.
 - Public support below 25 (strikes): −0.04.
@@ -201,6 +201,19 @@ Rules in `js/engine/leadership.js`, numbers in `data/vodstvo_pravila.json`, even
 - **First choice**: a post (minister, deputy prime minister or party vice-president), a fight, or pushing the rival out. A fight brings two campaign events.
 - **Vote**: delegates ± 45. More than 500 for the rival ends the game. A win gives unity +5 and public +2, and the rival keeps 75 % of the votes.
 - **Split**: a rival pushed out (75 %) or beaten below 300 (leaves with 60 %) may found "Novi stol". It takes 1 to 4 MPs now, about 4 seats and 4 points of the campaign score for the next two elections. Another known member of the party becomes the new rival, with 240 delegates.
+
+## 7l. Laws in the Sabor
+
+Rules in `js/engine/laws.js`, laws, positions and numbers in `data/zakoni.json`, events in `sabor.json`.
+
+- **Two kinds of bills.** In the third quarter of each year the player may propose one of 17 laws, one per ministry. The yearly reform (first quarter) is a **key law**: its full and partial version go through the same vote, giving up does not.
+- **The chamber** always has 151 members: own party, partners, single supporters, opposition.
+- **Expected votes.** Own party: all, less one for each started 8 points of unity below 50, more if the law goes against its positions. Partner: −1 + 9 × position (−3 to 3) + 0.5 × (satisfaction − 50). Opposition: −36 + 11 × position + 0.35 × (public − 50) + 0.2 × relation. From 9 up is for, from −9 down against, between is undecided and decided by chance at the vote. Difficulty moves partners and opposition.
+- **Concessions**, at most three: amendments (+9 for everybody, effects × 0.75), money for regions (+18 for regional parties; budget −3, deficit +0.05), a post (+22 for the largest open group; unity −3, delegates +15), support for a partner's law (+20; other partners −4).
+- **Obstruction**: 40 % when at least 40 opposition members are against.
+- **Vote**: 76 needed. A failed key law costs public −4 and unity −4, another law −2 and −2, a withdrawn one −1 and −1.
+- **Veto**: under cohabitation the president returns a passed law with 40 % chance, once. The player repeats the vote, accepts remarks (effects × 0.75) or withdraws.
+- A passed law applies its effects, also the later ones (`bdp`), and keeps the promises of a reform.
 
 ## 8. New term
 

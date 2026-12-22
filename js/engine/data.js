@@ -1,8 +1,8 @@
 // Game content. All text and numbers live in /data as JSON files.
 export const FILES = [
-  'likovi', 'stranke', 'partneri', 'pregovori', 'teme', 'jedinice', 'mediji', 'resori', 'kraj', 'izborna_noc', 'bdp', 'izbori', 'financije', 'stanovnistvo', 'karta', 'odjeci', 'postignuca', 'tezine', 'vodstvo_pravila',
+  'likovi', 'stranke', 'partneri', 'pregovori', 'teme', 'jedinice', 'mediji', 'resori', 'kraj', 'izborna_noc', 'bdp', 'izbori', 'financije', 'stanovnistvo', 'karta', 'odjeci', 'postignuca', 'tezine', 'vodstvo_pravila', 'zakoni',
   'kampanja_fiksni', 'kampanja_nasumicni', 'nastupi', 'debata', 'krize', 'konferencije',
-  'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere', 'vanjska', 'demografija', 'vodstvo',
+  'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere', 'vanjska', 'demografija', 'vodstvo', 'sabor',
 ];
 export const D = {};
 
@@ -18,7 +18,7 @@ export async function loadData(readJson) {
   return D;
 }
 export const EVENT_POOLS = ['kampanja_fiksni', 'kampanja_nasumicni', 'nastupi', 'debata', 'krize',
-  'konferencije', 'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere', 'vanjska', 'demografija', 'vodstvo'];
+  'konferencije', 'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere', 'vanjska', 'demografija', 'vodstvo', 'sabor'];
 
 // Private names: lines "name in the game = my name". They only change what is shown on
 // this device; character ids, and therefore saved games, stay the same.

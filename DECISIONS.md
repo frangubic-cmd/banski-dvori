@@ -83,3 +83,8 @@
 | The old "x-puc" event stays for a party whose unity collapses | It is about the whole party, the contest is about the rival. |
 | "Novi stol" is not a partner in coalition talks | A rival who has just left would not sign. |
 | Party elections take the place of the growth event and question time | The quarter keeps its length. |
+| 76 votes are needed for every law | One simple rule for the player, although real ordinary laws need fewer. |
+| The third-quarter growth event became the law proposal | The year keeps its length. The growth event stays in the fourth quarter. |
+| Clear positions never change at the vote, only undecided groups do | The player can trust the forecast. |
+| The base growth went down to 0.005 a quarter | Laws bring growth of their own; the average result had to stay realistic. |
+| Positions of parties on laws are plausible estimates | They follow the public political direction of each party, not real votes. |

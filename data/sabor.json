@@ -1,0 +1,323 @@
+[
+  {
+    "id": "zo1",
+    "podrucje": "Sabor",
+    "naslov": "Dvjesto amandmana i jedan jastuk",
+    "vrsta": "opstrukcija",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "Oporba je na zakon predala dvjesto amandmana. Na jednom piše samo “zarez”. Rasprava traje četrnaesti sat.",
+        "pitanje": "Mogu skratiti raspravu, pustiti ih da govore ili im nešto dati. Što želite?",
+        "odgovori": [
+          {
+            "tekst": "Skratite raspravu. Poslovnik to dopušta.",
+            "odmah": {
+              "jedinstvo": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Skraćena rasprava o zakonu prepričava se dulje nego što bi trajala."
+            },
+            "reakcija": {
+              "lik": "sabor",
+              "odnos": -2,
+              "tekst": "{sabor} zvonom prekida zarez."
+            }
+          },
+          {
+            "tekst": "Neka govore do jutra. Mi imamo kavu.",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Noćna rasprava ušla je u povijest po broju popijenih kava."
+            },
+            "reakcija": {
+              "lik": "sabor",
+              "odnos": 4,
+              "tekst": "{sabor} naručuje drugi lonac."
+            }
+          },
+          {
+            "tekst": "Prihvatite deset razumnih amandmana. I zarez.",
+            "odmah": {
+              "bruxelles": 1,
+              "javnost": 2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -1,
+                "javnost": 1
+              },
+              "tekst": "Deset amandmana oporbe popravilo je zakon. Zarez je na dobrom mjestu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} traži da se broje i naši zarezi."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zo2",
+    "podrucje": "Sabor",
+    "naslov": "Prazne klupe, puni hodnik",
+    "vrsta": "opstrukcija",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "Oporba je izašla iz sabornice da sruši kvorum. Stoje u hodniku i glasno šute.",
+        "pitanje": "Trebaju nam svi naši u klupama, i to odmah. Kako ih skupljamo?",
+        "odgovori": [
+          {
+            "tekst": "Zovem svakoga osobno, i one s bolovanja.",
+            "odmah": {
+              "jedinstvo": 3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -1,
+                "sabor": 1
+              },
+              "tekst": "Zastupnik s gipsom postao je lice zakona."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} vozi dvojicu iz toplica."
+            }
+          },
+          {
+            "tekst": "Čekamo. Umorit će se od stajanja.",
+            "odmah": {
+              "javnost": 2,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Oporba se vratila kad se zatvorio bife."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -2,
+              "tekst": "{klub} donosi si stolac na hodnik."
+            }
+          },
+          {
+            "tekst": "Pozivam oporbu natrag, na otvoreni razgovor.",
+            "odmah": {
+              "javnost": 4,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Otvoreni razgovor s oporbom trajao je sat vremena. Nitko nije ozlijeđen."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 4,
+              "tekst": "{protivnik} ulazi zadnji i sjeda prvi."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zv1",
+    "podrucje": "Pantovčak",
+    "naslov": "Zakon se vratio s bilješkama",
+    "vrsta": "veto",
+    "inacice": {
+      "vlada": {
+        "donosi": "predsjednik",
+        "situacija": "Zakon je izglasan, ali s Pantovčaka se vraća nepotpisan. Na marginama su bilješke, uglavnom uskličnici.",
+        "pitanje": "Ovakav ga ne potpisujem. Sabor neka razmisli još jednom.",
+        "odgovori": [
+          {
+            "tekst": "Sabor je već razmislio. Glasamo opet, isti tekst.",
+            "odmah": {
+              "jedinstvo": 3,
+              "predsjednik": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Dva glasanja o istom zakonu prenosila su se uživo. Tekst je ostao isti."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -5,
+              "tekst": "{predsjednik} najavljuje da će brojiti ruke."
+            },
+            "oznaka": "ponovi"
+          },
+          {
+            "tekst": "Prihvaćamo dio primjedbi.",
+            "odmah": {
+              "predsjednik": 8,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Zakon s predsjednikovim primjedbama djeluje blaže, ali djeluje."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 6,
+              "tekst": "{predsjednik} skida kapicu s nalivpera."
+            },
+            "oznaka": "ublazi"
+          },
+          {
+            "tekst": "Povlačimo ga. Ima i važnijih stvari.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Povučeni zakon leži u ladici koju nitko ne otvara."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -6,
+              "tekst": "{klub} pita zašto smo onda ustajali u šest."
+            },
+            "oznaka": "povuci"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zv2",
+    "podrucje": "Pantovčak",
+    "naslov": "Uskličnik iz Ureda",
+    "vrsta": "veto",
+    "inacice": {
+      "vlada": {
+        "donosi": "predsjednik",
+        "situacija": "Predsjednik je u izravnom prijenosu objavio da zakon vraća Saboru. Vaš je primjerak stigao sat poslije, vlažan od kiše.",
+        "pitanje": "Nije to veto. To je prilika da pročitate što ste izglasali.",
+        "odgovori": [
+          {
+            "tekst": "Pročitali smo. Glasanje se ponavlja u petak.",
+            "odmah": {
+              "javnost": 2,
+              "predsjednik": -7
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Ponovljeno glasanje uspjelo je napuniti sabornicu u petak popodne."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -5,
+              "tekst": "{predsjednik} uključuje prijenos i sjeda u prvi red."
+            },
+            "oznaka": "ponovi"
+          },
+          {
+            "tekst": "Mijenjamo dva članka i svi čuvamo obraz.",
+            "odmah": {
+              "predsjednik": 7,
+              "bruxelles": 1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Dva promijenjena članka zadovoljila su Pantovčak i zbunila odvjetnike."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 5,
+              "tekst": "{predsjednik} potpisuje i dopisuje datum."
+            },
+            "oznaka": "ublazi"
+          },
+          {
+            "tekst": "Odustajemo, uz kratku izjavu.",
+            "odmah": {
+              "sabor": 1,
+              "predsjednik": 4,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Kratka izjava o povlačenju zakona imala je tri stranice."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -4,
+              "tekst": "{glasnogovornik} čita izjavu bez podizanja pogleda."
+            },
+            "oznaka": "povuci"
+          }
+        ]
+      }
+    }
+  }
+]

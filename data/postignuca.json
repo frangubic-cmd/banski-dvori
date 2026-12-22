@@ -178,5 +178,15 @@
   "id": "raskol",
   "naziv": "Stol s manje stolica",
   "opis": "Dovrši mandat nakon raskola u stranci."
+ },
+ {
+  "id": "petZakona",
+  "naziv": "Narodne novine",
+  "opis": "Izglasaj pet zakona."
+ },
+ {
+  "id": "zakonodavac",
+  "naziv": "Knjiga na polici",
+  "opis": "Izglasaj petnaest zakona."
  }
 ]

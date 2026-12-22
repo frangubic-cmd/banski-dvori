@@ -14,6 +14,7 @@ import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
+import * as Z from './laws.js';
 import * as L from './leadership.js';
 import { mark, note } from './chronicle.js';
 import { level } from './difficulty.js';
@@ -104,6 +105,9 @@ const STEPS = {
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  zakoni: (s) => { s.ekran = { vrsta: 'zakoni' }; },
+  zakonGlasanje: (s) => Z.voteLaw(s),
+  zakonPotpis: (s) => Z.enact(s),
   vodstvo: (s, st) => L.openLeadership(s, st.vrsta),
   vodstvoBitka: (s) => L.openFight(s),
   vodstvoGlasanje: (s) => L.vote(s),
@@ -157,16 +161,18 @@ export function confirmTerrain(state, plan) {
 // ---- Answers --------------------------------------------------------------
 export function answer(state, index) {
   const { id, podvrsta, uloge } = state.ekran;
+  // A reform is a bill first. Its effects come only if the Sabor passes it.
+  if (podvrsta === 'reforma' && index < 2) { Z.openReformLaw(state, index); return; }
   answerEvent(state, index);
+  if (podvrsta === 'veto') Z.afterVetoAnswer(state, id, index);
   if (podvrsta === 'vodstvo') state.ekran.novi = L.afterLeadershipAnswer(state, id, index);
   if (podvrsta === 'afera') state.ekran.novi = afterAffairAnswer(state, id, index);
   // Answers that dismiss ministers really change the cabinet.
   if (index === 1 && id === 'x-ministar') state.ekran.novi = G.leaveCabinet(state, G.ministriesOf(state, uloge.nezadovoljnik));
   if (index === 1 && id === 'x-prosvjed') state.ekran.novi = G.leaveCabinet(state, G.weakestMinistries(state, 2));
-  if (podvrsta === 'reforma') state.ekran.ispunjeno = G.settlePromises(state, D.dogadjaj[id].tema, index);
   if (id === 'x-puc') state.red.unshift({ k: 'provjera' });
   else if (id === 'x-nepovjerenje') state.ekran.glasanje = true;
-  else if (!state.red.some((r) => r.k === 'provjera') && podvrsta !== 'vodstvo') state.red.unshift({ k: 'provjera' });
+  else if (!state.red.some((r) => r.k === 'provjera') && !['vodstvo', 'veto', 'opstrukcija'].includes(podvrsta)) state.red.unshift({ k: 'provjera' });
 }
 
 // After every event: does the party or the majority still stand?
@@ -190,6 +196,7 @@ function checkSituation(state) {
 }
 
 export function continueGame(state) {
+  if (state.ekran.vrsta === 'glasanje') { if (Z.afterVote(state)) return undefined; return next(state); }
   if (state.ekran.vrsta === 'stranacki' && !state.ekran.pobjeda) return finish(state, 'vodstvo');
   if (state.ekran.glasanje) {
     const vote = G.confidenceVote(state);
@@ -280,7 +287,8 @@ function startQuarter(state) {
   // Party elections take the place of the growth event and question time.
   const contest = L.contestDue(state);
   if (contest) steps.push({ k: 'vodstvo', vrsta: contest });
-  else if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
+  else if (q % 4 === 0) steps.push({ k: 'rast' });
+  if (q % 4 === 3) steps.push({ k: 'zakoni' });
   if (q % 4 === 0) steps.push({ k: 'demografija' });
   const races = M.dueElections(state);
   // Pantovčak takes the place of the press conference when it has something to say.
@@ -328,6 +336,12 @@ export function startReform(state, tema) {
   if (!tema) { next(state); return; }
   openEvent(state, D.tema[tema].reforma, { kind: 'reforma' });
 }
+export function proposeLaw(state, id) {
+  if (!id) { next(state); return; }
+  Z.openLaw(state, id);
+}
+export const submitLaw = Z.submitLaw;
+export const withdrawLaw = Z.withdraw;
 export const availableReforms = (state) => D.teme.teme.filter((t) => !state.reforme.some((r) => r.tema === t.id && r.razina === 1));
 
 export function submitBudget(state, plan) {

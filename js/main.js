@@ -9,6 +9,7 @@ import { assign } from './engine/cabinet.js';
 import { achievementList, chronicle } from './ui/chronicle.js';
 import { reached } from './engine/chronicle.js';
 import { partyVote } from './ui/leadership.js';
+import { law, lawList, lawVote } from './ui/laws.js';
 import * as Mid from './ui/midterm.js';
 import { header } from './ui/parts.js';
 import { upgradePortraits } from './ui/avatar.js';
@@ -23,12 +24,13 @@ function resetUi() {
   ui = {};
   if (e?.vrsta === 'priprema') ui = { korak: 0, partneri: [], nositelji: { ...state.nositelji }, teme: [], ton: 'pozitivan' };
   if (e?.vrsta === 'sastav') ui = { kabinet: { ...e.gov.cabinet }, biraj: null };
+  if (e?.vrsta === 'zakon') ui = { ustupci: [] };
   if (e?.vrsta === 'teren') ui = { plan: structuredClone(e.plan), jedinica: Math.max(0, e.plan.findIndex((p) => p.posjet)) };
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
 const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), stanje: () => S.overview(state, ui) };
-const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending };
+const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending };
 
 function render(toTop = true) {
   const page = overlay.at(-1);
@@ -136,6 +138,10 @@ const ACTIONS = {
   potvrdiVladu: () => play(() => Game.confirmCabinet(state, ui.kabinet)),
   // Governing
   reforma: (id) => play(() => Game.startReform(state, id || null)),
+  predloziZakon: (id) => play(() => Game.proposeLaw(state, id || null)),
+  ustupak: (k) => { ui.ustupci = toggle(ui.ustupci, k, 3); render(false); },
+  povuciZakon: () => play(() => Game.withdrawLaw(state)),
+  glasajZakon: () => play(() => Game.submitLaw(state, ui.ustupci)),
   resor: (v) => { const [id, n] = v.split(':'); ui.proracun[id] = Number(n); render(false); },
   glasajProracun: () => play(() => Game.submitBudget(state, ui.proracun)),
   odaberiResor: (id) => { ui.resor = id || null; render(); },

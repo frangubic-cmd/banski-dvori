@@ -10,6 +10,8 @@ export function upgrade(state) {
   upgradeEurope(state);
   // Party delegates behind the rival, out of 1000.
   state.delegati ??= 280;
+  state.zakon ??= null;
+  state.zakoni ??= [];
   state.vodstvo ??= { zadnje: 0, duznost: null };
   state.predsjednik ??= { lik: 'zorislav-milanic', odnos: 'zatecen', sljedeci: 2029 };
   if (!state.fiskalno) startFinance(state);

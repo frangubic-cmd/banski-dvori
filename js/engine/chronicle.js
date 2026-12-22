@@ -60,6 +60,8 @@ export const RULES = {
   povratak: (s) => s.stanovnistvo.migracije >= 24,
   vodstvo: (s) => f(s, 'vodstvo') > 0,
   raskol: (s) => Boolean(s.raskol) && s.mandat > s.raskol.mandat && f(s, 'mandat') > 0,
+  petZakona: (s) => f(s, 'zakon') > 4,
+  zakonodavac: (s) => f(s, 'zakon') > 14,
   tesko: (s) => s.tezina === 'tesko' && f(s, 'mandat') > 0,
   rekord: (s) => s.izbori && (party(s).lista === 'LIJEVI' ? s.izbori.mandati.LIJEVI : s.izbori.vlastiti) >= 70,
 };

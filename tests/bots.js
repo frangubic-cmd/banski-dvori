@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import * as Game from '../js/engine/game.js';
 import * as K from '../js/engine/coalition.js';
 import * as G from '../js/engine/government.js';
+import { availableLaws, forecast } from '../js/engine/laws.js';
 import { startingShare } from '../js/engine/midterm.js';
 import { assign, eligible } from '../js/engine/cabinet.js';
 import { party } from '../js/engine/text.js';
@@ -68,6 +69,27 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
       case 'ishod': Game.continueGame(s); break;
       case 'izbornaNoc': Game.openPresident(s); break;
       case 'pregovori': talks(s, style, rnd); break;
+      case 'zakoni': {
+        const open = availableLaws(s).map((z) => ({ id: z.id, za: forecast(s, z.stav).za, v: value(s, z.odmah) + growth * (z.kasnije.ucinci.bdp || 0) }));
+        if (!open.length || (style === 'nasumican' && rnd() < 0.3)) { Game.proposeLaw(s, null); break; }
+        const near = open.filter((z) => z.za >= 66);
+        if (style === 'dobar') Game.proposeLaw(s, near.length && (near.sort((a, b) => b.v - a.v)[0].v > 0 || growth > 0) ? near[0].id : null);
+        else Game.proposeLaw(s, choose(open, (z) => z.v + z.za / 10).id);
+        break;
+      }
+      case 'zakon': {
+        if (style === 'nasumican') { Game.submitLaw(s, Object.keys(D.zakoni.pravila.ustupci).filter(() => rnd() < 0.4).slice(0, 3)); break; }
+        if (style === 'los') { Game.submitLaw(s, []); break; }
+        const take = [];
+        for (const k of ['zakon', 'mjesto', 'regija', 'amandman']) {
+          if (forecast(s, s.zakon.stav, take).za >= 76 || take.length > 2) break;
+          if (forecast(s, s.zakon.stav, [...take, k]).za > forecast(s, s.zakon.stav, take).za) take.push(k);
+        }
+        const f = forecast(s, s.zakon.stav, take);
+        if (f.za + f.neodlucno / 2 >= 76) Game.submitLaw(s, take); else Game.withdrawLaw(s);
+        break;
+      }
+      case 'glasanje': Game.continueGame(s); break;
       case 'stranacki': Game.continueGame(s); break;
       case 'sastav': {
         let cabinet = { ...e.gov.cabinet };

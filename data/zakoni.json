@@ -1,0 +1,827 @@
+{
+ "pravila": {
+  "potrebno": 76,
+  "partner": {
+   "osnova": -1,
+   "stav": 9,
+   "zadovoljstvo": 0.5
+  },
+  "oporba": {
+   "osnova": -36,
+   "stav": 11,
+   "javnost": 0.35,
+   "odnos": 0.2
+  },
+  "neodlucno": 9,
+  "vlastiti": {
+   "jedinstvo": 50,
+   "poRuci": 8,
+   "stav": 2
+  },
+  "ustupci": {
+   "amandman": {
+    "naziv": "Prihvati amandmane",
+    "opis": "Zakon je blaži, pa mu je i učinak manji za četvrtinu.",
+    "bod": 9,
+    "cilj": "svi",
+    "razvodni": 0.75,
+    "cijena": {}
+   },
+   "regija": {
+    "naziv": "Novac za regiju",
+    "opis": "Cesta, most ili dvorana za kraj odakle glasovi dolaze.",
+    "bod": 18,
+    "cilj": "regije",
+    "cijena": {
+     "proracun": -3,
+     "deficit": 0.05
+    }
+   },
+   "mjesto": {
+    "naziv": "Mjesto u upravi",
+    "opis": "Jedno mjesto za njihova čovjeka. Vašima se to neće svidjeti.",
+    "bod": 22,
+    "cilj": "jedan",
+    "cijena": {
+     "jedinstvo": -3,
+     "delegati": 15
+    }
+   },
+   "zakon": {
+    "naziv": "Podrška njihovu zakonu",
+    "opis": "Vi njima danas, oni vama danas. Ostali partneri to pamte.",
+    "bod": 20,
+    "cilj": "partner",
+    "cijena": {},
+    "ostali": -4
+   }
+  },
+  "najviseUstupaka": 3,
+  "opstrukcija": 0.4,
+  "veto": 0.4,
+  "ublazen": 0.75,
+  "pad": {
+   "kljucni": {
+    "javnost": -4,
+    "jedinstvo": -4
+   },
+   "obicni": {
+    "javnost": -2,
+    "jedinstvo": -2
+   }
+  },
+  "povlacenje": {
+   "javnost": -1,
+   "jedinstvo": -1
+  }
+ },
+ "regije": [
+  "IDS",
+  "NPS",
+  "HSS",
+  "NEZAVISNI",
+  "MANJINE",
+  "SDSS",
+  "HSLS"
+ ],
+ "reforme": {
+  "cijene": {
+   "HDZ": 0,
+   "LIJEVI": 3,
+   "MOST": 1,
+   "DP": 2,
+   "IDS": 0,
+   "NPS": 0,
+   "SUVERENISTI": 2,
+   "HSLS": -2,
+   "HSS": 1,
+   "NEZAVISNI": 0,
+   "SDSS": 1,
+   "MANJINE": 1
+  },
+  "korupcija": {
+   "HDZ": -1,
+   "LIJEVI": 2,
+   "MOST": 3,
+   "DP": -1,
+   "IDS": 1,
+   "NPS": 1,
+   "SUVERENISTI": -1,
+   "HSLS": 2,
+   "HSS": 1,
+   "NEZAVISNI": 2,
+   "SDSS": 1,
+   "MANJINE": 1
+  },
+  "stanovanje": {
+   "HDZ": 0,
+   "LIJEVI": 3,
+   "MOST": 0,
+   "DP": 0,
+   "IDS": -1,
+   "NPS": 0,
+   "SUVERENISTI": -1,
+   "HSLS": -2,
+   "HSS": 1,
+   "NEZAVISNI": 0,
+   "SDSS": 1,
+   "MANJINE": 1
+  },
+  "zdravstvo": {
+   "HDZ": 1,
+   "LIJEVI": 2,
+   "MOST": 1,
+   "DP": 1,
+   "IDS": 1,
+   "NPS": 1,
+   "SUVERENISTI": 0,
+   "HSLS": 1,
+   "HSS": 1,
+   "NEZAVISNI": 1,
+   "SDSS": 1,
+   "MANJINE": 1
+  },
+  "mirovine": {
+   "HDZ": 1,
+   "LIJEVI": 1,
+   "MOST": 0,
+   "DP": 1,
+   "IDS": 0,
+   "NPS": 1,
+   "SUVERENISTI": 1,
+   "HSLS": 0,
+   "HSS": 2,
+   "NEZAVISNI": 1,
+   "SDSS": 1,
+   "MANJINE": 1
+  },
+  "mladi": {
+   "HDZ": 2,
+   "LIJEVI": 1,
+   "MOST": 1,
+   "DP": 3,
+   "IDS": 1,
+   "NPS": 1,
+   "SUVERENISTI": 2,
+   "HSLS": 0,
+   "HSS": 1,
+   "NEZAVISNI": 1,
+   "SDSS": 0,
+   "MANJINE": 1
+  },
+  "sigurnost": {
+   "HDZ": 3,
+   "LIJEVI": -1,
+   "MOST": 1,
+   "DP": 3,
+   "IDS": 0,
+   "NPS": 1,
+   "SUVERENISTI": 3,
+   "HSLS": 1,
+   "HSS": 1,
+   "NEZAVISNI": 1,
+   "SDSS": -2,
+   "MANJINE": 0
+  },
+  "energija": {
+   "HDZ": 0,
+   "LIJEVI": 3,
+   "MOST": 1,
+   "DP": -2,
+   "IDS": 2,
+   "NPS": 2,
+   "SUVERENISTI": -2,
+   "HSLS": 1,
+   "HSS": 2,
+   "NEZAVISNI": 1,
+   "SDSS": 1,
+   "MANJINE": 1
+  },
+  "gospodarstvo": {
+   "HDZ": 2,
+   "LIJEVI": -1,
+   "MOST": 3,
+   "DP": 0,
+   "IDS": 2,
+   "NPS": 2,
+   "SUVERENISTI": 1,
+   "HSLS": 3,
+   "HSS": 0,
+   "NEZAVISNI": 2,
+   "SDSS": 0,
+   "MANJINE": 1
+  },
+  "poljoprivreda": {
+   "HDZ": 2,
+   "LIJEVI": 1,
+   "MOST": 1,
+   "DP": 2,
+   "IDS": 0,
+   "NPS": 2,
+   "SUVERENISTI": 1,
+   "HSLS": 0,
+   "HSS": 3,
+   "NEZAVISNI": 1,
+   "SDSS": 2,
+   "MANJINE": 1
+  }
+ },
+ "zakoni": [
+  {
+   "id": "z-financije",
+   "resor": "financije",
+   "naziv": "Zakon o fiskalnom semaforu",
+   "opis": "Kad deficit prijeđe crtu, nova potrošnja automatski staje.",
+   "odmah": {
+    "proracun": 5,
+    "bruxelles": 4,
+    "javnost": -4
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "proracun": 3,
+     "deficit": -0.3,
+     "javnost": -1
+    },
+    "tekst": "Fiskalni semafor upalio je crveno i zaustavio tri lijepe ideje."
+   },
+   "stav": {
+    "HDZ": 2,
+    "LIJEVI": 0,
+    "MOST": 2,
+    "DP": 0,
+    "IDS": 1,
+    "NPS": 1,
+    "SUVERENISTI": 1,
+    "HSLS": 3,
+    "HSS": 0,
+    "NEZAVISNI": 1,
+    "SDSS": 0,
+    "MANJINE": 1
+   },
+   "reakcija": "semafor prvo isprobava na vlastitom uredu."
+  },
+  {
+   "id": "z-policija",
+   "resor": "policija",
+   "naziv": "Zakon o policiji u zajednici",
+   "opis": "Kontakt-policajac za svaki kvart i kamere na tijelu.",
+   "odmah": {
+    "javnost": 4,
+    "bruxelles": 2,
+    "proracun": -4
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "javnost": 2,
+     "proracun": -1
+    },
+    "tekst": "Kontakt-policajci u kvartovima znaju imena pasa, a psi njihova."
+   },
+   "stav": {
+    "HDZ": 2,
+    "LIJEVI": 2,
+    "MOST": 1,
+    "DP": 1,
+    "IDS": 1,
+    "NPS": 2,
+    "SUVERENISTI": 1,
+    "HSLS": 1,
+    "HSS": 1,
+    "NEZAVISNI": 1,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "dobiva kameru i prvi put pazi što govori."
+  },
+  {
+   "id": "z-obrana",
+   "resor": "obrana",
+   "naziv": "Zakon o dragovoljnom služenju",
+   "opis": "Plaćeno dragovoljno osposobljavanje, uz bodove za posao.",
+   "odmah": {
+    "bruxelles": 3,
+    "jedinstvo": 3,
+    "proracun": -4,
+    "javnost": -1
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bruxelles": 1,
+     "bdp": 0.05,
+     "proracun": -1
+    },
+    "tekst": "Dragovoljno služenje popunjeno je. Polovica zna složiti krevet."
+   },
+   "stav": {
+    "HDZ": 3,
+    "LIJEVI": -1,
+    "MOST": 1,
+    "DP": 3,
+    "IDS": -1,
+    "NPS": 1,
+    "SUVERENISTI": 3,
+    "HSLS": 0,
+    "HSS": 1,
+    "NEZAVISNI": 0,
+    "SDSS": -1,
+    "MANJINE": 0
+   },
+   "reakcija": "salutira tablici s prijavama."
+  },
+  {
+   "id": "z-graditeljstvo",
+   "resor": "graditeljstvo",
+   "naziv": "Zakon o legalizaciji bez čekanja",
+   "opis": "Rok od devedeset dana ili se zahtjev smatra odobrenim.",
+   "odmah": {
+    "javnost": 4,
+    "sabor": 1,
+    "bruxelles": -3,
+    "proracun": -1
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.2,
+     "bruxelles": -1
+    },
+    "tekst": "Kuće koje su čekale dvadeset godina dobile su papir i kućni broj."
+   },
+   "stav": {
+    "HDZ": 2,
+    "LIJEVI": -1,
+    "MOST": 1,
+    "DP": 1,
+    "IDS": -1,
+    "NPS": 2,
+    "SUVERENISTI": 1,
+    "HSLS": 2,
+    "HSS": 1,
+    "NEZAVISNI": 2,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "otkriva da se pečat ipak može kupiti."
+  },
+  {
+   "id": "z-promet",
+   "resor": "promet",
+   "naziv": "Zakon o željeznici",
+   "opis": "Zaseban fond za pruge i vozni red koji obvezuje.",
+   "odmah": {
+    "bruxelles": 4,
+    "javnost": 2,
+    "proracun": -6
+   },
+   "kasnije": {
+    "nakon": 7,
+    "ucinci": {
+     "bdp": 0.25,
+     "javnost": 2,
+     "proracun": -1
+    },
+    "tekst": "Fond za pruge obnovio je dvjesto kilometara. Vlak kasni samo iz navike."
+   },
+   "stav": {
+    "HDZ": 1,
+    "LIJEVI": 3,
+    "MOST": 1,
+    "DP": 0,
+    "IDS": 2,
+    "NPS": 2,
+    "SUVERENISTI": 0,
+    "HSLS": 1,
+    "HSS": 2,
+    "NEZAVISNI": 1,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "putuje vlakom i stiže isti dan."
+  },
+  {
+   "id": "z-branitelji",
+   "resor": "branitelji",
+   "naziv": "Zakon o skrbi za starije branitelje",
+   "opis": "Kućna njega, liječnik i dom bez liste čekanja.",
+   "odmah": {
+    "jedinstvo": 4,
+    "javnost": 3,
+    "proracun": -5
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "javnost": 1,
+     "proracun": -1
+    },
+    "tekst": "Skrb za starije branitelje stigla je i na otoke."
+   },
+   "stav": {
+    "HDZ": 3,
+    "LIJEVI": 1,
+    "MOST": 1,
+    "DP": 3,
+    "IDS": 0,
+    "NPS": 1,
+    "SUVERENISTI": 3,
+    "HSLS": 0,
+    "HSS": 1,
+    "NEZAVISNI": 1,
+    "SDSS": -1,
+    "MANJINE": 0
+   },
+   "reakcija": "odlazi osobno provjeriti prvi dom."
+  },
+  {
+   "id": "z-vanjski",
+   "resor": "vanjski",
+   "naziv": "Zakon o iseljeništvu",
+   "opis": "Jedan ured za povratnike, dopisno glasanje i priznavanje staža.",
+   "odmah": {
+    "javnost": 2,
+    "bruxelles": 1,
+    "proracun": -3,
+    "sabor": -1
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "migracije": 2.5,
+     "bdp": 0.1,
+     "proracun": -1
+    },
+    "tekst": "Ured za povratnike ima red ispred vrata. Prvi put u dobrom smjeru."
+   },
+   "stav": {
+    "HDZ": 2,
+    "LIJEVI": 0,
+    "MOST": 2,
+    "DP": 2,
+    "IDS": 0,
+    "NPS": 1,
+    "SUVERENISTI": 2,
+    "HSLS": 1,
+    "HSS": 1,
+    "NEZAVISNI": 1,
+    "SDSS": -1,
+    "MANJINE": 0
+   },
+   "reakcija": "otvara ured i zove Čikago."
+  },
+  {
+   "id": "z-pravosudje",
+   "resor": "pravosudje",
+   "naziv": "Zakon o rokovima u sudovima",
+   "opis": "Najdulje tri godine do presude, inače sudac piše objašnjenje.",
+   "odmah": {
+    "javnost": 5,
+    "bruxelles": 5,
+    "sabor": -3,
+    "jedinstvo": -3
+   },
+   "kasnije": {
+    "nakon": 6,
+    "ucinci": {
+     "bdp": 0.2,
+     "javnost": 1,
+     "proracun": -1
+    },
+    "tekst": "Rokovi u sudovima drže se. Odvjetnici se privikavaju na završetke."
+   },
+   "stav": {
+    "HDZ": 0,
+    "LIJEVI": 2,
+    "MOST": 3,
+    "DP": 0,
+    "IDS": 1,
+    "NPS": 1,
+    "SUVERENISTI": 0,
+    "HSLS": 2,
+    "HSS": 1,
+    "NEZAVISNI": 2,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "kupuje prvi sudski sat koji radi."
+  },
+  {
+   "id": "z-zdravstvo",
+   "resor": "zdravstvo",
+   "naziv": "Zakon o radu liječnika u dva sustava",
+   "opis": "Tko radi u javnoj bolnici, privatno smije tek kad liste padnu.",
+   "odmah": {
+    "javnost": 5,
+    "proracun": -2,
+    "sabor": -4
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "javnost": 3,
+     "migracije": -1
+    },
+    "tekst": "Liste čekanja kraće su za trećinu. Neke privatne čekaonice također."
+   },
+   "stav": {
+    "HDZ": -1,
+    "LIJEVI": 3,
+    "MOST": 0,
+    "DP": 1,
+    "IDS": 0,
+    "NPS": 0,
+    "SUVERENISTI": 1,
+    "HSLS": -2,
+    "HSS": 1,
+    "NEZAVISNI": 0,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "isključuje telefon do ponedjeljka."
+  },
+  {
+   "id": "z-obrazovanje",
+   "resor": "obrazovanje",
+   "naziv": "Zakon o cjelodnevnoj školi",
+   "opis": "Ručak, sport i zadaća u školi, u jednoj smjeni.",
+   "odmah": {
+    "javnost": 4,
+    "bruxelles": 2,
+    "proracun": -6
+   },
+   "kasnije": {
+    "nakon": 7,
+    "ucinci": {
+     "bdp": 0.3,
+     "javnost": 1,
+     "proracun": -1
+    },
+    "tekst": "U cjelodnevnim školama djeca jedu ručak, a roditelji miruju."
+   },
+   "stav": {
+    "HDZ": 2,
+    "LIJEVI": 2,
+    "MOST": 1,
+    "DP": 1,
+    "IDS": 2,
+    "NPS": 2,
+    "SUVERENISTI": 0,
+    "HSLS": 1,
+    "HSS": 1,
+    "NEZAVISNI": 1,
+    "SDSS": 1,
+    "MANJINE": 2
+   },
+   "reakcija": "jede školski ručak i traži još."
+  },
+  {
+   "id": "z-kultura",
+   "resor": "kultura",
+   "naziv": "Zakon o neovisnosti javne televizije",
+   "opis": "Upravu bira struka, a ne većina u Saboru.",
+   "odmah": {
+    "bruxelles": 5,
+    "javnost": 4,
+    "sabor": -3,
+    "jedinstvo": -4
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "javnost": 1,
+     "bruxelles": 1,
+     "sabor": -1
+    },
+    "tekst": "Javna televizija pitala vas je nešto što niste očekivali. Zakon djeluje."
+   },
+   "stav": {
+    "HDZ": -3,
+    "LIJEVI": 3,
+    "MOST": 2,
+    "DP": -2,
+    "IDS": 1,
+    "NPS": 1,
+    "SUVERENISTI": -2,
+    "HSLS": 2,
+    "HSS": 1,
+    "NEZAVISNI": 1,
+    "SDSS": 2,
+    "MANJINE": 2
+   },
+   "reakcija": "gleda dnevnik i ne prepoznaje ga."
+  },
+  {
+   "id": "z-socijala",
+   "resor": "socijala",
+   "naziv": "Zakon o plaći iznad siromaštva",
+   "opis": "Najniža plaća vezana je uz prosjek i raste svake godine.",
+   "odmah": {
+    "javnost": 6,
+    "proracun": -2,
+    "sabor": -2
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "javnost": 2,
+     "bdp": -0.1
+    },
+    "tekst": "Najniža plaća raste po zakonu. Poslodavci računaju, radnici također."
+   },
+   "stav": {
+    "HDZ": 0,
+    "LIJEVI": 3,
+    "MOST": 1,
+    "DP": 1,
+    "IDS": 1,
+    "NPS": 1,
+    "SUVERENISTI": 1,
+    "HSLS": -3,
+    "HSS": 2,
+    "NEZAVISNI": 0,
+    "SDSS": 2,
+    "MANJINE": 1
+   },
+   "reakcija": "prima delegaciju sindikata, bez zviždaljki."
+  },
+  {
+   "id": "z-eufondovi",
+   "resor": "eufondovi",
+   "naziv": "Zakon o jednakim regijama",
+   "opis": "Trećina europskog novca ide najslabijim županijama.",
+   "odmah": {
+    "sabor": 4,
+    "javnost": 2,
+    "bruxelles": -1,
+    "proracun": -3
+   },
+   "kasnije": {
+    "nakon": 6,
+    "ucinci": {
+     "bdp": 0.2,
+     "javnost": 1,
+     "proracun": -1
+    },
+    "tekst": "Najslabije županije prvi put imaju projekt, a ne samo ploču."
+   },
+   "stav": {
+    "HDZ": 1,
+    "LIJEVI": 1,
+    "MOST": 0,
+    "DP": 2,
+    "IDS": -1,
+    "NPS": 3,
+    "SUVERENISTI": 1,
+    "HSLS": 0,
+    "HSS": 3,
+    "NEZAVISNI": 2,
+    "SDSS": 2,
+    "MANJINE": 1
+   },
+   "reakcija": "dijeli kartu na četiri različita načina."
+  },
+  {
+   "id": "z-okolis",
+   "resor": "okolis",
+   "naziv": "Zakon o suncu na krovovima",
+   "opis": "Priključak u trideset dana i potpora za svaki krov.",
+   "odmah": {
+    "javnost": 4,
+    "bruxelles": 4,
+    "proracun": -5
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.2,
+     "proracun": 1,
+     "javnost": 1
+    },
+    "tekst": "Krovovi proizvode struju. Susjedi uspoređuju brojila."
+   },
+   "stav": {
+    "HDZ": 1,
+    "LIJEVI": 3,
+    "MOST": 1,
+    "DP": -1,
+    "IDS": 2,
+    "NPS": 2,
+    "SUVERENISTI": -1,
+    "HSLS": 1,
+    "HSS": 2,
+    "NEZAVISNI": 1,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "broji krovove s prozora vlaka."
+  },
+  {
+   "id": "z-turizam",
+   "resor": "turizam",
+   "naziv": "Zakon o kratkom najmu",
+   "opis": "Suglasnost zgrade i gornja granica broja apartmana po ulici.",
+   "odmah": {
+    "javnost": 4,
+    "proracun": 2,
+    "sabor": -4
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "javnost": 2,
+     "bdp": -0.05
+    },
+    "tekst": "U centru gradova ponovno ima susjeda, a ne samo kofera."
+   },
+   "stav": {
+    "HDZ": 0,
+    "LIJEVI": 3,
+    "MOST": 1,
+    "DP": 0,
+    "IDS": -2,
+    "NPS": 0,
+    "SUVERENISTI": 0,
+    "HSLS": -2,
+    "HSS": 1,
+    "NEZAVISNI": -1,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "traži stan i prvi ga put nalazi."
+  },
+  {
+   "id": "z-gospodarstvo",
+   "resor": "gospodarstvo",
+   "naziv": "Zakon o tvrtki u jednom danu",
+   "opis": "Jedan obrazac, jedan dan, jedna pristojba.",
+   "odmah": {
+    "bruxelles": 3,
+    "javnost": 2,
+    "jedinstvo": -3
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.3,
+     "proracun": 1,
+     "javnost": -1
+    },
+    "tekst": "Tvrtka se stvarno otvara u jednom danu. Zatvara se i dalje u tri godine."
+   },
+   "stav": {
+    "HDZ": 2,
+    "LIJEVI": 1,
+    "MOST": 3,
+    "DP": 1,
+    "IDS": 2,
+    "NPS": 2,
+    "SUVERENISTI": 1,
+    "HSLS": 3,
+    "HSS": 1,
+    "NEZAVISNI": 2,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "otvara probnu tvrtku i gasi je do ručka."
+  },
+  {
+   "id": "z-poljoprivreda",
+   "resor": "poljoprivreda",
+   "naziv": "Zakon o zapuštenoj zemlji",
+   "opis": "Zemlja koja deset godina miruje ide u najam mladima.",
+   "odmah": {
+    "javnost": 3,
+    "bruxelles": 1,
+    "sabor": -3,
+    "proracun": -1
+   },
+   "kasnije": {
+    "nakon": 6,
+    "ucinci": {
+     "bdp": 0.2,
+     "natalitet": 0.3,
+     "javnost": -1
+    },
+    "tekst": "Na zapuštenoj zemlji raste lješnjak. Vlasnici se odjednom sjećaju međa."
+   },
+   "stav": {
+    "HDZ": 1,
+    "LIJEVI": 2,
+    "MOST": 1,
+    "DP": 0,
+    "IDS": 0,
+    "NPS": 2,
+    "SUVERENISTI": -1,
+    "HSLS": 0,
+    "HSS": 3,
+    "NEZAVISNI": 0,
+    "SDSS": 1,
+    "MANJINE": 1
+   },
+   "reakcija": "obilazi međe u posuđenim čizmama."
+  }
+ ]
+}
