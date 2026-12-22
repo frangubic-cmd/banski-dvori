@@ -229,6 +229,16 @@ Numbers in `data/tempo.json`, measured with `node tools/pace.js`.
 | Screens per quarter | 14.5 to 15.3 | 7.2 to 7.7 (room for the changes below) |
 | Screens before government | 118 to 124 | 55 to 59 |
 
+## 7n. Goals of the term
+
+Rules in `js/engine/goals.js`, 33 goals and all numbers in `data/ciljevi.json`.
+
+- **Offer.** In the first quarter of a term the player sees six goals and picks three. The party's own ground and the themes of the campaign come up more often. There is at most one goal per subject (debt, deficit, growth, laws, ...), so two goals never repeat or contradict each other, and the offer mixes easy, medium and hard ones.
+- **Only sensible goals.** A goal is skipped if it is already met, already lost, or cannot be reached in the time that is left (no more elections, laws, reforms or promises).
+- **Targets** depend on the state of the country: debt lower than now, the next country within reach, more people than now.
+- **Following.** The list stands at the top of "Stanje Vlade" and in the overview at half of the term.
+- **Judgement** at the end of the term: a met goal gives the next campaign +2 / +3.5 / +6 and 15 / 35 / 60 points (easy / medium / hard), a missed one −3 / −2.5 / −2. The sum is limited to −9 to +14.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

@@ -10,6 +10,7 @@ export function upgrade(state) {
   upgradeEurope(state);
   // Party delegates behind the rival, out of 1000.
   state.delegati ??= 280;
+  state.ciljevi ??= { mandat: 0, sada: [], povijest: [] };
   state.zakon ??= null;
   state.zakoni ??= [];
   state.vodstvo ??= { zadnje: 0, duznost: null };

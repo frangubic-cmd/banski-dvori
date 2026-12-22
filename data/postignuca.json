@@ -188,5 +188,20 @@
   "id": "zakonodavac",
   "naziv": "Knjiga na polici",
   "opis": "Izglasaj petnaest zakona."
+ },
+ {
+  "id": "cilj",
+  "naziv": "Precrtano s popisa",
+  "opis": "Ispuni jedan cilj mandata."
+ },
+ {
+  "id": "sviCiljevi",
+  "naziv": "Tri od tri",
+  "opis": "Ispuni sva tri cilja u jednom mandatu."
+ },
+ {
+  "id": "tezakCilj",
+  "naziv": "Visoka letvica",
+  "opis": "Ispuni težak cilj mandata."
  }
 ]

@@ -12,6 +12,7 @@ import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load, names } from '../save.js';
 import { candidateCard, traitLine } from './cabinet.js';
 import { chronicleList } from './chronicle.js';
+import { goalCard, goalRows } from './goals.js';
 import { delegates } from './leadership.js';
 import { feed } from './feed.js';
 import { nightMap, supportMap } from './map.js';
@@ -266,6 +267,7 @@ export function quarter(s) {
   const line = (key, color) => `<polyline points="${h.map((p, i) => `${14 + (i * 372) / Math.max(1, h.length - 1)},${104 - p[key]}`).join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linejoin="round"/>`;
   return `<div class="list">${title('Kraj tromjesečja', esc(G.quarterName(s)))}${h.length > 1 ? `<div class="kartica"><svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje pokazatelja"><path d="M14 54H386" stroke="#d9ccb1" stroke-width="1.5"/>${line('javnost', '#a63228')}${line('proracun', '#b98a2f')}${line('bruxelles', '#23477a')}</svg><div class="legenda"><span><i style="background:#a63228"></i>Javnost</span><span><i style="background:#b98a2f"></i>Proračun</span><span><i style="background:#23477a"></i>Bruxelles</span></div></div>` : ''}
   ${s.ekran.ukupno ? `<div class="kartica"><strong>Promjena na kraju tromjesečja</strong>${chips(s.ekran.ukupno) || '<p>Sve je ostalo kako je bilo.</p>'}</div>` : ''}
+  ${s.ekran.ciljevi ? `<div class="kartica"><strong>Pola mandata: gdje su ciljevi</strong>${goalRows(s.ekran.ciljevi)}</div>` : ''}
   ${s.ekran.izvjesce ? eurostatCard(s.ekran.izvjesce) : ''}${newsList(s, s.ekran.vijesti)}
   <details class="kartica" ${s.ekran.ukupno ? '' : 'open'}><summary>Odakle promjene</summary>${s.ekran.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene) || '<small>bez promjene</small>'}</div>`).join('')}</details>${button('Hrvatska u Europi', 'europa', '', 'sporedni')}</div>${footer(button(s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Raspiši izbore', 'dalje'))}`;
 }
@@ -281,6 +283,7 @@ export function overview(s, ui) {
     return `<div class="list">${title(D.resori.ministarstva[ui.resor], 'Tko dolazi umjesto dosadašnjeg ministra? Smijenjeni se neće razveseliti.')}${G.replacements(s, ui.resor).map((c) => candidateCard(s, c.id, ui.resor, 'zamijeni')).join('')}</div>${footer(button('Odustani', 'odaberiResor', '', 'sporedni'))}`;
   }
   return `<div class="list">${title('Stanje Vlade', `${parliamentHands(s)} ruku u Saboru, potrebno 76.`)}${ui.novi ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.novi].ime)}</b>: ${esc(jobTitle(s, ui.novi))}</p>` : ''}${ui.promjene ? chips(ui.promjene) : ''}
+  ${goalCard(s)}
   ${s.izbori?.jedinice ? `<h2>Potpora po regijama</h2>${supportMap(s)}` : ''}
   ${delegates(s)}
   <h2>Koalicija</h2><div class="kartica"><div class="stavka"><span>Vaša stranka<small>Jedinstvo ${num(s.jedinstvo)}/100</small></span><b>${s.vlada.vlastiti}</b></div>${Object.entries(s.vlada.partneri).map(([id, p]) => `<div class="stavka"><span>${esc(partyInfo(id).naziv)}<small class="${p.zadovoljstvo < 35 ? 'minus' : ''}">${mood(p.zadovoljstvo)} · ${num(p.zadovoljstvo)}/100</small></span><b>${p.mandati}</b></div>`).join('')}${s.vlada.potpora ? `<div class="stavka"><span>Pojedinačna potpora</span><b>${s.vlada.potpora}</b></div>` : ''}</div>
@@ -296,5 +299,5 @@ export function ending(s) {
   const row = (n, v, d) => `<div class="stavka"><span>${n}<small>${d}</small></span><b>${v}</b></div>`;
   return `<div class="list"><div class="novine kraj"><p class="rubrika">${esc(e.medij)} · izmišljeni članak</p><h1>${esc(e.naslov)}</h1>${portrait(party(s).lider, 'veliki')}${e.clanak.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   <div class="kartica ocjena"><small>Ocjena vladavine</small><h1>${esc(e.ocjena.naziv)}</h1><p>${esc(e.ocjena.opis)}</p><p class="velika-brojka">${b.ukupno}<small> bodova</small></p>${b.tezina ? `<p>Težina: <b>${esc(b.tezina)}</b>${b.mnozitelj !== 1 ? ` (bodovi × ${num(b.mnozitelj, 1)})` : ''}</p>` : ''}</div>
-  <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div><details class="kartica"><summary>Kronika ove partije</summary>${chronicleList(s, 'vazno')}</details>${button('Cijela kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}</div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
+  <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}${s.ciljevi?.povijest.length ? `ciljevi mandata: ${s.ciljevi.povijest.reduce((a, c) => a + c.bodovi, 0)} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div><details class="kartica"><summary>Kronika ove partije</summary>${chronicleList(s, 'vazno')}</details>${button('Cijela kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}</div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
 }

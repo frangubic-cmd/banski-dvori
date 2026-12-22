@@ -16,6 +16,7 @@ import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
 import * as Z from './laws.js';
 import * as L from './leadership.js';
+import * as Goals from './goals.js';
 import { mark, note } from './chronicle.js';
 import { level } from './difficulty.js';
 import { finish } from './ending.js';
@@ -114,6 +115,7 @@ const STEPS = {
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  ciljevi: (s) => Goals.openGoals(s),
   zakoni: (s) => { s.ekran = { vrsta: 'zakoni' }; },
   zakonGlasanje: (s) => Z.voteLaw(s),
   zakonPotpis: (s) => Z.enact(s),
@@ -139,7 +141,7 @@ const STEPS = {
     const start = snapshot(s);
     const stavke = G.closeQuarter(s);
     const vijesti = s.vlada.tromjesecje < G.QUARTERS ? takeDueDelayed(s, s.vlada.tromjesecje + 1) : [];
-    s.ekran = { vrsta: 'tromjesecje', stavke, vijesti, izvjesce, ukupno: difference(start, snapshot(s)) };
+    s.ekran = { vrsta: 'tromjesecje', stavke, vijesti, izvjesce, ciljevi: Goals.reviewDue(s) ? Goals.snapshotGoals(s) : null, ukupno: difference(start, snapshot(s)) };
   },
 };
 
@@ -202,6 +204,7 @@ function checkSituation(state) {
   if (state.faza === 'vladanje') {
     const gone = G.leavingPartners(state);
     if (gone.length) {
+      state.vlada.otisli = (state.vlada.otisli || 0) + gone.length;
       state.red.unshift({ k: 'provjera' });
       note(state, 'koalicija', `Koaliciju napušta: ${gone.join(', ')}.`);
       state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Partner napušta većinu', tekst: `${gone.join(', ')}: suradnja je završena. U Sabornici se premještaju stolci, a novinari ponovno broje ruke.`, gumb: 'Dalje' };
@@ -221,6 +224,7 @@ export function continueGame(state) {
   if (state.ekran.vrsta === 'stranacki' && !state.ekran.pobjeda) return finish(state, 'vodstvo');
   if (state.ekran.glasanje) {
     const vote = G.confidenceVote(state);
+    state.vlada.glasanja = (state.vlada.glasanja || 0) + 1;
     if (!vote.prosla) { finish(state, 'nepovjerenje'); state.ekran.ruke = vote.ruke; return undefined; }
     mark(state, 'prezivio');
     note(state, 'sabor', `Vlada je preživjela glasanje o povjerenju s ${vote.ruke} ruku.`);
@@ -319,6 +323,7 @@ function startQuarter(state) {
   const steps = [];
   const due = takeDueDelayed(state);
   if (due.length) steps.push({ k: 'vijesti', due });
+  if (Goals.needsGoals(state)) steps.push({ k: 'ciljevi' });
   steps.push({ k: 'provjera' });
   const fiscal = review(state);
   if (fiscal) steps.push({ k: 'fiskalno', id: fiscal });
@@ -383,6 +388,7 @@ export function submitBudget(state, plan) {
     state.red.unshift({ k: 'provjera' });
     state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Proračun je prošao', tekst: `Za je glasalo ${vote.za} zastupnika. Ministri čestitaju jedni drugima, a zatim odmah traže rebalans.`, promjene: changes, gumb: 'Dalje' };
   } else if (state.ekran.citanje === 1) {
+    state.vlada.drugoCitanje = (state.vlada.drugoCitanje || 0) + 1;
     state.ekran = { vrsta: 'proracun', citanje: 2, plan, propao: vote };
   } else finish(state, 'proracun');
 }
@@ -401,13 +407,14 @@ function endTerm(state) {
   if (!state.fiskalno.postupak && !state.oznake['postupakUMandatu' + state.mandat]) mark(state, 'bezPostupka');
   if (state.predsjednik.odnos === 'kohabitacija') mark(state, 'kohabitacija');
   note(state, 'izbori', `Kraj ${state.mandat}. mandata. Javnost ${Math.round(v.javnost)}, BDP ${String(round1(state.bdp)).replace('.', ',')} % prosjeka EU-a.`);
+  const goals = Goals.judge(state);
   const mood = v.javnost - 48;
   state.mandat++;
   state.faza = 'priprema';
   state.rejting = round1(clamp(own.anketa + mood * 0.12, 5, 45));
   state.polazniRejting = state.rejting;
   // A good term lifts the starting position, a bad one lowers it.
-  state.pocetniBonus = round1(clamp(mood * 0.45, -18, 14) - 11 * (state.mandat - 1));
+  state.pocetniBonus = round1(clamp(mood * 0.45, -18, 14) - 11 * (state.mandat - 1) + (goals?.bonus || 0));
   state.protivnik = round1(clamp(D.stranke.liste[p.protivnickaLista].anketa - mood * 0.08, 10, 45));
   state.polazniProtivnik = state.protivnik;
   state.budzet = clamp(p.polazno.budzet + 5);
@@ -420,9 +427,11 @@ function endTerm(state) {
   state.obecanja.forEach((o) => { if (o.status === 'otvoreno') o.status = 'iznevjereno'; });
   state.odigrano = state.odigrano.filter((id) => !id.startsWith('m'));
   state.nositelji = C.suggestCandidates(state);
-  state.ekran = { vrsta: 'priprema', korak: 0, novi: true };
+  state.ekran = goals ? { vrsta: 'ocjenaMandata', ...goals, mandat: state.mandat - 1 } : { vrsta: 'priprema', korak: 0, novi: true };
 }
 export { upgrade };
+export function chooseGoals(state, ids) { Goals.chooseGoals(state, ids); next(state); }
+export function toPreparation(state) { state.ekran = { vrsta: 'priprema', korak: 0, novi: true }; }
 export const chooseCandidate = M.chooseCandidate;
 export const giveUp = (state) => finish(state, 'predaja');
 export { shuffle };

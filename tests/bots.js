@@ -89,6 +89,12 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
         if (f.za + f.neodlucno / 2 >= 76) Game.submitLaw(s, take); else Game.withdrawLaw(s);
         break;
       }
+      case 'ciljevi': {
+        const list = style === 'nasumican' ? [...e.ponuda].sort(() => rnd() - 0.5) : [...e.ponuda].sort((a, b) => (a.tezina - b.tezina) * (style === 'los' ? -1 : 1));
+        Game.chooseGoals(s, list.slice(0, 3).map((g) => g.id));
+        break;
+      }
+      case 'ocjenaMandata': Game.toPreparation(s); break;
       case 'glasanje': Game.continueGame(s); break;
       case 'stranacki': Game.continueGame(s); break;
       case 'sastav': {

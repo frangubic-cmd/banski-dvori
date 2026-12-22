@@ -1,6 +1,7 @@
 import { D } from './data.js';
 import { growthScore, rank } from './europe.js';
 import { level } from './difficulty.js';
+import { goalScore } from './goals.js';
 import { note } from './chronicle.js';
 import { party } from './text.js';
 
@@ -11,7 +12,7 @@ export function computeScore(state) {
   const half = state.obecanja.filter((o) => o.status === 'djelomicno').length;
   const growth = growthScore(state);
   const exits = (state.fiskalno?.izlazi || 0) * D.financije.postupak.bodovi;
-  const legacy = Math.round(state.reforme.reduce((s, r) => s + r.razina * 25, 0) + kept * 15 + half * 7) + growth.bodovi + exits;
+  const legacy = Math.round(state.reforme.reduce((s, r) => s + r.razina * 25, 0) + kept * 15 + half * 7) + growth.bodovi + exits + goalScore(state);
   const v = state.vlada;
   const country = v ? Math.round((v.javnost + v.proracun + v.bruxelles) / 2) : 0;
   return { mandati: seats, vladanje: quarters, nasljedstvo: legacy, rast: growth, stanje: country, tezina: level(state).naziv, mnozitelj: level(state).bodovi, ukupno: Math.round((seats + quarters + legacy + country) * level(state).bodovi) };

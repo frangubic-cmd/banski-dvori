@@ -92,3 +92,6 @@
 | Theme and terrain no longer have their own confirmation | Their effects are listed in the weekly overview. |
 | Everyday events that do not fit in a quarter are dropped, not postponed | Postponed events would pile up. |
 | The regular growth test allows a best result from 86.5 | Fewer events bring slightly less growth. |
+| A missed easy goal costs more than a missed hard one | Voters forgive ambition sooner than carelessness. |
+| Goals are judged only when a full term ends | A government that falls has no list to defend. |
+| An older save gets goals up to the 8th quarter of a term | Later there is too little time to reach them. |

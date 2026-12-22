@@ -1,0 +1,489 @@
+{
+ "pravila": {
+  "ponuda": 6,
+  "bira": 3,
+  "pregled": 8,
+  "zadnjiUlaz": 8,
+  "kampanja": {
+   "1": {
+    "da": 2,
+    "ne": -3
+   },
+   "2": {
+    "da": 3.5,
+    "ne": -2.5
+   },
+   "3": {
+    "da": 6,
+    "ne": -2
+   }
+  },
+  "bodovi": {
+   "1": 15,
+   "2": 35,
+   "3": 60
+  }
+ },
+ "ciljevi": [
+  {
+   "id": "dug1",
+   "naziv": "Dug ispod {cilj} % BDP-a",
+   "tezina": 2,
+   "mjera": "dug",
+   "grupa": "dug",
+   "opis": "Manje kamata, više mira na tržištu.",
+   "pomak": -0.5,
+   "teme": [
+    "gospodarstvo",
+    "cijene"
+   ],
+   "stranke": [
+    "HDZ",
+    "MOST"
+   ]
+  },
+  {
+   "id": "dug2",
+   "naziv": "Dug ispod {cilj} % BDP-a",
+   "tezina": 3,
+   "mjera": "dug",
+   "grupa": "dug",
+   "opis": "Strog plan. Ministri će ga zamrziti prvi.",
+   "pomak": -2,
+   "teme": [
+    "gospodarstvo"
+   ],
+   "stranke": [
+    "MOST"
+   ]
+  },
+  {
+   "id": "def1",
+   "naziv": "Deficit na kraju najviše {cilj} %",
+   "tezina": 1,
+   "mjera": "deficit",
+   "grupa": "deficit",
+   "opis": "Dovoljno daleko od crvene crte Komisije.",
+   "iznos": 2.7,
+   "stranke": [
+    "HDZ"
+   ]
+  },
+  {
+   "id": "def2",
+   "naziv": "Deficit na kraju najviše {cilj} %",
+   "tezina": 3,
+   "mjera": "deficit",
+   "grupa": "deficit",
+   "opis": "Gotovo uravnotežena blagajna. Gotovo.",
+   "iznos": 1.9,
+   "stranke": [
+    "MOST",
+    "HDZ"
+   ]
+  },
+  {
+   "id": "bdp1",
+   "naziv": "BDP po stanovniku barem {cilj} % prosjeka EU-a",
+   "tezina": 2,
+   "mjera": "bdp",
+   "grupa": "bdp",
+   "opis": "Pola boda na godinu, bez izgovora.",
+   "pomak": 1.2,
+   "teme": [
+    "gospodarstvo"
+   ],
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOST",
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "bdp2",
+   "naziv": "BDP po stanovniku barem {cilj} % prosjeka EU-a",
+   "tezina": 3,
+   "mjera": "bdp",
+   "grupa": "bdp",
+   "opis": "Najbrži rast u generaciji.",
+   "pomak": 2.8,
+   "teme": [
+    "gospodarstvo"
+   ],
+   "stranke": [
+    "HDZ",
+    "MOST"
+   ]
+  },
+  {
+   "id": "drzava",
+   "naziv": "Prestići {drzava}",
+   "tezina": 2,
+   "mjera": "drzava",
+   "grupa": "bdp",
+   "opis": "Birači vole ljestvice na kojima se netko pomaknuo.",
+   "teme": [
+    "gospodarstvo"
+   ],
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOZEMO",
+    "MOST"
+   ]
+  },
+  {
+   "id": "zak1",
+   "naziv": "Izglasati {cilj} zakona ili reforme",
+   "tezina": 1,
+   "mjera": "zakoni",
+   "grupa": "zakoni",
+   "opis": "Sabor radi, a i vi.",
+   "iznos": 4,
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOZEMO",
+    "MOST"
+   ]
+  },
+  {
+   "id": "zak2",
+   "naziv": "Izglasati {cilj} zakona i reformi",
+   "tezina": 3,
+   "mjera": "zakoni",
+   "grupa": "zakoni",
+   "opis": "Gotovo svaka prilika mora proći.",
+   "iznos": 7,
+   "stranke": [
+    "SDP",
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "ref1",
+   "naziv": "Provesti {cilj} pune reforme",
+   "tezina": 2,
+   "mjera": "reforme",
+   "grupa": "reforme",
+   "opis": "Bez pilot-projekata i bez odgode.",
+   "iznos": 2,
+   "teme": [
+    "korupcija",
+    "stanovanje",
+    "zdravstvo",
+    "mirovine"
+   ],
+   "stranke": [
+    "SDP",
+    "MOZEMO",
+    "MOST"
+   ]
+  },
+  {
+   "id": "ref2",
+   "naziv": "Provesti {cilj} pune reforme",
+   "tezina": 3,
+   "mjera": "reforme",
+   "grupa": "reforme",
+   "opis": "Svake godine jedna, i nijedna napola.",
+   "iznos": 4,
+   "teme": [
+    "korupcija",
+    "stanovanje",
+    "zdravstvo"
+   ],
+   "stranke": [
+    "MOZEMO",
+    "MOST"
+   ]
+  },
+  {
+   "id": "smjena",
+   "naziv": "Dovršiti mandat bez ijedne smjene ministra",
+   "tezina": 3,
+   "mjera": "smjene",
+   "grupa": "vlada",
+   "opis": "Ista fotografija na početku i na kraju.",
+   "stranke": [
+    "HDZ"
+   ]
+  },
+  {
+   "id": "malosmjena",
+   "naziv": "Najviše {cilj} smjene u Vladi",
+   "tezina": 1,
+   "mjera": "smjene",
+   "grupa": "vlada",
+   "opis": "Prostora za pogrešku ima, ali ne previše.",
+   "iznos": 3,
+   "stranke": [
+    "SDP",
+    "HDZ"
+   ]
+  },
+  {
+   "id": "lokalni",
+   "naziv": "Ostvariti dobar rezultat na lokalnim izborima",
+   "tezina": 1,
+   "mjera": "izbori",
+   "grupa": "lokalni",
+   "opis": "Općine pamte dulje od ministarstava.",
+   "izbori": "lokalni",
+   "stranke": [
+    "HDZ",
+    "SDP"
+   ]
+  },
+  {
+   "id": "europski",
+   "naziv": "Ostvariti dobar rezultat na europskim izborima",
+   "tezina": 1,
+   "mjera": "izbori",
+   "grupa": "europski",
+   "opis": "Dvanaest mjesta i jedna poruka.",
+   "izbori": "europski",
+   "stranke": [
+    "SDP",
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "predsjednik",
+   "naziv": "Dovesti svojeg kandidata na Pantovčak",
+   "tezina": 3,
+   "mjera": "izbori",
+   "grupa": "predsjednicki",
+   "opis": "Netko tko potpisuje bez uskličnika.",
+   "izbori": "predsjednicki",
+   "stranke": [
+    "HDZ",
+    "SDP"
+   ]
+  },
+  {
+   "id": "jav1",
+   "naziv": "Javnost na kraju mandata barem {cilj}",
+   "tezina": 1,
+   "mjera": "javnost",
+   "grupa": "javnost",
+   "opis": "Više zadovoljnih nego glasnih.",
+   "iznos": 50,
+   "stranke": [
+    "SDP",
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "jav2",
+   "naziv": "Javnost na kraju mandata barem {cilj}",
+   "tezina": 3,
+   "mjera": "javnost",
+   "grupa": "javnost",
+   "opis": "Rijetko tko nakon četiri godine ima ovoliko.",
+   "iznos": 66,
+   "stranke": [
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "bru1",
+   "naziv": "Bruxelles na kraju mandata barem {cilj}",
+   "tezina": 1,
+   "mjera": "bruxelles",
+   "grupa": "bruxelles",
+   "opis": "Uredne isplate i kratki sastanci.",
+   "iznos": 60,
+   "stranke": [
+    "HDZ",
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "bru2",
+   "naziv": "Bruxelles na kraju mandata barem {cilj}",
+   "tezina": 2,
+   "mjera": "bruxelles",
+   "grupa": "bruxelles",
+   "opis": "Uzoran učenik u prvoj klupi.",
+   "iznos": 76,
+   "stranke": [
+    "HDZ"
+   ]
+  },
+  {
+   "id": "pro1",
+   "naziv": "Proračun na kraju mandata barem {cilj}",
+   "tezina": 1,
+   "mjera": "proracun",
+   "grupa": "proracun",
+   "opis": "Novi ministar ne smije naći prazan sef.",
+   "iznos": 42,
+   "stranke": [
+    "HDZ",
+    "MOST"
+   ]
+  },
+  {
+   "id": "pro2",
+   "naziv": "Proračun na kraju mandata barem {cilj}",
+   "tezina": 3,
+   "mjera": "proracun",
+   "grupa": "proracun",
+   "opis": "Zaliha za lošije dane.",
+   "iznos": 58,
+   "stranke": [
+    "MOST"
+   ]
+  },
+  {
+   "id": "obe1",
+   "naziv": "Ispuniti {cilj} obećanja iz kampanje",
+   "tezina": 2,
+   "mjera": "obecanja",
+   "grupa": "obecanja",
+   "opis": "Birači imaju popis, a i oporba.",
+   "iznos": 2,
+   "stranke": [
+    "SDP",
+    "MOZEMO",
+    "MOST"
+   ]
+  },
+  {
+   "id": "obe2",
+   "naziv": "Ispuniti {cilj} obećanja iz kampanje",
+   "tezina": 3,
+   "mjera": "obecanja",
+   "grupa": "obecanja",
+   "opis": "Papir s kampanje postaje zapisnik.",
+   "iznos": 4,
+   "stranke": [
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "partneri",
+   "naziv": "Nijedan partner ne napušta Vladu",
+   "tezina": 2,
+   "mjera": "partneri",
+   "grupa": "koalicija",
+   "opis": "Stol ostaje iste veličine.",
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOZEMO",
+    "MOST"
+   ]
+  },
+  {
+   "id": "povjerenje",
+   "naziv": "Mandat bez glasanja o povjerenju",
+   "tezina": 2,
+   "mjera": "povjerenje",
+   "grupa": "koalicija",
+   "opis": "Petak bez brojenja ruku.",
+   "stranke": [
+    "HDZ",
+    "SDP"
+   ]
+  },
+  {
+   "id": "proracuni",
+   "naziv": "Svaki proračun izglasan u prvom čitanju",
+   "tezina": 1,
+   "mjera": "proracuni",
+   "grupa": "prorsabor",
+   "opis": "Četiri puta bez drugog kruga kave.",
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOST"
+   ]
+  },
+  {
+   "id": "jed1",
+   "naziv": "Jedinstvo stranke na kraju barem {cilj}",
+   "tezina": 2,
+   "mjera": "jedinstvo",
+   "grupa": "jedinstvo",
+   "opis": "Stranka koja ne viče u hodniku.",
+   "iznos": 50,
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOST"
+   ]
+  },
+  {
+   "id": "jed2",
+   "naziv": "Jedinstvo stranke na kraju barem {cilj}",
+   "tezina": 3,
+   "mjera": "jedinstvo",
+   "grupa": "jedinstvo",
+   "opis": "Jedan glas, i to vaš.",
+   "iznos": 62,
+   "stranke": [
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "suparnik",
+   "naziv": "Suparnik na kraju ima najviše {cilj} delegata",
+   "tezina": 2,
+   "mjera": "delegati",
+   "grupa": "delegati",
+   "opis": "Mir u kući prije sljedeće kampanje.",
+   "iznos": 260,
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOST"
+   ]
+  },
+  {
+   "id": "ljudi",
+   "naziv": "Useljavanje na kraju barem {cilj} tisuća na godinu",
+   "tezina": 2,
+   "mjera": "migracije",
+   "grupa": "stanovnistvo",
+   "opis": "Više ljudi dolazi nego odlazi.",
+   "pomak": 1.5,
+   "teme": [
+    "mladi"
+   ],
+   "stranke": [
+    "HDZ",
+    "MOZEMO"
+   ]
+  },
+  {
+   "id": "postupak",
+   "naziv": "Mandat bez postupka Komisije",
+   "tezina": 1,
+   "mjera": "postupak",
+   "grupa": "deficit",
+   "opis": "Bez pisama s dugim zaglavljem.",
+   "stranke": [
+    "HDZ",
+    "MOST",
+    "SDP"
+   ]
+  },
+  {
+   "id": "izlaz",
+   "naziv": "Izaći iz postupka Komisije",
+   "tezina": 2,
+   "mjera": "izlaz",
+   "grupa": "deficit",
+   "opis": "Zatvoriti mapu koju je Komisija otvorila.",
+   "stranke": [
+    "HDZ",
+    "SDP",
+    "MOZEMO",
+    "MOST"
+   ]
+  }
+ ]
+}
