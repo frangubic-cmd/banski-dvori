@@ -65,6 +65,8 @@ export function answerEvent(state, index) {
   state.ekran = {
     vrsta: 'ishod', naslov: s.naslov, odgovor: a.tekst, promjene: changes, reakcija: a.reakcija,
     obecanje: a.obecanje, dogadjaj: s.id, odabir: index, partner: s.partner, podvrsta: s.podvrsta, ministar,
+    // The question stays on the screen above the outcome.
+    prije: { podrucje: s.podrucje, donosi: s.donosi, situacija: s.situacija, pitanje: s.pitanje, afera: s.afera, id: s.id },
     odgoda: a.odgodjeno.uvjet === 'pobjeda' ? 'pobjeda' : 'kasnije',
   };
 }

@@ -160,7 +160,7 @@ export function campaignScore(state) {
   const names = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((d) => candidateValue(state, d));
   const lists = (names.reduce((a, b) => a + b, 0) / 10 - 4) * 2.5;
   const split = splitActive(state) ? D.vodstvo_pravila.raskol.ocjena : 0; // the new party takes some of the voters
-  const score = 50 + split + state.pocetniBonus
+  const score = 50 + D.tempo.osnovaKampanje + split + state.pocetniBonus
     + 3 * (state.rejting - state.polazniRejting)
     - 1.8 * (state.protivnik - state.polazniProtivnik)
     + 0.22 * (state.imidz - 50)

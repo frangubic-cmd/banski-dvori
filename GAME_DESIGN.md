@@ -215,6 +215,20 @@ Rules in `js/engine/laws.js`, laws, positions and numbers in `data/zakoni.json`,
 - **Veto**: under cohabitation the president returns a passed law with 40 % chance, once. The player repeats the vote, accepts remarks (effects × 0.75) or withdraws.
 - A passed law applies its effects, also the later ones (`bdp`), and keeps the promises of a reform.
 
+## 7m. Pace
+
+Numbers in `data/tempo.json`, measured with `node tools/pace.js`.
+
+- **Outcome in place.** After an answer the question stays, only the chosen answer remains and the effects, the reaction and the headlines open under it. A passed law shows the vote and its effects together, coalition talks show the reply on the table.
+- **One overview a week and one a quarter.** Theme, terrain, delayed news, Eurostat and the drift are joined there. The two strongest consequences are in front, everything else opens on tap. News of the next quarter arrive at the end of the current one.
+- **Everyday events** (affair, crisis, Pantovčak, world, population, question time, press) compete for 3 places in a quarter, in that order. A quarter with elections or a leadership contest has 2, and so has a calm one (30 %).
+- **Campaign week**: theme, fixed event, one more event (street in odd weeks, media in even ones), terrain, overview. The campaign score starts at 52 instead of 50, because there are fewer chances to gain.
+
+| | Before | After |
+| --- | --- | --- |
+| Screens per quarter | 14.5 to 15.3 | 7.2 to 7.7 (room for the changes below) |
+| Screens before government | 118 to 124 | 55 to 59 |
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

@@ -6,6 +6,7 @@ import * as G from '../engine/government.js';
 import { availableReforms } from '../engine/game.js';
 import { parliamentHands } from '../engine/effects.js';
 import { fill, jobTitle, party } from '../engine/text.js';
+import { eurostatCard } from './europe.js';
 import { quartersText } from '../engine/ending.js';
 import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load, names } from '../save.js';
@@ -104,23 +105,42 @@ export function theme(s, ui) {
 }
 
 const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon' };
+const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
+// The upper part of an event: who came, what happened and what is asked.
+function question(s, e) {
+  const c = D.lik[e.donosi];
+  return `<div class="pozornica">${sceneFor(e.podrucje, e.podvrsta)}${portrait(e.donosi, 'veliki')}<div class="plocica"><strong>${esc(c.ime)}</strong><small>${esc(jobTitle(s, e.donosi))}</small></div></div>
+  <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${e.afera ? ` · ${esc(e.afera.naziv)}, ${e.afera.poglavlje}. poglavlje` : ''}${e.podvrsta === 'debata' ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1>${e.podsjetnik ? `<p class="podsjetnik">${esc(e.podsjetnik)}</p>` : ''}<p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>`;
+}
 export function event(s) {
   const e = s.ekran;
-  const c = D.lik[e.donosi];
-  const isDebate = e.podvrsta === 'debata';
-  const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
-  return `<article class="dogadjaj"><div class="pozornica">${sceneFor(e.podrucje, e.podvrsta)}${portrait(e.donosi, 'veliki')}<div class="plocica"><strong>${esc(c.ime)}</strong><small>${esc(jobTitle(s, e.donosi))}</small></div></div>
-  <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${e.afera ? ` · ${esc(e.afera.naziv)}, ${e.afera.poglavlje}. poglavlje` : ''}${isDebate ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1><p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>
+  return `<article class="dogadjaj">${question(s, e)}
   <div class="odgovori">${e.odgovori.map((a, i) => `<button type="button" class="odgovor" data-a="odgovor" data-v="${i}"><span>${esc(a.tekst)}</span>${hints(a.odmah, a.odgodjeno?.ucinci?.bdp)}</button>`).join('')}</div></div></article>`;
 }
-export function outcome(s) {
-  const e = s.ekran;
+// What an answer brought. Used under the question and under the vote on a law.
+export function result(s, e) {
   const r = e.reakcija;
-  return `<div class="list ishod"><p class="rubrika">${esc(e.naslov)}</p><h2 class="tvoj-odgovor">${esc(e.odgovor)}</h2>${chips(e.promjene)}
+  return `${chips(e.promjene)}
   <div class="reakcija">${portrait(r.lik, 'srednji')}<div><strong>${esc(D.lik[r.lik].ime)}</strong><p>${esc(r.tekst)}</p><small class="${r.odnos > 0 ? 'plus' : 'minus'}">Odnos ${signed(r.odnos)}</small></div></div>
   ${e.obecanje ? `<p class="obavijest"><b>Novo obećanje:</b> ${esc(e.obecanje.tekst)}. Birači pamte.</p>` : ''}${e.ispunjeno?.length ? `<p class="obavijest"><b>${e.odabir === 0 ? 'Ispunjeno' : 'Djelomično ispunjeno'}:</b> ${esc(e.ispunjeno.join('; '))}</p>` : ''}
   ${e.ministar && e.ministar.sposobnost !== 3 ? `<p class="obavijest">${esc(D.lik[e.ministar.id].ime)} vodi provedbu. ${e.ministar.sposobnost > 3 ? 'Sposobnost resora pojačala je dobro i ublažila loše.' : 'Resor se nije snašao, pa je ishod slabiji od očekivanog.'}</p>` : ''}${successors(e.novi)}
-  <p class="odgoda">${e.odgoda === 'pobjeda' ? 'Ova odluka može doći na naplatu ako uđeš u vladu.' : 'Ova odluka imat će posljedice i kasnije.'}</p>${feed(s, e.naslov, e.odgovor, e.promjene)}</div>${footer(button(e.glasanje ? 'Na glasanje' : 'Dalje', 'nastaviKorak'))}`;
+  <p class="odgoda">${e.odgoda === 'pobjeda' ? 'Ova odluka može doći na naplatu ako uđeš u vladu.' : 'Ova odluka imat će posljedice i kasnije.'}</p>${feed(s, e.naslov, e.odgovor, e.promjene)}`;
+}
+export function outcome(s) {
+  const e = s.ekran;
+  const next = footer(button(e.glasanje ? 'Na glasanje' : 'Dalje', 'nastaviKorak'));
+  // The outcome opens in place: same question, only the chosen answer, then the effects.
+  if (e.prije) return `<article class="dogadjaj">${question(s, { ...e, ...e.prije })}<div class="ishod"><h2 class="tvoj-odgovor" tabindex="-1">${esc(e.odgovor)}</h2>${result(s, e)}</div></div></article>${next}`;
+  return `<div class="list ishod"><p class="rubrika">${esc(e.naslov)}</p><h2 class="tvoj-odgovor" tabindex="-1">${esc(e.odgovor)}</h2>${result(s, e)}</div>${next}`;
+}
+const newsItem = (s, n) => `<section><small>${esc(n.izvor)}</small><p>${esc(fill(s, n.tekst))}</p>${chips(n.promjene)}</section>`;
+// The two strongest consequences stand in front, the others open on tap.
+function newsList(s, list) {
+  if (!list?.length) return '';
+  const weight = (n) => Object.entries(n.promjene || {}).reduce((t, [k, v]) => t + Math.abs(v) * ({ bdp: 15, deficit: 12, delegati: 0.05 }[k] || 1), 0);
+  const sorted = [...list].sort((p, q) => weight(q) - weight(p));
+  const rest = sorted.slice(2);
+  return `<div class="novine"><p class="rubrika">Ranije odluke stigle su na naplatu</p>${sorted.slice(0, 2).map((n) => newsItem(s, n)).join('')}${rest.length ? `<details><summary>Još posljedica: ${rest.length}</summary>${rest.map((n) => newsItem(s, n)).join('')}</details>` : ''}</div>`;
 }
 export function news(s) {
   return `<div class="list"><div class="novine"><p class="rubrika">Jutarnji pregled</p><h1>Ranije odluke stigle su na naplatu</h1>${s.ekran.stavke.map((x) => `<section><small>${esc(x.izvor)}</small><p>${esc(fill(s, x.tekst))}</p>${chips(x.promjene)}</section>`).join('')}</div></div>${footer(button('Dalje', 'dalje'))}`;
@@ -150,7 +170,7 @@ export function week(s) {
   const diff = e.poslije - e.prije;
   return `<div class="list">${title(`Kraj ${s.tjedan}. tjedna`, 'Nova anketa je stigla.')}<div class="kartica"><p class="velika-brojka">${num(e.poslije, 1)} % <small class="${diff >= 0 ? 'plus' : 'minus'}">${signed(Math.round(diff * 10) / 10)}</small></p>
   <svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje rejtinga"><path d="M14 ${y(s.polazniRejting)}H386" stroke="#b9a98a" stroke-dasharray="5 5" stroke-width="2"/><polyline points="${v.map((n, i) => `${x(i)},${y(n)}`).join(' ')}" fill="none" stroke="${party(s).boja}" stroke-width="4" stroke-linejoin="round"/>${v.map((n, i) => `<circle cx="${x(i)}" cy="${y(n)}" r="5" fill="${party(s).boja}"/>`).join('')}</svg><small>Isprekidana crta je polazna anketa (${num(s.polazniRejting, 1)} %). Protivnik: ${num(s.protivnik, 1)} %.</small></div>
-  ${e.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene)}</div>`).join('')}</div>${footer(button(s.tjedan < 8 ? 'Sljedeći tjedan' : 'Prema sučeljavanju', 'dalje'))}`;
+  ${newsList(s, e.vijesti)}<details class="kartica" ${e.vijesti?.length ? '' : 'open'}><summary>Što je pomaknulo anketu</summary>${e.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene)}</div>`).join('')}</details></div>${footer(button(s.tjedan < 8 ? 'Sljedeći tjedan' : 'Prema sučeljavanju', 'dalje'))}`;
 }
 
 // ---- Election night -------------------------------------------------------
@@ -192,6 +212,7 @@ export function talks(s) {
   const status = { potpisao: 'Potpisano', protivniku: 'Potpisali s protivnikom', odbio: 'Napustili stol' };
   const pct = (v) => Math.min(100, (v / 90) * 100);
   return `<div class="list"><p class="rubrika">Krug ${t.krug} od ${D.pregovori.krugovi} · sastanaka u krugu: ${t.sastanci}</p>${title('Do 76 potpisa')}
+  ${s.ekran.zadnje ? `<div class="reakcija" role="status">${portrait(s.ekran.zadnje.lik, 'srednji')}<div><strong>${s.ekran.zadnje.potpis ? 'Potpisano' : 'Još bez potpisa'}: ${esc(D.lik[s.ekran.zadnje.lik].ime)}</strong><p>${esc(s.ekran.zadnje.tekst)}</p></div></div>` : ''}${s.ekran.vijest ? `<p class="obavijest"><b>Novi krug.</b> ${esc(s.ekran.vijest)}</p>` : ''}
   <div class="kartica utrka"><div><span>Vi</span><i><u style="width:${pct(hands)}%;background:${party(s).boja}"></u></i><b>${hands}</b></div><div><span>${esc(partyInfo(t.protivnik.lista).naziv)}</span><i><u style="width:${pct(rival)}%;background:${partyInfo(t.protivnik.lista).boja}"></u></i><b>${rival}</b></div></div>
   ${hands >= 76 ? `<p class="obavijest">Imate većinu. ${t.sastanci ? 'Možete odmah na Pantovčak ili potražiti još koji potpis za svaki slučaj.' : 'Vrijeme je za Pantovčak.'}</p>` : ''}
   ${Object.entries(t.akteri).map(([id, a]) => {
@@ -244,7 +265,9 @@ export function quarter(s) {
   const h = s.vlada.povijest.slice(-8);
   const line = (key, color) => `<polyline points="${h.map((p, i) => `${14 + (i * 372) / Math.max(1, h.length - 1)},${104 - p[key]}`).join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linejoin="round"/>`;
   return `<div class="list">${title('Kraj tromjesečja', esc(G.quarterName(s)))}${h.length > 1 ? `<div class="kartica"><svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje pokazatelja"><path d="M14 54H386" stroke="#d9ccb1" stroke-width="1.5"/>${line('javnost', '#a63228')}${line('proracun', '#b98a2f')}${line('bruxelles', '#23477a')}</svg><div class="legenda"><span><i style="background:#a63228"></i>Javnost</span><span><i style="background:#b98a2f"></i>Proračun</span><span><i style="background:#23477a"></i>Bruxelles</span></div></div>` : ''}
-  ${s.ekran.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene) || '<small>bez promjene</small>'}</div>`).join('')}<br>${button('Hrvatska u Europi', 'europa', '', 'sporedni')}</div>${footer(button(s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Raspiši izbore', 'dalje'))}`;
+  ${s.ekran.ukupno ? `<div class="kartica"><strong>Promjena na kraju tromjesečja</strong>${chips(s.ekran.ukupno) || '<p>Sve je ostalo kako je bilo.</p>'}</div>` : ''}
+  ${s.ekran.izvjesce ? eurostatCard(s.ekran.izvjesce) : ''}${newsList(s, s.ekran.vijesti)}
+  <details class="kartica" ${s.ekran.ukupno ? '' : 'open'}><summary>Odakle promjene</summary>${s.ekran.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene) || '<small>bez promjene</small>'}</div>`).join('')}</details>${button('Hrvatska u Europi', 'europa', '', 'sporedni')}</div>${footer(button(s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Raspiši izbore', 'dalje'))}`;
 }
 const mood = (v) => (v < 30 ? 'Prijeti izlaskom' : v < 45 ? 'Nezadovoljan' : v < 62 ? 'Suzdržan' : 'Zadovoljan');
 export function overview(s, ui) {

@@ -46,7 +46,10 @@ function play(step) {
   step();
   Save.save('auto', state);
   resetUi();
-  render();
+  // An outcome opens under its question, so the page stays and moves only to the answer.
+  const inPlace = state.ekran.vrsta === 'ishod' && state.ekran.prije;
+  render(!inPlace);
+  if (inPlace) { const h = app.querySelector('.tvoj-odgovor'); h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); }
   celebrate(Save.achievements(reached(state)).novo);
 }
 // Short message at the top when an achievement is reached for the first time on this device.
@@ -128,6 +131,7 @@ const ACTIONS = {
   zahtjev: (id) => { ui.prihvat = toggle(ui.prihvat, id, 9); render(false); },
   ponuda: () => play(() => Game.talk(state, ui.akter, ui.prihvat)),
   prebjeg: (id) => play(() => Game.askDefector(state, id)),
+  // Kept for saves made on the old meeting screens.
   zaStolSastanak: () => play(() => Game.backToTalks(state)),
   zaStol: () => play(() => Game.toTalks(state)),
   krug: () => play(() => Game.closeRound(state)),

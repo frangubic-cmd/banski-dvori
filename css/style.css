@@ -36,6 +36,8 @@ details.kartica summary{font-weight:650;min-height:32px;padding:4px 0}
 @media (prefers-reduced-motion:reduce){#dojava{transition:none}}
 .delegati{position:relative;height:16px;margin:8px 0;border-radius:4px;background:#8b8676;overflow:hidden}.delegati i{display:block;height:100%}.delegati u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fffaf0}.dva-broja{display:flex;justify-content:space-between;margin-top:8px}.veliki-broj{font-size:22px}
 .vaga{position:relative;display:flex;height:18px;margin:8px 0;border-radius:4px;background:#d9ceb4;overflow:hidden}.vaga .za{background:#2f7a53}.vaga .mozda{background:repeating-linear-gradient(135deg,#c79a3a 0 5px,#e6c878 5px 10px)}.vaga u{position:absolute;top:0;bottom:0;width:2px;background:#1f2433}.izbor.zakon-izbor{display:flex;gap:12px;align-items:flex-start}.zakon-izbor>span:last-child{min-width:0;flex:1}.zakon-izbor p{margin:4px 0}
+.dogadjaj .ishod{margin-top:14px}.tvoj-odgovor{scroll-margin-top:170px;outline:0}.podsjetnik{border-left:3px solid #b98a2f;padding-left:10px;color:#5a5344;font-size:14.5px}
+.dogadjaj .tvoj-odgovor{border:2px solid var(--ink,#1f2433);border-radius:8px;padding:10px 14px;background:#f6e3b0;font-size:17px}.list>.novine{margin-bottom:12px}
 /* buttons */
 .gumb{display:block;width:100%;min-height:50px;padding:11px 16px;border-radius:8px;border:2px solid var(--ink);font-weight:650;background:var(--card);margin:0 0 10px}
 .gumb small{color:inherit;opacity:.85;font-weight:400}

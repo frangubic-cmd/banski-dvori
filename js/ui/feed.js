@@ -38,5 +38,5 @@ export function feed(state, title, answer, changes) {
   const f = buildFeed(state, title, answer, changes);
   if (!f) return '';
   return `<section class="odjeci"><h2>Naslovnice</h2><div class="kartica">${f.naslovi.map((n) => `<p class="naslov-medija"><small>${esc(n.medij)}</small>${esc(n.tekst)}</p>`).join('')}</div>
-  <h2>Na mrežama</h2>${f.komentari.map((c) => `<div class="objava"><i aria-hidden="true">${esc([...c.ime][0])}</i><p><b>${esc(c.ime)}</b> <small>${esc(c.opis)}</small>${esc(c.tekst)}</p></div>`).join('')}</section>`;
+  <details class="kartica"><summary>Na mrežama: ${f.komentari.length} komentara</summary>${f.komentari.map((c) => `<div class="objava"><i aria-hidden="true">${esc([...c.ime][0])}</i><p><b>${esc(c.ime)}</b> <small>${esc(c.opis)}</small>${esc(c.tekst)}</p></div>`).join('')}</details></section>`;
 }

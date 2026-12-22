@@ -88,3 +88,7 @@
 | Clear positions never change at the vote, only undecided groups do | The player can trust the forecast. |
 | The base growth went down to 0.005 a quarter | Laws bring growth of their own; the average result had to stay realistic. |
 | Positions of parties on laws are plausible estimates | They follow the public political direction of each party, not real votes. |
+| An outcome under its question is not counted as a new screen | The page does not change, only the answers give way to the result. |
+| Theme and terrain no longer have their own confirmation | Their effects are listed in the weekly overview. |
+| Everyday events that do not fit in a quarter are dropped, not postponed | Postponed events would pile up. |
+| The regular growth test allows a best result from 86.5 | Fewer events bring slightly less growth. |

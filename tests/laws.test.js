@@ -41,14 +41,14 @@ test('concessions bring votes and cost something', () => {
   Game.submitLaw(s, all);
   assert.ok(s.jedinstvo < unity || s.vlada.proracun < budget);
 });
-const voting = (yes) => { const s = at('zakoni'); Game.proposeLaw(s, 'z-promet'); s.zakon.prognoza = [{ id: 'HDZ', naziv: 'HDZ', mandati: 151, uloga: 'vlastiti', bod: 99, protiv: yes ? 0 : 100 }]; s.red = [{ k: 'tromjesecje' }]; s.zakon.cijena = {}; Z.voteLaw(s); return s; };
+const voting = (yes, odnos = 'nas') => { const s = at('zakoni'); s.predsjednik.odnos = odnos; Game.proposeLaw(s, 'z-promet'); s.zakon.prognoza = [{ id: 'HDZ', naziv: 'HDZ', mandati: 151, uloga: 'vlastiti', bod: 99, protiv: yes ? 0 : 100 }]; s.red = [{ k: 'tromjesecje' }]; s.zakon.cijena = {}; Z.voteLaw(s); return s; };
 test('a passed law works now and later, a failed one only hurts', () => {
+  const start = at('zakoni');
+  const count = start.odgode.length;
+  const laws = start.zakoni.length;
   const ok = voting(true);
-  ok.predsjednik.odnos = 'saveznik';
-  const count = ok.odgode.length;
-  const laws = ok.zakoni.length;
-  Game.continueGame(ok);
-  assert.equal(ok.ekran.vrsta, 'ishod');
+  assert.equal(ok.ekran.vrsta, 'glasanje');
+  assert.ok(ok.ekran.ishod.promjene);
   assert.equal(ok.zakoni.length, laws + 1);
   assert.ok(ok.odgode.length > count && ok.odgode.some((o) => o.ucinci.bdp > 0));
   assert.ok(!Z.availableLaws(ok).some((z) => z.id === 'z-promet'));
@@ -63,9 +63,12 @@ test('a passed law works now and later, a failed one only hurts', () => {
 test('an opposing president can send a law back only once', () => {
   let vetoes = 0;
   for (let i = 0; i < 20; i++) {
-    const s = voting(true);
+    const s = at('zakoni', 'HDZ', i + 1);
     s.predsjednik.odnos = 'kohabitacija';
-    s.rng = (s.rng ?? 1) + i * 7919;
+    Game.proposeLaw(s, 'z-promet');
+    s.zakon.prognoza = [{ id: 'HDZ', naziv: 'HDZ', mandati: 151, uloga: 'vlastiti', bod: 99, protiv: 0 }];
+    s.zakon.cijena = {}; s.red = [{ k: 'tromjesecje' }];
+    Z.voteLaw(s);
     Game.continueGame(s);
     if (s.ekran.podvrsta !== 'veto') continue;
     vetoes++;

@@ -1,6 +1,7 @@
 // Bills: choosing a law, collecting votes and the result of the vote.
 import { D, partyInfo } from '../engine/data.js';
 import { availableLaws, forecast } from '../engine/laws.js';
+import { result } from './screens.js';
 import { button, chips, esc, footer, hints, portrait } from './parts.js';
 
 const need = () => D.zakoni.pravila.potrebno;
@@ -33,6 +34,6 @@ export function law(s, ui) {
 export function lawVote(s) {
   const e = s.ekran;
   return `<div class="list"><p class="rubrika">Glasanje u Saboru</p><h1>${e.proslo ? 'Zakon je izglasan' : 'Zakon je pao'}</h1><p>${esc(e.naziv)}</p>
-  <div class="kartica"><p class="velika-brojka">${e.za}<small> za, potrebno ${e.potrebno}</small></p>${scale(e.za, 0)}${e.redovi.map((g) => `<div class="stavka"><span>${esc(g.naziv)}</span><b class="${g.za ? 'plus' : 'minus'}">${g.za ? `${g.za} za` : ''}${g.za && g.protiv ? ', ' : ''}${g.protiv ? `${g.protiv} protiv` : ''}</b></div>`).join('')}</div>
-  ${Object.keys(e.cijena || {}).length ? `<p>Cijena ustupaka</p>${chips(e.cijena)}` : ''}${e.promjene ? `<p>${'Oporba plješće, a vaši gledaju u pod.'}</p>${chips(e.promjene)}` : ''}</div>${footer(button('Dalje', 'nastaviKorak'))}`;
+  <div class="kartica"><p class="velika-brojka">${e.za}<small> za, potrebno ${e.potrebno}</small></p>${scale(e.za, 0)}<details ${e.proslo ? '' : 'open'}><summary>Tko je kako glasao</summary>${e.redovi.map((g) => `<div class="stavka"><span>${esc(g.naziv)}</span><b class="${g.za ? 'plus' : 'minus'}">${g.za ? `${g.za} za` : ''}${g.za && g.protiv ? ', ' : ''}${g.protiv ? `${g.protiv} protiv` : ''}</b></div>`).join('')}</details></div>
+  ${Object.keys(e.cijena || {}).length ? `<p>Cijena ustupaka</p>${chips(e.cijena)}` : ''}${e.promjene ? `<p>Oporba plješće, a vaši gledaju u pod.</p>${chips(e.promjene)}` : ''}${e.vraca ? '<p class="obavijest">S Pantovčaka javljaju da zakon neće biti potpisan bez razgovora.</p>' : ''}${e.ishod ? `<h2>Zakon stupa na snagu</h2><div class="ishod">${result(s, e.ishod)}</div>` : ''}</div>${footer(button('Dalje', 'nastaviKorak'))}`;
 }

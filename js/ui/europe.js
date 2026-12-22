@@ -112,12 +112,12 @@ export function europeScreen(state) {
   <p class="mali-tekst">Izvor za 2025.: ${esc(D.bdp.izvor)}.</p></div>${footer(button('Natrag', 'natrag'))}`;
 }
 
-export function eurostatScreen(state) {
-  const e = state.ekran;
+export function eurostatCard(e) {
   const move = e.rang < e.prije ? `Hrvatska je s ${e.prije}. mjesta došla na ${e.rang}.` : e.rang > e.prije ? `Hrvatska je s ${e.prije}. mjesta pala na ${e.rang}.` : `Hrvatska je i dalje na ${e.rang}. mjestu.`;
-  return `<div class="list"><div class="novine"><p class="rubrika">${esc(e.medij)} · izmišljeni članak</p><h1>${esc(e.naslov)}</h1>
+  return `<div class="novine"><p class="rubrika">${esc(e.medij)} · izmišljeni članak</p><h2>${esc(e.naslov)}</h2>
   <section><p>Eurostat je objavio nove brojke: BDP po stanovniku iznosi ${num(e.bdp, 1)} posto europskog prosjeka, ${e.promjena ? `${signed(e.promjena)} u odnosu na prošlo izvješće` : 'isto kao u prošlom izvješću'}. ${move}</p></section>
   ${e.prestigla ? `<section><small>Prestigli smo</small><p>${esc(e.prestigla)}</p></section>` : ''}${e.prestignuta ? `<section><small>Ispred nas su sada</small><p>${esc(e.prestignuta)}</p></section>` : ''}
-  ${e.prekretnice.length ? `<section><small>Prekretnica</small><p>${esc(e.prekretnice.join('. '))}.</p></section>` : ''}${chips(e.promjene)}</div>
-  <br>${button('Hrvatska u Europi', 'europa', '', 'sporedni')}</div>${footer(button('Dalje', 'dalje'))}`;
+  ${e.prekretnice.length ? `<section><small>Prekretnica</small><p>${esc(e.prekretnice.join('. '))}.</p></section>` : ''}${chips(e.promjene)}</div>`;
 }
+// Saves made before the overview was joined may still stand on this screen.
+export const eurostatScreen = (state) => `<div class="list">${eurostatCard(state.ekran)}<br>${button('Hrvatska u Europi', 'europa', '', 'sporedni')}</div>${footer(button('Dalje', 'dalje'))}`;

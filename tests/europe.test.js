@@ -66,7 +66,7 @@ test('yearly report: overtaking pleases the public, falling behind does not, mil
 
 test('report opens every fourth quarter', () => {
   const seen = [];
-  play('HDZ', 4, 'dobar', { maxSteps: 500, onStep: (s) => { if (s.ekran.vrsta === 'eurostat' && seen.at(-1) !== s.vlada.tromjesecje) seen.push(s.vlada.tromjesecje); } });
+  play('HDZ', 4, 'dobar', { maxSteps: 500, onStep: (s) => { if (s.ekran.vrsta === 'tromjesecje' && s.ekran.izvjesce && seen.at(-1) !== s.vlada.tromjesecje) seen.push(s.vlada.tromjesecje); } });
   assert.deepEqual(seen.slice(0, 4), [4, 8, 12, 16]);
 });
 
@@ -117,7 +117,7 @@ for (const p of PARTIES) test(`${p}: growth over two terms stays realistic`, () 
   const after = (style) => Array.from({ length: 12 }, (_, i) => quarter(p, i + 1, 32, style)).filter(Boolean).map((s) => s.bdp);
   const best = median(after('rast'));
   const worst = median(after('protiv'));
-  assert.ok(best >= 87 && best <= 92, `growth first: ${best}`);
+  assert.ok(best >= 86.5 && best <= 92, `growth first: ${best}`);
   assert.ok(worst >= 72 && worst <= 81, `growth ignored: ${worst}`);
   const average = median(after('prosjecan'));
   assert.ok(average >= 82 && average <= 86.3, `average play: ${average}`);

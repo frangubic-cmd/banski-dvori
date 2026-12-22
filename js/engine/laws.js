@@ -140,15 +140,27 @@ export function voteLaw(state) {
   note(state, 'zakon', `${z.naziv}: ${za} glasova za, ${proslo ? 'zakon je izglasan' : 'zakon je pao'}.`);
   const promjene = proslo ? null : applyEffects(state, z.kljucni ? r.pad.kljucni : r.pad.obicni, { soften: false });
   state.ekran = { vrsta: 'glasanje', naziv: z.naziv, za, redovi, proslo, promjene, cijena: z.cijena, potrebno: r.potrebno };
-  if (!proslo) { mark(state, 'zakonPao'); state.zakon = null; }
+  if (!proslo) { mark(state, 'zakonPao'); state.zakon = null; state.red.unshift({ k: 'provjera' }); return; }
+  if (returned(state)) return;
+  // Signed at once: the vote and what it brings share one screen.
+  const vote = state.ekran;
+  enact(state);
+  state.ekran = { ...vote, ishod: state.ekran };
 }
 
+// An opposing president may send a law back, once.
+function returned(state) {
+  const z = state.zakon;
+  if (state.predsjednik.odnos !== 'kohabitacija' || z.vracen || rand(state) >= P().veto) return false;
+  z.vracen = true;
+  state.ekran.vraca = true;
+  return true;
+}
 // After the vote: signature, or back to the Sabor when an opposing president objects.
 export function afterVote(state) {
-  if (!state.zakon) { state.red.unshift({ k: 'provjera' }); return false; }
+  if (!state.zakon) return false;
   const z = state.zakon;
-  if (state.predsjednik.odnos === 'kohabitacija' && !z.vracen && rand(state) < P().veto) {
-    z.vracen = true;
+  if (state.ekran.vraca) {
     note(state, 'zakon', `Predsjednik je vratio zakon Saboru: ${z.naziv}.`);
     openEvent(state, drawEvent(state, 'sabor', (e) => e.vrsta === 'veto'), { kind: 'veto' });
     return true;
