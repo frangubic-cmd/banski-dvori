@@ -4,6 +4,21 @@ Politička simulacija u pregledniku. Vodiš HDZ, SDP, Možemo! ili Most kroz kam
 
 Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave su izmišljeni.
 
+## Što sve ima u igri
+
+- **Izbori između izbora**: lokalni, europski i predsjednički, u pravim godinama.
+- **Javne financije**: deficit, javni dug i mogući postupak Europske komisije.
+- **Sastav Vlade**: sam biraš ministre prema stručnosti, odanosti i riziku od afere.
+- **Afere u više poglavlja**: uvijek o izmišljenim službenicima.
+- **Vanjska politika**: summiti, susjedi, energija, obrana i migracije.
+- **Stanovništvo**: iseljavanje, povratnici, strani radnici i mirovine.
+- **Karta Hrvatske**: rezultati izbora i potpora po županijama i jedinicama.
+- **Mediji i mreže**: naslovi i komentari nakon svake odluke.
+- **Kronika i postignuća**: povijest cijele partije. Postignuća ostaju na uređaju.
+- **Tri težine**: lako, normalno i teško.
+- **Stranački izbori**: suparnik skuplja delegate. Ako izgubiš vodstvo, igra je gotova.
+- **Zakoni u Saboru**: skupljaš 76 glasova i nudiš ustupke. I reforme prolaze kroz glasanje.
+
 ## Kako pokrenuti igru
 
 ### Na iPhoneu

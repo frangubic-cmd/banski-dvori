@@ -32,6 +32,8 @@ export function help() {
   <h2>Kampanja</h2><p>Osam tjedana odgovaraš na događaje, biraš temu i šalješ lidera na teren. Strelice uz odgovore pokazuju što se mijenja odmah. Odgođene posljedice stižu poslije i ne vide se unaprijed.</p>
   <h2>Izbori i pregovori</h2><p>Kampanja daje ocjenu od 0 do 100, a ocjena mandate. Nijedna lista ne može sama do 76. Imaš šest krugova da skupiš potpise, a protivnik pregovara u isto vrijeme.</p>
   <h2>Vladanje</h2><p>Mandat traje 16 tromjesečja. Pazi na Sabor, Javnost, Proračun i Bruxelles. BDP pokazuje koliko je Hrvatska blizu prosjeku EU-a (100). Oznaka “Rast kasnije” znači da će odluka za jednu do dvije godine ubrzati ili usporiti gospodarstvo. Dodirni BDP na vrhu za usporedbu s drugim državama. Dodirni datum na vrhu ekrana za pregled partnera, ministara i obećanja.</p>
+  <h2>Zakoni</h2><p>Reforme i zakoni trebaju 76 glasova. Prije glasanja vidiš tko je za, tko protiv, a tko neodlučan. Ustupci donose glasove, ali koštaju.</p>
+  <h2>Stranka</h2><p>Suparnik u stranci skuplja delegate kad su Javnost i jedinstvo niski. Izbori za vodstvo su svake četiri godine, a mogu doći i ranije. Broj delegata vidiš u pregledu stanja.</p>
   <h2>Kraj</h2><p>Partija traje dok si na vlasti. Bodove nose mandati, tromjesečja, reforme, ispunjena obećanja i stanje države.</p>
   <h2>Spremanje</h2><p>Igra se sama sprema u ovom pregledniku nakon svakog poteza.</p></div>${footer(button('Natrag', 'natrag'))}`;
 }

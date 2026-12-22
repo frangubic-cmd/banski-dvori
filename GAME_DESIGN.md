@@ -232,19 +232,55 @@ Grades: 0 Predizborni plakat, 220 Tehnički premijer, 400 Krizni upravitelj, 560
 
 ## 10. Balance
 
-80 automatic games per row. "Careful" always picks the best visible effects, "random" picks blindly, "poor" picks the worst.
+100 automatic games per row, after all twelve features. "Careful" always picks the best visible effects, "random" picks blindly, "poor" picks the worst. Quarters are the average length of a government. Run it with `node tools/simulate.js 100 normalno HDZ`.
 
-| Party | Play | Reached government | Finished a full term | Average first score |
-| --- | --- | --- | --- | --- |
-| HDZ | careful | 100% | 100% | 88.8 |
-| HDZ | random | 89% | 75% | 51.6 |
-| HDZ | poor | 24% | 0% | 2.2 |
-| SDP | careful | 100% | 100% | 79.0 |
-| SDP | random | 89% | 64% | 56.3 |
-| SDP | poor | 0% | 0% | 25.6 |
-| Možemo! | careful | 100% | 100% | 73.6 |
-| Možemo! | random | 73% | 49% | 49.7 |
-| Možemo! | poor | 0% | 0% | 15.1 |
-| Most | careful | 100% | 100% | 72.8 |
-| Most | random | 91% | 53% | 52.1 |
-| Most | poor | 75% | 0% | 37.0 |
+### Easy
+
+| Party | Play | Reached government | Finished a full term | Quarters | First campaign score |
+| --- | --- | --- | --- | --- | --- |
+| HDZ | careful | 100% | 100% | 106.7 | 98.0 |
+| HDZ | random | 96% | 94% | 39.6 | 58.8 |
+| HDZ | poor | 77% | 4% | 6.1 | 6.1 |
+| SDP | careful | 100% | 100% | 62.2 | 92.0 |
+| SDP | random | 100% | 92% | 22.8 | 65.2 |
+| SDP | poor | 0% | 0% | - | 31.3 |
+| Možemo! | careful | 100% | 100% | 54.4 | 86.7 |
+| Možemo! | random | 98% | 87% | 18.0 | 58.8 |
+| Možemo! | poor | 0% | 0% | - | 23.3 |
+| Most | careful | 100% | 100% | 67.4 | 87.8 |
+| Most | random | 100% | 88% | 25.4 | 62.8 |
+| Most | poor | 94% | 0% | 2.5 | 36.4 |
+
+### Normal
+
+| Party | Play | Reached government | Finished a full term | Quarters | First campaign score |
+| --- | --- | --- | --- | --- | --- |
+| HDZ | careful | 100% | 100% | 80.8 | 88.6 |
+| HDZ | random | 89% | 79% | 24.1 | 51.9 |
+| HDZ | poor | 22% | 0% | 3.3 | 2.8 |
+| SDP | careful | 100% | 100% | 47.5 | 78.9 |
+| SDP | random | 90% | 50% | 12.3 | 56.3 |
+| SDP | poor | 0% | 0% | - | 25.5 |
+| Možemo! | careful | 100% | 100% | 42.2 | 73.6 |
+| Možemo! | random | 72% | 39% | 12.1 | 49.9 |
+| Možemo! | poor | 0% | 0% | - | 15.1 |
+| Most | careful | 100% | 100% | 53.0 | 72.7 |
+| Most | random | 92% | 45% | 12.8 | 52.3 |
+| Most | poor | 73% | 0% | 2.1 | 37.0 |
+
+### Hard
+
+| Party | Play | Reached government | Finished a full term | Quarters | First campaign score |
+| --- | --- | --- | --- | --- | --- |
+| HDZ | careful | 100% | 98% | 49.2 | 78.5 |
+| HDZ | random | 62% | 24% | 11.5 | 44.7 |
+| HDZ | poor | 8% | 0% | 3.6 | 0.6 |
+| SDP | careful | 100% | 100% | 27.6 | 64.2 |
+| SDP | random | 46% | 6% | 6.5 | 46.5 |
+| SDP | poor | 0% | 0% | - | 16.7 |
+| Možemo! | careful | 100% | 100% | 23.0 | 58.5 |
+| Možemo! | random | 14% | 0% | 3.9 | 39.1 |
+| Možemo! | poor | 0% | 0% | - | 7.3 |
+| Most | careful | 100% | 98% | 31.4 | 54.7 |
+| Most | random | 50% | 6% | 7.5 | 41.5 |
+| Most | poor | 53% | 0% | 1.8 | 38.3 |
