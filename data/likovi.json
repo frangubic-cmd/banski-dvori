@@ -2410,5 +2410,307 @@
       "naocale": true,
       "brada": false
     }
+  },
+  {
+    "id": "dubravko-simlesa",
+    "ime": "Dubravko Šimleša",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Ekonomist i sveučilišni profesor",
+    "opis": "Tablice čita kao drugi novine.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 1,
+    "izmisljen": true,
+    "resori": [
+      "financije",
+      "gospodarstvo"
+    ],
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": true,
+      "brada": true
+    }
+  },
+  {
+    "id": "nevenka-brkanac",
+    "ime": "Nevenka Brkanac",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Bivša ravnateljica bolnice",
+    "opis": "Zna koliko košta jedan zavoj i tko ga je naručio.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 2,
+    "izmisljen": true,
+    "resori": [
+      "zdravstvo"
+    ],
+    "avatar": {
+      "kosa": "bob",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "zvonimir-vukadin",
+    "ime": "Zvonimir Vukadin",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Umirovljeni general",
+    "opis": "Govori kratko i dolazi pet minuta ranije.",
+    "poznatost": 3,
+    "rizik": 2,
+    "jedinica": 3,
+    "izmisljen": true,
+    "resori": [
+      "obrana",
+      "branitelji"
+    ],
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "jagoda-kosec",
+    "ime": "Jagoda Kosec",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Ravnateljica škole",
+    "opis": "Smiruje razred pogledom, a sindikat kavom.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 4,
+    "izmisljen": true,
+    "resori": [
+      "obrazovanje"
+    ],
+    "avatar": {
+      "kosa": "duga",
+      "boja": "smeđa",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "tihomir-pavlinic",
+    "ime": "Tihomir Pavlinić",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Građevinski inženjer",
+    "opis": "Prvo pita gdje je projekt, a tek onda gdje je vrpca.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 5,
+    "izmisljen": true,
+    "resori": [
+      "graditeljstvo",
+      "promet"
+    ],
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "tamna",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "blazenka-gregurek",
+    "ime": "Blaženka Gregurek",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Agronomkinja",
+    "opis": "U gumenim čizmama uvjerljivija od mnogih u cipelama.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 6,
+    "izmisljen": true,
+    "resori": [
+      "poljoprivreda",
+      "okolis"
+    ],
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crvena",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "hrvatin-lasic",
+    "ime": "Hrvatin Lasić",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Veleposlanik u mirovini",
+    "opis": "Na šest jezika zna reći da će razmisliti.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 7,
+    "izmisljen": true,
+    "resori": [
+      "vanjski",
+      "eufondovi"
+    ],
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "siva",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "mirela-domijan",
+    "ime": "Mirela Domijan",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Profesorica ustavnog prava",
+    "opis": "Ispravlja zarez u zakonu i smatra to dobrim danom.",
+    "poznatost": 3,
+    "rizik": 1,
+    "jedinica": 8,
+    "izmisljen": true,
+    "resori": [
+      "pravosudje"
+    ],
+    "avatar": {
+      "kosa": "duga",
+      "boja": "tamna",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "alojz-stefanko",
+    "ime": "Alojz Štefanko",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Bivši načelnik policije",
+    "opis": "Sve je već vidio, i to u tri primjerka.",
+    "poznatost": 2,
+    "rizik": 2,
+    "jedinica": 9,
+    "izmisljen": true,
+    "resori": [
+      "policija"
+    ],
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "siva",
+      "naocale": false,
+      "brada": true
+    }
+  },
+  {
+    "id": "rozalija-bukvic",
+    "ime": "Rozalija Bukvić",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Ravnateljica muzeja",
+    "opis": "Produljila je radno vrijeme muzeja i strpljenje osoblja.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 10,
+    "izmisljen": true,
+    "resori": [
+      "kultura"
+    ],
+    "avatar": {
+      "kosa": "bob",
+      "boja": "crna",
+      "naocale": true,
+      "brada": false
+    }
+  },
+  {
+    "id": "vjeran-mihokovic",
+    "ime": "Vjeran Mihoković",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Hotelijer",
+    "opis": "Sezonu mjeri po rujnu, a ne po kolovozu.",
+    "poznatost": 2,
+    "rizik": 3,
+    "jedinica": 1,
+    "izmisljen": true,
+    "resori": [
+      "turizam",
+      "gospodarstvo"
+    ],
+    "avatar": {
+      "kosa": "razdjeljak",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "ksenija-trstenjak",
+    "ime": "Ksenija Trstenjak",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Stručnjakinja za mirovinski sustav",
+    "opis": "Jedina je pročitala cijeli mirovinski zakon, i to dvaput.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 2,
+    "izmisljen": true,
+    "resori": [
+      "socijala"
+    ],
+    "avatar": {
+      "kosa": "duga",
+      "boja": "plava",
+      "naocale": false,
+      "brada": false
+    }
+  },
+  {
+    "id": "bartol-buneta",
+    "ime": "Bartol Buneta",
+    "stranka": "Nestranački",
+    "spol": "m",
+    "funkcija": "Voditelj europskih projekata",
+    "opis": "Rokove iz Bruxellesa pamti bolje od rođendana.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 3,
+    "izmisljen": true,
+    "resori": [
+      "eufondovi",
+      "okolis"
+    ],
+    "avatar": {
+      "kosa": "kratka",
+      "boja": "tamna",
+      "naocale": true,
+      "brada": true
+    }
+  },
+  {
+    "id": "agneza-kapelac",
+    "ime": "Agneza Kapelac",
+    "stranka": "Nestranački",
+    "spol": "z",
+    "funkcija": "Inženjerka prometa",
+    "opis": "Vozni red smatra obećanjem.",
+    "poznatost": 2,
+    "rizik": 1,
+    "jedinica": 4,
+    "izmisljen": true,
+    "resori": [
+      "promet",
+      "graditeljstvo"
+    ],
+    "avatar": {
+      "kosa": "bob",
+      "boja": "smeđa",
+      "naocale": false,
+      "brada": false
+    }
   }
 ]

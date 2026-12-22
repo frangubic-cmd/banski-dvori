@@ -49,7 +49,7 @@ const ACTIONS = {
   spremljeno: () => { ui.poruka = ''; ui.kod = ''; open('spremljeno'); },
   pomoc: () => open('pomoc'),
   izbornik: () => open('izbornik'),
-  stanje: () => { ui.promjene = null; open('stanje'); },
+  stanje: () => { ui.promjene = null; ui.novi = null; open('stanje'); },
   predaja: () => open('predaja'),
   natrag: () => { overlay.pop(); render(); },
   glavni: () => { overlay = ['menu']; render(); },
@@ -102,7 +102,7 @@ const ACTIONS = {
   resor: (v) => { const [id, n] = v.split(':'); ui.proracun[id] = Number(n); render(false); },
   glasajProracun: () => play(() => Game.submitBudget(state, ui.proracun)),
   odaberiResor: (id) => { ui.resor = id || null; render(); },
-  zamijeni: (id) => { ui.promjene = Game.reshuffle(state, ui.resor, id); ui.resor = null; Save.save('auto', state); render(); },
+  zamijeni: (id) => { ui.promjene = Game.reshuffle(state, ui.resor, id); ui.novi = id; ui.resor = null; Save.save('auto', state); render(); },
 };
 
 app.addEventListener('click', (e) => {
@@ -112,7 +112,7 @@ app.addEventListener('click', (e) => {
 
 try {
   await loadData(async (name) => {
-    const r = await fetch(`data/${name}.json`);
+    const r = await fetch(`data/${name}.json`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`data/${name}.json (${r.status})`);
     try { return await r.json(); } catch (err) { throw new Error(`Greška u datoteci data/${name}.json: ${err.message}`); }
   });

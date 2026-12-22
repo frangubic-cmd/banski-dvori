@@ -123,8 +123,11 @@ export function confirmTerrain(state, plan) {
 
 // ---- Answers --------------------------------------------------------------
 export function answer(state, index) {
-  const { id, podvrsta } = state.ekran;
+  const { id, podvrsta, uloge } = state.ekran;
   answerEvent(state, index);
+  // Answers that dismiss ministers really change the cabinet.
+  if (index === 1 && id === 'x-ministar') state.ekran.novi = G.leaveCabinet(state, G.ministriesOf(state, uloge.nezadovoljnik));
+  if (index === 1 && id === 'x-prosvjed') state.ekran.novi = G.leaveCabinet(state, G.weakestMinistries(state, 2));
   if (podvrsta === 'reforma') state.ekran.ispunjeno = G.settlePromises(state, D.dogadjaj[id].tema, index);
   if (id === 'x-puc') state.red.unshift({ k: 'provjera' });
   else if (id === 'x-nepovjerenje') state.ekran.glasanje = true;

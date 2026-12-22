@@ -93,5 +93,24 @@
     "turizam": "Turizam",
     "gospodarstvo": "Gospodarstvo",
     "poljoprivreda": "Poljoprivreda"
+  },
+  "titule": {
+    "financije": "financija",
+    "policija": "unutarnjih poslova",
+    "obrana": "obrane",
+    "graditeljstvo": "graditeljstva",
+    "promet": "mora i prometa",
+    "branitelji": "branitelja",
+    "vanjski": "vanjskih poslova",
+    "pravosudje": "pravosuđa",
+    "zdravstvo": "zdravstva",
+    "obrazovanje": "obrazovanja",
+    "kultura": "kulture i medija",
+    "socijala": "rada i mirovina",
+    "eufondovi": "regionalnog razvoja i EU fondova",
+    "okolis": "okoliša i energetike",
+    "turizam": "turizma",
+    "gospodarstvo": "gospodarstva",
+    "poljoprivreda": "poljoprivrede"
   }
 }

@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { load, play } from './bots.js';
 import { D } from '../js/engine/data.js';
+import * as G from '../js/engine/government.js';
+import * as Game from '../js/engine/game.js';
+import { openEvent } from '../js/engine/events.js';
+import { jobTitle } from '../js/engine/text.js';
 import { scoreToSeats } from '../js/engine/election.js';
 
 await load();
@@ -55,3 +59,30 @@ for (const p of PARTIES) {
   });
 }
 test('files used by the game do not include the name mapping', () => assert.ok(!D.mapiranje_imena));
+
+test('a dismissed minister always has a successor, also in saves made before the experts existed', () => {
+  for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) {
+    let seen = false;
+    play(p, 3, 'dobar', { maxSteps: 400, onStep: (s) => {
+      if (seen || s.ekran?.vrsta !== 'tromjesecje') return;
+      seen = true;
+      const c = structuredClone(s);
+      delete c.smijenjeni;
+      for (let round = 0; round < 4; round++) for (const r of Object.keys(D.resori.ministarstva)) {
+        if (!G.canReplace(c, r)) continue;
+        const list = G.replacements(c, r);
+        assert.ok(list.length >= 5, `${p} ${r}: ${list.length}`);
+        G.replaceMinister(c, r, list[0].id);
+        assert.match(jobTitle(c, list[0].id), new RegExp(`^Minist.* ${D.resori.titule[r]}`));
+      }
+      const [r] = G.weakestMinistries(c, 1);
+      const old = c.kabinet[r];
+      Object.assign(c.ekran, { vrsta: 'x' });
+      openEvent(c, 'x-ministar', { roles: { nezadovoljnik: old }, kind: 'posebni' });
+      Game.answer(c, 1);
+      assert.ok(!Object.values(c.kabinet).includes(old));
+      assert.equal(c.ekran.novi[0].resor, r);
+    } });
+    assert.ok(seen, p);
+  }
+});

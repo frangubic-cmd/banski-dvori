@@ -14,6 +14,16 @@ export function roleHolder(state, role) {
   return p.osoblje[role] || p.kabinet[role] || role;
 }
 
+// Job shown under a name: the ministry a person leads now, not the one from the character file.
+export function jobTitle(state, id) {
+  const c = D.lik[id];
+  if (!state.kabinet) return c.funkcija;
+  const woman = c.spol === 'z';
+  const held = Object.keys(state.kabinet).filter((r) => state.kabinet[r] === id);
+  if (held.length) return `${woman ? 'Ministrica' : 'Ministar'} ${held.map((r) => D.resori.titule[r]).join(', ')}`;
+  return c.funkcija.startsWith('Resor ') ? (woman ? 'Bivša ministrica' : 'Bivši ministar') : c.funkcija;
+}
+
 // Once a party governs together with its former rival, the opponent changes.
 export function opponentLeader(state) {
   const p = party(state);

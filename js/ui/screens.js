@@ -5,7 +5,7 @@ import * as K from '../engine/coalition.js';
 import * as G from '../engine/government.js';
 import { availableReforms } from '../engine/game.js';
 import { parliamentHands } from '../engine/effects.js';
-import { fill, party } from '../engine/text.js';
+import { fill, jobTitle, party } from '../engine/text.js';
 import { quartersText } from '../engine/ending.js';
 import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load } from '../save.js';
@@ -93,7 +93,7 @@ export function event(s) {
   const c = D.lik[e.donosi];
   const isDebate = e.podvrsta === 'debata';
   const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
-  return `<article class="dogadjaj"><div class="pozornica">${sceneFor(e.podrucje, e.podvrsta)}${portrait(e.donosi, 'veliki')}<div class="plocica"><strong>${esc(c.ime)}</strong><small>${esc(c.funkcija)}</small></div></div>
+  return `<article class="dogadjaj"><div class="pozornica">${sceneFor(e.podrucje, e.podvrsta)}${portrait(e.donosi, 'veliki')}<div class="plocica"><strong>${esc(c.ime)}</strong><small>${esc(jobTitle(s, e.donosi))}</small></div></div>
   <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${isDebate ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1><p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>
   <div class="odgovori">${e.odgovori.map((a, i) => `<button type="button" class="odgovor" data-a="odgovor" data-v="${i}"><span>${esc(a.tekst)}</span>${hints(a.odmah)}</button>`).join('')}</div></div></article>`;
 }
@@ -103,6 +103,7 @@ export function outcome(s) {
   return `<div class="list ishod"><p class="rubrika">${esc(e.naslov)}</p><h2 class="tvoj-odgovor">${esc(e.odgovor)}</h2>${chips(e.promjene)}
   <div class="reakcija">${portrait(r.lik, 'srednji')}<div><strong>${esc(D.lik[r.lik].ime)}</strong><p>${esc(r.tekst)}</p><small class="${r.odnos > 0 ? 'plus' : 'minus'}">Odnos ${signed(r.odnos)}</small></div></div>
   ${e.obecanje ? `<p class="obavijest"><b>Novo obećanje:</b> ${esc(e.obecanje.tekst)}. Birači pamte.</p>` : ''}${e.ispunjeno?.length ? `<p class="obavijest"><b>${e.odabir === 0 ? 'Ispunjeno' : 'Djelomično ispunjeno'}:</b> ${esc(e.ispunjeno.join('; '))}</p>` : ''}
+  ${(e.novi || []).map((x) => `<p class="obavijest"><b>Iz Vlade odlazi:</b> ${esc(D.lik[x.stari].ime)}. <b>Dolazi:</b> ${esc(D.lik[x.novi].ime)}, ${D.lik[x.novi].spol === 'z' ? 'ministrica' : 'ministar'} ${esc(D.resori.titule[x.resor])}.</p>`).join('')}
   <p class="odgoda">${e.odgoda === 'pobjeda' ? 'Ova odluka može doći na naplatu ako uđeš u vladu.' : 'Ova odluka imat će posljedice i kasnije.'}</p></div>${footer(button(e.glasanje ? 'Na glasanje' : 'Dalje', 'nastaviKorak'))}`;
 }
 export function news(s) {
@@ -237,12 +238,12 @@ export function overview(s, ui) {
   }
   const may = s.vlada.rekonstrukcija !== s.vlada.tromjesecje && s.ekran.vrsta !== 'kraj';
   if (ui.resor) {
-    return `<div class="list">${title(D.resori.ministarstva[ui.resor], 'Tko dolazi umjesto dosadašnjeg ministra? Smijenjeni se neće razveseliti.')}${G.replacements(s).map((c) => `<button type="button" class="kartica izbor" data-a="zamijeni" data-v="${c.id}">${person(c.id, `<small>Poznatost ${'●'.repeat(c.poznatost)}${'○'.repeat(5 - c.poznatost)} · Rizik ${'●'.repeat(c.rizik)}${'○'.repeat(5 - c.rizik)}</small>`)}</button>`).join('')}</div>${footer(button('Odustani', 'odaberiResor', '', 'sporedni'))}`;
+    return `<div class="list">${title(D.resori.ministarstva[ui.resor], 'Tko dolazi umjesto dosadašnjeg ministra? Smijenjeni se neće razveseliti.')}${G.replacements(s, ui.resor).map((c) => `<button type="button" class="kartica izbor" data-a="zamijeni" data-v="${c.id}">${person(c.id, `<small>Poznatost ${'●'.repeat(c.poznatost)}${'○'.repeat(5 - c.poznatost)} · Rizik ${'●'.repeat(c.rizik)}${'○'.repeat(5 - c.rizik)}</small>`, (s.smijenjeni || []).includes(c.id) ? 'Ranije u Vladi' : jobTitle(s, c.id))}</button>`).join('')}</div>${footer(button('Odustani', 'odaberiResor', '', 'sporedni'))}`;
   }
-  return `<div class="list">${title('Stanje Vlade', `${parliamentHands(s)} ruku u Saboru, potrebno 76.`)}${ui.promjene ? chips(ui.promjene) : ''}
+  return `<div class="list">${title('Stanje Vlade', `${parliamentHands(s)} ruku u Saboru, potrebno 76.`)}${ui.novi ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.novi].ime)}</b>: ${esc(jobTitle(s, ui.novi))}</p>` : ''}${ui.promjene ? chips(ui.promjene) : ''}
   <h2>Koalicija</h2><div class="kartica"><div class="stavka"><span>Vaša stranka<small>Jedinstvo ${num(s.jedinstvo)}/100</small></span><b>${s.vlada.vlastiti}</b></div>${Object.entries(s.vlada.partneri).map(([id, p]) => `<div class="stavka"><span>${esc(partyInfo(id).naziv)}<small class="${p.zadovoljstvo < 35 ? 'minus' : ''}">${mood(p.zadovoljstvo)} · ${num(p.zadovoljstvo)}/100</small></span><b>${p.mandati}</b></div>`).join('')}${s.vlada.potpora ? `<div class="stavka"><span>Pojedinačna potpora</span><b>${s.vlada.potpora}</b></div>` : ''}</div>
   <h2>Obećanja</h2><div class="kartica">${promises}</div>
-  <h2>Ministri</h2><p class="mali-tekst">${may ? 'Jednom u tromjesečju možete zamijeniti jednog ministra. Ministre partnera biraju partneri.' : 'Ministar je ovog tromjesečja već zamijenjen.'}</p><div class="kartica">${Object.entries(D.resori.ministarstva).map(([id, n]) => { const m = s.kabinet[id]; const o = s.odnosi[m] || 0; return `<div class="ministar">${person(m, `<small class="oznaka">${esc(n)}</small><small class="${o < 0 ? 'minus' : o > 0 ? 'plus' : ''}">Odnos ${signed(o)}</small>`)}${G.canReplace(s, id) ? button('Zamijeni', 'odaberiResor', id, 'maleni', !may) : '<small>Partner</small>'}</div>`; }).join('')}</div></div>${footer(button('Natrag', 'natrag'))}`;
+  <h2>Ministri</h2><p class="mali-tekst">${may ? 'Jednom u tromjesečju možete zamijeniti jednog ministra. Ministre partnera biraju partneri.' : 'Ministar je ovog tromjesečja već zamijenjen.'}</p><div class="kartica">${Object.keys(D.resori.ministarstva).map((id) => { const m = s.kabinet[id]; const o = s.odnosi[m] || 0; return `<div class="ministar">${person(m, `<small class="${o < 0 ? 'minus' : o > 0 ? 'plus' : ''}">Odnos ${signed(o)}</small>`, jobTitle(s, m))}${G.canReplace(s, id) ? button('Zamijeni', 'odaberiResor', id, 'maleni', !may) : '<small>Partner</small>'}</div>`; }).join('')}</div></div>${footer(button('Natrag', 'natrag'))}`;
 }
 
 // ---- Ending ---------------------------------------------------------------

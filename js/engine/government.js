@@ -88,7 +88,8 @@ export function pendingSpecial(state) {
   if (v.proracun < 18 && ready('manjak', 4)) { mark('manjak'); return { id: 'x-manjak' }; }
   if (v.bruxelles < 24 && ready('fondovi', 5)) { mark('fondovi'); return { id: 'x-fondovi' }; }
   const people = [...new Set([...Object.values(state.kabinet), roleHolder(state, 'klub'), roleHolder(state, 'savjetnik')])];
-  const angry = people.find((id) => (state.odnosi[id] || 0) <= -16 && id !== party(state).rival);
+  const ministers = [...new Set(Object.keys(state.kabinet).filter((r) => canReplace(state, r)).map((r) => state.kabinet[r]))];
+  const angry = ministers.find((id) => (state.odnosi[id] || 0) <= -16 && id !== party(state).rival);
   if (angry && ready('ministar', 3)) { mark('ministar'); return { id: 'x-ministar', roles: { nezadovoljnik: angry } }; }
   const friend = people.find((id) => (state.odnosi[id] || 0) >= 16);
   if (friend && ready('saveznik', 5)) { mark('saveznik'); return { id: 'x-saveznik', roles: { saveznik: friend } }; }
@@ -150,17 +151,43 @@ export function canReplace(state, resor) {
   const id = state.kabinet[resor];
   return !partnerIds(state).some((p) => state.vlada.partneri[p].lik === id || partyInfo(p).kadar?.includes(id));
 }
-export function replacements(state) {
+// Party people and non-party experts who hold no office. Experts for this ministry
+// come first, people dismissed earlier come last, so the list never runs dry.
+export function replacements(state, resor) {
   const p = party(state);
   const busy = new Set([...Object.values(state.kabinet), p.lider, p.rival, ...Object.values(p.osoblje)]);
   const own = p.lista === 'LIJEVI' ? ['SDP', 'Možemo!'] : p.id === 'MOST' ? ['Most', 'HDZ'] : ['HDZ'];
-  return D.likovi.filter((c) => own.includes(c.stranka) && !busy.has(c.id) && c.poznatost > 1)
-    .sort((a, b) => a.rizik - b.rizik || b.poznatost - a.poznatost).slice(0, 8);
+  const fired = state.smijenjeni || [];
+  const rank = (c) => (fired.includes(c.id) ? 2 : c.resori?.includes(resor) ? 0 : 1);
+  return D.likovi.filter((c) => (own.includes(c.stranka) || c.stranka === 'Nestranački') && !busy.has(c.id) && c.poznatost > 1)
+    .sort((a, b) => rank(a) - rank(b) || a.rizik - b.rizik || b.poznatost - a.poznatost).slice(0, 8);
+}
+function appoint(state, resor, newId) {
+  state.smijenjeni = [...(state.smijenjeni || []).filter((id) => id !== newId), state.kabinet[resor]];
+  state.kabinet[resor] = newId;
+}
+// Ministers who leave because of an answer in an event. Returns their successors.
+export function leaveCabinet(state, resori) {
+  return resori.map((resor) => {
+    const stari = state.kabinet[resor];
+    const novi = replacements(state, resor)[0].id;
+    appoint(state, resor, novi);
+    return { resor, stari, novi };
+  });
+}
+export function ministriesOf(state, id) {
+  return Object.keys(state.kabinet).filter((r) => state.kabinet[r] === id && canReplace(state, r));
+}
+// The player's ministers with the worst relation; the party rival is never picked.
+export function weakestMinistries(state, n) {
+  const mood = (r) => state.odnosi[state.kabinet[r]] || 0;
+  return Object.keys(state.kabinet).filter((r) => canReplace(state, r) && state.kabinet[r] !== party(state).rival)
+    .sort((a, b) => mood(a) - mood(b)).slice(0, n);
 }
 export function replaceMinister(state, resor, newId) {
   const oldId = state.kabinet[resor];
   const c = D.lik[newId];
-  state.kabinet[resor] = newId;
+  appoint(state, resor, newId);
   state.vlada.rekonstrukcija = state.vlada.tromjesecje;
   const oldRelation = state.odnosi[oldId] || 0;
   changeRelation(state, oldId, -30);

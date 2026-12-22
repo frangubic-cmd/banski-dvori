@@ -48,8 +48,8 @@ export function header(state) {
   return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci">${meters}</div></header>`;
 }
 
-export function person(id, extra = '') {
+export function person(id, extra = '', job = D.lik[id].funkcija) {
   const c = D.lik[id];
-  return `<div class="osoba">${portrait(id, 'mali')}<div><strong>${esc(c.ime)}</strong><small>${esc(c.funkcija)}</small>${extra}</div></div>`;
+  return `<div class="osoba">${portrait(id, 'mali')}<div><strong>${esc(c.ime)}</strong><small>${esc(job)}</small>${extra}</div></div>`;
 }
 export { portrait };

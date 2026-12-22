@@ -61,6 +61,7 @@ Otvori `data/likovi.json`. Svaki lik izgleda ovako:
 ```
 
 - Slobodno mijenjaj `ime`, `funkcija`, `opis`, `poznatost` (1 do 5) i `avatar`. Novo ime pojavit će se u cijeloj igri.
+- Lik sa strankom `Nestranački` može postati ministar u svakoj vladi. Polje `resori` kaže za koja je ministarstva stručan.
 - **Ne mijenjaj `id`**, jer ga koriste druge datoteke.
 - `kosa` može biti `kratka`, `razdjeljak`, `celava`, `bob` ili `duga`. `boja` može biti `siva`, `crna`, `tamna`, `smeđa`, `plava` ili `crvena`.
 
