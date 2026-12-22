@@ -171,6 +171,10 @@ Rules in `js/engine/population.js`, numbers in `data/stanovnistvo.json`, 10 even
 
 `data/karta.json` holds simplified outlines of the 21 counties, `js/ui/map.js` draws them as SVG. Election night: winner and seats per district. Local elections: winner per county. "Stanje Vlade": support per district = public + 3.5 × (seats of the government's lists there − average).
 
+## 7h. Headlines and comments
+
+`js/ui/feed.js` builds 1 to 3 headlines and 2 to 4 comments after every decision from `data/odjeci.json`: a set of templates for every indicator, up and down, strongest effect first. It has its own dice made from the event and the current random state, so redrawing gives the same text and the game's own dice are not touched.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

@@ -1,0 +1,407 @@
+{
+ "naslovi": {
+  "javnost+": [
+   "Potez koji se svidio građanima",
+   "Anketa: većina podržava odluku Vlade",
+   "Vlada konačno pogodila ton",
+   "Rijetko viđeno: pljesak ispred Banskih dvora",
+   "Odluka koju su birači čekali",
+   "Premijerski ured odahnuo nakon prvih reakcija"
+  ],
+  "javnost-": [
+   "Građani nezadovoljni odlukom Vlade",
+   "Val kritika nakon poteza Vlade",
+   "Anketa: potpora Vladi pada",
+   "Tko je ovo savjetovao Vladi?",
+   "Prosvjed najavljen već za subotu",
+   "Vlada na meti kritika, objašnjenja kasne"
+  ],
+  "proracun+": [
+   "U blagajni malo više nego jučer",
+   "Ekonomisti: proračun može predahnuti",
+   "Ušteda koju nitko nije očekivao",
+   "Financije stabilnije nakon odluke Vlade"
+  ],
+  "proracun-": [
+   "Koliko će nas ovo stajati?",
+   "Proračun pod novim pritiskom",
+   "Ekonomisti traže odgovor: odakle novac",
+   "Nova stavka u proračunu, stari problem",
+   "Račun dolazi kasnije, upozoravaju stručnjaci"
+  ],
+  "bruxelles+": [
+   "Bruxelles pohvalio Zagreb",
+   "Dobra ocjena iz Europske komisije",
+   "Hrvatska dobila bodove u Bruxellesu",
+   "U Komisiji zadovoljni potezom Vlade"
+  ],
+  "bruxelles-": [
+   "Komisija traži pojašnjenje od Zagreba",
+   "Hladan tuš iz Bruxellesa",
+   "U Bruxellesu podignute obrve",
+   "Europski partneri suzdržani prema potezu Vlade"
+  ],
+  "sabor+": [
+   "Koalicija ovaj put složna",
+   "Partneri mirni, većina drži",
+   "Vladajući zbili redove"
+  ],
+  "sabor-": [
+   "Partneri u koaliciji nezadovoljni",
+   "Tko će prvi napustiti sastanak većine?",
+   "Napeto u vladajućoj većini",
+   "Koalicija škripi, ruke se ponovno broje"
+  ],
+  "jedinstvo+": [
+   "Stranka stala iza vrha",
+   "U stranci zavladao mir, zasad",
+   "Predsjedništvo jednoglasno podržalo odluku"
+  ],
+  "jedinstvo-": [
+   "U stranci sve glasnije nezadovoljstvo",
+   "Tko u stranci šuti, a tko šapće",
+   "Buran sastanak u središnjici",
+   "Stranački odbori traže objašnjenje"
+  ],
+  "rejting+": [
+   "Skok u anketama",
+   "Kampanja uhvatila zalet",
+   "Nova anketa donosi osmijehe u stožeru"
+  ],
+  "rejting-": [
+   "Pad u anketama tjedan dana nakon izjave",
+   "Kampanja izgubila korak",
+   "Stožer traži novi plan"
+  ],
+  "imidz+": [
+   "Nastup o kojem se priča",
+   "Smireno i uvjerljivo, kažu komunikolozi",
+   "Bolji dojam nego u prošlom nastupu"
+  ],
+  "imidz-": [
+   "Izjava koja će se još dugo vrtjeti",
+   "Komunikolozi: ovo se moglo izbjeći",
+   "Nespretan nastup obišao mreže"
+  ],
+  "budzet+": [
+   "Donacije kampanji rastu"
+  ],
+  "budzet-": [
+   "Skup tjedan za kampanju",
+   "Koliko košta jedan plakat?"
+  ],
+  "protivnik+": [
+   "Protivnici iskoristili priliku"
+  ],
+  "protivnik-": [
+   "Protivnička strana ostala bez odgovora",
+   "Neugodan tjedan za suparnike"
+  ],
+  "bdp+": [
+   "Gospodarstvo dobilo vjetar u leđa"
+  ],
+  "bdp-": [
+   "Poduzetnici upozoravaju na sporiji rast"
+  ],
+  "deficit+": [
+   "Deficit ide prema gore",
+   "Granica od tri posto sve bliže"
+  ],
+  "deficit-": [
+   "Deficit se smanjuje",
+   "Manja rupa u državnoj blagajni"
+  ],
+  "migracije+": [
+   "Više povrataka nego odlazaka?"
+  ],
+  "migracije-": [
+   "Autobusi prema sjeveru opet puni"
+  ],
+  "radnici+": [
+   "Stiže još stranih radnika"
+  ],
+  "radnici-": [
+   "Manje dozvola za strane radnike"
+  ],
+  "natalitet+": [
+   "Nada za prazna rodilišta"
+  ],
+  "natalitet-": [
+   "Kolijevke i dalje čekaju"
+  ],
+  "partner+": [
+   "Partner zadovoljan dogovorom"
+  ],
+  "partner-": [
+   "Partner javno pokazao nezadovoljstvo"
+  ],
+  "predsjednik+": [
+   "Zatopljenje između Banskih dvora i Pantovčaka"
+  ],
+  "predsjednik-": [
+   "Novi spor Vlade i Pantovčaka",
+   "Pantovčak i Banski dvori opet na različitim stranama"
+  ],
+  "delegati+": [
+   "Raste broj nezadovoljnih u stranci"
+  ],
+  "delegati-": [
+   "Suparnik u stranci gubi potporu"
+  ],
+  "kampanja+": [
+   "Lokalni odbori u punom pogonu"
+  ],
+  "kampanja-": [
+   "Kampanja zapela na pola puta"
+  ]
+ },
+ "opci": [
+  "“{t}”: što sve trebate znati",
+  "“{t}”: analiza u pet točaka",
+  "“{t}”: tko dobiva, a tko plaća",
+  "“{t}”: oporba traži raspravu, Vlada kavu",
+  "“{t}”: kronologija jedne odluke"
+ ],
+ "komentari": {
+  "javnost+": [
+   "Evo, prvi put da nemam što dodati. A trudim se.",
+   "Svaka čast. Sad to napravite i u mojoj općini.",
+   "Moja baka plješće televizoru. Ozbiljno.",
+   "Dobro je. Sumnjivo je, ali dobro je.",
+   "Ovo potpisujem, i to objema rukama.",
+   "Čekam kvaku, ali zasad je nema.",
+   "Netko je tamo ipak pročitao poruke."
+  ],
+  "javnost-": [
+   "Tko ovo smišlja i ima li odmor?",
+   "Super, a sad da čujemo i onu dobru vijest.",
+   "Moj pas ima bolji plan, a on laje na usisivač.",
+   "Bilo bi smiješno da ne živim ovdje.",
+   "Pišem si podsjetnik za izbore.",
+   "Pročitano triput. I dalje loše.",
+   "Opet mi. Uvijek mi."
+  ],
+  "proracun+": [
+   "Netko je napokon našao kalkulator.",
+   "Ima novca? Pazite, sad će ga netko naći.",
+   "Ušteda! Gdje se mogu slikati s njom?",
+   "Kao računovođa: ovo mi je uljepšalo utorak."
+  ],
+  "proracun-": [
+   "A tko to plaća? Pitam za sebe.",
+   "Moj porez upravo je mahnuo i otišao.",
+   "Nema veze, imamo još jedan džep.",
+   "Kad ja tako trošim, zove me banka.",
+   "Lijepo. A račun na čije ime?"
+  ],
+  "bruxelles+": [
+   "Pohvala iz Bruxellesa! Uokvirite je.",
+   "Europa zadovoljna. Još samo mi.",
+   "Rođakinja iz Bruxellesa kaže da nas spominju. Po dobru!"
+  ],
+  "bruxelles-": [
+   "Bruxelles piše duga pisma, a mi kratke odgovore.",
+   "Opet ćemo objašnjavati, i to na tri jezika.",
+   "Europski susjedi gledaju kroz zavjese."
+  ],
+  "sabor+": [
+   "Koalicija se slaže? Provjerite jesu li dobro.",
+   "Svi za. Tko im je platio ručak?",
+   "Mir u većini. Vremenska prognoza kaže do četvrtka."
+  ],
+  "sabor-": [
+   "Partneri se opet dure. Popcorn, molim.",
+   "Zastupnik iz mojeg kraja već traži bolju stolicu.",
+   "Koalicija kao obiteljski ručak: netko uvijek ode prije kolača."
+  ],
+  "jedinstvo+": [
+   "U stranci svi misle isto. Koliko ih misli?",
+   "Složna stranka, lijepa slika. Tko drži fotoaparat?"
+  ],
+  "jedinstvo-": [
+   "Susjed iz stranke kaže da je sve u redu. Triput je to rekao.",
+   "U odboru kažu bez komentara. Traje to već sat vremena.",
+   "Stranačka kava danas bez šećera i bez osmijeha."
+  ],
+  "rejting+": [
+   "Dobro, sad ću ih slušati još jedan tjedan.",
+   "Možda im ipak dam glas. Možda. Ne pritišćite me.",
+   "Kandidat mi je mahnuo. Kvart je podijeljen."
+  ],
+  "rejting-": [
+   "Do jučer bez odluke. Od danas imam odluku.",
+   "Letak je dobro poslužio za krumpire.",
+   "Nije ljutnja, samo razočaranje. I olovka u ruci."
+  ],
+  "imidz+": [
+   "Dobar nastup. Čak je i voditelj treptao.",
+   "Netko je vježbao pred zrcalom. Vidi se."
+  ],
+  "imidz-": [
+   "Ovo će biti naljepnica do petka.",
+   "Mama je vidjela snimku. Isključila je televizor.",
+   "Boli me to gledati, ali gledam opet."
+  ],
+  "budzet-": [
+   "Koliko plakata treba jednom raskrižju?"
+  ],
+  "budzet+": [
+   "Netko donira kampanji, a moj krov čeka."
+  ],
+  "protivnik+": [
+   "Druga strana danas nije morala ništa raditi."
+  ],
+  "protivnik-": [
+   "Suparnici šute. To im je najbolji nastup ove godine."
+  ],
+  "bdp+": [
+   "Rast? Neka naraste i moja plaća."
+  ],
+  "bdp-": [
+   "Gospodarstvo usporava. Moj auto također."
+  ],
+  "deficit+": [
+   "Deficit raste brže od rajčica mojeg djeda."
+  ],
+  "deficit-": [
+   "Manji deficit. Slavit ćemo skromno."
+  ],
+  "migracije+": [
+   "Sin se raspituje o povratku. Peglam zavjese."
+  ],
+  "migracije-": [
+   "Još jedan ispraćaj na kolodvoru. Znam već vozni red."
+  ],
+  "radnici+": [
+   "Novi kolega iz Manile naučio me peći palačinke."
+  ],
+  "radnici-": [
+   "Tko će onda završiti našu zgradu?"
+  ],
+  "natalitet+": [
+   "Vrtić u selu! Klackalica je već zauzeta."
+  ],
+  "partner+": [
+   "Partner se smiješi. Nešto je dobio."
+  ],
+  "partner-": [
+   "Partner lupio vratima. Vrata su državna."
+  ],
+  "predsjednik+": [
+   "Pantovčak i Vlada na istoj slici. Zumirajte ruke."
+  ],
+  "predsjednik-": [
+   "Hoće li si oni ikad dopisivati bez kamera?"
+  ],
+  "delegati+": [
+   "U stranci netko broji delegate. I nije za ples."
+  ],
+  "delegati-": [
+   "Netko je danas izgubio nekoliko prijatelja u stranci."
+  ],
+  "kampanja+": [
+   "Kandidat mi je popravio slavinu. Šalim se, ali obećao je."
+  ],
+  "kampanja-": [
+   "Štand je stajao na suncu, a letci u hladu."
+  ]
+ },
+ "usput": [
+  "Čekam komentar susjeda pa ću imati mišljenje.",
+  "Zapisano. Za četiri godine podsjećam.",
+  "Što kaže struka? Moj brat kaže da je u redu.",
+  "Mogu li dobiti prijevod na običan hrvatski?",
+  "Dobro, a što je s rupom u mojoj ulici?",
+  "Ne razumijem se, zato ću pisati dugo."
+ ],
+ "ljudi": [
+  {
+   "ime": "Marica s placa",
+   "opis": "prodaje sir i mišljenje"
+  },
+  {
+   "ime": "Tihomir, vozač tramvaja",
+   "opis": "linija 6"
+  },
+  {
+   "ime": "Profesorica Jasna",
+   "opis": "ispravlja i komentare"
+  },
+  {
+   "ime": "Dado iz Vinkovaca",
+   "opis": "navija i sumnja"
+  },
+  {
+   "ime": "Umirovljeni kapetan Šime",
+   "opis": "gleda na more"
+  },
+  {
+   "ime": "Ankica, medicinska sestra",
+   "opis": "noćna smjena"
+  },
+  {
+   "ime": "Bruno programer",
+   "opis": "radi od kuće, ne svoje"
+  },
+  {
+   "ime": "Kata iz Imotskog",
+   "opis": "ima rođake svugdje"
+  },
+  {
+   "ime": "Zagorac u Dublinu",
+   "opis": "vraća se svake godine"
+  },
+  {
+   "ime": "Lucija, studentica",
+   "opis": "treća godina, druga soba"
+  },
+  {
+   "ime": "Majstor Pero",
+   "opis": "dolazi sutra"
+  },
+  {
+   "ime": "Renata računovođa",
+   "opis": "voli zaokružene brojke"
+  },
+  {
+   "ime": "Đuro s traktora",
+   "opis": "signal samo na brdu"
+  },
+  {
+   "ime": "Barba Ive",
+   "opis": "ribar i analitičar"
+  },
+  {
+   "ime": "Mama troje djece",
+   "opis": "tipka jednom rukom"
+  },
+  {
+   "ime": "Konobar Goran",
+   "opis": "čuo je sve"
+  },
+  {
+   "ime": "Teta Nevenka",
+   "opis": "administrira grupu zgrade"
+  },
+  {
+   "ime": "Filip, 19",
+   "opis": "prvi put glasa"
+  },
+  {
+   "ime": "Kvartovski komentator",
+   "opis": "stručan za sve"
+  },
+  {
+   "ime": "Politički podcast “Treći krug”",
+   "opis": "slušaju nas barem troje"
+  },
+  {
+   "ime": "Dr. sc. Krešimir Baniček",
+   "opis": "komentator, i kad ga ne zovu"
+  },
+  {
+   "ime": "Kolumnistica Ines Radman",
+   "opis": "piše kratko, misli dugo"
+  }
+ ]
+}

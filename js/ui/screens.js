@@ -10,6 +10,7 @@ import { quartersText } from '../engine/ending.js';
 import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load, names } from '../save.js';
 import { candidateCard, traitLine } from './cabinet.js';
+import { feed } from './feed.js';
 import { nightMap, supportMap } from './map.js';
 import { button, chips, esc, footer, hints, num, person, portrait, signed, successors } from './parts.js';
 
@@ -113,14 +114,14 @@ export function outcome(s) {
   <div class="reakcija">${portrait(r.lik, 'srednji')}<div><strong>${esc(D.lik[r.lik].ime)}</strong><p>${esc(r.tekst)}</p><small class="${r.odnos > 0 ? 'plus' : 'minus'}">Odnos ${signed(r.odnos)}</small></div></div>
   ${e.obecanje ? `<p class="obavijest"><b>Novo obećanje:</b> ${esc(e.obecanje.tekst)}. Birači pamte.</p>` : ''}${e.ispunjeno?.length ? `<p class="obavijest"><b>${e.odabir === 0 ? 'Ispunjeno' : 'Djelomično ispunjeno'}:</b> ${esc(e.ispunjeno.join('; '))}</p>` : ''}
   ${e.ministar && e.ministar.sposobnost !== 3 ? `<p class="obavijest">${esc(D.lik[e.ministar.id].ime)} vodi provedbu. ${e.ministar.sposobnost > 3 ? 'Sposobnost resora pojačala je dobro i ublažila loše.' : 'Resor se nije snašao, pa je ishod slabiji od očekivanog.'}</p>` : ''}${successors(e.novi)}
-  <p class="odgoda">${e.odgoda === 'pobjeda' ? 'Ova odluka može doći na naplatu ako uđeš u vladu.' : 'Ova odluka imat će posljedice i kasnije.'}</p></div>${footer(button(e.glasanje ? 'Na glasanje' : 'Dalje', 'nastaviKorak'))}`;
+  <p class="odgoda">${e.odgoda === 'pobjeda' ? 'Ova odluka može doći na naplatu ako uđeš u vladu.' : 'Ova odluka imat će posljedice i kasnije.'}</p>${feed(s, e.naslov, e.odgovor, e.promjene)}</div>${footer(button(e.glasanje ? 'Na glasanje' : 'Dalje', 'nastaviKorak'))}`;
 }
 export function news(s) {
   return `<div class="list"><div class="novine"><p class="rubrika">Jutarnji pregled</p><h1>Ranije odluke stigle su na naplatu</h1>${s.ekran.stavke.map((x) => `<section><small>${esc(x.izvor)}</small><p>${esc(fill(s, x.tekst))}</p>${chips(x.promjene)}</section>`).join('')}</div></div>${footer(button('Dalje', 'dalje'))}`;
 }
 export function message(s) {
   const e = s.ekran;
-  return `<div class="poruka">${SCENES[e.slika || 'ured']()}<div class="tijelo"><h1>${esc(e.naslov)}</h1><p>${esc(e.tekst)}</p>${chips(e.promjene)}</div></div>${footer(button(e.gumb, e.cilj === 'pregovori' ? 'zaStol' : 'dalje'))}`;
+  return `<div class="poruka">${SCENES[e.slika || 'ured']()}<div class="tijelo"><h1>${esc(e.naslov)}</h1><p>${esc(e.tekst)}</p>${chips(e.promjene)}${s.faza === 'vladanje' ? feed(s, e.naslov, e.tekst, e.promjene) : ''}</div></div>${footer(button(e.gumb, e.cilj === 'pregovori' ? 'zaStol' : 'dalje'))}`;
 }
 export function terrain(s, ui) {
   const plan = ui.plan;

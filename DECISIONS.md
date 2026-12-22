@@ -72,3 +72,5 @@
 | County outlines come from Natural Earth (public domain) through the `datamaps` package (MIT) | Free to use, small after simplification (about 20 kB). |
 | Each county belongs to one district on the map | The real district borders cut through counties and Zagreb; exact borders would not be readable on a phone. |
 | Districts 1, 2, 6 and 7 are repeated in an enlarged Zagreb circle | They would be a few pixels wide otherwise. |
+| Comments come only from invented citizens and commentators | Nobody inspired by a real person is quoted. |
+| Headlines name real media from `mediji.json` but only describe the effect in general words | No invented facts or accusations under a real newspaper's name. |

@@ -88,6 +88,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `vanjska.json` | summiti, susjedi, energija, obrana i migracije |
 | `stanovnistvo.json`, `demografija.json` | stanovništvo, migracije i događaji o njima |
 | `karta.json` | karta županija i izbornih jedinica (izvor: Natural Earth) |
+| `odjeci.json` | predlošci za naslovnice i komentare na mrežama |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
