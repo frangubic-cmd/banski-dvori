@@ -1,0 +1,107 @@
+{
+ "pocetak": 30,
+ "najvise": 100,
+ "popularnost": 0.4,
+ "odgovor": {
+  "suzbij": 0.35,
+  "dogovor": 0.3,
+  "preuzmi": 0.45,
+  "zanemari": 1
+ },
+ "trosakOdgovora": {
+  "suzbij": -8,
+  "dogovor": 0,
+  "preuzmi": -14,
+  "zanemari": 0
+ },
+ "cijena": {
+  "slabost": 25,
+  "partner": 30,
+  "obecanja": 25,
+  "opstrukcija": 20,
+  "nepovjerenje": 45,
+  "program": 30
+ },
+ "ucinak": {
+  "slabost": {
+   "javnost": -5,
+   "pokazatelj": -3
+  },
+  "partner": -24,
+  "obecanja": {
+   "javnost": -5,
+   "jedinstvo": -2,
+   "poKomadu": -0.8,
+   "najviseKomada": 4
+  },
+  "opstrukcija": {
+   "sabor": -3,
+   "glasovi": -12
+  },
+  "nepovjerenje": {
+   "prag": 42,
+   "poSnazi": 9,
+   "raspon": 18
+  },
+  "program": {
+   "kampanja": -6,
+   "javnost": -2
+  }
+ },
+ "nepovjerenje": {
+  "prezivio": {
+   "javnost": 3,
+   "sabor": 2,
+   "jedinstvo": 2
+  },
+  "gubitakSnage": -25,
+  "razmak": 6
+ },
+ "pamti": {
+  "najvise": 8,
+  "pitanje": 0.45,
+  "tjedni": [
+   3,
+   6
+  ]
+ },
+ "slabosti": {
+  "javnost": "raspoloženje na ulici",
+  "proracun": "stanje u državnoj blagajni",
+  "bruxelles": "odnos s Bruxellesom"
+ },
+ "najava": {
+  "slabost": [
+   "U oporbi crtaju grafikone. Na svima linija ide prema dolje.",
+   "Oporba je unajmila stručnjaka za vaše najslabije mjesto."
+  ],
+  "partner": [
+   "{partnerIme} u zadnje vrijeme često ima “drugi sastanak”.",
+   "U hodniku su viđeni oporba i {partnerIme}. Oboje su gledali u mobitel."
+  ],
+  "obecanja": [
+   "Netko iz oporbe naručio je sve vaše stare plakate.",
+   "Oporba traži snimke iz kampanje. Sve snimke."
+  ],
+  "opstrukcija": [
+   "Oporba uči Poslovnik napamet, i to naglas.",
+   "Iz oporbenog kluba stižu narudžbe za termosice i jastuke."
+  ],
+  "nepovjerenje": [
+   "Po hodnicima kruži prazna lista za potpise.",
+   "Oporba broji zastupnike. Vaše."
+  ],
+  "program": [
+   "Oporba je zakupila tiskaru na dva tjedna.",
+   "U oporbi se piše. Svjetla gore i nedjeljom."
+  ]
+ },
+ "ishod": {
+  "slabost": "Oporba je cijelo tromjesečje govorila samo jedno: {slabost}.",
+  "partner": "{partnerIme}: ponuda iz oporbe ostavila je trag.",
+  "obecanja": "Vaša stara obećanja čitala su se na trgovima.",
+  "opstrukcija": "Oporba je sljedeći zakon dočekala spremna. Glasova će biti manje.",
+  "nepovjerenje": "Prijedlog o nepovjerenju ide na glasanje.",
+  "program": "Program oporbe našao je put do birača."
+ }
+}

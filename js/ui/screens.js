@@ -13,6 +13,7 @@ import { SLOTS, load, names } from '../save.js';
 import { candidateCard, traitLine } from './cabinet.js';
 import { chronicleList } from './chronicle.js';
 import { goalCard, goalRows } from './goals.js';
+import { opponentCard, opponentNews } from './opponent.js';
 import { delegates } from './leadership.js';
 import { feed } from './feed.js';
 import { nightMap, supportMap } from './map.js';
@@ -105,13 +106,13 @@ export function theme(s, ui) {
   ${D.teme.prljaviPotezi.map((m) => `<button type="button" class="kartica izbor ${ui.potez === m.id ? 'on' : ''}" aria-pressed="${ui.potez === m.id}" data-a="potez" data-v="${m.id}" ${(m.id === 'portal' && used.includes('portal')) || s.budzet < -m.ucinci.budzet ? 'disabled' : ''}><strong>${esc(m.naziv)}</strong><small>${esc(m.opis)}</small><small class="minus">${esc(m.cijena)}</small></button>`).join('')}</details></div>${footer(button(ui.potez ? 'Potvrdi temu i prečac' : 'Potvrdi temu', 'potvrdiTemu', '', ui.potez ? 'opasni' : 'glavni', !ui.tema))}`;
 }
 
-const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon' };
+const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon', potez: 'Potez oporbe' };
 const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
 // The upper part of an event: who came, what happened and what is asked.
 function question(s, e) {
   const c = D.lik[e.donosi];
   return `<div class="pozornica">${sceneFor(e.podrucje, e.podvrsta)}${portrait(e.donosi, 'veliki')}<div class="plocica"><strong>${esc(c.ime)}</strong><small>${esc(jobTitle(s, e.donosi))}</small></div></div>
-  <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${e.afera ? ` · ${esc(e.afera.naziv)}, ${e.afera.poglavlje}. poglavlje` : ''}${e.podvrsta === 'debata' ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1>${e.podsjetnik ? `<p class="podsjetnik">${esc(e.podsjetnik)}</p>` : ''}<p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>`;
+  <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${e.afera ? ` · ${esc(e.afera.naziv)}, ${e.afera.poglavlje}. poglavlje` : ''}${e.podvrsta === 'debata' && D.debata.some((d) => d.id === e.id) ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1>${e.podsjetnik ? `<p class="podsjetnik">${esc(e.podsjetnik)}</p>` : ''}<p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>`;
 }
 export function event(s) {
   const e = s.ekran;
@@ -268,7 +269,7 @@ export function quarter(s) {
   return `<div class="list">${title('Kraj tromjesečja', esc(G.quarterName(s)))}${h.length > 1 ? `<div class="kartica"><svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje pokazatelja"><path d="M14 54H386" stroke="#d9ccb1" stroke-width="1.5"/>${line('javnost', '#a63228')}${line('proracun', '#b98a2f')}${line('bruxelles', '#23477a')}</svg><div class="legenda"><span><i style="background:#a63228"></i>Javnost</span><span><i style="background:#b98a2f"></i>Proračun</span><span><i style="background:#23477a"></i>Bruxelles</span></div></div>` : ''}
   ${s.ekran.ukupno ? `<div class="kartica"><strong>Promjena na kraju tromjesečja</strong>${chips(s.ekran.ukupno) || '<p>Sve je ostalo kako je bilo.</p>'}</div>` : ''}
   ${s.ekran.ciljevi ? `<div class="kartica"><strong>Pola mandata: gdje su ciljevi</strong>${goalRows(s.ekran.ciljevi)}</div>` : ''}
-  ${s.ekran.izvjesce ? eurostatCard(s.ekran.izvjesce) : ''}${newsList(s, s.ekran.vijesti)}
+  ${s.ekran.izvjesce ? eurostatCard(s.ekran.izvjesce) : ''}${opponentNews(s.ekran.oporba)}${newsList(s, s.ekran.vijesti)}
   <details class="kartica" ${s.ekran.ukupno ? '' : 'open'}><summary>Odakle promjene</summary>${s.ekran.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene) || '<small>bez promjene</small>'}</div>`).join('')}</details>${button('Hrvatska u Europi', 'europa', '', 'sporedni')}</div>${footer(button(s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Raspiši izbore', 'dalje'))}`;
 }
 const mood = (v) => (v < 30 ? 'Prijeti izlaskom' : v < 45 ? 'Nezadovoljan' : v < 62 ? 'Suzdržan' : 'Zadovoljan');
@@ -285,6 +286,7 @@ export function overview(s, ui) {
   return `<div class="list">${title('Stanje Vlade', `${parliamentHands(s)} ruku u Saboru, potrebno 76.`)}${ui.novi ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.novi].ime)}</b>: ${esc(jobTitle(s, ui.novi))}</p>` : ''}${ui.promjene ? chips(ui.promjene) : ''}
   ${goalCard(s)}
   ${s.izbori?.jedinice ? `<h2>Potpora po regijama</h2>${supportMap(s)}` : ''}
+  ${opponentCard(s)}
   ${delegates(s)}
   <h2>Koalicija</h2><div class="kartica"><div class="stavka"><span>Vaša stranka<small>Jedinstvo ${num(s.jedinstvo)}/100</small></span><b>${s.vlada.vlastiti}</b></div>${Object.entries(s.vlada.partneri).map(([id, p]) => `<div class="stavka"><span>${esc(partyInfo(id).naziv)}<small class="${p.zadovoljstvo < 35 ? 'minus' : ''}">${mood(p.zadovoljstvo)} · ${num(p.zadovoljstvo)}/100</small></span><b>${p.mandati}</b></div>`).join('')}${s.vlada.potpora ? `<div class="stavka"><span>Pojedinačna potpora</span><b>${s.vlada.potpora}</b></div>` : ''}</div>
   ${button(`Hrvatska u Europi<small>BDP po stanovniku: ${num(s.bdp, 1)} (EU = 100)</small>`, 'europa', '', 'sporedni')}

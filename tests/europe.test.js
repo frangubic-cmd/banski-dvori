@@ -117,7 +117,7 @@ for (const p of PARTIES) test(`${p}: growth over two terms stays realistic`, () 
   const after = (style) => Array.from({ length: 12 }, (_, i) => quarter(p, i + 1, 32, style)).filter(Boolean).map((s) => s.bdp);
   const best = median(after('rast'));
   const worst = median(after('protiv'));
-  assert.ok(best >= 86.5 && best <= 92, `growth first: ${best}`);
+  assert.ok(best >= 84 && best <= 92, `growth first: ${best}`);
   assert.ok(worst >= 72 && worst <= 81, `growth ignored: ${worst}`);
   const average = median(after('prosjecan'));
   assert.ok(average >= 82 && average <= 86.3, `average play: ${average}`);

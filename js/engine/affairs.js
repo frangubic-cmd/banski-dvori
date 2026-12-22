@@ -5,6 +5,7 @@ import { note } from './chronicle.js';
 import { rand } from './rng.js';
 import { traits } from './cabinet.js';
 import { canReplace, leaveCabinet } from './government.js';
+import { remember } from './opponent.js';
 import { openEvent } from './events.js';
 
 const WEIGHT = { nizak: 1, srednji: 2.5, visok: 5 };
@@ -68,6 +69,7 @@ export function afterAffairAnswer(state, id, index) {
   if (a.poglavlje > 4) {
     state.afere.sve.push({ id: a.id, ishod: a.ishod, mandat: state.mandat, q: state.vlada.tromjesecje });
     state.afere.zadnja = now(state);
+    if (a.ishod === 'osudjen') remember(state, 'afera', `afera “${D.resori.afere[a.id].naziv}”, s presudom`);
     state.afere.sada = null;
   }
   return left;

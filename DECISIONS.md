@@ -95,3 +95,6 @@
 | A missed easy goal costs more than a missed hard one | Voters forgive ambition sooner than carelessness. |
 | Goals are judged only when a full term ends | A government that falls has no list to defend. |
 | An older save gets goals up to the 8th quarter of a term | Later there is too little time to reach them. |
+| The opponent is stronger against popular governments | It keeps careful play interesting without crushing a player who already struggles. |
+| The opponent's memory takes over the extra campaign event in weeks 3 and 6 | The campaign does not get longer. |
+| Growth base raised from 0.005 to 0.04; growth-first play now ends at 84 to 89 after two terms | The opponent lowers public support and with it growth. |

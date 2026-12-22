@@ -7,6 +7,7 @@ import { applyEffects, bumpPartner } from './effects.js';
 import { answerEvent, drawEvent, openEvent } from './events.js';
 import { settlePromises } from './government.js';
 import { level } from './difficulty.js';
+import { remember } from './opponent.js';
 import { mark, note } from './chronicle.js';
 
 const P = () => D.zakoni.pravila;
@@ -38,7 +39,7 @@ function stance(state, g, stav) {
   const r = P();
   if (g.uloga === 'partner') return r.partner.osnova + attitude(stav, g.id) * r.partner.stav + (state.vlada.partneri[g.id].zadovoljstvo - 50) * r.partner.zadovoljstvo - level(state).prag;
   const lead = partyInfo(g.id).lider || partyInfo(g.id).celnik || D.akter[g.id]?.lik;
-  return r.oporba.osnova + attitude(stav, g.id) * r.oporba.stav + (state.vlada.javnost - 50) * r.oporba.javnost + (state.odnosi[lead] || 0) * r.oporba.odnos - level(state).prag;
+  return r.oporba.osnova + state.suprotna.opstrukcija + attitude(stav, g.id) * r.oporba.stav + (state.vlada.javnost - 50) * r.oporba.javnost + (state.odnosi[lead] || 0) * r.oporba.odnos - level(state).prag;
 }
 // Which group a concession is aimed at: the largest one that is not yet for the law.
 function target(kind, rows, already) {
@@ -140,7 +141,8 @@ export function voteLaw(state) {
   note(state, 'zakon', `${z.naziv}: ${za} glasova za, ${proslo ? 'zakon je izglasan' : 'zakon je pao'}.`);
   const promjene = proslo ? null : applyEffects(state, z.kljucni ? r.pad.kljucni : r.pad.obicni, { soften: false });
   state.ekran = { vrsta: 'glasanje', naziv: z.naziv, za, redovi, proslo, promjene, cijena: z.cijena, potrebno: r.potrebno };
-  if (!proslo) { mark(state, 'zakonPao'); state.zakon = null; state.red.unshift({ k: 'provjera' }); return; }
+  state.suprotna.opstrukcija = 0; // announced obstruction is used up
+  if (!proslo) { remember(state, 'zakon', `zakon “${z.naziv}”, koji nije prošao`); mark(state, 'zakonPao'); state.zakon = null; state.red.unshift({ k: 'provjera' }); return; }
   if (returned(state)) return;
   // Signed at once: the vote and what it brings share one screen.
   const vote = state.ekran;

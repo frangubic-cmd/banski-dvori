@@ -87,7 +87,7 @@ Partners raise the minimum by their full value and the middle by half of it. The
 
 **Croatia per quarter** = base + decisions ± 0.04.
 
-- Base: 0.005 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
+- Base: 0.04 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
 - Budget below 32: −0.05, below 20: −0.09.
 - Brussels below 38: −0.05, below 25: −0.09, above 60: +0.04, above 75: +0.07.
 - Public support below 25 (strikes): −0.04.
@@ -238,6 +238,18 @@ Rules in `js/engine/goals.js`, 33 goals and all numbers in `data/ciljevi.json`.
 - **Targets** depend on the state of the country: debt lower than now, the next country within reach, more people than now.
 - **Following.** The list stands at the top of "Stanje Vlade" and in the overview at half of the term.
 - **Judgement** at the end of the term: a met goal gives the next campaign +2 / +3.5 / +6 and 15 / 35 / 60 points (easy / medium / hard), a missed one −3 / −2.5 / −2. The sum is limited to −9 to +14.
+
+## 7o. The opponent
+
+Rules in `js/engine/opponent.js`, numbers and rumours in `data/protivnik.json`, 16 events in `data/potezi.json`, strength per level in `data/tezine.json`.
+
+- **Six moves**: attack the weakest indicator, court the least happy partner, read out open or broken promises, obstruct the next law, a motion of no confidence, an own programme before the elections. Each has a price in strength (20 to 45).
+- **Strategy**: at the end of a quarter every sensible move that can be paid gets a weight from the state (low indicators, unhappy partners, number of open promises, few hands, last year of the term). The last move counts for 40 %. The highest weight wins, with 30 % luck.
+- **No cheating**: strength starts at 30 and grows by a fixed income per level, a little more against a popular government and less against a weak one. The same dice and the same parliament are used for everybody.
+- **Rhythm**: rumour in the overview (`Šuška se`) → next quarter an event with an answer → the strike at the end of that quarter.
+- **Answers**: counter (35 % of the strike, costs the opponent 8 strength), deal (30 %), take over the topic (45 %, costs 14), ignore (100 %).
+- **Motion of no confidence**: partners below a limit may stay away, up to four hands can be found among independents. Surviving gives public +3, hands +2, unity +2 and takes 25 strength from the opponent.
+- **Memory**: broken promises, failed laws, failed first readings of the budget, convictions in affairs and bad results in other elections (at most 8). Used in question time (45 % of cases), in weeks 3 and 6 of the next campaign and in the fourth round of the debate. The least used memory comes first.
 
 ## 8. New term
 

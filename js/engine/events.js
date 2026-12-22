@@ -59,7 +59,7 @@ export function answerEvent(state, index) {
   if (['kriza', 'reforma', 'proracun', 'rast'].includes(s.podvrsta)) {
     state.dnevnik.push({ tekst: a.tekst.replace(/^“|”$/g, ''), kad: clock(state), mandat: state.mandat });
   }
-  if (state.faza === 'vladanje' && !['konferencija', 'aktualni', 'pantovcak', 'utrka', 'zakon', 'veto', 'opstrukcija'].includes(s.podvrsta)) {
+  if (state.faza === 'vladanje' && !['konferencija', 'aktualni', 'pantovcak', 'utrka', 'zakon', 'veto', 'opstrukcija', 'potez'].includes(s.podvrsta)) {
     note(state, { afera: 'afera', fiskalno: 'europa', vanjska: 'svijet', reforma: 'reforma' }[s.podvrsta] || 'odluka', `${s.naslov}: ${a.tekst.replace(/^“|”$/g, '')}`);
   }
   state.ekran = {

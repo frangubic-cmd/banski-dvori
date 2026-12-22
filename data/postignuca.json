@@ -203,5 +203,10 @@
   "id": "tezakCilj",
   "naziv": "Visoka letvica",
   "opis": "Ispuni težak cilj mandata."
+ },
+ {
+  "id": "otetaTema",
+  "naziv": "To je bila naša ideja",
+  "opis": "Triput preuzmi temu oporbi."
  }
 ]

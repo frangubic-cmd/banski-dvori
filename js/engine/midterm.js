@@ -5,6 +5,7 @@ import { applyEffects, changeRelation } from './effects.js';
 import { candidatePool } from './campaign.js';
 import { drawEvent, openEvent } from './events.js';
 import { splitActive } from './leadership.js';
+import { remember } from './opponent.js';
 import { note } from './chronicle.js';
 import { leaveCabinet } from './government.js';
 import { party, roleHolder } from './text.js';
@@ -68,6 +69,7 @@ const winner = (u) => Object.keys(u).reduce((a, b) => (u[b] > u[a] ? b : a));
 
 function finishRace(state, vrsta, ocjena, extra) {
   const promjene = applyEffects(state, D.izbori[vrsta][ocjena], { soften: false });
+  if (ocjena === 'lose') remember(state, 'izbori', vrsta === 'lokalni' ? 'loš rezultat na lokalnim izborima' : 'loš rezultat na europskim izborima');
   if (ocjena === 'lose') changeRelation(state, party(state).rival, -5);
   state.medjuizbori.push({ vrsta, ocjena, mandat: state.mandat, q: state.vlada.tromjesecje, ...extra.zapis });
   const local = vrsta === 'lokalni';

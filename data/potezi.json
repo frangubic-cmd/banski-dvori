@@ -1,0 +1,1292 @@
+[
+  {
+    "id": "op1",
+    "podrucje": "Oporba",
+    "naslov": "Napad na najslabije mjesto",
+    "vrsta": "slabost",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "{protivnik} zakazuje veliku konferenciju za novinare. Tema: {slabost}. Pozivnica ima i podnaslov, duži od naslova.",
+        "pitanje": "Znaju točno gdje nas boli. Odgovaramo prvi, dajemo im nešto ili gledamo utakmicu?",
+        "odgovori": [
+          {
+            "tekst": "Odgovaramo prvi, s brojkama i sat ranije.",
+            "odmah": {
+              "javnost": 2,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "proracun": -1
+              },
+              "tekst": "Tim za brze odgovore ostao je raditi. Sada traži i ured."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -4,
+              "tekst": "{protivnik} briše tri rečenice iz govora."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Nudimo zajednički odbor za tu temu.",
+            "odmah": {
+              "bruxelles": 2,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Zajednički odbor s oporbom sastaje se utorkom. Kolači su neutralni."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 8,
+              "tekst": "{protivnik} prihvaća mjesto za čelom stola."
+            },
+            "oznaka": "dogovor"
+          },
+          {
+            "tekst": "Neka pričaju. Mi imamo posla.",
+            "odmah": {
+              "proracun": 2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Vlada je šutjela, a oporba govorila. Birači su čuli jedno od toga."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -3,
+              "tekst": "{glasnogovornik} gasi mikrofon koji nije ni upalio."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op2",
+    "podrucje": "Oporba",
+    "naslov": "Šator ispred ministarstva",
+    "vrsta": "slabost",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Oporba podiže šator i brojač na baterije. Broji dane otkad je “zapelo” {slabost}. {protivnik} dolazi svako jutro u osam.",
+        "pitanje": "Temu možemo oteti, ugasiti ili prepustiti. Šator ostaje u svakom slučaju.",
+        "odgovori": [
+          {
+            "tekst": "Otimamo temu: danas objavljujemo svoj plan.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -3,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Plan objavljen zbog šatora postao je pravi plan. Šator je ostao bez teme."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} čita vaš plan i traži fusnote."
+            },
+            "oznaka": "preuzmi"
+          },
+          {
+            "tekst": "Šaljemo ministra da ih sasluša pred kamerama.",
+            "odmah": {
+              "javnost": 1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Ministar je u šatoru proveo sat vremena i izašao s prehladom."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 3,
+              "tekst": "{protivnik} nudi ministru stolac na sklapanje."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Šator je dobar za turizam. Ne diramo.",
+            "odmah": {
+              "jedinstvo": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Šator oporbe stoji i dalje. Gosti ga fotografiraju."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -3,
+              "tekst": "{glasnogovornik} moli da se riječ turizam ne ponavlja."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op3",
+    "podrucje": "Oporba",
+    "naslov": "Večera s vašim partnerom",
+    "vrsta": "partner",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "{protivnik} i {partnerIme} viđeni su za istim stolom. Službeno su razgovarali o ribi. Riba nije naručena.",
+        "pitanje": "Vrbuju nam partnera. Dajemo mu više ili se pravimo da smo gluhi?",
+        "odgovori": [
+          {
+            "tekst": "Partneru dajemo ono što traži već mjesecima.",
+            "odmah": {
+              "partner": 9,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "partner": 2,
+                "proracun": -1
+              },
+              "tekst": "Partner je dobio svoje i zaboravio broj restorana."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -5,
+              "tekst": "{protivnik} plaća račun za dvoje i odlazi sam."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Nudimo oporbi mjesto u nadzornom odboru, a partnera neka ostave.",
+            "odmah": {
+              "partner": 3,
+              "jedinstvo": -5,
+              "bruxelles": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Oporba u nadzornom odboru nadzire. Tako i piše na vratima."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 9,
+              "tekst": "{protivnik} traži vrata s pločicom."
+            },
+            "oznaka": "dogovor"
+          },
+          {
+            "tekst": "Neka večeraju. Koalicijski sporazum ima potpis.",
+            "odmah": {
+              "jedinstvo": 3,
+              "partner": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "partner": -1
+              },
+              "tekst": "Potpis na sporazumu stoji. Tinta je malo izblijedjela."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} provjerava je li potpis čitljiv."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op4",
+    "podrucje": "Oporba",
+    "naslov": "Pismo s ponudom",
+    "vrsta": "partner",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "{partnerIme} dobiva pismo iz oporbe. U njemu su dva ministarstva, jedna agencija i riječ “poštovanje”, podcrtana.",
+        "pitanje": "Naš partner pita što vi mislite o poštovanju.",
+        "odgovori": [
+          {
+            "tekst": "Pozivam ga na ručak i nudim zajedničku objavu uspjeha.",
+            "odmah": {
+              "partner": 7,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "partner": 1,
+                "javnost": -1
+              },
+              "tekst": "Zajednička objava uspjeha imala je dva autora i jednu fotografiju."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -4,
+              "tekst": "{protivnik} šalje i drugo pismo, preporučeno."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Pismo objavljujemo. Neka svi vide tko trguje.",
+            "odmah": {
+              "javnost": 4,
+              "partner": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "partner": -1
+              },
+              "tekst": "Objavljeno pismo postalo je predložak za čestitke."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -9,
+              "tekst": "{protivnik} tvrdi da je poštovanje mislio ozbiljno."
+            },
+            "oznaka": "preuzmi"
+          },
+          {
+            "tekst": "Partner je odrastao. Neka odluči sam.",
+            "odmah": {
+              "sabor": 1,
+              "jedinstvo": 1,
+              "partner": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "partner": -2
+              },
+              "tekst": "Partner je odlučio sam, a zatim nazvao trojicu da provjeri."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -2,
+              "tekst": "{klub} broji ruke bez njega, za svaki slučaj."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op5",
+    "podrucje": "Oporba",
+    "naslov": "Plakat s vašim riječima",
+    "vrsta": "obecanja",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "Na ulazu u grad visi plakat s vašim obećanjem: “{obecanje}”. Ispod je prazno mjesto za datum. Potpisuje ga {protivnik}.",
+        "pitanje": "Plakat je velik, a obećanje naše. Što upisujemo u prazno mjesto?",
+        "odgovori": [
+          {
+            "tekst": "Datum. Najavljujemo prvi korak ovog mjeseca.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Prvi korak napravljen je na vrijeme. Plakat je ostao bez poante."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -4,
+              "tekst": "{protivnik} naručuje novi plakat, s manjim slovima."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Pozivam oporbu da to obećanje ispunimo zajedno.",
+            "odmah": {
+              "javnost": 2,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": 1,
+                "sabor": -1
+              },
+              "tekst": "Zajednički rad na obećanju napreduje, uglavnom u zapisniku."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 6,
+              "tekst": "{protivnik} dolazi s vlastitom olovkom."
+            },
+            "oznaka": "dogovor"
+          },
+          {
+            "tekst": "Plakat je lijep. Neka stoji.",
+            "odmah": {
+              "jedinstvo": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Plakat s obećanjem preživio je dvije bure i jednu Vladinu sjednicu."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": -3,
+              "tekst": "{savjetnik} vozi drugim putem na posao."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op6",
+    "podrucje": "Oporba",
+    "naslov": "Zbirka neispunjenih rečenica",
+    "vrsta": "obecanja",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "{protivnik} izdaje knjižicu vaših obećanja. Na prvoj je stranici ovo: “{obecanje}”. Zadnja je stranica prazna, za nastavak.",
+        "pitanje": "Knjižica se dijeli besplatno i, bojim se, čita.",
+        "odgovori": [
+          {
+            "tekst": "Izdajemo svoju knjižicu: što je napravljeno.",
+            "odmah": {
+              "javnost": 2,
+              "jedinstvo": 1,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "proracun": -1
+              },
+              "tekst": "Vladina knjižica ima više stranica i manje čitatelja."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -3,
+              "tekst": "{protivnik} uspoređuje debljinu."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Priznajem kašnjenje i kažem zašto.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Priznanje o kašnjenju dočekano je s nevjericom, pa s odobravanjem."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} nema odgovor pripremljen za priznanje."
+            },
+            "oznaka": "preuzmi"
+          },
+          {
+            "tekst": "Ne komentiram tuđu književnost.",
+            "odmah": {
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Knjižica oporbe dobila je drugo izdanje i pogovor."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -2,
+              "tekst": "{glasnogovornik} sprema primjerak u ladicu."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op7",
+    "podrucje": "Oporba",
+    "naslov": "Sabor na ručnoj kočnici",
+    "vrsta": "opstrukcija",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "Oporba najavljuje da će svaki sljedeći zakon dočekati s tisuću pitanja. {protivnik} već traži grickalice za noćne sjednice.",
+        "pitanje": "Možemo promijeniti poslovnik, pregovarati ili naručiti jastuke.",
+        "odgovori": [
+          {
+            "tekst": "Mijenjamo poslovnik i skraćujemo raspravu.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Novi poslovnik ubrzao je Sabor. Oporba ga čita polako i naglas."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -8,
+              "tekst": "{protivnik} diže poslovnik visoko, naopako."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Dajemo im jedan njihov zakon na dnevni red.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Zakon oporbe prošao je s vašim glasovima. Zbunjenost je bila obostrana."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 9,
+              "tekst": "{protivnik} glasa za, a zatim provjerava ploču."
+            },
+            "oznaka": "dogovor"
+          },
+          {
+            "tekst": "Naručujemo jastuke. Izdržat ćemo.",
+            "odmah": {
+              "jedinstvo": 2,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "sabor": -1
+              },
+              "tekst": "Jastuci u klubu vrijedili su svakog eura."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 2,
+              "tekst": "{klub} bira jastuk s grbom."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op8",
+    "podrucje": "Oporba",
+    "naslov": "Prijedlog s osamdeset potpisa, možda",
+    "vrsta": "nepovjerenje",
+    "inacice": {
+      "vlada": {
+        "donosi": "klub",
+        "situacija": "{protivnik} skuplja potpise za glasanje o nepovjerenju Vladi. Pouzdano imate {ruke} ruku, a trebate 76.",
+        "pitanje": "Sad treba držati svoje na okupu. Kako do petka?",
+        "odgovori": [
+          {
+            "tekst": "Dan i noć s partnerima. Svatko dobiva jednu želju.",
+            "odmah": {
+              "sabor": 7,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Želje partnera ispunjene su uoči glasanja. Popis je bio dug, ali konačan."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -5,
+              "tekst": "{protivnik} ponovno broji potpise i dobiva manje."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Preduhitrimo ih: sami tražimo potvrdu u Saboru.",
+            "odmah": {
+              "javnost": 4,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 2,
+                "sabor": -1
+              },
+              "tekst": "Vlada je sama tražila potvrdu. Hrabrost ili kalendar, svejedno."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -7,
+              "tekst": "{protivnik} ostaje s pripremljenim govorom i bez dana za njega."
+            },
+            "oznaka": "preuzmi"
+          },
+          {
+            "tekst": "Neka glasaju. Brojiti znamo i mi.",
+            "odmah": {
+              "jedinstvo": 3,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Vlada je čekala glasanje mirno. Iznutra malo manje."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} dijeli brojeve telefona i sirup za grlo."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op9",
+    "podrucje": "Oporba",
+    "naslov": "Potpisi u plavoj mapi",
+    "vrsta": "nepovjerenje",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "Na stol predsjedništva stiže plava mapa: prijedlog da Vlada ode. {protivnik} je predaje polako, zbog fotografa. Imate {ruke} ruku od potrebnih 76.",
+        "pitanje": "Poslovnik daje malo vremena. Koristimo ga za partnere, za javnost ili za spavanje?",
+        "odgovori": [
+          {
+            "tekst": "Za partnere. Otvaramo proračun i strpljenje.",
+            "odmah": {
+              "sabor": 6,
+              "proracun": -4,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Partneri su glasali kako treba, a zatim donijeli račune."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -4,
+              "tekst": "{protivnik} vidi vaše partnere kako izlaze nasmijani."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Nudimo oporbi istražni odbor, ako povuku mapu.",
+            "odmah": {
+              "bruxelles": 2,
+              "jedinstvo": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Istražni odbor koji je zamijenio glasanje još traži prostoriju."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 8,
+              "tekst": "{protivnik} mapu ne povlači, ali je zaboravlja u hodniku."
+            },
+            "oznaka": "dogovor"
+          },
+          {
+            "tekst": "Za spavanje. Glasanje je njihov problem.",
+            "odmah": {
+              "javnost": 2,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "sabor": -1
+              },
+              "tekst": "Miran san uoči glasanja hvalili su i liječnici."
+            },
+            "reakcija": {
+              "lik": "sabor",
+              "odnos": -3,
+              "tekst": "{sabor} stavlja mapu na vrh hrpe."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op10",
+    "podrucje": "Oporba",
+    "naslov": "Program na dvjesto stranica",
+    "vrsta": "program",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Bliže se izbori. {protivnik} predstavlja program “Zemlja bez reda čekanja”. Ima dvjesto stranica i kazalo.",
+        "pitanje": "Dobar je. Nažalost. Tri poglavlja mogla bi biti naša.",
+        "odgovori": [
+          {
+            "tekst": "Pa neka budu naša. Provodimo ih do ljeta.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Tri tuđa poglavlja provedena su pod vašim potpisom. Kazalo nije preuzeto."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -8,
+              "tekst": "{protivnik} traži autorska prava na red čekanja."
+            },
+            "oznaka": "preuzmi"
+          },
+          {
+            "tekst": "Računamo koliko to stoji i objavljujemo račun.",
+            "odmah": {
+              "proracun": 1,
+              "javnost": -1,
+              "jedinstvo": 2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Račun za program oporbe bio je točan. To je najgore što mu se moglo dogoditi."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -5,
+              "tekst": "{protivnik} nalazi pogrešku na zadnjoj decimali."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Programi se pišu, a izbori dobivaju.",
+            "odmah": {
+              "jedinstvo": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Rečenica o programima koji se samo pišu završila je na njihovoj naslovnici."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": -4,
+              "tekst": "{savjetnik} čita dalje, do kazala."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "op11",
+    "podrucje": "Oporba",
+    "naslov": "Vlada u sjeni",
+    "vrsta": "program",
+    "inacice": {
+      "vlada": {
+        "donosi": "glasnogovornik",
+        "situacija": "{protivnik} predstavlja vladu u sjeni. Svaki vaš ministar sada ima dvojnika koji nema proračun, ali ima vremena.",
+        "pitanje": "Dvojnici su dobri na televiziji. Sučeljavamo li ih s našima?",
+        "odgovori": [
+          {
+            "tekst": "Sučeljavamo. Ministar protiv dvojnika, uživo.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Sučeljavanja s dvojnicima završila su otprilike neriješeno. Gledanost nije."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -3,
+              "tekst": "{protivnik} šalje dvojnicima bolje kravate."
+            },
+            "oznaka": "suzbij"
+          },
+          {
+            "tekst": "Pozivamo dvojnike u radne skupine.",
+            "odmah": {
+              "bruxelles": 2,
+              "javnost": 1,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "sabor": -1
+              },
+              "tekst": "Dvojnici u radnim skupinama otkrili su koliko je tablica u poslu."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 6,
+              "tekst": "{protivnik} dobiva propusnice i parkirno mjesto."
+            },
+            "oznaka": "dogovor"
+          },
+          {
+            "tekst": "Sjena postoji samo ako netko stoji na suncu.",
+            "odmah": {
+              "jedinstvo": 2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Vlada u sjeni sastaje se redovito. Hlad joj odgovara."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 2,
+              "tekst": "{glasnogovornik} zapisuje rečenicu za poslije."
+            },
+            "oznaka": "zanemari"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opa1",
+    "podrucje": "Oporba",
+    "naslov": "Čovjek koji ništa ne baca",
+    "vrsta": "pitanje",
+    "inacice": {
+      "vlada": {
+        "donosi": "protivnik",
+        "situacija": "{protivnik} izlazi za govornicu s fasciklom u kojoj je sve što vam nije uspjelo. Čita prvi papir: {sjecanje}.",
+        "pitanje": "Hoćete li danas reći istinu ili ćemo opet čekati da istekne vrijeme?",
+        "odgovori": [
+          {
+            "tekst": "“Nije uspjelo. Evo što radimo umjesto toga.”",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Priznanje u Saboru skratilo je raspravu za dva sata."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -3,
+              "tekst": "{protivnik} vraća papir u fascikl, nesigurno."
+            }
+          },
+          {
+            "tekst": "“A što ste predložili vi? Osim papira?”",
+            "odmah": {
+              "jedinstvo": 3,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Pitanje o prijedlozima oporbe ostalo je u zraku, kao i vaš odgovor."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -6,
+              "tekst": "{protivnik} vadi i drugi papir."
+            }
+          },
+          {
+            "tekst": "“Tu temu preuzimamo. Imate rok i ime odgovorne osobe.”",
+            "odmah": {
+              "javnost": 2,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Rok iz Sabora ispoštovan je u zadnjem tjednu."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 3,
+              "tekst": "{protivnik} zapisuje datum dvaput."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opa2",
+    "podrucje": "Oporba",
+    "naslov": "Isto pitanje, treći put",
+    "vrsta": "pitanje",
+    "inacice": {
+      "vlada": {
+        "donosi": "protivnik",
+        "situacija": "{protivnik} postavlja isto pitanje treći put zaredom. Riječ je o ovome: {sjecanje}.",
+        "pitanje": "Pitat ću i četvrti put. Imam vremena, u oporbi sam.",
+        "odgovori": [
+          {
+            "tekst": "Predajem pisani odgovor na četiri stranice.",
+            "odmah": {
+              "bruxelles": 1,
+              "sabor": 1,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Pisani odgovor na četiri stranice pročitali su svi osim onoga tko je pitao."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 2,
+              "tekst": "{protivnik} traži sažetak."
+            }
+          },
+          {
+            "tekst": "Odgovaram jednom rečenicom i sjedam.",
+            "odmah": {
+              "javnost": 2,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Odgovor od jedne rečenice ušao je u udžbenik retorike, u poglavlje o riziku."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -3,
+              "tekst": "{protivnik} ostaje stajati, za svaki slučaj."
+            }
+          },
+          {
+            "tekst": "Predlažem da odgovor potražimo zajedno.",
+            "odmah": {
+              "javnost": 2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Zajednička potraga za odgovorom otkrila je još dva pitanja."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 6,
+              "tekst": "{protivnik} donosi dvije kave."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opk1",
+    "podrucje": "Kampanja",
+    "naslov": "Njihov oglas o vama",
+    "vrsta": "kampanja",
+    "inacice": {
+      "sve": {
+        "donosi": "stozer",
+        "situacija": "Oporba pušta oglas. Crna pozadina, bijela slova, tišina. Piše samo ovo: {sjecanje}.",
+        "pitanje": "Oglas je dobar i, što je gore, točan.",
+        "odgovori": [
+          {
+            "tekst": "Puštamo svoj oglas, u istom stilu: što smo iz toga naučili.",
+            "odmah": {
+              "rejting": 0.7,
+              "budzet": -7
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 2,
+                "budzet": -1
+              },
+              "tekst": "Oglas o naučenom prošao je bolje od oglasa o krivom."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -3,
+              "tekst": "{protivnik} gleda oba oglasa zaredom."
+            }
+          },
+          {
+            "tekst": "Napadamo njihov popis promašaja. Dulji je.",
+            "odmah": {
+              "protivnik": -0.8,
+              "imidz": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "protivnik": -0.2
+              },
+              "tekst": "Usporedba popisa promašaja trajala je cijeli tjedan i nikoga nije razveselila."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -7,
+              "tekst": "{protivnik} ispravlja tri stavke na svojem popisu."
+            }
+          },
+          {
+            "tekst": "Izlazim pred ljude i odgovaram dok ima pitanja.",
+            "odmah": {
+              "imidz": 5,
+              "jedinstvo": 1,
+              "rejting": -0.4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "rejting": 0.5,
+                "budzet": -1
+              },
+              "tekst": "Skup na kojem se odgovaralo do ponoći prepričava se u tri županije."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 3,
+              "tekst": "{stozer} produljuje najam dvorane."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opk2",
+    "podrucje": "Kampanja",
+    "naslov": "Letak u svakom sandučiću",
+    "vrsta": "kampanja",
+    "inacice": {
+      "sve": {
+        "donosi": "glasnogovornik",
+        "situacija": "U sandučiće stiže letak s vašom slikom i jednim retkom: {sjecanje}. Slika je, priznajmo, lijepa.",
+        "pitanje": "Letak je došao i mojoj baki. Zvala je.",
+        "odgovori": [
+          {
+            "tekst": "Šaljemo svoj letak, s odgovorom i telefonom.",
+            "odmah": {
+              "rejting": 0.6,
+              "budzet": -8
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "rejting": 0.2,
+                "budzet": -2
+              },
+              "tekst": "Na telefon s letka javilo se dvije tisuće ljudi. Neki su samo htjeli pozdraviti."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -2,
+              "tekst": "{protivnik} naručuje deblji papir."
+            }
+          },
+          {
+            "tekst": "Tražim od stranke da odgovori kućom po kućom.",
+            "odmah": {
+              "rejting": 0.5,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "jedinstvo": 2,
+                "budzet": -1
+              },
+              "tekst": "Obilazak kuća zbog letka umorio je stranku i ojačao joj noge."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -3,
+              "tekst": "{stozer} dijeli flastere."
+            }
+          },
+          {
+            "tekst": "Okvirimo letak i zahvalimo na fotografiji.",
+            "odmah": {
+              "imidz": 4,
+              "rejting": -0.3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 1,
+                "rejting": -0.1
+              },
+              "tekst": "Uokvireni letak nasmijao je zemlju na pola dana."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": 4,
+              "tekst": "{glasnogovornik} traži čavao i čekić."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opd1",
+    "podrucje": "Sučeljavanje",
+    "naslov": "Papir iz unutarnjeg džepa",
+    "vrsta": "debata",
+    "inacice": {
+      "sve": {
+        "donosi": "protivnik",
+        "situacija": "{protivnik} pred kamerama vadi presavijeni papir i čita polako: {sjecanje}. Voditelj gleda na sat, a zemlja u vas.",
+        "pitanje": "Je li ovo vaše ili je papir pogriješio?",
+        "odgovori": [
+          {
+            "tekst": "“Moje je. Tko ništa ne radi, nema papira.”",
+            "odmah": {
+              "rejting": 0.6,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Rečenica o papiru obišla je mreže prije kraja emisije."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -3,
+              "tekst": "{protivnik} presavija papir još jednom."
+            }
+          },
+          {
+            "tekst": "“Pročitajte i drugu stranu. Tamo su rezultati.”",
+            "odmah": {
+              "imidz": 4,
+              "protivnik": 0.4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": 1,
+                "protivnik": 0.1
+              },
+              "tekst": "Druga strana papira bila je prazna. Snimka je sporna."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -5,
+              "tekst": "{protivnik} okreće papir i zastaje."
+            }
+          },
+          {
+            "tekst": "“I ja imam papir. S vašim imenom.”",
+            "odmah": {
+              "protivnik": -0.9,
+              "imidz": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 1,
+              "ucinci": {
+                "imidz": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Dva papira na istom stolu nisu ostavila mjesta za čaše."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -8,
+              "tekst": "{protivnik} traži da se papiri zamijene."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

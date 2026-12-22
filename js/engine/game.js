@@ -16,6 +16,7 @@ import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
 import * as Z from './laws.js';
 import * as L from './leadership.js';
+import * as O from './opponent.js';
 import * as Goals from './goals.js';
 import { mark, note } from './chronicle.js';
 import { level } from './difficulty.js';
@@ -67,7 +68,9 @@ function startWeek(state) {
   const exposed = C.exposure(state);
   if (exposed) steps.push({ k: 'posebni', id: exposed });
   // One more event a week: the street in odd weeks, the media in even ones.
-  steps.push({ k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' }, { k: 'tjedan' });
+  // The opponent's memory takes over the extra event in two weeks.
+  const old = D.protivnik.pamti.tjedni.includes(state.tjedan) && O.remembers(state);
+  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' }, { k: 'tjedan' });
   state.sazetak = [];
   state.red = steps;
   next(state);
@@ -115,6 +118,15 @@ const STEPS = {
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  protivnik: (s) => (O.moveDue(s) ? O.openMove(s) : next(s)),
+  sjecanje: (s, st) => O.openMemory(s, st.vrsta),
+  oporbenoGlasanje: (s, st) => {
+    const vote = O.noConfidence(s, st.force);
+    if (!vote.prosla) { finish(s, 'nepovjerenje'); s.ekran.ruke = vote.ruke; return; }
+    mark(s, 'prezivio');
+    note(s, 'sabor', `Prijedlog oporbe o nepovjerenju je pao. Vlada ima ${vote.ruke} ruku.`);
+    s.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Prijedlog oporbe je pao', tekst: `Uz Vladu je ostalo ${vote.ruke} zastupnika.${vote.izostali.length ? ` Na glasanje nije došao partner: ${vote.izostali.join(', ')}.` : ' Partneri su došli svi i sjeli blizu.'} Plava mapa vraća se u ormar.`, promjene: O.survived(s), gumb: 'Dalje' };
+  },
   ciljevi: (s) => Goals.openGoals(s),
   zakoni: (s) => { s.ekran = { vrsta: 'zakoni' }; },
   zakonGlasanje: (s) => Z.voteLaw(s),
@@ -140,8 +152,9 @@ const STEPS = {
     const izvjesce = st.eurostat ? eurostat(s) : null;
     const start = snapshot(s);
     const stavke = G.closeQuarter(s);
+    const oporba = O.closeOpponent(s);
     const vijesti = s.vlada.tromjesecje < G.QUARTERS ? takeDueDelayed(s, s.vlada.tromjesecje + 1) : [];
-    s.ekran = { vrsta: 'tromjesecje', stavke, vijesti, izvjesce, ciljevi: Goals.reviewDue(s) ? Goals.snapshotGoals(s) : null, ukupno: difference(start, snapshot(s)) };
+    s.ekran = { vrsta: 'tromjesecje', stavke, vijesti, izvjesce, oporba, ciljevi: Goals.reviewDue(s) ? Goals.snapshotGoals(s) : null, ukupno: difference(start, snapshot(s)) };
   },
 };
 
@@ -151,7 +164,7 @@ const difference = (a, b) => Object.fromEntries(Object.keys(a).map((k) => [k, ['
 function afterQueue(state) {
   if (state.faza === 'kampanja') {
     if (state.tjedan < C.WEEKS) return startWeek(state);
-    state.red = [{ k: 'debataUvod' }, ...D.debata.map((d) => ({ k: 'debata', id: d.id })), { k: 'izbori' }];
+    state.red = [{ k: 'debataUvod' }, ...D.debata.map((d, i) => (i === 3 && O.remembers(state) ? { k: 'sjecanje', vrsta: 'debata' } : { k: 'debata', id: d.id })), { k: 'izbori' }];
     // Debate happens after the campaign weeks, so mark it as done.
     state.tjedan = C.WEEKS + 1;
     if (state.debataGotova === state.mandat) return holdElection(state);
@@ -189,6 +202,7 @@ export function answer(state, index) {
   answerEvent(state, index);
   if (podvrsta === 'veto') Z.afterVetoAnswer(state, id, index);
   if (podvrsta === 'vodstvo') state.ekran.novi = L.afterLeadershipAnswer(state, id, index);
+  if (podvrsta === 'potez') O.afterMoveAnswer(state, id, index);
   if (podvrsta === 'afera') state.ekran.novi = afterAffairAnswer(state, id, index);
   // Answers that dismiss ministers really change the cabinet.
   if (index === 1 && id === 'x-ministar') state.ekran.novi = G.leaveCabinet(state, G.ministriesOf(state, uloge.nezadovoljnik));
@@ -305,6 +319,7 @@ function room(state, busy) {
 function everyday(state, q) {
   const l = level(state);
   const list = [];
+  if (O.moveDue(state)) list.push({ k: 'protivnik' });
   const affair = affairDue(state);
   if (affair) list.push({ k: 'afera' });
   if (!l.mirnaCetvrt || rand(state) >= l.mirnaCetvrt) list.push({ k: 'kriza' });
@@ -343,6 +358,7 @@ function startQuarter(state) {
 }
 
 function questionTime(state) {
+  if (O.remembers(state) && rand(state) < D.protivnik.pamti.pitanje) { O.openMemory(state, 'pitanje'); return; }
   const open = state.obecanja.filter((o) => o.status !== 'ispunjeno');
   const kept = state.obecanja.filter((o) => o.status === 'ispunjeno');
   const past = state.dnevnik.filter((d) => d.mandat < state.mandat || d.kad < state.vlada.tromjesecje);
@@ -388,6 +404,7 @@ export function submitBudget(state, plan) {
     state.red.unshift({ k: 'provjera' });
     state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Proračun je prošao', tekst: `Za je glasalo ${vote.za} zastupnika. Ministri čestitaju jedni drugima, a zatim odmah traže rebalans.`, promjene: changes, gumb: 'Dalje' };
   } else if (state.ekran.citanje === 1) {
+    O.remember(state, 'proracun', 'proračun koji nije prošao u prvom čitanju');
     state.vlada.drugoCitanje = (state.vlada.drugoCitanje || 0) + 1;
     state.ekran = { vrsta: 'proracun', citanje: 2, plan, propao: vote };
   } else finish(state, 'proracun');
@@ -414,7 +431,7 @@ function endTerm(state) {
   state.rejting = round1(clamp(own.anketa + mood * 0.12, 5, 45));
   state.polazniRejting = state.rejting;
   // A good term lifts the starting position, a bad one lowers it.
-  state.pocetniBonus = round1(clamp(mood * 0.45, -18, 14) - 11 * (state.mandat - 1) + (goals?.bonus || 0));
+  state.pocetniBonus = round1(clamp(mood * 0.45, -18, 14) - 11 * (state.mandat - 1) + (goals?.bonus || 0) + state.suprotna.program);
   state.protivnik = round1(clamp(D.stranke.liste[p.protivnickaLista].anketa - mood * 0.08, 10, 45));
   state.polazniProtivnik = state.protivnik;
   state.budzet = clamp(p.polazno.budzet + 5);
@@ -424,7 +441,10 @@ function endTerm(state) {
   // Growth decided late in the term still arrives, if the player governs again.
   state.odgode = state.odgode.filter((o) => o.faza === 'vladanje' && o.ucinci.bdp)
     .map((o) => ({ ...o, ucinci: { bdp: o.ucinci.bdp }, kad: o.kad - G.QUARTERS }));
-  state.obecanja.forEach((o) => { if (o.status === 'otvoreno') o.status = 'iznevjereno'; });
+  state.obecanja.forEach((o) => { if (o.status === 'otvoreno') { o.status = 'iznevjereno'; O.remember(state, 'obecanje', `obećanje “${o.tekst}”, neispunjeno`); } });
+  state.suprotna.plan = null;
+  state.suprotna.program = 0;
+  state.suprotna.opstrukcija = 0;
   state.odigrano = state.odigrano.filter((id) => !id.startsWith('m'));
   state.nositelji = C.suggestCandidates(state);
   state.ekran = goals ? { vrsta: 'ocjenaMandata', ...goals, mandat: state.mandat - 1 } : { vrsta: 'priprema', korak: 0, novi: true };

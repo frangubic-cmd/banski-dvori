@@ -110,6 +110,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `zakoni.json`, `sabor.json` | zakoni po resorima, stavovi stranaka, ustupci, opstrukcija i veto |
 | `tempo.json` | koliko događaja stane u tromjesečje |
 | `ciljevi.json` | ciljevi mandata, njihova težina i nagrade |
+| `protivnik.json`, `potezi.json` | protivnikova pravila, najave i potezi |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
