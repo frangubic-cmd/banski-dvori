@@ -10,6 +10,7 @@ export const between = (state, min, max) => min + rand(state) * (max - min);
 export const pick = (state, list) => list[Math.floor(rand(state) * list.length)];
 export const clamp = (value, min = 0, max = 100) => Math.min(max, Math.max(min, value));
 export const round1 = (value) => Math.round(value * 10) / 10;
+export const round2 = (value) => Math.round(value * 100) / 100;
 
 export function shuffle(state, list) {
   const copy = [...list];

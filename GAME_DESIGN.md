@@ -15,6 +15,7 @@ The game ends on failed talks, a rival who reaches 76 first, a lost confidence v
 | Campaign | `rejting` | poll % of the list | HDZ 26.2, SDP + Možemo! 30.5, Most 10.4 |
 | Campaign | `budzet`, `jedinstvo`, `imidz` | 0–100 | per party in `stranke.json` |
 | Governing | Sabor | number of hands | election and talks |
+| Governing | `bdp` | GDP per capita in PPS, EU27 = 100, one decimal shown | 81.4 (projected) |
 | Governing | `javnost`, `proracun`, `bruxelles` | 0–100 | 52 / 54 / 58 |
 
 - Image below 35: poll gains × 0.75, losses × 1.25. Above 65: gains × 1.15, losses × 0.85.
@@ -62,9 +63,11 @@ Partners raise the minimum by their full value and the middle by half of it. The
 2. First quarter of the year: one major reform or none.
 3. Crisis (40, no repeats until all are used).
 4. Autumn: a budget event, then the budget.
-5. Press conference.
-6. Question time. Every second one returns to a promise or an earlier decision.
-7. Close: public −(2.2 to 4) and partners −(1.4 to 3.2), more in later terms, plus effects of very low or high indicators.
+5. Winter and spring: one growth event (14 in `rast.json`).
+6. Press conference.
+7. Question time. Every second one returns to a promise or an earlier decision.
+8. Spring quarter (every fourth): the Eurostat report.
+9. Close: public −(2.2 to 4) and partners −(1.4 to 3.2), more in later terms, plus effects of very low or high indicators.
 
 **After every event** the game checks, in order: fewer than 76 hands (confidence vote), unity under 22 (coup), partner satisfaction under 32 (ultimatum), public under 24 (protest), budget under 18, Brussels under 24, a minister with relation −16 or worse (resignation), an ally with +16 or better (favour). A partner under 18 leaves.
 
@@ -76,36 +79,68 @@ Partners raise the minimum by their full value and the middle by half of it. The
 
 **Promises.** Main themes and some answers create promises. A full reform of the theme fulfils all of them, a partial one counts half.
 
-## 7. New term
+## 7. Economy: Croatia and the other countries
+
+`js/engine/europe.js` holds the rules, `data/bdp.json` the countries and constants.
+
+**Start.** Every country goes from its 2025 value to 2028 with its own trend: `value + 3 × trend`, others ± 0.3 from the seeded generator. Croatia: 79 + 3 × 0.8 = 81.4. While the player governs, the other countries move each quarter by `(trend + yearly noise) / 4`, with yearly noise ± 0.35.
+
+**Croatia per quarter** = base + decisions ± 0.04.
+
+- Base: 0.105 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
+- Budget below 32: −0.05, below 20: −0.09.
+- Brussels below 38: −0.05, below 25: −0.09, above 60: +0.04, above 75: +0.07.
+- Public support below 25 (strikes): −0.04.
+
+**Decisions** change `bdp` only through `odgodjeno`, 2 to 6 quarters later: 0.05 to 0.25 for ordinary answers, up to 0.4 for growth events and 0.65 for the largest reform. Answers show the direction as "Rast kasnije ▲/▼". Campaign answers carry `uvjet: "pobjeda"`. Growth still on its way at the end of a term arrives in the next one, if the player governs.
+
+**Budget screen.** Education and science ± 0.15 after 6 quarters, infrastructure ± 0.1 after 4, higher taxes −0.15 and lower taxes +0.15 after 3.
+
+**Eurostat report.** Compares the EU ranking (rounded to one decimal, a tie counts for Croatia) with the last report. Public support: 2.5 for each country overtaken, −2.5 for each that overtakes, at most ± 6, and +1 per milestone. Milestones count once: 85, 90, Portugal, Poland, Lithuania, Slovenia.
+
+**Realism** (`node tools/growth.js 40`, index after two terms, lowest and highest party median):
+
+| Play | Median | Best tenth |
+| --- | --- | --- |
+| Growth first | 87.7 to 89.3 | 89.4 to 91.0 |
+| Average (half sensible, half random) | 83.3 to 85.0 | 85.1 to 86.5 |
+| Popularity only | 79.6 to 81.0 | 81.5 to 82.4 |
+| Against growth | 74.8 to 75.7 | 76.0 to 76.8 |
+
+Only games that lasted all 32 quarters count. Purely random players seldom do.
+
+**Older saves** get the economy on loading, from the quarter they are in.
+
+## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.
 
-## 8. Final score
+## 9. Final score
 
 | Part | Points |
 | --- | --- |
 | Seats | 2 per seat won in every election |
 | Governing | 12 per quarter |
-| Legacy | 25 per full reform, 12.5 per partial, 15 per fulfilled promise, 7 per partly fulfilled |
+| Legacy | 25 per full reform, 12.5 per partial, 15 per fulfilled promise, 7 per partly fulfilled, 10 per index point of `bdp` gained in office (a loss gives 0), 15 per growth milestone |
 | State of the country | (public + budget + Brussels) / 2 |
 
 Grades: 0 Predizborni plakat, 220 Tehnički premijer, 400 Krizni upravitelj, 560 Vješt koalicionar, 760 Reformator, 1050 Državnik.
 
-## 9. Balance
+## 10. Balance
 
 80 automatic games per row. "Careful" always picks the best visible effects, "random" picks blindly, "poor" picks the worst.
 
 | Party | Play | Reached government | Finished a full term | Average first score |
 | --- | --- | --- | --- | --- |
-| HDZ | careful | 100% | 98% | 88.7 |
-| HDZ | random | 90% | 69% | 51.9 |
-| HDZ | poor | 19% | 1% | 2.4 |
-| SDP | careful | 100% | 100% | 79.5 |
-| SDP | random | 89% | 58% | 57.8 |
-| SDP | poor | 0% | 0% | 25.9 |
-| Možemo! | careful | 100% | 100% | 74.2 |
-| Možemo! | random | 71% | 46% | 50.9 |
-| Možemo! | poor | 0% | 0% | 14.8 |
-| Most | careful | 100% | 100% | 73.4 |
-| Most | random | 90% | 49% | 53.2 |
-| Most | poor | 66% | 0% | 37.4 |
+| HDZ | careful | 100% | 100% | 88.8 |
+| HDZ | random | 89% | 75% | 51.6 |
+| HDZ | poor | 24% | 0% | 2.2 |
+| SDP | careful | 100% | 100% | 79.0 |
+| SDP | random | 89% | 64% | 56.3 |
+| SDP | poor | 0% | 0% | 25.6 |
+| Možemo! | careful | 100% | 100% | 73.6 |
+| Možemo! | random | 73% | 49% | 49.7 |
+| Možemo! | poor | 0% | 0% | 15.1 |
+| Most | careful | 100% | 100% | 72.8 |
+| Most | random | 91% | 53% | 52.1 |
+| Most | poor | 75% | 0% | 37.0 |

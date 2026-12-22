@@ -1,4 +1,5 @@
 import { D } from './data.js';
+import { growthScore, rank } from './europe.js';
 import { party } from './text.js';
 
 export function computeScore(state) {
@@ -6,10 +7,11 @@ export function computeScore(state) {
   const quarters = state.brojac.tromjesecja * 12;
   const kept = state.obecanja.filter((o) => o.status === 'ispunjeno').length;
   const half = state.obecanja.filter((o) => o.status === 'djelomicno').length;
-  const legacy = Math.round(state.reforme.reduce((s, r) => s + r.razina * 25, 0) + kept * 15 + half * 7);
+  const growth = growthScore(state);
+  const legacy = Math.round(state.reforme.reduce((s, r) => s + r.razina * 25, 0) + kept * 15 + half * 7) + growth.bodovi;
   const v = state.vlada;
   const country = v ? Math.round((v.javnost + v.proracun + v.bruxelles) / 2) : 0;
-  return { mandati: seats, vladanje: quarters, nasljedstvo: legacy, stanje: country, ukupno: seats + quarters + legacy + country };
+  return { mandati: seats, vladanje: quarters, nasljedstvo: legacy, rast: growth, stanje: country, ukupno: seats + quarters + legacy + country };
 }
 
 export function finish(state, uzrok) {
@@ -27,6 +29,11 @@ export function finish(state, uzrok) {
     D.kraj.uzroci[uzrok],
   ];
   if (q) {
+    const from = state.europa.pocetak;
+    const now = rank(state);
+    const move = now < from.rang ? `Hrvatska je s ${from.rang}. mjesta po razvijenosti u Uniji došla na ${now}.` : now > from.rang ? `Hrvatska je s ${from.rang}. mjesta po razvijenosti u Uniji pala na ${now}.` : `Hrvatska je po razvijenosti u Uniji ostala na ${now}. mjestu.`;
+    const f = (x) => x.toFixed(1).replace('.', ',');
+    parts.push(`${move} BDP po stanovniku kretao se od ${f(from.bdp)} do ${f(state.bdp)} posto europskog prosjeka.`);
     parts.push(reforms === 0 ? D.kraj.reforme.nula : reforms < 4 ? D.kraj.reforme.nekoliko : D.kraj.reforme.mnogo);
     parts.push(avg > 58 ? D.kraj.stanje.visoko : avg > 38 ? D.kraj.stanje.srednje : D.kraj.stanje.nisko);
   }

@@ -1,7 +1,8 @@
 import { D, partyInfo } from './data.js';
 import { between, clamp, rand, round1 } from './rng.js';
 import { party, roleHolder } from './text.js';
-import { applyEffects, bumpPartner, changeRelation, parliamentHands } from './effects.js';
+import { closeEconomy } from './europe.js';
+import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
 
 export const QUARTERS = 16;
 const SEASONS = ['proljeće', 'ljeto', 'jesen', 'zima'];
@@ -58,6 +59,7 @@ export function closeQuarter(state) {
     const p = v.partneri[id];
     if (p.zadovoljstvo > 70) p.zadovoljstvo = round1(p.zadovoljstvo - 1.5);
   }
+  notes.push({ tekst: 'Gospodarstvo (EU = 100)', promjene: closeEconomy(state) });
   v.povijest.push({ q: v.tromjesecje, javnost: v.javnost, proracun: v.proracun, bruxelles: v.bruxelles, ruke: parliamentHands(state) });
   state.brojac.tromjesecja++;
   return notes;
@@ -130,6 +132,12 @@ export function budgetEffects(state, plan) {
   return { ucinci: effects, partneri };
 }
 
+// Schools, science and infrastructure pay off years later; higher taxes slow growth.
+export function budgetGrowth(plan) {
+  return [...D.resori.resori, { id: 'porezi', ...D.resori.porezi }].filter((r) => r.rast && plan[r.id])
+    .map((r) => ({ uvjet: null, nakon: r.rast.nakon, ucinci: { bdp: r.rast.bdp * plan[r.id] }, tekst: r.rast.tekst[plan[r.id]] }));
+}
+
 // Votes for the budget: a partner supports it with satisfaction 30 or more.
 export function budgetVotes(state, plan) {
   const v = state.vlada;
@@ -143,6 +151,7 @@ export function passBudget(state, plan) {
   const { ucinci, partneri } = budgetEffects(state, plan);
   const changes = applyEffects(state, ucinci, { soften: false });
   for (const [id, d] of Object.entries(partneri)) bumpPartner(state, id, d);
+  for (const g of budgetGrowth(plan)) scheduleDelayed(state, g, 'Državni proračun');
   return changes;
 }
 

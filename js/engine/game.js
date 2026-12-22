@@ -9,6 +9,7 @@ import * as C from './campaign.js';
 import { runElection, majorities } from './election.js';
 import * as K from './coalition.js';
 import * as G from './government.js';
+import { eurostat, startEurope } from './europe.js';
 import { finish } from './ending.js';
 
 export const VERSION = 1;
@@ -28,6 +29,7 @@ export function newGame(partyId, seed = Date.now() % 2147483647) {
   };
   resetCampaign(state);
   state.nositelji = C.suggestCandidates(state);
+  startEurope(state);
   return state;
 }
 
@@ -78,6 +80,8 @@ const STEPS = {
   debata: (s, st) => openEvent(s, st.id, { kind: 'debata' }),
   izbori: (s) => holdElection(s),
   kriza: (s) => openEvent(s, drawEvent(s, 'krize'), { kind: 'kriza' }),
+  rast: (s) => openEvent(s, drawEvent(s, 'rast'), { kind: 'rast' }),
+  eurostat: (s) => { s.ekran = eurostat(s); },
   konferencija: (s) => openEvent(s, drawEvent(s, 'konferencije'), { kind: 'konferencija' }),
   aktualni: (s) => questionTime(s),
   reforma: (s) => { s.ekran = { vrsta: 'reforme' }; },
@@ -226,7 +230,10 @@ function startQuarter(state) {
   if (q % 4 === 1) steps.push({ k: 'reforma' });
   steps.push({ k: 'kriza' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
-  steps.push({ k: 'konferencija' }, { k: 'aktualni' }, { k: 'tromjesecje' });
+  if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
+  steps.push({ k: 'konferencija' }, { k: 'aktualni' });
+  if (q % 4 === 0) steps.push({ k: 'eurostat' });
+  steps.push({ k: 'tromjesecje' });
   state.red = steps;
   next(state);
 }
@@ -295,11 +302,14 @@ function endTerm(state) {
   state.imidz = clamp(Math.round(state.imidz * 0.4 + 30));
   state.jedinstvo = clamp(Math.round(state.jedinstvo * 0.6 + 24));
   resetCampaign(state);
-  state.odgode = [];
+  // Growth decided late in the term still arrives, if the player governs again.
+  state.odgode = state.odgode.filter((o) => o.faza === 'vladanje' && o.ucinci.bdp)
+    .map((o) => ({ ...o, ucinci: { bdp: o.ucinci.bdp }, kad: o.kad - G.QUARTERS }));
   state.obecanja.forEach((o) => { if (o.status === 'otvoreno') o.status = 'iznevjereno'; });
   state.odigrano = state.odigrano.filter((id) => !id.startsWith('m'));
   state.nositelji = C.suggestCandidates(state);
   state.ekran = { vrsta: 'priprema', korak: 0, novi: true };
 }
+export { upgrade } from './europe.js';
 export const giveUp = (state) => finish(state, 'predaja');
 export { shuffle };

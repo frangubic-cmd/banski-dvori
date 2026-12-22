@@ -1,5 +1,5 @@
 import { D } from './data.js';
-import { clamp, round1 } from './rng.js';
+import { clamp, round1, round2 } from './rng.js';
 import { party, roleHolder } from './text.js';
 
 export const CAMPAIGN = ['rejting', 'budzet', 'jedinstvo', 'imidz', 'protivnik'];
@@ -28,13 +28,16 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
       if (partner) bumpPartner(state, partner, value);
     } else if (key === 'budzet' || key === 'jedinstvo' || key === 'imidz') {
       state[key] = clamp(round1(state[key] + value));
+    } else if (key === 'bdp') {
+      // National index, EU27 = 100. Small steps, so it keeps two decimals.
+      state.bdp = round2(clamp(state.bdp + value, 30, 250));
     } else if (state.vlada) {
       // The higher an indicator already is, the harder it is to push it further.
       const now = state.vlada[key];
       if (value > 0 && now > 62) value = round1(value * Math.max(0.2, 1 - (now - 62) / 40));
       state.vlada[key] = clamp(round1(now + value));
     }
-    shown[key] = round1((shown[key] || 0) + value);
+    shown[key] = (key === 'bdp' ? round2 : round1)((shown[key] || 0) + value);
   }
   return shown;
 }

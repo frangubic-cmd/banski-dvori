@@ -79,6 +79,8 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `krize.json` | krize tijekom vladanja |
 | `konferencije.json`, `aktualni_sat.json` | pitanja novinara i oporbe |
 | `proracun.json`, `reforme.json` | proračun i velike reforme |
+| `rast.json` | događaji o gospodarskom rastu |
+| `bdp.json` | BDP po stanovniku svih država, trendovi, naslovi i pravila rasta |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
@@ -95,6 +97,7 @@ Jedan odgovor izgleda ovako:
 ```
 
 - `odmah` se događa odmah, a `odgodjeno` poslije `nakon` tjedana ili tromjesečja. `"uvjet": "pobjeda"` znači da vrijedi samo ako uđeš u vladu.
+- Učinak `bdp` piši samo u `odgodjeno`, s `nakon` od 2 do 6. Vrijednost `0.2` znači 0,2 boda prema prosjeku EU-a (100).
 - Riječi u vitičastim zagradama igra sama zamijeni: `{Vok}` je obraćanje igraču, `{financije}` trenutačni ministar, a `{@ivo-anusevic}` točno određeni lik.
 - Novi događaj najlakše je dodati tako da kopiraš postojeći i daš mu novi `id`.
 - Pazi na zareze i navodnike. Ako negdje pogriješiš, igra na početku napiše u kojoj je datoteci greška.

@@ -3,6 +3,7 @@ import { D, applyNames, loadData } from './engine/data.js';
 import * as Game from './engine/game.js';
 import * as S from './ui/screens.js';
 import * as Save from './save.js';
+import { europeScreen, eurostatScreen, readChart } from './ui/europe.js';
 import { header } from './ui/parts.js';
 import { upgradePortraits } from './ui/avatar.js';
 
@@ -19,8 +20,8 @@ function resetUi() {
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
-const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
-const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, reforme: S.reforms, proracun: S.budget, tromjesecje: S.quarter, kraj: S.ending };
+const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
+const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, tromjesecje: S.quarter, kraj: S.ending };
 
 function render(toTop = true) {
   const page = overlay.at(-1);
@@ -40,7 +41,7 @@ function play(step) {
 }
 const toggle = (list, id, max) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
 const open = (page) => { overlay.push(page); render(); };
-function begin(loaded) { state = loaded; overlay = []; resetUi(); render(); }
+function begin(loaded) { state = Game.upgrade(loaded); overlay = []; resetUi(); render(); }
 
 const ACTIONS = {
   // Menus
@@ -59,6 +60,7 @@ const ACTIONS = {
   vratiImena: () => { Save.names(''); applyNames(''); ui.imena = ''; ui.poruka = 'Vraćena su izvorna imena.'; render(); },
   izbornik: () => open('izbornik'),
   stanje: () => { ui.promjene = null; ui.novi = null; open('stanje'); },
+  europa: () => open('europa'),
   predaja: () => open('predaja'),
   natrag: () => { overlay.pop(); render(); },
   glavni: () => { overlay = ['menu']; render(); },
@@ -117,6 +119,11 @@ const ACTIONS = {
 app.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]');
   if (el && !el.disabled) ACTIONS[el.dataset.a]?.(el.dataset.v);
+});
+
+for (const type of ['pointerdown', 'pointermove']) app.addEventListener(type, (e) => {
+  const svg = e.target.closest('[data-graf]');
+  if (svg) readChart(state, svg, e.clientX);
 });
 
 try {

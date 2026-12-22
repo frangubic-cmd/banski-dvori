@@ -172,11 +172,12 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 3,
               "ucinci": {
-                "proracun": -10
+                "proracun": -10,
+                "bdp": -0.15
               },
-              "tekst": "Zamrznute cijene struje stigle su na naplatu u prvom proračunu."
+              "tekst": "Zamrznute cijene struje stigle su na naplatu, pa je nova elektrana odgođena."
             },
             "reakcija": {
               "lik": "financije",
@@ -197,9 +198,10 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 3,
               "ucinci": {
-                "proracun": -4
+                "proracun": -4,
+                "bdp": -0.05
               },
               "tekst": "Ciljane potpore s početka kampanje opteretile su proračun."
             },
@@ -222,9 +224,10 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 4,
               "ucinci": {
-                "bruxelles": 5
+                "bruxelles": 5,
+                "bdp": 0.1
               },
               "tekst": "Komisija pozdravlja to što niste posegnuli za općim subvencijama."
             },
@@ -272,11 +275,12 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 4,
               "ucinci": {
-                "proracun": -7
+                "proracun": -7,
+                "bdp": -0.15
               },
-              "tekst": "Obećano rasterećenje hrane odmah je smanjilo prihode proračuna."
+              "tekst": "Obećano rasterećenje hrane smanjilo je prihode, a porez na ekstraprofit i volju za ulaganjem."
             },
             "reakcija": {
               "lik": "@igor-vranjesic",
@@ -497,9 +501,10 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 3,
               "ucinci": {
-                "proracun": -9
+                "proracun": -9,
+                "bdp": -0.1
               },
               "tekst": "Potpisani rast osnovice od deset posto došao je na naplatu."
             },
@@ -522,10 +527,11 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "proracun": -4,
-                "javnost": 3
+                "javnost": 3,
+                "bdp": 0.05
               },
               "tekst": "Dogovoreni prvi dio povišice isplaćen je na vrijeme."
             },
@@ -544,9 +550,10 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 3,
               "ucinci": {
-                "proracun": 5
+                "proracun": 5,
+                "bdp": -0.05
               },
               "tekst": "Odbijeni zahtjevi sačuvali su prostor u prvom proračunu."
             },
@@ -572,9 +579,10 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 1,
+              "nakon": 3,
               "ucinci": {
-                "proracun": -9
+                "proracun": -9,
+                "bdp": -0.1
               },
               "tekst": "Sindikati su donijeli papir s vašim potpisom. Osnovica raste, blagajna pada."
             },
@@ -597,10 +605,11 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "proracun": -4,
-                "javnost": 3
+                "javnost": 3,
+                "bdp": 0.05
               },
               "tekst": "Vaš plan plaća krenuo je po rokovima i smirio zbornice."
             },
@@ -810,9 +819,10 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
-                "proracun": -7
+                "proracun": -7,
+                "bdp": 0.15
               },
               "tekst": "Porezno oslobođenje mladih smanjilo je prihode više nego što je bilo planirano."
             },
@@ -835,10 +845,11 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "proracun": -5,
-                "javnost": 4
+                "javnost": 4,
+                "bdp": 0.1
               },
               "tekst": "Prvi ključevi javno najmljenih stanova podijeljeni su mladima."
             },
@@ -912,10 +923,11 @@
             },
             "odgodjeno": {
               "uvjet": "pobjeda",
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "proracun": -6,
-                "javnost": 4
+                "javnost": 4,
+                "bdp": 0.2
               },
               "tekst": "Plan za mlade daje prve rezultate, a troši više od predviđenog."
             },

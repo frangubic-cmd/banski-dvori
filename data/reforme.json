@@ -19,12 +19,13 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "javnost": 2,
-                "proracun": 1
+                "proracun": 1,
+                "bdp": -0.1
               },
-              "tekst": "Cijene osnovnih namirnica pale su i ostale dolje."
+              "tekst": "Cijene osnovnih namirnica pale su i ostale dolje. Novca za ulaganja manje je nego prije."
             },
             "reakcija": {
               "lik": "financije",
@@ -63,10 +64,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "javnost": -2,
-                "proracun": 1
+                "proracun": 1,
+                "bdp": 0.05
               },
               "tekst": "Oporba svaki tjedan dolazi s vrećicom namirnica."
             },
@@ -101,12 +103,13 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 5,
               "ucinci": {
                 "javnost": 3,
-                "sabor": -1
+                "sabor": -1,
+                "bdp": 0.4
               },
-              "tekst": "Povjerenstvo je kaznilo dvoje oporbenih i jednog vašeg dužnosnika."
+              "tekst": "Povjerenstvo je kaznilo dvoje oporbenih i jednog vašeg dužnosnika. Strane tvrtke prvi put hvale naše natječaje."
             },
             "reakcija": {
               "lik": "pravosudje",
@@ -123,10 +126,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "bruxelles": -2,
-                "sabor": 1
+                "sabor": 1,
+                "bdp": 0.05
               },
               "tekst": "Zakon bez povjerenstva poštuju oni koji bi ga i inače poštovali."
             },
@@ -145,12 +149,13 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "javnost": -2,
-                "sabor": 1
+                "sabor": 1,
+                "bdp": -0.2
               },
-              "tekst": "Većina se umirila. Zakona nema."
+              "tekst": "Većina se umirila. Zakona nema, a dva ulagača pitaju zašto."
             },
             "reakcija": {
               "lik": "pravosudje",
@@ -182,10 +187,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 4,
-                "proracun": 1
+                "proracun": 1,
+                "bdp": 0.2
               },
               "tekst": "Prvo naselje javnih stanova dobilo je i vrtić i autobus."
             },
@@ -204,10 +210,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 2,
-                "proracun": -1
+                "proracun": -1,
+                "bdp": 0.1
               },
               "tekst": "Stanovi se grade, a prazni i dalje čekaju vlasnike."
             },
@@ -264,10 +271,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "javnost": 5,
-                "proracun": 2
+                "proracun": 2,
+                "bdp": 0.2
               },
               "tekst": "Liste čekanja prvi su put kraće od devedeset dana."
             },
@@ -286,10 +294,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "javnost": 2,
-                "proracun": -2
+                "proracun": -2,
+                "bdp": 0.05
               },
               "tekst": "Liste su kraće, a troškovi dulji."
             },
@@ -308,10 +317,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "javnost": -1,
-                "bruxelles": 1
+                "bruxelles": 1,
+                "bdp": -0.05
               },
               "tekst": "Povjerenstvo je dovršilo izvješće. Preporučuje reformu."
             },
@@ -345,10 +355,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "proracun": 4,
-                "javnost": 2
+                "javnost": 2,
+                "bdp": 0.1
               },
               "tekst": "Mirovinski sustav sada je pravedniji, a sudovi zaposleniji."
             },
@@ -367,10 +378,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "proracun": -2,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": -0.1
               },
               "tekst": "Najniže mirovine su više, a trošak se vraća svaki mjesec."
             },
@@ -389,10 +401,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 5,
               "ucinci": {
                 "javnost": -1,
-                "proracun": -2
+                "proracun": -2,
+                "bdp": -0.1
               },
               "tekst": "Sustav na miru ostario je još jednu godinu."
             },
@@ -426,12 +439,13 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 4,
-                "proracun": 2
+                "proracun": 2,
+                "bdp": 0.4
               },
-              "tekst": "Prvi put nakon petnaest godina više se mladih vratilo nego otišlo."
+              "tekst": "Prvi put nakon petnaest godina više se mladih vratilo nego otišlo. Donijeli su znanje i tvrtke."
             },
             "reakcija": {
               "lik": "@ema-vidak",
@@ -448,10 +462,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 2,
-                "proracun": -1
+                "proracun": -1,
+                "bdp": 0.2
               },
               "tekst": "Vrtići su otvoreni, a ugovori i dalje traju po tri mjeseca."
             },
@@ -470,10 +485,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "javnost": 1,
-                "proracun": -1
+                "proracun": -1,
+                "bdp": 0.05
               },
               "tekst": "Olakšicu koriste oni koji su ionako ostali."
             },
@@ -591,10 +607,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 4,
-                "proracun": 3
+                "proracun": 3,
+                "bdp": 0.4
               },
               "tekst": "Računi za struju pali su, a krovovi proizvode više od jedne elektrane."
             },
@@ -613,10 +630,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "proracun": 3,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": 0.15
               },
               "tekst": "Škole i bolnice troše trećinu manje."
             },
@@ -635,13 +653,14 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "bruxelles": -1,
                 "javnost": -1,
-                "proracun": 1
+                "proracun": 1,
+                "bdp": -0.2
               },
-              "tekst": "Tehnologija je pojeftinila, a red za nju je dulji."
+              "tekst": "Tehnologija je pojeftinila, a red za nju je dulji. Industrija plaća najskuplju struju u okolici."
             },
             "reakcija": {
               "lik": "@elise-marchand",
@@ -674,10 +693,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "proracun": 6,
-                "javnost": 2
+                "javnost": 2,
+                "bdp": 0.65
               },
               "tekst": "Ulaganja rastu brže od prosjeka Unije."
             },
@@ -696,10 +716,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 5,
               "ucinci": {
                 "proracun": 3,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": 0.35
               },
               "tekst": "Dozvole stižu brže. Uprave stižu na vrijeme na ručak."
             },
@@ -718,10 +739,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "bruxelles": -1,
-                "sabor": 1
+                "sabor": 1,
+                "bdp": -0.15
               },
               "tekst": "Ured za ubrzanje postupaka čeka uporabnu dozvolu."
             },
@@ -756,10 +778,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 4,
-                "proracun": 2
+                "proracun": 2,
+                "bdp": 0.2
               },
               "tekst": "Mladi ratari obrađuju zemlju koja je deset godina bila pod korovom."
             },
@@ -779,10 +802,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 6,
               "ucinci": {
                 "javnost": 2,
-                "proracun": -1
+                "proracun": -1,
+                "bdp": 0.1
               },
               "tekst": "Kanali su puni. Zemlja je i dalje u starim rukama."
             },
@@ -801,10 +825,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 3,
+              "nakon": 4,
               "ucinci": {
                 "bruxelles": -3,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": -0.05
               },
               "tekst": "Veće potpore završile su tamo gdje i prijašnje."
             },

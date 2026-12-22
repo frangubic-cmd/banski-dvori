@@ -25,10 +25,16 @@ function value(state, effects) {
 }
 
 // style: 'dobar' looks at visible effects, 'nasumican' is random, 'los' picks the worst.
-export function play(partyId, seed, style, { maxSteps = 6000, onStep } = {}) {
+// 'prosjecan' answers half of the events well, with some regard for later growth, and half at random.
+// 'rast' plays well and also looks at later growth, 'protiv' plays well but ignores the harm to growth.
+export function play(partyId, seed, plan, { maxSteps = 6000, onStep } = {}) {
+  const growth = { rast: 14, protiv: -14, prosjecan: 5 }[plan] || 0;
+  const style = growth ? 'dobar' : plan;
   const s = Game.newGame(partyId, seed);
   let r = seed * 7919 + 13;
   const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  let coin = [-1, false];
+  const mood = (i) => { if (coin[0] !== i) coin = [i, rnd() < 0.5]; return coin[1]; };
   const choose = (list, score) => {
     if (style === 'nasumican') return list[Math.floor(rnd() * list.length)];
     const sorted = [...list].sort((a, b) => score(b) - score(a));
@@ -56,7 +62,7 @@ export function play(partyId, seed, style, { maxSteps = 6000, onStep } = {}) {
         break;
       }
       case 'teren': Game.confirmTerrain(s, e.plan); break;
-      case 'dogadjaj': Game.answer(s, choose([0, 1, 2], (n) => value(s, e.odgovori[n].odmah))); break;
+      case 'dogadjaj': Game.answer(s, choose([0, 1, 2], (n) => (plan === 'prosjecan' && mood(i) ? rnd() : value(s, e.odgovori[n].odmah) + growth * (e.odgovori[n].odgodjeno.ucinci.bdp || 0)))); break;
       case 'ishod': Game.continueGame(s); break;
       case 'izbornaNoc': Game.openPresident(s); break;
       case 'pregovori': talks(s, style, rnd); break;
@@ -64,10 +70,16 @@ export function play(partyId, seed, style, { maxSteps = 6000, onStep } = {}) {
       case 'poruka': if (e.cilj === 'pregovori') Game.toTalks(s); else Game.next(s); break;
       case 'reforme': {
         const open = Game.availableReforms(s).filter((t) => s.obecanja.some((o) => o.tema === t.id && o.status !== 'ispunjeno'));
+        if (growth > 5) {
+          const gain = (t) => D.dogadjaj[t.reforma].inacice.sve.odgovori[0].odgodjeno.ucinci.bdp || 0;
+          Game.startReform(s, [...Game.availableReforms(s)].sort((a, b) => gain(b) - gain(a))[0]?.id || null);
+          break;
+        }
+        if (growth < 0) { Game.startReform(s, null); break; }
         Game.startReform(s, open.length && rnd() < 0.8 ? open[0].id : null);
         break;
       }
-      case 'proracun': budget(s, style, rnd); break;
+      case 'proracun': budget(s, style, rnd, growth); break;
       case 'kraj': return s;
       default: Game.next(s);
     }
@@ -101,7 +113,7 @@ function talks(s, style, rnd) {
   return Game.talk(s, id, take);
 }
 
-function budget(s, style, rnd) {
+function budget(s, style, rnd, growth) {
   const ids = D.resori.resori.map((r) => r.id);
   const plan = { ...Object.fromEntries(ids.map((id) => [id, 0])), porezi: 0 };
   if (style === 'nasumican') ids.forEach((id) => { plan[id] = Math.floor(rnd() * 3) - 1; });
@@ -113,5 +125,10 @@ function budget(s, style, rnd) {
     if (r.partneri.some((p) => s.vlada.partneri[p]?.zadovoljstvo < 36)) plan[id] = 1;
   }
   if (style === 'dobar' && s.vlada.proracun < 40) plan.porezi = 1;
+  if (growth && growth !== 5) for (const id of ['obrazovanje', 'promet']) {
+    const before = plan[id];
+    plan[id] = growth > 0 ? (s.vlada.proracun > 35 ? 1 : before) : -1;
+    if (G.budgetVotes(s, plan).za < 76) plan[id] = before;
+  }
   Game.submitBudget(s, plan);
 }

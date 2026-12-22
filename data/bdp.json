@@ -1,0 +1,428 @@
+{
+  "godinaPodataka": 2025,
+  "pocetnaGodina": 2028,
+  "izvor": "Eurostat, BDP po stanovniku prema paritetu kupovne moći (EU27 = 100)",
+  "napomena": "Vrijednosti za 2025. stvarni su podaci. Sve kasnije vrijednosti izmišljena su projekcija igre i nisu prognoza.",
+  "sumProjekcije": 0.3,
+  "sumGodisnji": 0.35,
+  "rast": {
+    "osnova": 0.105,
+    "zasicenje": {
+      "od": 82,
+      "poBodu": 0.012
+    },
+    "slucajno": 0.04,
+    "proracun": [
+      {
+        "ispod": 20,
+        "bdp": -0.09
+      },
+      {
+        "ispod": 32,
+        "bdp": -0.05
+      }
+    ],
+    "bruxelles": [
+      {
+        "ispod": 25,
+        "bdp": -0.09
+      },
+      {
+        "ispod": 38,
+        "bdp": -0.05
+      },
+      {
+        "iznad": 75,
+        "bdp": 0.07
+      },
+      {
+        "iznad": 60,
+        "bdp": 0.04
+      }
+    ],
+    "javnost": [
+      {
+        "ispod": 25,
+        "bdp": -0.04
+      }
+    ],
+    "hvatanje": {
+      "ispod": 81.5,
+      "poBodu": 0.02
+    }
+  },
+  "izvjesce": {
+    "poDrzavi": 2.5,
+    "najvise": 6,
+    "prekretnica": 1
+  },
+  "bodovi": {
+    "poBodu": 10,
+    "prekretnica": 15
+  },
+  "prekretnice": [
+    {
+      "id": "85",
+      "prag": 85,
+      "naslov": "Hrvatska prvi put iznad 85 posto europskog prosjeka",
+      "opis": "Prijeđeno 85 % prosjeka EU-a"
+    },
+    {
+      "id": "90",
+      "prag": 90,
+      "naslov": "Devedeset. Prosjek EU-a sada se vidi bez dalekozora",
+      "opis": "Prijeđeno 90 % prosjeka EU-a"
+    },
+    {
+      "id": "PT",
+      "drzava": "PT",
+      "naslov": "Zbogom, Lisabone: Hrvatska prestigla Portugal",
+      "opis": "Prestignut Portugal"
+    },
+    {
+      "id": "PL",
+      "drzava": "PL",
+      "naslov": "Dostignut poljski vlak: Hrvatska je ispred Varšave",
+      "opis": "Prestignuta Poljska"
+    },
+    {
+      "id": "LT",
+      "drzava": "LT",
+      "naslov": "Hrvatska prestigla Litvu, nekadašnji uzor svih strategija",
+      "opis": "Prestignuta Litva"
+    },
+    {
+      "id": "SI",
+      "drzava": "SI",
+      "naslov": "Kolona je krenula u drugom smjeru: Hrvatska prestigla Sloveniju",
+      "opis": "Prestignuta Slovenija"
+    }
+  ],
+  "naslovi": {
+    "prestigla": [
+      "Hrvatska prestigla {popis}",
+      "Korak naprijed na europskoj ljestvici: iza nas {iza}"
+    ],
+    "prestignuta": [
+      "Prestigli nas. Opet",
+      "Europska ljestvica: Hrvatska nazaduje na {rang}. mjesto"
+    ],
+    "mijesano": [
+      "Jedne smo prestigli, drugi su prestigli nas"
+    ],
+    "raste": [
+      "Bliže Europi, na istom mjestu",
+      "Rastemo, ali rastu i drugi"
+    ],
+    "stoji": [
+      "Godina bez pomaka",
+      "Hrvatska stoji, ostali se ne okreću"
+    ],
+    "pada": [
+      "Dalje od prosjeka nego lani",
+      "Eurostat objavio brojke, Vlada traži objašnjenje"
+    ]
+  },
+  "drzave": [
+    {
+      "kod": "LU",
+      "naziv": "Luksemburg",
+      "akuzativ": "Luksemburg",
+      "eu": true,
+      "v2025": 242,
+      "trend": -1.0
+    },
+    {
+      "kod": "IE",
+      "naziv": "Irska",
+      "akuzativ": "Irsku",
+      "eu": true,
+      "v2025": 219,
+      "trend": -1.2
+    },
+    {
+      "kod": "NL",
+      "naziv": "Nizozemska",
+      "akuzativ": "Nizozemsku",
+      "eu": true,
+      "v2025": 131,
+      "trend": -0.3
+    },
+    {
+      "kod": "DK",
+      "naziv": "Danska",
+      "akuzativ": "Dansku",
+      "eu": true,
+      "v2025": 127,
+      "trend": -0.2
+    },
+    {
+      "kod": "AT",
+      "naziv": "Austrija",
+      "akuzativ": "Austriju",
+      "eu": true,
+      "v2025": 118,
+      "trend": -0.4
+    },
+    {
+      "kod": "DE",
+      "naziv": "Njemačka",
+      "akuzativ": "Njemačku",
+      "eu": true,
+      "v2025": 115,
+      "trend": -0.4
+    },
+    {
+      "kod": "BE",
+      "naziv": "Belgija",
+      "akuzativ": "Belgiju",
+      "eu": true,
+      "v2025": 114,
+      "trend": -0.2
+    },
+    {
+      "kod": "SE",
+      "naziv": "Švedska",
+      "akuzativ": "Švedsku",
+      "eu": true,
+      "v2025": 111,
+      "trend": -0.3
+    },
+    {
+      "kod": "MT",
+      "naziv": "Malta",
+      "akuzativ": "Maltu",
+      "eu": true,
+      "v2025": 110,
+      "trend": 0.3
+    },
+    {
+      "kod": "FI",
+      "naziv": "Finska",
+      "akuzativ": "Finsku",
+      "eu": true,
+      "v2025": 101,
+      "trend": -0.4
+    },
+    {
+      "kod": "FR",
+      "naziv": "Francuska",
+      "akuzativ": "Francusku",
+      "eu": true,
+      "v2025": 98,
+      "trend": -0.3
+    },
+    {
+      "kod": "CY",
+      "naziv": "Cipar",
+      "akuzativ": "Cipar",
+      "eu": true,
+      "v2025": 98,
+      "trend": 0.3
+    },
+    {
+      "kod": "IT",
+      "naziv": "Italija",
+      "akuzativ": "Italiju",
+      "eu": true,
+      "v2025": 96,
+      "trend": -0.2
+    },
+    {
+      "kod": "CZ",
+      "naziv": "Češka",
+      "akuzativ": "Češku",
+      "eu": true,
+      "v2025": 92,
+      "trend": 0.2
+    },
+    {
+      "kod": "ES",
+      "naziv": "Španjolska",
+      "akuzativ": "Španjolsku",
+      "eu": true,
+      "v2025": 92,
+      "trend": 0.1
+    },
+    {
+      "kod": "SI",
+      "naziv": "Slovenija",
+      "akuzativ": "Sloveniju",
+      "eu": true,
+      "v2025": 90,
+      "trend": 0.1
+    },
+    {
+      "kod": "LT",
+      "naziv": "Litva",
+      "akuzativ": "Litvu",
+      "eu": true,
+      "v2025": 87,
+      "trend": 0.2
+    },
+    {
+      "kod": "PT",
+      "naziv": "Portugal",
+      "akuzativ": "Portugal",
+      "eu": true,
+      "v2025": 81,
+      "trend": 0.25
+    },
+    {
+      "kod": "PL",
+      "naziv": "Poljska",
+      "akuzativ": "Poljsku",
+      "eu": true,
+      "v2025": 80,
+      "trend": 0.55
+    },
+    {
+      "kod": "HR",
+      "naziv": "Hrvatska",
+      "akuzativ": "Hrvatsku",
+      "eu": true,
+      "v2025": 79,
+      "trend": 0.8
+    },
+    {
+      "kod": "RO",
+      "naziv": "Rumunjska",
+      "akuzativ": "Rumunjsku",
+      "eu": true,
+      "v2025": 79,
+      "trend": 0.6
+    },
+    {
+      "kod": "EE",
+      "naziv": "Estonija",
+      "akuzativ": "Estoniju",
+      "eu": true,
+      "v2025": 79,
+      "trend": 0.3
+    },
+    {
+      "kod": "HU",
+      "naziv": "Mađarska",
+      "akuzativ": "Mađarsku",
+      "eu": true,
+      "v2025": 75,
+      "trend": 0.4
+    },
+    {
+      "kod": "SK",
+      "naziv": "Slovačka",
+      "akuzativ": "Slovačku",
+      "eu": true,
+      "v2025": 75,
+      "trend": 0.3
+    },
+    {
+      "kod": "EL",
+      "naziv": "Grčka",
+      "akuzativ": "Grčku",
+      "eu": true,
+      "v2025": 71,
+      "trend": 0.5
+    },
+    {
+      "kod": "BG",
+      "naziv": "Bugarska",
+      "akuzativ": "Bugarsku",
+      "eu": true,
+      "v2025": 70,
+      "trend": 0.9
+    },
+    {
+      "kod": "LV",
+      "naziv": "Latvija",
+      "akuzativ": "Latviju",
+      "eu": true,
+      "v2025": 70,
+      "trend": 0.5
+    },
+    {
+      "kod": "NO",
+      "naziv": "Norveška",
+      "eu": false,
+      "v2025": 159,
+      "trend": -0.8
+    },
+    {
+      "kod": "CH",
+      "naziv": "Švicarska",
+      "eu": false,
+      "v2025": 157,
+      "trend": -0.4
+    },
+    {
+      "kod": "US",
+      "naziv": "Sjedinjene Države",
+      "eu": false,
+      "v2025": 138,
+      "trend": 0.1
+    },
+    {
+      "kod": "IS",
+      "naziv": "Island",
+      "eu": false,
+      "v2025": 128,
+      "trend": -0.3
+    },
+    {
+      "kod": "UK",
+      "naziv": "Ujedinjeno Kraljevstvo",
+      "eu": false,
+      "v2025": 100,
+      "trend": -0.2
+    },
+    {
+      "kod": "JP",
+      "naziv": "Japan",
+      "eu": false,
+      "v2025": 85,
+      "trend": -0.3
+    },
+    {
+      "kod": "TR",
+      "naziv": "Turska",
+      "eu": false,
+      "v2025": 67,
+      "trend": 0.6
+    },
+    {
+      "kod": "ME",
+      "naziv": "Crna Gora",
+      "eu": false,
+      "v2025": 54,
+      "trend": 0.7
+    },
+    {
+      "kod": "RS",
+      "naziv": "Srbija",
+      "eu": false,
+      "v2025": 52,
+      "trend": 0.8
+    },
+    {
+      "kod": "MK",
+      "naziv": "Sjeverna Makedonija",
+      "eu": false,
+      "v2025": 43,
+      "trend": 0.4
+    },
+    {
+      "kod": "AL",
+      "naziv": "Albanija",
+      "eu": false,
+      "v2025": 43,
+      "trend": 0.9
+    },
+    {
+      "kod": "BA",
+      "naziv": "Bosna i Hercegovina",
+      "eu": false,
+      "v2025": 36,
+      "trend": 0.5
+    }
+  ]
+}

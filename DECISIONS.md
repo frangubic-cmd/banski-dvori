@@ -33,3 +33,16 @@
 | The random seed is part of the save | Reloading cannot change an outcome. |
 | `data/mapiranje_imena.json` is never loaded by the game | It only documents the renaming; a test checks that no real surname appears elsewhere in the data. |
 | Party unity is raised to at least 32 when taking office | A player who accepts every demand should get a chance to govern before the party revolts. |
+| The 2025 values in `bdp.json` are taken from the request as given | They were supplied as the source; the game marks everything after 2025 as fictional. |
+| Croatia's trend of 0.8 applies up to 2028, then the base is about 0.4 a year | With 0.8 a year even a passive government would reach 88, so decisions would not matter. |
+| Other countries' trends are our own estimates | The request gave the direction, not the numbers. |
+| "Q4" is every fourth quarter of the term, in spring | It closes each year of government and matches Eurostat's spring estimate. |
+| The Eurostat report has no answers | It is a result of earlier decisions, not a new one. |
+| Later growth is shown on answers as an arrow, other delayed effects stay hidden | The trade between popularity and growth has to be visible to be a choice. |
+| Growth events come in winter and spring | Summer has the reform and autumn the budget, so every quarter stays about equally long. |
+| Growth decided late in a term carries over to the next | Otherwise reforms in the last year and a half would be worthless. |
+| Chasing popularity alone leaves Croatia slightly below its starting index | Popular answers are usually the ones that cost growth. |
+| Only EU countries count in the report and for public support | The ranking the public hears about is the EU one. |
+| Losing index points costs no final points | The report and lost milestones already punish it. |
+| "Obrazovanje" and "Ceste i pruge" in the budget became "Obrazovanje i znanost" and "Infrastruktura" | Science and infrastructure needed a place without adding a longer form. |
+| Average play is measured with a bot that decides half sensibly and half at random | Purely random players rarely last two terms, so their result says little about 32 quarters. |

@@ -10,11 +10,19 @@
     },
     {
       "id": "obrazovanje",
-      "naziv": "Obrazovanje",
+      "naziv": "Obrazovanje i znanost",
       "partneri": [
         "MOZEMO",
         "NEZAVISNI"
-      ]
+      ],
+      "rast": {
+        "bdp": 0.15,
+        "nakon": 6,
+        "tekst": {
+          "1": "Novac za obrazovanje i znanost vratio se kao znanje, patenti i bolje plaće.",
+          "-1": "Rez u obrazovanju i znanosti vidi se: laboratoriji su prazni, a tvrtke bez stručnjaka."
+        }
+      }
     },
     {
       "id": "mirovine",
@@ -46,14 +54,22 @@
     },
     {
       "id": "promet",
-      "naziv": "Ceste i pruge",
+      "naziv": "Infrastruktura: ceste i pruge",
       "partneri": [
         "HDZ",
         "NPS",
         "IDS",
         "HSLS",
         "MANJINE"
-      ]
+      ],
+      "rast": {
+        "bdp": 0.1,
+        "nakon": 4,
+        "tekst": {
+          "1": "Nove pruge i ceste skratile su put robi i ljudima.",
+          "-1": "Odgođene ceste i pruge usporile su i tvrtke koje su na njih računale."
+        }
+      }
     },
     {
       "id": "stanovanje",
@@ -73,7 +89,15 @@
       "HSLS",
       "MOST",
       "SUVERENISTI"
-    ]
+    ],
+    "rast": {
+      "bdp": -0.15,
+      "nakon": 3,
+      "tekst": {
+        "1": "Viši porezi napunili su blagajnu, a tvrtke su dio ulaganja odgodile.",
+        "-1": "Niži porezi ostavili su tvrtkama više novca za ulaganja."
+      }
+    }
   },
   "ministarstva": {
     "financije": "Financije",

@@ -342,10 +342,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "javnost": -2,
-                "sabor": 1
+                "sabor": 1,
+                "bdp": -0.05
               },
               "tekst": "Projekti obećani uoči opoziva sada imaju svoje table."
             },
@@ -500,10 +501,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 3,
               "ucinci": {
                 "proracun": 4,
-                "javnost": -1
+                "javnost": -1,
+                "bdp": 0.2
               },
               "tekst": "Isplata je odmrznuta. Zakon vrijedi i za one koji su glasali protiv."
             },
@@ -522,11 +524,12 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "bruxelles": 2,
                 "javnost": -1,
-                "proracun": 1
+                "proracun": 1,
+                "bdp": 0.05
               },
               "tekst": "Tim u Bruxellesu spasio je dio novca i potrošio dio dnevnica."
             },
@@ -545,12 +548,13 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 3,
               "ucinci": {
                 "proracun": -3,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": -0.25
               },
-              "tekst": "Snašli ste se zaduživanjem."
+              "tekst": "Snašli ste se zaduživanjem, a europski su projekti stali."
             },
             "reakcija": {
               "lik": "@elise-marchand",
@@ -581,10 +585,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "bruxelles": 3,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": -0.1
               },
               "tekst": "Bolni rezovi vratili su disanje blagajni."
             },
@@ -603,10 +608,11 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 4,
+              "nakon": 5,
               "ucinci": {
                 "proracun": -5,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": -0.2
               },
               "tekst": "Nepovoljni zajam dospio je na naplatu."
             },
@@ -617,7 +623,7 @@
             }
           },
           {
-            "tekst": "Podići PDV za jedan bod.",
+            "tekst": "Podići PDV za jedan bod, iako će potrošnja stati.",
             "odmah": {
               "proracun": 10,
               "javnost": -8,
@@ -625,12 +631,13 @@
             },
             "odgodjeno": {
               "uvjet": null,
-              "nakon": 2,
+              "nakon": 4,
               "ucinci": {
                 "proracun": 2,
-                "javnost": 1
+                "javnost": 1,
+                "bdp": -0.25
               },
-              "tekst": "Viši PDV puni blagajnu. Birači su ga upisali na poleđinu računa."
+              "tekst": "Viši PDV puni blagajnu. Birači su ga upisali na poleđinu računa, a trgovine u manji promet."
             },
             "reakcija": {
               "lik": "@igor-vranjesic",

@@ -42,7 +42,7 @@ export function answerEvent(state, index) {
   scheduleDelayed(state, a.odgodjeno, s.naslov);
   changeRelation(state, a.reakcija.lik, a.reakcija.odnos);
   if (a.obecanje) addPromise(state, a.obecanje);
-  if (['kriza', 'reforma', 'proracun'].includes(s.podvrsta)) {
+  if (['kriza', 'reforma', 'proracun', 'rast'].includes(s.podvrsta)) {
     state.dnevnik.push({ tekst: a.tekst.replace(/^“|”$/g, ''), kad: clock(state), mandat: state.mandat });
   }
   state.ekran = {

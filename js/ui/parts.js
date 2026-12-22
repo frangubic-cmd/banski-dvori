@@ -3,13 +3,14 @@ import { D } from '../engine/data.js';
 import { portrait } from './avatar.js';
 import { clock, parliamentHands } from '../engine/effects.js';
 import { quarterName, QUARTERS } from '../engine/government.js';
+import { rank } from '../engine/europe.js';
 import { party } from '../engine/text.js';
 
 export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (v, digits = 0) => Number(v).toFixed(digits).replace('.', ',').replace('-', '−');
 export const signed = (v) => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : Math.abs(v * 10 % 1) > 0.01 ? 2 : 1);
 
-export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bruxelles: 'Bruxelles', partner: 'Partner' };
+export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bdp: 'BDP', bruxelles: 'Bruxelles', partner: 'Partner' };
 const goodSign = (key, v) => (key === 'protivnik' ? v < 0 : v > 0);
 
 export function chips(changes) {
@@ -18,8 +19,8 @@ export function chips(changes) {
   return `<div class="cipovi">${items.map(([k, v]) => `<span class="cip ${goodSign(k, v) ? 'plus' : 'minus'}">${LABEL[k]} <b>${signed(v)}</b></span>`).join('')}</div>`;
 }
 // Direction only: what an answer moves, without the exact amount.
-export function hints(effects) {
-  return `<span class="nagovjestaj">${Object.entries(effects).map(([k, v]) => `<i class="${goodSign(k, v) ? 'plus' : 'minus'}">${LABEL[k]} ${v > 0 ? '▲' : '▼'}</i>`).join('')}</span>`;
+export function hints(effects, later = 0) {
+  return `<span class="nagovjestaj">${Object.entries(effects).map(([k, v]) => `<i class="${goodSign(k, v) ? 'plus' : 'minus'}">${LABEL[k]} ${v > 0 ? '▲' : '▼'}</i>`).join('')}${later ? `<i class="kasnije ${later > 0 ? 'plus' : 'minus'}">Rast kasnije ${later > 0 ? '▲' : '▼'}</i>` : ''}</span>`;
 }
 
 export const button = (label, action, value = '', cls = 'glavni', disabled = false) => `<button type="button" class="gumb ${cls}" data-a="${action}" data-v="${esc(value)}" ${disabled ? 'disabled' : ''}>${label}</button>`;
@@ -43,9 +44,10 @@ export function header(state) {
     const hands = parliamentHands(state);
     when = `${quarterName(state)} · ${clock(state)}/${QUARTERS}`;
     meters = meter('Sabor', hands, ((hands - 60) / 40) * 100, hands < 76 ? 'los' : hands > 80 ? 'dobar' : '')
-      + ['javnost', 'proracun', 'bruxelles'].map((k) => meter(LABEL[k], num(state.vlada[k]), state.vlada[k], tone(state.vlada[k]))).join('');
+      + ['javnost', 'proracun', 'bruxelles'].map((k) => meter(LABEL[k], num(state.vlada[k]), state.vlada[k], tone(state.vlada[k]))).join('')
+      + `<button type="button" class="mjerac bdp" data-a="europa" aria-label="BDP po stanovniku ${num(state.bdp, 1)}, ${rank(state)}. u EU-u. Otvori Hrvatska u Europi"><span>BDP</span><b>${num(state.bdp, 1)}</b><em>${rank(state)}. u EU ›</em></button>`;
   }
-  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci">${meters}</div></header>`;
+  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci ${state.faza}">${meters}</div></header>`;
 }
 
 export function person(id, extra = '', job = D.lik[id].funkcija) {
