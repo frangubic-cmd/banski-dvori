@@ -1,6 +1,7 @@
 // GDP per capita in PPS (EU27 = 100): Croatia against the other countries.
 // Numbers and headlines live in data/bdp.json. The 2025 values are real, the rest is a game projection.
 import { D } from './data.js';
+import { labourGrowth } from './population.js';
 import { applyEffects } from './effects.js';
 import { between, clamp, pick, round1, round2 } from './rng.js';
 
@@ -50,7 +51,7 @@ export function drift(state) {
   // The closer to the average, the harder it is to catch up further.
   const base = r.osnova - Math.max(0, state.bdp - r.zasicenje.od) * r.zasicenje.poBodu
     + Math.max(0, r.hvatanje.ispod - state.bdp) * r.hvatanje.poBodu; // a country that falls behind has more to catch up
-  return base + step(r.proracun, v.proracun) + step(r.bruxelles, v.bruxelles) + step(r.javnost, v.javnost);
+  return base + labourGrowth(state) + step(r.proracun, v.proracun) + step(r.bruxelles, v.bruxelles) + step(r.javnost, v.javnost);
 }
 export function closeEconomy(state) {
   const b = D.bdp;

@@ -11,6 +11,7 @@ const ROLES = ['stozer', 'glasnogovornik', 'savjetnik', 'klub', 'sabor', 'rival'
 
 test('required amount of content', () => {
   assert.ok(D.vanjska.length >= 15);
+  assert.ok(D.demografija.length >= 8);
   assert.equal(D.kampanja_fiksni.length, 8);
   assert.ok(D.kampanja_nasumicni.length >= 25);
   assert.equal(D.debata.length, 7);

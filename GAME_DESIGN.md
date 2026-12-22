@@ -87,7 +87,7 @@ Partners raise the minimum by their full value and the middle by half of it. The
 
 **Croatia per quarter** = base + decisions ± 0.04.
 
-- Base: 0.045 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
+- Base: 0.03 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
 - Budget below 32: −0.05, below 20: −0.09.
 - Brussels below 38: −0.05, below 25: −0.09, above 60: +0.04, above 75: +0.07.
 - Public support below 25 (strikes): −0.04.
@@ -155,6 +155,17 @@ Rules in `js/engine/affairs.js`, stories in `data/afere.json`. Eight affairs, on
 ## 7e. Foreign policy
 
 18 events in `data/vanjska.json`: EU and NATO summits, Slovenia, Serbia, Bosnia and Herzegovina, Hungary, Italy, the Western Balkans, migration, energy, defence. One is played every summer and winter quarter. Four of them have a second version for cohabitation, brought by the president, whose answers also change the relation with Pantovčak. A quarter with an affair or a president's event skips question time, so its length stays the same.
+
+## 7f. Population
+
+Rules in `js/engine/population.js`, numbers in `data/stanovnistvo.json`, 10 events in `demografija.json` (one every spring). All in thousands of people.
+
+- Start: 3870 people, net migration +14 a year, births minus deaths −17.5, 115 foreign workers.
+- Net migration moves a quarter of the way each quarter to 12 + 1.6 × (`bdp` − 81.5) + 0.06 × (public − 50) + effect of policies (fades 3 % a quarter), ± 1.
+- Foreign workers grow by 0.6 a quarter; answers change them.
+- **Growth**: 0.0012 per thousand of net migration above 14 and 0.0004 per thousand workers above 115, at most ± 0.035 a quarter.
+- **Pensions**: every 10 thousand people fewer than at the start cost 0.12 budget points a quarter, at most 1.2. More people bring the same.
+- **Debate**: above 150 thousand foreign workers public support falls by 0.12 a quarter per 10 thousand, at most 0.8.
 
 ## 8. New term
 

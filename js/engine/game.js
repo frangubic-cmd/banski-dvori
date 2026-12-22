@@ -83,6 +83,7 @@ const STEPS = {
   debataUvod: (s) => { s.ekran = { vrsta: 'poruka', slika: 'studio', naslov: 'Završno TV sučeljavanje', tekst: fill(s, 'Sedam pitanja, dva stola i cijela zemlja pred ekranom. Preko puta vas je {protivnik}. Nakon ovoga više nema popravka.'), gumb: 'U studio' }; },
   debata: (s, st) => openEvent(s, st.id, { kind: 'debata' }),
   izbori: (s) => holdElection(s),
+  demografija: (s) => openEvent(s, drawEvent(s, 'demografija'), { kind: 'demografija' }),
   vanjska: (s) => {
     const id = drawEvent(s, 'vanjska');
     // With an opposing president some matters have two voices.
@@ -256,6 +257,7 @@ function startQuarter(state) {
   steps.push({ k: 'kriza' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
   if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
+  if (q % 4 === 0) steps.push({ k: 'demografija' });
   const races = M.dueElections(state);
   // Pantovčak takes the place of the press conference when it has something to say.
   const fromPresident = races.includes('predsjednicki') ? null : M.presidentEvent(state, rand(state));

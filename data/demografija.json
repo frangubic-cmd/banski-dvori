@@ -1,0 +1,829 @@
+[
+  {
+    "id": "de1",
+    "podrucje": "Iseljavanje",
+    "naslov": "Karta za Dublin, samo odlazak",
+    "vrsta": "mladi",
+    "inacice": {
+      "vlada": {
+        "donosi": "socijala",
+        "situacija": "Iz jednog su slavonskog razreda otišla dvadeset i tri od dvadeset i šest učenika. Preostala trojica dijele kvartovski kafić i brojnost.",
+        "pitanje": "Traže stan, plaću i razlog. Stan i plaću znam nabrojiti. Koji im razlog dajemo?",
+        "odgovori": [
+          {
+            "tekst": "Državno jamstvo za prvi stan mladima do trideset pet godina.",
+            "odmah": {
+              "javnost": 5,
+              "proracun": -4,
+              "deficit": 0.05
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": 3,
+                "natalitet": 0.5,
+                "proracun": -1
+              },
+              "tekst": "Jamstvo za prvi stan zadržalo je četiri tisuće mladih. Neki su kupili i zavjese."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": 6,
+              "tekst": "{@ema-vidak} razvezuje kofer, zasad do pola."
+            }
+          },
+          {
+            "tekst": "Porez na plaću nula do dvadeset osme godine.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -3,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": 2,
+                "bdp": 0.05,
+                "proracun": -1
+              },
+              "tekst": "Bez poreza na prvu plaću ostaje se dulje, barem do dvadeset devete."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -4,
+              "tekst": "{financije} računa koliko košta mladost."
+            }
+          },
+          {
+            "tekst": "Tko želi otići, otići će. Ulažemo u one koji su ostali.",
+            "odmah": {
+              "proracun": 2,
+              "jedinstvo": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": -3,
+                "proracun": 1
+              },
+              "tekst": "Odlazaka je više, a preostali razred stao je u kombi."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": -7,
+              "tekst": "{@ema-vidak} šalje razglednicu bez pozdrava."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de2",
+    "podrucje": "Povratak",
+    "naslov": "Tko će prvi zakucati",
+    "vrsta": "povratak",
+    "inacice": {
+      "vlada": {
+        "donosi": "vanjski",
+        "situacija": "Program povratka iz iseljeništva ima brošuru, slogan i četrnaest povratnika. Jedan je došao samo po babičin recept.",
+        "pitanje": "Iseljenici pitaju što ih čeka osim himne. Što dopisujemo u brošuru?",
+        "odgovori": [
+          {
+            "tekst": "Porezne olakšice na pet godina i jedan šalter za sve.",
+            "odmah": {
+              "bruxelles": 1,
+              "javnost": 2,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "migracije": 4,
+                "bdp": 0.1,
+                "proracun": -1
+              },
+              "tekst": "Povratnici su otvorili tristo tvrtki. Šalter je stvarno jedan."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": 5,
+              "tekst": "{gospodarstvo} dočekuje prvu obitelj u zračnoj luci."
+            }
+          },
+          {
+            "tekst": "Priznavanje diploma u trideset dana.",
+            "odmah": {
+              "javnost": 3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": 2,
+                "bdp": 0.1,
+                "sabor": -1
+              },
+              "tekst": "Liječnica iz Münchena počela je raditi u Kninu. Dokumenti su putovali brže od namještaja."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 4,
+              "tekst": "{obrazovanje} traži pečat koji radi u trideset dana."
+            }
+          },
+          {
+            "tekst": "Više kulture i folklora. Srce, pa novčanik.",
+            "odmah": {
+              "sabor": 3,
+              "proracun": -1,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": 1,
+                "javnost": -1
+              },
+              "tekst": "Folklor je privukao posjetitelje. Ostalo ih je sedmero."
+            },
+            "reakcija": {
+              "lik": "kultura",
+              "odnos": 5,
+              "tekst": "{kultura} naručuje novih četrdeset tamburica."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de3",
+    "podrucje": "Strani radnici",
+    "naslov": "Kuhar iz Nepala ima pitanje",
+    "vrsta": "radnici",
+    "inacice": {
+      "vlada": {
+        "donosi": "gospodarstvo",
+        "situacija": "Poslodavci traže još radnika, a oni koji su stigli spavaju po deset u sobi. Najbolja sarma u gradu stiže iz ruku čovjeka iz Katmandua.",
+        "pitanje": "Trebam još dvadeset tisuća dozvola. I odgovor na pitanje gdje će ti ljudi živjeti.",
+        "odgovori": [
+          {
+            "tekst": "Dozvole da, ali uz pristojan smještaj i tečaj hrvatskog.",
+            "odmah": {
+              "radnici": 14,
+              "bruxelles": 3,
+              "sabor": -3,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": 0.1,
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Tečaj hrvatskog popunjen je. Najteži je i dalje padež."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": -2,
+              "tekst": "{gospodarstvo} obećava da kreveti neće biti na kat, barem ne na treći."
+            }
+          },
+          {
+            "tekst": "Dozvole odmah. Sezona ne čeka smještaj.",
+            "odmah": {
+              "radnici": 22,
+              "proracun": 3,
+              "javnost": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bdp": 0.1,
+                "javnost": -1
+              },
+              "tekst": "Radnika ima dovoljno, a soba premalo. Obje se vijesti dijele."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": 6,
+              "tekst": "{@igor-vranjesic} otvara tri nove smjene."
+            }
+          },
+          {
+            "tekst": "Najprije domaći, i veće plaće.",
+            "odmah": {
+              "javnost": 4,
+              "radnici": -8,
+              "sabor": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": -0.1,
+                "javnost": 1
+              },
+              "tekst": "Plaće u ugostiteljstvu porasle su. Kao i cijena kave."
+            },
+            "reakcija": {
+              "lik": "@jadranka-lovrek",
+              "odnos": 5,
+              "tekst": "{@jadranka-lovrek} predlaže da se isto pravilo proširi na sve."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de4",
+    "podrucje": "Strani radnici",
+    "naslov": "Prosvjed protiv dostavljača",
+    "vrsta": "radnici",
+    "inacice": {
+      "vlada": {
+        "donosi": "policija",
+        "situacija": "Nakon napada na dostavljača gradom su istoga dana prošla dva skupa: jedan protiv stranih radnika, drugi s njima.",
+        "pitanje": "Oba su skupa mirna. Ali svi čekaju što će Vlada reći. Što kažem?",
+        "odgovori": [
+          {
+            "tekst": "Nasilje je nasilje. Tko radi i poštuje zakon, naš je susjed.",
+            "odmah": {
+              "bruxelles": 4,
+              "javnost": 1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Rečenicu o susjedu naslikao je netko na zidu dostavne tvrtke."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": 7,
+              "tekst": "{@nika-soldo} naručuje pizzu za cijelu postaju."
+            }
+          },
+          {
+            "tekst": "Osuđujemo napad i ograničavamo broj dozvola.",
+            "odmah": {
+              "javnost": 3,
+              "radnici": -10,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": -0.1,
+                "javnost": 1
+              },
+              "tekst": "Ograničenje dozvola smirilo je raspravu i ispraznilo gradilišta."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": -6,
+              "tekst": "{gospodarstvo} pita tko će završiti vrtić."
+            }
+          },
+          {
+            "tekst": "Povećavamo ophodnje i ne ulazimo u raspravu.",
+            "odmah": {
+              "jedinstvo": 3,
+              "sabor": 1,
+              "javnost": -2,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Rasprava se vodila i bez Vlade. Glasnije."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": 3,
+              "tekst": "{policija} raspoređuje ophodnje i termose."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de5",
+    "podrucje": "Natalitet",
+    "naslov": "Kolijevka kao mjera",
+    "vrsta": "obitelj",
+    "inacice": {
+      "vlada": {
+        "donosi": "socijala",
+        "situacija": "Rođenih je opet manje, a u jednom je rodilištu dežurna sestra isplela kapice unaprijed za tri godine.",
+        "pitanje": "Svaka vlada ima plan za djecu. Djeca, očito, ne čitaju planove. Što pišemo u naš?",
+        "odgovori": [
+          {
+            "tekst": "Vrtić za svako dijete, do šesnaest sati i dulje.",
+            "odmah": {
+              "javnost": 5,
+              "proracun": -5,
+              "deficit": 0.05
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 6,
+              "ucinci": {
+                "natalitet": 1.5,
+                "bdp": 0.15,
+                "proracun": -1
+              },
+              "tekst": "Vrtića je dovoljno. Roditelji rade, a djeca vode glavnu riječ."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 6,
+              "tekst": "{obrazovanje} traži tisuću odgojiteljica, odmah i s jaslicama."
+            }
+          },
+          {
+            "tekst": "Deset tisuća eura za treće dijete.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": 2,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "natalitet": 0.8,
+                "proracun": -2,
+                "javnost": 1
+              },
+              "tekst": "Treće je dijete postalo češće. Prvo još uvijek čeka stan."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 5,
+              "tekst": "{klub} predlaže da se isplata slika s balonima."
+            }
+          },
+          {
+            "tekst": "Porodiljna naknada bez gornje granice.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -4,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "natalitet": 1,
+                "proracun": -1,
+                "javnost": 1
+              },
+              "tekst": "Naknada bez granice vratila je očeve kući, i to na šest mjeseci."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -5,
+              "tekst": "{financije} traži granicu barem u tablici."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de6",
+    "podrucje": "Mirovine",
+    "naslov": "Jedan radi, jedan čeka",
+    "vrsta": "mirovine",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Na jednog umirovljenika dolazi tek nešto više od jednog radnika. Stručnjaci su to nacrtali kao piramidu, pa je okrenuli.",
+        "pitanje": "Mirovinski račun raste i kad mi spavamo. Kako ga hranimo?",
+        "odgovori": [
+          {
+            "tekst": "Dulji radni vijek, uz veće mirovine onima koji ostanu.",
+            "odmah": {
+              "proracun": 4,
+              "deficit": -0.15,
+              "javnost": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "proracun": 3,
+                "bdp": 0.1,
+                "javnost": -1
+              },
+              "tekst": "Dulji radni vijek popravio je račun. Klupe u parku slobodnije su."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": -8,
+              "tekst": "{@stjepan-horvatek} dolazi štapom pokucati na vrata."
+            }
+          },
+          {
+            "tekst": "Rad u mirovini bez umanjenja mirovine.",
+            "odmah": {
+              "javnost": 4,
+              "sabor": 1,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": 0.15,
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Dvadeset tisuća umirovljenika vratilo se poslu. Troje vodi sastanke."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": 7,
+              "tekst": "{@stjepan-horvatek} već ima dva razgovora za posao."
+            }
+          },
+          {
+            "tekst": "Dodatna uplata iz proračuna, a o ostalom kasnije.",
+            "odmah": {
+              "javnost": 3,
+              "sabor": 2,
+              "proracun": -5,
+              "deficit": 0.15
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 1
+              },
+              "tekst": "Kasnije je stiglo, s istom piramidom."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": -6,
+              "tekst": "{financije} okreće crtež još jednom, za svaki slučaj."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de7",
+    "podrucje": "Sela",
+    "naslov": "Škola s jednim učenikom",
+    "vrsta": "regije",
+    "inacice": {
+      "vlada": {
+        "donosi": "obrazovanje",
+        "situacija": "Škola u Lici ima učiteljicu, kuharicu, domara i učenika Marka. Marko je predsjednik razreda, bez protukandidata.",
+        "pitanje": "Marko pita hoće li dogodine imati s kim igrati nogomet. Što mu javljamo?",
+        "odgovori": [
+          {
+            "tekst": "Hoće. Kuće po euru za obitelji koje se dosele.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "migracije": 1.5,
+                "natalitet": 0.4,
+                "proracun": -1
+              },
+              "tekst": "U Markovoj školi sada je jedanaestero djece. Marko je izgubio izbore."
+            },
+            "reakcija": {
+              "lik": "@zdenko-krmpotar",
+              "odnos": 5,
+              "tekst": "{@zdenko-krmpotar} nudi prvi ključ i zadnju kosilicu."
+            }
+          },
+          {
+            "tekst": "Prijevoz do veće škole i brzi internet u selu.",
+            "odmah": {
+              "proracun": -1,
+              "bruxelles": 2,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": 0.8,
+                "bdp": 0.05,
+                "javnost": -1
+              },
+              "tekst": "Internet je doveo tri obitelji koje rade na daljinu, i jednu ovcu s kanalom."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": 4,
+              "tekst": "{eufondovi} plaća kabel, ali ne i ovcu."
+            }
+          },
+          {
+            "tekst": "Zatvaramo školu, uz zahvalnicu.",
+            "odmah": {
+              "proracun": 3,
+              "javnost": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": -1.5,
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Nakon škole zatvorila se i trgovina. Autobus sad vozi dvaput tjedno."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": -5,
+              "tekst": "{obrazovanje} zahvalnicu ne može potpisati iz prve."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de8",
+    "podrucje": "Državljanstvo",
+    "naslov": "Prisega na tržnici",
+    "vrsta": "radnici",
+    "inacice": {
+      "vlada": {
+        "donosi": "policija",
+        "situacija": "Prva generacija stranih radnika traži stalni boravak. Neki imaju djecu u hrvatskim školama i mišljenje o Hajduku.",
+        "pitanje": "Zakon je pisan za desetak ljudi godišnje. Sada ih je pred vratima tri tisuće.",
+        "odgovori": [
+          {
+            "tekst": "Skraćujemo rok, uz ispit iz jezika i povijesti.",
+            "odmah": {
+              "bruxelles": 3,
+              "migracije": 2,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": 0.1,
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Ispit iz povijesti novi stanovnici polažu bolje od dijela zastupnika."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 4,
+              "tekst": "{obrazovanje} sastavlja ispit i zaboravlja jedno pitanje."
+            }
+          },
+          {
+            "tekst": "Zadržavamo rok, ali ubrzavamo papire.",
+            "odmah": {
+              "proracun": -1,
+              "sabor": 2,
+              "bruxelles": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "migracije": 1,
+                "javnost": -1
+              },
+              "tekst": "Papiri su brži. Rok nije, i o tome svi govore."
+            },
+            "reakcija": {
+              "lik": "pravosudje",
+              "odnos": 3,
+              "tekst": "{pravosudje} naručuje drugi pečat."
+            }
+          },
+          {
+            "tekst": "Postrožujemo uvjete.",
+            "odmah": {
+              "jedinstvo": 4,
+              "javnost": 2,
+              "bruxelles": -4,
+              "migracije": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": -0.1,
+                "jedinstvo": 1
+              },
+              "tekst": "Stroži uvjeti poslali su dio radnika u Sloveniju, s naučenim hrvatskim."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 5,
+              "tekst": "{klub} traži da uvjeti budu ispisani masnim slovima."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de9",
+    "podrucje": "Popis",
+    "naslov": "Brojimo se, polako",
+    "vrsta": "popis",
+    "inacice": {
+      "vlada": {
+        "donosi": "savjetnik",
+        "situacija": "Novi izračun stanovništva kaže da nas je manje nego što piše na pločama općina. U tri mjesta ploča ima više slova nego mjesto kuća.",
+        "pitanje": "Podatak izlazi u podne. S čime izlazimo mi?",
+        "odgovori": [
+          {
+            "tekst": "S cijelom istinom i planom za deset godina.",
+            "odmah": {
+              "javnost": 4,
+              "bruxelles": 1,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "migracije": 1.5,
+                "natalitet": 0.5,
+                "proracun": -1
+              },
+              "tekst": "Desetogodišnji plan preživio je prvu godinu. Rijetkost."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 5,
+              "tekst": "{savjetnik} plan drži na stolu, a ne ispod njega."
+            }
+          },
+          {
+            "tekst": "S podatkom koliko se ljudi vratilo.",
+            "odmah": {
+              "jedinstvo": 2,
+              "javnost": 1,
+              "bruxelles": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -1,
+                "jedinstvo": 1
+              },
+              "tekst": "Podatak o povratnicima točan je. Izostavljeni su oni drugi."
+            },
+            "reakcija": {
+              "lik": "@tijana-tomec",
+              "odnos": -4,
+              "tekst": "{@tijana-tomec} objavljuje i drugi stupac."
+            }
+          },
+          {
+            "tekst": "S prijedlogom da se spoje najmanje općine.",
+            "odmah": {
+              "proracun": 4,
+              "bruxelles": 2,
+              "sabor": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "proracun": 3,
+                "bdp": 0.05,
+                "javnost": -1
+              },
+              "tekst": "Dvanaest općina postalo je pet. Ostalo je dvanaest ploča."
+            },
+            "reakcija": {
+              "lik": "@zdenko-krmpotar",
+              "odnos": -8,
+              "tekst": "{@zdenko-krmpotar} zaključava vrata općine iznutra."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "de10",
+    "podrucje": "Zdravstvo",
+    "naslov": "Liječnica s kartom u jednom smjeru",
+    "vrsta": "mladi",
+    "inacice": {
+      "vlada": {
+        "donosi": "zdravstvo",
+        "situacija": "Pola godišta mladih liječnika ima ugovor u inozemstvu. Drugu polovicu čeka dežurstvo od trideset dva sata.",
+        "pitanje": "Mogu im ponuditi kavu. Vi im možete ponuditi nešto više?",
+        "odgovori": [
+          {
+            "tekst": "Veću plaću i ograničena dežurstva.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": 2,
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Tristo je liječnika ostalo. Prvi put netko dežura naspavan."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": 7,
+              "tekst": "{zdravstvo} potpisuje raspored bez križaljki."
+            }
+          },
+          {
+            "tekst": "Obvezu rada nakon specijalizacije, osam godina.",
+            "odmah": {
+              "proracun": 2,
+              "javnost": -2,
+              "sabor": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "migracije": -1.5,
+                "proracun": 1
+              },
+              "tekst": "Obveza je zadržala specijalizante, a studente odvela na druge fakultete."
+            },
+            "reakcija": {
+              "lik": "@ema-vidak",
+              "odnos": -5,
+              "tekst": "{@ema-vidak} prevodi životopis."
+            }
+          },
+          {
+            "tekst": "Uvoz liječnika, uz ispit iz jezika.",
+            "odmah": {
+              "radnici": 3,
+              "bruxelles": 2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "migracije": 1,
+                "javnost": -1
+              },
+              "tekst": "Novi liječnici stigli su. Pacijenti ih uče nazive boljki po županijama."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": 3,
+              "tekst": "{zdravstvo} tiska rječnik: “žlundra” do “križa”."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

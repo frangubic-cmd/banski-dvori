@@ -4,6 +4,7 @@ import { party, roleHolder } from './text.js';
 import { closeCabinet, eligible } from './cabinet.js';
 import { closeEconomy } from './europe.js';
 import { budgetDeficit, closeFinance, procedureCost } from './finance.js';
+import { closePopulation } from './population.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
 
 export const QUARTERS = 16;
@@ -67,6 +68,7 @@ export function closeQuarter(state) {
   notes.push({ tekst: 'Gospodarstvo (EU = 100)', promjene: closeEconomy(state) });
   const cost = procedureCost(state);
   if (cost) add('Postupak zbog prekomjernog deficita', cost);
+  notes.push(...closePopulation(state));
   notes.push({ tekst: 'Javne financije (% BDP-a)', promjene: closeFinance(state, state.bdp - before) });
   v.povijest.push({ q: v.tromjesecje, javnost: v.javnost, proracun: v.proracun, bruxelles: v.bruxelles, ruke: parliamentHands(state) });
   state.brojac.tromjesecja++;

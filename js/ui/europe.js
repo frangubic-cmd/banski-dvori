@@ -63,6 +63,21 @@ export function readChart(state, svg, clientX) {
 
 const table = (rows, places) => `<table class="ljestvica"><thead><tr>${places ? '<th>Mj.</th>' : ''}<th>Država</th><th>2025.</th><th>Sada</th></tr></thead><tbody>${rows.map((c, i) => `<tr${c.kod === 'HR' ? ' class="hr"' : ''}>${places ? `<td>${i + 1}.</td>` : ''}<td>${esc(c.naziv)}</td><td>${c.v2025}</td><td><b>${num(c.sada, 1)}</b></td></tr>`).join('')}</tbody></table>`;
 
+// A single line over the quarters, with the value written at its end.
+function trend(points, label, digits) {
+  if (points.length < 2) return '';
+  const lo = Math.min(...points), hi = Math.max(...points), pad = Math.max((hi - lo) * 0.15, 0.002);
+  const x = (i) => L + 14 + (i * (W - L - 70)) / (points.length - 1);
+  const y = (v) => 10 + ((hi + pad - v) * 78) / (hi - lo + 2 * pad);
+  const marks = hi - lo > 0.004 ? [lo, hi] : [points[0]];
+  return `<svg class="graf" viewBox="0 0 ${W} 96" role="img" aria-label="${esc(label)}: od ${num(points[0], digits)} do ${num(points.at(-1), digits)}">${marks.map((v) => `<path d="M${L + 14} ${y(v)}H${W - 56}" stroke="#e4d9c0"/><text x="${L + 8}" y="${y(v) + 4}" text-anchor="end">${num(v, digits)}</text>`).join('')}<polyline points="${points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#23477a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(points.length - 1)}" cy="${y(points.at(-1))}" r="4" fill="#23477a"/><text class="kraj-crte" x="${x(points.length - 1) + 8}" y="${y(points.at(-1)) + 4}">${num(points.at(-1), digits)}</text></svg><small>${esc(label)}, po tromjesečjima</small>`;
+}
+function population(state) {
+  const s = state.stanovnistvo;
+  const row = (name, note, value) => `<div class="stavka"><span>${name}<small>${note}</small></span><b>${value}</b></div>`;
+  return `<h2>Stanovništvo</h2><div class="kartica">${row('Broj stanovnika', 'Manje ljudi znači skuplje mirovine', `${num(s.broj / 1000, 3)} mil.`)}${row('Neto useljavanje', 'Doseljeni minus odseljeni, na godinu', `${signed(Math.round(s.migracije * 10) / 10)} tis.`)}${row('Rođeni minus umrli', 'Na godinu', `${signed(Math.round(s.prirodno * 10) / 10)} tis.`)}${row('Strani radnici', `Pomažu rastu. Iznad ${D.stanovnistvo.veze.raspravaOd} tisuća rasprava u javnosti jača`, `${num(s.radnici, 0)} tis.`)}
+  ${trend(s.povijest.map((p) => p.b / 1000), 'Broj stanovnika u milijunima', 2)}${trend(s.povijest.map((p) => p.n), 'Neto useljavanje u tisućama na godinu', 0)}<p class="mali-tekst">${esc(D.stanovnistvo.napomena)} ${esc(D.stanovnistvo.izvor)}</p></div>`;
+}
 function finance(state) {
   const f = D.financije;
   const u = f.usporedba;
@@ -91,6 +106,7 @@ export function europeScreen(state) {
   <h2>Hrvatska i najbliži susjedi na ljestvici</h2><div class="kartica">${chart(state)}</div>
   <p class="obavijest">${esc(D.bdp.napomena)}</p>
   ${finance(state)}
+  ${population(state)}
   <h2>Europska unija</h2><div class="kartica">${table(ranking(state), true)}</div>
   <h2>Izvan Europske unije</h2><div class="kartica">${table(ranking(state, false), false)}</div>
   <p class="mali-tekst">Izvor za 2025.: ${esc(D.bdp.izvor)}.</p></div>${footer(button('Natrag', 'natrag'))}`;

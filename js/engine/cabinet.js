@@ -87,7 +87,7 @@ const BAD = ['protivnik', 'delegati', 'deficit'];
 export function byCompetence(effects, sposobnost) {
   const f = (sposobnost - 3) * 0.08;
   return Object.fromEntries(Object.entries(effects).map(([k, v]) => {
-    if (['kampanja', 'delegati', 'predsjednik'].includes(k)) return [k, v];
+    if (['kampanja', 'delegati', 'predsjednik', 'radnici', 'natalitet'].includes(k)) return [k, v];
     const good = BAD.includes(k) ? v < 0 : v > 0;
     const g = k === 'bdp' ? f / 2 : f; // later growth depends less on one person
     const x = v * (good ? 1 + g : 1 - g);

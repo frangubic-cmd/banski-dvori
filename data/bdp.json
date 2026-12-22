@@ -6,7 +6,7 @@
   "sumProjekcije": 0.3,
   "sumGodisnji": 0.35,
   "rast": {
-    "osnova": 0.045,
+    "osnova": 0.03,
     "zasicenje": {
       "od": 82,
       "poBodu": 0.012

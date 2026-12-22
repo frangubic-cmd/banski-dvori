@@ -1,0 +1,48 @@
+{
+ "napomena": "Stanovnici, migracije i dozvole polaze od podataka DZS-a i MUP-a za 2025. Sve od 2028. nadalje izmišljena je projekcija igre.",
+ "izvor": "DZS: 3.874.993 stanovnika sredinom 2025., neto useljavanje 19.180, prirodni pad 17.528.",
+ "pocetak": {
+  "broj": 3870,
+  "migracije": 14,
+  "prirodno": -17.5,
+  "radnici": 115
+ },
+ "migracije": {
+  "osnova": 12,
+  "sredinaBdpa": 81.5,
+  "poBodu": 1.6,
+  "sredinaJavnosti": 50,
+  "poJavnosti": 0.06,
+  "brzina": 0.25,
+  "slabljenje": 0.03,
+  "granice": [
+   -25,
+   45
+  ],
+  "slucajno": 1
+ },
+ "prirodno": {
+  "povratak": 0.02,
+  "granice": [
+   -24,
+   -6
+  ]
+ },
+ "radnici": {
+  "rast": 0.6,
+  "granice": [
+   40,
+   260
+  ]
+ },
+ "veze": {
+  "bdpMigracije": 0.0012,
+  "bdpRadnici": 0.0004,
+  "bdpGranica": 0.035,
+  "mirovinePo10": -0.12,
+  "mirovineGranica": 1.2,
+  "raspravaOd": 150,
+  "raspravaPo10": -0.12,
+  "raspravaGranica": 0.8
+ }
+}

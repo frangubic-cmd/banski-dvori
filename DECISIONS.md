@@ -66,3 +66,6 @@
 | The same affair returns only after all eight were played | Variety across several terms. |
 | Foreign leaders appear only as "Ljubljana", "Beograd" or "saveznici" | No words are put in the mouth of a real foreign politician. |
 | Foreign events are written without a final verdict on open disputes | The game shows the price of each path and does not pick a side. |
+| The number of foreign workers is shown in grey, neither good nor bad | It helps growth and heats up the debate; the game does not judge people. |
+| Start values are rounded from 2025 data | DZS: 3,874,993 people in mid-2025, net migration +19,180, natural change −17,528. About 113 thousand foreigners had valid permits. |
+| Events about foreign workers never make them the joke | Satire is aimed at offices, landlords and politicians. |

@@ -1,5 +1,6 @@
 import { D } from './data.js';
 import { clamp, round1, round2 } from './rng.js';
+import { changePopulation } from './population.js';
 import { party, roleHolder } from './text.js';
 
 export const CAMPAIGN = ['rejting', 'budzet', 'jedinstvo', 'imidz', 'protivnik'];
@@ -34,6 +35,8 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
       state.delegati = clamp(Math.round(state.delegati + value), 0, 1000);
     } else if (key === 'predsjednik') {
       changeRelation(state, state.predsjednik.lik, value);
+    } else if (['migracije', 'radnici', 'natalitet'].includes(key)) {
+      changePopulation(state, key, value);
     } else if (key === 'deficit') {
       state.deficit = round2(clamp(state.deficit + value, -2, 9));
     } else if (key === 'bdp') {
@@ -45,7 +48,7 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
       if (value > 0 && now > 62) value = round1(value * Math.max(0.2, 1 - (now - 62) / 40));
       state.vlada[key] = clamp(round1(now + value));
     }
-    shown[key] = (['bdp', 'deficit'].includes(key) ? round2 : round1)((shown[key] || 0) + value);
+    shown[key] = (['bdp', 'deficit', 'natalitet'].includes(key) ? round2 : round1)((shown[key] || 0) + value);
   }
   return shown;
 }

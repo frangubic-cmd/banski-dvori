@@ -86,6 +86,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `financije.json`, `fiskalno.json` | deficit, javni dug i postupak Europske komisije |
 | `afere.json` | osam afera u četiri poglavlja, sve s izmišljenim službenicima |
 | `vanjska.json` | summiti, susjedi, energija, obrana i migracije |
+| `stanovnistvo.json`, `demografija.json` | stanovništvo, migracije i događaji o njima |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
