@@ -1,6 +1,7 @@
 // Fields added after the first release. New games and older saves both go through here,
 // so a saved game always has everything the rules need.
 import { upgrade as upgradeEurope } from './europe.js';
+import { startFinance } from './finance.js';
 
 export const quartersBefore = (state) => (state.mandat - 1) * 16;
 export function upgrade(state) {
@@ -8,6 +9,7 @@ export function upgrade(state) {
   // Party delegates behind the rival, out of 1000.
   state.delegati ??= 280;
   state.predsjednik ??= { lik: 'zorislav-milanic', odnos: 'zatecen', sljedeci: 2029 };
+  if (!state.fiskalno) startFinance(state);
   state.utrka ??= null;
   state.medjuizbori ??= [];
   return state;

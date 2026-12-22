@@ -1,0 +1,493 @@
+[
+  {
+    "id": "fi1",
+    "podrucje": "Javne financije",
+    "naslov": "Pismo s jednom crvenom brojkom",
+    "vrsta": "upozorenje",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Godišnji pregled u Bruxellesu pokazao je deficit iznad tri posto BDP-a. Pismo je uljudno, a brojka u njemu crvena.",
+        "pitanje": "Ovo je zasad samo upozorenje. Drugo pismo više nije. Što odgovaramo?",
+        "odgovori": [
+          {
+            "tekst": "Režemo odmah, i to sebi: putovanja, savjetnike i nova vozila.",
+            "odmah": {
+              "deficit": -0.3,
+              "bruxelles": 4,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "proracun": 2,
+                "jedinstvo": -1
+              },
+              "tekst": "Uštede na putovanjima i savjetnicima uredno su upisane. Savjetnici su upisani u druge ustanove."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 6,
+              "tekst": "{financije} rez vlastitog vozila potpisuje bez komentara."
+            }
+          },
+          {
+            "tekst": "Šaljemo plan ušteda za iduću godinu.",
+            "odmah": {
+              "bruxelles": 2,
+              "sabor": 1,
+              "deficit": 0.1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -2,
+                "sabor": 1
+              },
+              "tekst": "Plan ušteda za iduću godinu ušao je u iduću godinu. Kao plan."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -3,
+              "tekst": "{@elise-marchand} podvlači riječ “iduću”."
+            }
+          },
+          {
+            "tekst": "Deficit je cijena plaća i mirovina. Ne diramo ga.",
+            "odmah": {
+              "javnost": 4,
+              "bruxelles": -4,
+              "deficit": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 1
+              },
+              "tekst": "Tržišta su pročitala rečenicu o plaćama i mirovinama. Kamata je porasla."
+            },
+            "reakcija": {
+              "lik": "@borislav-vujic",
+              "odnos": -5,
+              "tekst": "{@borislav-vujic} dopisuje cijenu kamate."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi2",
+    "podrucje": "Javne financije",
+    "naslov": "Drugo pismo za redom",
+    "vrsta": "otvaranje",
+    "inacice": {
+      "vlada": {
+        "donosi": "@elise-marchand",
+        "situacija": "Deficit je drugu godinu iznad tri posto. Komisija otvara postupak zbog prekomjernog deficita i traži put natrag, s brojkama i datumima.",
+        "pitanje": "Postupak je otvoren. Hoćete li ispraviti brojke rezovima, porezima ili vremenom?",
+        "odgovori": [
+          {
+            "tekst": "Rezovima. Rashodi rastu sporije od gospodarstva.",
+            "odmah": {
+              "deficit": -0.5,
+              "bruxelles": 4,
+              "javnost": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 4,
+                "bdp": -0.1
+              },
+              "tekst": "Rezovi iz postupka zatvorili su dio rupe, a s njom i nekoliko odjela."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 4,
+              "tekst": "{financije} raspoređuje crvene olovke po ministarstvima."
+            }
+          },
+          {
+            "tekst": "Porezima: na dobit banaka, luksuz i prazne stanove.",
+            "odmah": {
+              "deficit": -0.4,
+              "bruxelles": 2,
+              "sabor": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 3,
+                "bdp": -0.1
+              },
+              "tekst": "Novi porezi donose novac. Banke su ga našle u naknadama."
+            },
+            "reakcija": {
+              "lik": "@igor-vranjesic",
+              "odnos": -5,
+              "tekst": "{@igor-vranjesic} pita što je danas luksuz."
+            }
+          },
+          {
+            "tekst": "Vremenom. Tražimo četiri godine umjesto dvije.",
+            "odmah": {
+              "javnost": 2,
+              "sabor": 2,
+              "bruxelles": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": -2,
+                "proracun": -1
+              },
+              "tekst": "Dulji rok u postupku odobren je, uz češće preglede."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -4,
+              "tekst": "{@elise-marchand} odobrava kalendar, ali ne i razloge."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi3",
+    "podrucje": "Javne financije",
+    "naslov": "Kontrolori za trećim stolom",
+    "vrsta": "mjere",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Tri stručnjaka Komisije sjede u Ministarstvu financija i otvaraju svaku ladicu. Pronašli su jamstva za koja nitko nije pitao.",
+        "pitanje": "Žele popis konkretnih mjera do petka. Što stavljamo na prvo mjesto?",
+        "odgovori": [
+          {
+            "tekst": "Zamrzavanje zapošljavanja u državnoj upravi.",
+            "odmah": {
+              "deficit": -0.35,
+              "bruxelles": 3,
+              "sabor": -4,
+              "javnost": 1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 2,
+                "sabor": -1
+              },
+              "tekst": "Zapošljavanje je zamrznuto, osim ugovora o djelu, kojih je sve više."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -5,
+              "tekst": "{klub} javlja da u tri županije više nitko ne podiže telefon."
+            }
+          },
+          {
+            "tekst": "Prodaju državnih stanova i zemljišta.",
+            "odmah": {
+              "deficit": -0.4,
+              "proracun": 2,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Prodaja državnih stanova donijela je novac jednom, a pitanja više puta."
+            },
+            "reakcija": {
+              "lik": "@nika-soldo",
+              "odnos": -5,
+              "tekst": "{@nika-soldo} donosi popis obitelji koje bi u njima stanovale."
+            }
+          },
+          {
+            "tekst": "Sporiji rast mirovina i naknada.",
+            "odmah": {
+              "deficit": -0.45,
+              "bruxelles": 2,
+              "javnost": -7
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 3,
+                "javnost": -1
+              },
+              "tekst": "Sporiji rast naknada vidi se u tablici i na tržnici."
+            },
+            "reakcija": {
+              "lik": "@stjepan-horvatek",
+              "odnos": -7,
+              "tekst": "{@stjepan-horvatek} poziva stručnjake na ručak od jedne mirovine."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi4",
+    "podrucje": "Javne financije",
+    "naslov": "Rok koji je prošao jučer",
+    "vrsta": "mjere",
+    "inacice": {
+      "vlada": {
+        "donosi": "eufondovi",
+        "situacija": "Rok iz postupka istekao je, a deficit je i dalje iznad crte. Dio europskih isplata čeka na nečiji potpis u Bruxellesu.",
+        "pitanje": "Fondovi nisu zaustavljeni. Samo su prestali žuriti. Kako ih ubrzavamo?",
+        "odgovori": [
+          {
+            "tekst": "Hitnim rebalansom, već ovaj mjesec.",
+            "odmah": {
+              "deficit": -0.5,
+              "bruxelles": 4,
+              "javnost": -3,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 2,
+                "javnost": -1
+              },
+              "tekst": "Hitni rebalans vratio je isplate iz fondova u normalan ritam."
+            },
+            "reakcija": {
+              "lik": "eufondovi",
+              "odnos": 5,
+              "tekst": "{eufondovi} zove Bruxelles s dobrom viješću i lošom vezom."
+            }
+          },
+          {
+            "tekst": "Privremenim porezom na ekstraprofit.",
+            "odmah": {
+              "deficit": -0.35,
+              "javnost": 3,
+              "bruxelles": 1,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": -0.15,
+                "proracun": 2
+              },
+              "tekst": "Privremeni porez postao je stalan. Ekstraprofit nije."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": -5,
+              "tekst": "{gospodarstvo} pita koliko traje “privremeno”."
+            }
+          },
+          {
+            "tekst": "Razgovorom na najvišoj razini.",
+            "odmah": {
+              "sabor": 2,
+              "jedinstvo": 1,
+              "bruxelles": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "bruxelles": -2,
+                "proracun": -2
+              },
+              "tekst": "Nakon razgovora na najvišoj razini isplate i dalje kasne, ali s poštovanjem."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -3,
+              "tekst": "{@elise-marchand} sluša do kraja i ponavlja brojku."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi5",
+    "podrucje": "Javne financije",
+    "naslov": "Kazna u milijardama",
+    "vrsta": "sankcija",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Deficit se ne spušta, a Vijeće raspravlja o obustavi dijela fondova. Gradilišta škola i pruga prva bi stala.",
+        "pitanje": "Ovo više nije pismo. Ovo je račun. Kako ga izbjegavamo?",
+        "odgovori": [
+          {
+            "tekst": "Potpisujemo sve što traže, bez zvjezdica.",
+            "odmah": {
+              "deficit": -0.8,
+              "bruxelles": 6,
+              "javnost": -7,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 5,
+                "javnost": -1
+              },
+              "tekst": "Mjere bez zvjezdica djeluju. Vlada ih više ne spominje na skupovima."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 3,
+              "tekst": "{financije} potpisuje i traži da se prozor otvori."
+            }
+          },
+          {
+            "tekst": "Podižemo PDV za jedan bod.",
+            "odmah": {
+              "deficit": -0.7,
+              "proracun": 3,
+              "javnost": -8
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": -0.2,
+                "proracun": 2
+              },
+              "tekst": "Viši PDV popravio je deficit i pokvario tržnicu."
+            },
+            "reakcija": {
+              "lik": "@jadranka-lovrek",
+              "odnos": -6,
+              "tekst": "{@jadranka-lovrek} računa PDV na strpljenje."
+            }
+          },
+          {
+            "tekst": "Neka obustave. Gradimo svojim novcem.",
+            "odmah": {
+              "jedinstvo": 3,
+              "javnost": 1,
+              "bruxelles": -8,
+              "deficit": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -5,
+                "bdp": -0.2
+              },
+              "tekst": "Obustavljeni fondovi zaustavili su sedam gradilišta. Ograde stoje."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": -6,
+              "tekst": "{promet} čuva kacige za bolja vremena."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi6",
+    "podrucje": "Javne financije",
+    "naslov": "Zatvorena mapa",
+    "vrsta": "izlaz",
+    "inacice": {
+      "vlada": {
+        "donosi": "@elise-marchand",
+        "situacija": "Deficit je ponovno ispod tri posto i Komisija zatvara postupak. Mapa je teška četiri kilograma i sada je vaša.",
+        "pitanje": "Čestitam. Što ćete s prostorom koji ste izborili?",
+        "odgovori": [
+          {
+            "tekst": "Čuvamo ga. Zakon neka ograniči i sljedeće vlade.",
+            "odmah": {
+              "bruxelles": 6,
+              "deficit": -0.1,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 3,
+                "javnost": -1
+              },
+              "tekst": "Zakon o urednim financijama drži se. Čak ga i oporba navodi."
+            },
+            "reakcija": {
+              "lik": "@borislav-vujic",
+              "odnos": 6,
+              "tekst": "{@borislav-vujic} šalje čestitku od dvije riječi. To je mnogo."
+            }
+          },
+          {
+            "tekst": "Vraćamo ljudima dio onoga čega su se odrekli.",
+            "odmah": {
+              "javnost": 6,
+              "bruxelles": 1,
+              "deficit": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -2
+              },
+              "tekst": "Povrat nakon postupka stigao je na račune. Tablica se malo zacrvenjela."
+            },
+            "reakcija": {
+              "lik": "socijala",
+              "odnos": 5,
+              "tekst": "{socijala} piše popis i prvi put ga ne mora skraćivati."
+            }
+          },
+          {
+            "tekst": "Ulažemo u škole i pruge koje su čekale.",
+            "odmah": {
+              "bruxelles": 3,
+              "javnost": 2,
+              "deficit": 0.15
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "bdp": 0.25,
+                "proracun": -1
+              },
+              "tekst": "Gradilišta zaustavljena u postupku sada su škole i pruge."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": 6,
+              "tekst": "{promet} skida prašinu s ograda."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

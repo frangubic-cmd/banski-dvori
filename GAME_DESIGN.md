@@ -127,6 +127,15 @@ Rules in `js/engine/midterm.js`, numbers in `data/izbori.json`, events in `medju
 
 **Rival delegates** (0 to 1000, start 280) are the party rival's support.
 
+## 7b. Public finances under EU rules
+
+Rules in `js/engine/finance.js`, numbers in `data/financije.json`, events in `fiskalno.json`.
+
+- **Deficit** (% of GDP, start 2.8) moves each quarter 20 % of the way to 2.65 + 0.055 × (44 − budget indicator), ± 0.06. The yearly budget adds 0.1 per raised department and takes away 0.3 for higher taxes. Answers can move it directly.
+- **Debt** (% of GDP, start 55) changes each quarter by deficit / 4 − debt × nominal growth / 400. Nominal growth = 3.6 + 2 × yearly change of `bdp`, so faster growth lowers the ratio.
+- **Review** every summer from 2029. Deficit above 3.0: a warning. Again next summer: an excessive deficit procedure. While it is open there is a check every half a year: measures, deadline, then suspended funds.
+- **Cost of the procedure**: Brussels −1 a quarter, from the third check also budget −1.5. At 3.0 or less it closes: public +3, Brussels +6, 10 legacy points.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

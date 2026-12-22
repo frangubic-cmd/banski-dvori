@@ -34,6 +34,8 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
       state.delegati = clamp(Math.round(state.delegati + value), 0, 1000);
     } else if (key === 'predsjednik') {
       changeRelation(state, state.predsjednik.lik, value);
+    } else if (key === 'deficit') {
+      state.deficit = round2(clamp(state.deficit + value, -2, 9));
     } else if (key === 'bdp') {
       // National index, EU27 = 100. Small steps, so it keeps two decimals.
       state.bdp = round2(clamp(state.bdp + value, 30, 250));
@@ -43,7 +45,7 @@ export function applyEffects(state, effects, { partner = null, soften = true } =
       if (value > 0 && now > 62) value = round1(value * Math.max(0.2, 1 - (now - 62) / 40));
       state.vlada[key] = clamp(round1(now + value));
     }
-    shown[key] = (key === 'bdp' ? round2 : round1)((shown[key] || 0) + value);
+    shown[key] = (['bdp', 'deficit'].includes(key) ? round2 : round1)((shown[key] || 0) + value);
   }
   return shown;
 }

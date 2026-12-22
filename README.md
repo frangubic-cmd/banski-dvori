@@ -83,6 +83,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `bdp.json` | BDP po stanovniku svih država, trendovi, naslovi i pravila rasta |
 | `izbori.json`, `medjuizbori.json` | lokalni, europski i predsjednički izbori |
 | `predsjednik.json` | sukobi i suradnja s Pantovčakom |
+| `financije.json`, `fiskalno.json` | deficit, javni dug i postupak Europske komisije |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |

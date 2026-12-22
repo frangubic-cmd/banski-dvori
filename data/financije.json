@@ -1,0 +1,58 @@
+{
+ "napomena": "Početak 2028. procjena je na temelju stvarnih podataka za 2025. (deficit 3,0 % BDP-a, dug oko 56 %).",
+ "pocetak": {
+  "deficit": 2.8,
+  "dug": 55
+ },
+ "granica": 3,
+ "granicaDuga": 60,
+ "kretanje": {
+  "cilj": 2.65,
+  "sredinaProracuna": 44,
+  "poBodu": 0.055,
+  "brzina": 0.2,
+  "slucajno": 0.06
+ },
+ "proracun": {
+  "rashod": 0.1,
+  "porez": -0.3
+ },
+ "dug": {
+  "nominalniRast": 3.6,
+  "poRastuBdpa": 2
+ },
+ "postupak": {
+  "bruxelles": -1,
+  "sankcijaProracun": -1.5,
+  "korakSankcije": 3,
+  "izlaz": {
+   "javnost": 3,
+   "bruxelles": 6
+  },
+  "bodovi": 10
+ },
+ "usporedba": {
+  "izvor": "Eurostat, travanj 2026. Prikazane su države za koje igra ima podatak.",
+  "godina": 2025,
+  "saldo": {
+   "RO": -7.9,
+   "PL": -7.3,
+   "BE": -5.2,
+   "FR": -5.1,
+   "HU": -4.7,
+   "SK": -4.5,
+   "AT": -4.2,
+   "BG": -3.5,
+   "FI": -3.4,
+   "IT": -3.1,
+   "PT": 0.7,
+   "EL": 1.7,
+   "IE": 1.8,
+   "DK": 2.9,
+   "CY": 3.4
+  },
+  "hr": -3.0,
+  "dugEU": 81.7,
+  "dugHR": 56
+ }
+}

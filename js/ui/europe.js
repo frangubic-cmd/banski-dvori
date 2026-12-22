@@ -63,6 +63,25 @@ export function readChart(state, svg, clientX) {
 
 const table = (rows, places) => `<table class="ljestvica"><thead><tr>${places ? '<th>Mj.</th>' : ''}<th>Država</th><th>2025.</th><th>Sada</th></tr></thead><tbody>${rows.map((c, i) => `<tr${c.kod === 'HR' ? ' class="hr"' : ''}>${places ? `<td>${i + 1}.</td>` : ''}<td>${esc(c.naziv)}</td><td>${c.v2025}</td><td><b>${num(c.sada, 1)}</b></td></tr>`).join('')}</tbody></table>`;
 
+function finance(state) {
+  const f = D.financije;
+  const u = f.usporedba;
+  const h = state.fiskalno.povijest;
+  const p = state.fiskalno.postupak;
+  let graph = '';
+  if (h.length > 1) {
+    const hi = Math.max(5, ...h.map((x) => x.d)) + 0.3;
+    const lo = Math.min(0, ...h.map((x) => x.d));
+    const x = (i) => L + (i * (W - L - 40)) / (h.length - 1);
+    const y = (v) => 10 + ((hi - v) * 100) / (hi - lo);
+    graph = `<svg class="graf" viewBox="0 0 ${W} 124" role="img" aria-label="Deficit od ${num(h[0].d, 1)} do ${num(h.at(-1).d, 1)} posto BDP-a"><path d="M${L} ${y(0)}H${W - 40}" stroke="#e4d9c0"/><path d="M${L} ${y(3)}H${W - 40}" stroke="#a02f26" stroke-dasharray="4 4"/><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">0</text><text x="${L - 6}" y="${y(3) + 4}" text-anchor="end">3</text><polyline points="${h.map((v, i) => `${x(i).toFixed(1)},${y(v.d).toFixed(1)}`).join(' ')}" fill="none" stroke="#23477a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(h.length - 1)}" cy="${y(h.at(-1).d)}" r="4" fill="#23477a"/><text class="kraj-crte" x="${x(h.length - 1) + 8}" y="${y(h.at(-1).d) + 4}">${num(h.at(-1).d, 1)}</text></svg><small>Deficit po tromjesečjima u % BDP-a. Isprekidana crta je granica EU-a.</small>`;
+  }
+  const rows = [...Object.entries(u.saldo), ['HR', u.hr]].sort((a, b) => a[1] - b[1]);
+  return `<h2>Javne financije</h2><div class="kartica"><div class="stavka"><span>Deficit<small>Granica EU-a je 3 % BDP-a</small></span><b class="${state.deficit > 3.04 ? 'minus' : ''}">${num(state.deficit, 1)} %</b></div><div class="stavka"><span>Javni dug<small>Granica EU-a je 60 %. Prosjek EU-a 2025.: ${num(u.dugEU, 1)} %</small></span><b class="${state.dug > 60 ? 'minus' : ''}">${num(state.dug, 1)} %</b></div>
+  ${p ? `<p class="obavijest los"><b>Otvoren je postupak zbog prekomjernog deficita.</b> ${p.korak >= f.postupak.korakSankcije ? 'Dio europskog novca je obustavljen.' : 'Bruxelles svako pola godine pregledava mjere.'} Završava kad deficit padne na 3 %.</p>` : state.fiskalno.upozorenja ? '<p class="obavijest">Komisija je poslala upozorenje. Ako deficit i sljedećeg ljeta bude iznad 3 %, otvara postupak.</p>' : ''}${graph}<p class="mali-tekst">${esc(f.napomena)}</p></div>
+  <details class="kartica"><summary>Stvarni saldo država EU-a za ${u.godina}.</summary><table class="ljestvica"><thead><tr><th>Država</th><th></th><th>% BDP-a</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr${k === 'HR' ? ' class="hr"' : ''}><td>${esc(D.bdp.drzave.find((c) => c.kod === k).naziv)}</td><td></td><td><b>${signed(v)}</b></td></tr>`).join('')}</tbody></table><small>Minus je deficit, plus višak. ${esc(u.izvor)}</small></details>`;
+}
+
 export function europeScreen(state) {
   const from = state.europa.pocetak;
   const now = rank(state);
@@ -71,6 +90,7 @@ export function europeScreen(state) {
   <div class="kartica bdp-glavno"><p class="velika-brojka">${num(state.bdp, 1)}</p><p><b>${now}. od 27</b> u EU-u<small>Na početku ${num(from.bdp, 1)} i ${from.rang}. mjesto. Promjena: ${signed(change)}</small></p></div>
   <h2>Hrvatska i najbliži susjedi na ljestvici</h2><div class="kartica">${chart(state)}</div>
   <p class="obavijest">${esc(D.bdp.napomena)}</p>
+  ${finance(state)}
   <h2>Europska unija</h2><div class="kartica">${table(ranking(state), true)}</div>
   <h2>Izvan Europske unije</h2><div class="kartica">${table(ranking(state, false), false)}</div>
   <p class="mali-tekst">Izvor za 2025.: ${esc(D.bdp.izvor)}.</p></div>${footer(button('Natrag', 'natrag'))}`;

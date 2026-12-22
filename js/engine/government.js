@@ -2,6 +2,7 @@ import { D, partyInfo } from './data.js';
 import { between, clamp, rand, round1 } from './rng.js';
 import { party, roleHolder } from './text.js';
 import { closeEconomy } from './europe.js';
+import { budgetDeficit, closeFinance, procedureCost } from './finance.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
 
 export const QUARTERS = 16;
@@ -60,7 +61,11 @@ export function closeQuarter(state) {
     const p = v.partneri[id];
     if (p.zadovoljstvo > 70) p.zadovoljstvo = round1(p.zadovoljstvo - 1.5);
   }
+  const before = state.bdp;
   notes.push({ tekst: 'Gospodarstvo (EU = 100)', promjene: closeEconomy(state) });
+  const cost = procedureCost(state);
+  if (cost) add('Postupak zbog prekomjernog deficita', cost);
+  notes.push({ tekst: 'Javne financije (% BDP-a)', promjene: closeFinance(state, state.bdp - before) });
   v.povijest.push({ q: v.tromjesecje, javnost: v.javnost, proracun: v.proracun, bruxelles: v.bruxelles, ruke: parliamentHands(state) });
   state.brojac.tromjesecja++;
   return notes;
@@ -122,6 +127,7 @@ export function budgetEffects(state, plan) {
   const tax = plan.porezi;
   const effects = { proracun: round1(1 - spend * BUDGET_STEP + tax * 5), javnost: round1(mood - tax * 4.5) };
   const overspend = Math.max(0, spend - tax * 2);
+  effects.deficit = budgetDeficit(plan);
   effects.bruxelles = spend <= 0 ? 1.5 : overspend > 3 ? -3 : 0;
   const partneri = {};
   for (const id of partnerIds(state)) {

@@ -53,3 +53,7 @@
 | Older saves past 2030 hold the presidential election in their next winter | Nobody loses the feature, and the later calendar stays the official one. |
 | A clash with Pantovčak replaces the press conference | The quarter keeps its length. |
 | The party leader and the party rival cannot run for president | One would end the game, the other would remove the main opponent in the party. |
+| Deficit is shown as a positive number, the EU comparison as a signed balance | A deficit of 2.8 is how people speak; the comparison also has surpluses. |
+| The comparison lists only countries whose 2025 balance we could confirm | Eurostat's site is not reachable from the build machine, and guessed numbers would look real. |
+| Fiscal reviews start in summer 2029 | The first summer belongs to the previous government. |
+| The procedure ends at the first check with 3.0 % or less | The real rule is slower, but the player needs a clear goal. |

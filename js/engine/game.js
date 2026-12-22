@@ -12,6 +12,7 @@ import * as G from './government.js';
 import { eurostat, startEurope } from './europe.js';
 import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
+import { review } from './finance.js';
 import { finish } from './ending.js';
 
 export const VERSION = 1;
@@ -89,6 +90,7 @@ const STEPS = {
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  fiskalno: (s, st) => openEvent(s, st.id, { kind: 'fiskalno' }),
   predsjednik: (s, st) => openEvent(s, st.id, { kind: 'pantovcak' }),
   konferencija: (s) => openEvent(s, drawEvent(s, 'konferencije'), { kind: 'konferencija' }),
   aktualni: (s) => questionTime(s),
@@ -235,6 +237,8 @@ function startQuarter(state) {
   const due = takeDueDelayed(state);
   if (due.length) steps.push({ k: 'vijesti', due });
   steps.push({ k: 'provjera' });
+  const fiscal = review(state);
+  if (fiscal) steps.push({ k: 'fiskalno', id: fiscal });
   if (q % 4 === 1) steps.push({ k: 'reforma' });
   steps.push({ k: 'kriza' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
