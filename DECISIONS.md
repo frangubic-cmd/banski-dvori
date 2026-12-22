@@ -69,3 +69,6 @@
 | The number of foreign workers is shown in grey, neither good nor bad | It helps growth and heats up the debate; the game does not judge people. |
 | Start values are rounded from 2025 data | DZS: 3,874,993 people in mid-2025, net migration +19,180, natural change −17,528. About 113 thousand foreigners had valid permits. |
 | Events about foreign workers never make them the joke | Satire is aimed at offices, landlords and politicians. |
+| County outlines come from Natural Earth (public domain) through the `datamaps` package (MIT) | Free to use, small after simplification (about 20 kB). |
+| Each county belongs to one district on the map | The real district borders cut through counties and Zagreb; exact borders would not be readable on a phone. |
+| Districts 1, 2, 6 and 7 are repeated in an enlarged Zagreb circle | They would be a few pixels wide otherwise. |

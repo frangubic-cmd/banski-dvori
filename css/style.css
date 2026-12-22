@@ -28,6 +28,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px so
 .traka{display:flex;gap:18px;width:100%;margin-top:7px;padding:5px 0 0;min-height:30px;background:none;border:0;border-top:1px solid #424a60;color:#c3bcae;font-size:13px;text-align:left;white-space:nowrap}.traka b{color:#f6eedd;font-variant-numeric:tabular-nums}.traka .los b{color:#ff9d8f}
 details.kartica summary{font-weight:650;min-height:32px;padding:4px 0}
 .cip.mirno{background:#e4e2dc;color:#3b3f4c}.nagovjestaj i.mirno{color:#555a68}
+.hrvatska{display:block;width:100%;height:auto;max-width:460px;margin:0 auto 6px}.hrvatska text{font-size:13px;font-weight:700;fill:#1f2433}.hrvatska text.na-tamnom{fill:#fff}.hrvatska text.mali{font-size:10px;font-weight:400;fill:#555a68}
 /* buttons */
 .gumb{display:block;width:100%;min-height:50px;padding:11px 16px;border-radius:8px;border:2px solid var(--ink);font-weight:650;background:var(--card);margin:0 0 10px}
 .gumb small{color:inherit;opacity:.85;font-weight:400}

@@ -2,6 +2,7 @@
 import { D, partyInfo } from '../engine/data.js';
 import { startingShare } from '../engine/midterm.js';
 import { jobTitle, party } from '../engine/text.js';
+import { countyMap } from './map.js';
 import { button, chips, esc, footer, num, person, portrait, successors } from './parts.js';
 
 const LOCAL = { naziv: 'Lokalne i nezavisne liste', boja: '#7d7d7d' };
@@ -37,7 +38,9 @@ export function raceResult(s) {
     for (const z of e.zupanije) count[z.pobjednik] = (count[z.pobjednik] || 0) + 1;
     const line = (z) => `<tr class="${z.pobjednik === own ? 'hr' : ''}"><td>${esc(z.naziv)}</td><td><i class="tocka" style="background:${listInfo(z.pobjednik).boja}"></i>${esc(listInfo(z.pobjednik).naziv)}</td><td><b>${num(z.udjeli[z.pobjednik])} %</b></td></tr>`;
     const table = (list) => `<div class="kartica"><table class="ljestvica rezultati"><thead><tr><th>Mjesto</th><th>Pobjednik</th><th>Glasovi</th></tr></thead><tbody>${list.map(line).join('')}</tbody></table></div>`;
-    body = `<div class="kartica"><strong>Osvojene županije i Zagreb</strong><div class="trake">${Object.entries(count).sort((a, b) => b[1] - a[1]).map(([id, v]) => bar(id, v, 21)).join('')}</div><small>Vaša lista: ${e.osvojeno} od 21. Uobičajeno bi osvojila ${e.prije}.</small></div>
+    const byCode = Object.fromEntries(e.zupanije.map((z) => [z.kod, z]));
+    const map = countyMap('Pobjednici po županijama', (kod) => { const z = byCode[kod]; const w = listInfo(z.pobjednik); return { boja: w.boja, opis: `${z.naziv}: ${w.naziv} ${num(z.udjeli[z.pobjednik])} %` }; });
+    body = `<div class="kartica">${map}<strong>Osvojene županije i Zagreb</strong><div class="trake">${Object.entries(count).sort((a, b) => b[1] - a[1]).map(([id, v]) => bar(id, v, 21)).join('')}</div><small>Vaša lista: ${e.osvojeno} od 21. Uobičajeno bi osvojila ${e.prije}.</small></div>
     <h2>Četiri najveća grada</h2>${table(e.gradovi)}<h2>Županije</h2>${table(e.zupanije)}`;
   } else {
     const order = Object.entries(e.udjeli).sort((a, b) => b[1] - a[1]);

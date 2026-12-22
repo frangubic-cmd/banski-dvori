@@ -167,6 +167,10 @@ Rules in `js/engine/population.js`, numbers in `data/stanovnistvo.json`, 10 even
 - **Pensions**: every 10 thousand people fewer than at the start cost 0.12 budget points a quarter, at most 1.2. More people bring the same.
 - **Debate**: above 150 thousand foreign workers public support falls by 0.12 a quarter per 10 thousand, at most 0.8.
 
+## 7g. Map
+
+`data/karta.json` holds simplified outlines of the 21 counties, `js/ui/map.js` draws them as SVG. Election night: winner and seats per district. Local elections: winner per county. "Stanje Vlade": support per district = public + 3.5 × (seats of the government's lists there − average).
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

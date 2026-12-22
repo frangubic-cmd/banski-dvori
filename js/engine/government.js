@@ -227,3 +227,12 @@ export function settlePromises(state, tema, odabir) {
   state.reforme.push({ tema, razina: odabir === 0 ? 1 : 0.5, mandat: state.mandat });
   return hit.map((o) => o.tekst);
 }
+
+// Public support in each district: the national number shifted by how strong
+// the government's lists were there at the last election.
+export function regionalSupport(state) {
+  const lists = party(state).lista === 'MOST' ? ['MOST', 'HDZ'] : [party(state).lista];
+  const seats = state.izbori.jedinice.map((d) => lists.reduce((s, id) => s + (d[id] || 0), 0));
+  const mean = seats.reduce((a, b) => a + b, 0) / seats.length;
+  return seats.map((n) => Math.round(clamp(state.vlada.javnost + (n - mean) * 3.5)));
+}
