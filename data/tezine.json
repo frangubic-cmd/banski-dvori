@@ -1,0 +1,48 @@
+{
+ "lako": {
+  "naziv": "Lako",
+  "opis": "Bolji početak, mirniji mandat i strpljivi partneri. Bodovi × 0,8.",
+  "pocetak": {
+   "rejting": 1.5,
+   "jedinstvo": 6,
+   "budzet": 10,
+   "imidz": 4
+  },
+  "vlast": 6,
+  "dobro": 1.12,
+  "dodatnaKriza": 0,
+  "mirnaCetvrt": 0.25,
+  "partneri": 0.8,
+  "prag": -4,
+  "bodovi": 0.8
+ },
+ "normalno": {
+  "naziv": "Normalno",
+  "opis": "Igra kakva je zamišljena.",
+  "pocetak": {},
+  "vlast": 0,
+  "dobro": 1,
+  "dodatnaKriza": 0,
+  "mirnaCetvrt": 0,
+  "partneri": 1,
+  "prag": 0,
+  "bodovi": 1
+ },
+ "tesko": {
+  "naziv": "Teško",
+  "opis": "Slabiji početak, više kriza, manji učinak dobrih odluka i stroži partneri. Bodovi × 1,3.",
+  "pocetak": {
+   "rejting": -1.5,
+   "jedinstvo": -5,
+   "budzet": -10,
+   "imidz": -4
+  },
+  "vlast": -5,
+  "dobro": 0.88,
+  "dodatnaKriza": 0.3,
+  "mirnaCetvrt": 0,
+  "partneri": 1.2,
+  "prag": 3,
+  "bodovi": 1.3
+ }
+}

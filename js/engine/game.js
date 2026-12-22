@@ -15,11 +15,12 @@ import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
 import { mark, note } from './chronicle.js';
+import { level } from './difficulty.js';
 import { finish } from './ending.js';
 
 export const VERSION = 1;
 
-export function newGame(partyId, seed = Date.now() % 2147483647) {
+export function newGame(partyId, seed = Date.now() % 2147483647, tezina = 'normalno') {
   const p = D.stranka[partyId];
   const own = D.stranke.liste[p.lista];
   const state = {
@@ -32,6 +33,9 @@ export function newGame(partyId, seed = Date.now() % 2147483647) {
     kabinet: null, vlada: null, izbori: null, pregovori: null,
     brojac: { mandati: 0, tromjesecja: 0, izbori: 0 }, red: [], ekran: { vrsta: 'priprema', korak: 0 },
   };
+  state.tezina = tezina;
+  for (const [k, v] of Object.entries(level(state).pocetak)) state[k] = round1(state[k] + v);
+  state.polazniRejting = state.rejting;
   resetCampaign(state);
   state.nositelji = C.suggestCandidates(state);
   startEurope(state);
@@ -262,7 +266,9 @@ function startQuarter(state) {
   const fiscal = review(state);
   if (fiscal) steps.push({ k: 'fiskalno', id: fiscal });
   if (q % 4 === 1) steps.push({ k: 'reforma' });
-  steps.push({ k: 'kriza' });
+  const l = level(state);
+  if (!l.mirnaCetvrt || rand(state) >= l.mirnaCetvrt) steps.push({ k: 'kriza' });
+  if (l.dodatnaKriza && rand(state) < l.dodatnaKriza) steps.push({ k: 'kriza' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
   if (q % 4 === 3 || q % 4 === 0) steps.push({ k: 'rast' });
   if (q % 4 === 0) steps.push({ k: 'demografija' });

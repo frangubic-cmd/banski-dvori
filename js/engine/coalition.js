@@ -2,6 +2,7 @@ import { D, partyInfo } from './data.js';
 import { between, clamp, rand, round1 } from './rng.js';
 import { party } from './text.js';
 import { changeRelation } from './effects.js';
+import { level } from './difficulty.js';
 import { partnerPeople, proposeCabinet } from './cabinet.js';
 
 export const MAJORITY = 76;
@@ -65,7 +66,7 @@ export function meet(state, id, acceptedIds) {
   }
   actor.interes = round1(actor.interes + 2 + between(state, -1.5, 2.5));
   t.sastanci--;
-  const yes = currentInterest(state, id) >= D.pregovori.prag;
+  const yes = currentInterest(state, id) >= D.pregovori.prag + level(state).prag;
   if (yes) {
     actor.status = 'potpisao';
     changeRelation(state, def.lik, 8);

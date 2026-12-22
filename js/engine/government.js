@@ -5,6 +5,7 @@ import { closeCabinet, eligible } from './cabinet.js';
 import { closeEconomy } from './europe.js';
 import { budgetDeficit, closeFinance, procedureCost } from './finance.js';
 import { closePopulation } from './population.js';
+import { level } from './difficulty.js';
 import { note } from './chronicle.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
 
@@ -26,6 +27,7 @@ export function startGovernment(state, gov) {
     bruxelles: old ? clamp(old.bruxelles * 0.7 + 17) : 58,
     zadnje: {}, povijest: [], rekonstrukcija: 0, resoriPartnera: gov.fromPartners || {}, smjene: 0,
   };
+  for (const k of ['javnost', 'proracun', 'bruxelles']) state.vlada[k] = clamp(round1(state.vlada[k] + level(state).vlast));
   state.kabinet = gov.cabinet;
   leaveCabinet(state, Object.keys(gov.cabinet).filter((r) => gov.cabinet[r] === state.predsjednik.lik));
   state.premijer = gov.premier;

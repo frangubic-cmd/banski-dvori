@@ -90,6 +90,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `karta.json` | karta županija i izbornih jedinica (izvor: Natural Earth) |
 | `odjeci.json` | predlošci za naslovnice i komentare na mrežama |
 | `postignuca.json` | nazivi i opisi postignuća |
+| `tezine.json` | brojke za lako, normalno i teško |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |

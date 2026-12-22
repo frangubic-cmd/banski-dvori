@@ -1,6 +1,7 @@
 import { D } from './data.js';
 import { clamp, round1, round2 } from './rng.js';
 import { changePopulation } from './population.js';
+import { level } from './difficulty.js';
 import { party, roleHolder } from './text.js';
 
 export const CAMPAIGN = ['rejting', 'budzet', 'jedinstvo', 'imidz', 'protivnik'];
@@ -64,6 +65,7 @@ function mediaFactor(state, value) {
 
 export function bumpPartner(state, id, delta) {
   const p = state.vlada.partneri[id];
+  if (p && delta < 0) delta *= level(state).partneri;
   if (p) p.zadovoljstvo = clamp(round1(p.zadovoljstvo + delta));
 }
 

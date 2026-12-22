@@ -58,6 +58,7 @@ export const RULES = {
   obecanja: (s) => kept(s) > 4,
   proracuni: (s) => f(s, 'proracunIzPrve') > 3,
   povratak: (s) => s.stanovnistvo.migracije >= 24,
+  tesko: (s) => s.tezina === 'tesko' && f(s, 'mandat') > 0,
   rekord: (s) => s.izbori && (party(s).lista === 'LIJEVI' ? s.izbori.mandati.LIJEVI : s.izbori.vlastiti) >= 70,
 };
 export const reached = (state) => D.postignuca.filter((p) => RULES[p.id](state)).map((p) => p.id);

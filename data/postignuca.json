@@ -163,5 +163,10 @@
   "id": "rekord",
   "naziv": "Sedamdeset plus",
   "opis": "Osvoji 70 ili više mandata na izborima."
+ },
+ {
+  "id": "tesko",
+  "naziv": "Bez pomoćnih kotača",
+  "opis": "Dovrši puni mandat na težini “Teško”."
  }
 ]

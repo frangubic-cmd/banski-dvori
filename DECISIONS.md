@@ -76,3 +76,6 @@
 | Headlines name real media from `mediji.json` but only describe the effect in general words | No invented facts or accusations under a real newspaper's name. |
 | Achievements are stored apart from saved games | They belong to the player, not to one game; deleting a save keeps them. |
 | A game saved before this feature starts its chronicle with the decisions it still remembers | Older elections and affairs were not recorded. |
+| Harm from answers and later growth do not depend on difficulty | GDP stays realistic on every level. |
+| The final score is multiplied and the level is written next to it | A result on hard should be worth more. |
+| Games saved before this feature continue on normal | Nothing changes for them. |

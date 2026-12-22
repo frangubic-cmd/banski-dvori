@@ -29,10 +29,10 @@ function value(state, effects) {
 // style: 'dobar' looks at visible effects, 'nasumican' is random, 'los' picks the worst.
 // 'prosjecan' answers half of the events well, with some regard for later growth, and half at random.
 // 'rast' plays well and also looks at later growth, 'protiv' plays well but ignores the harm to growth.
-export function play(partyId, seed, plan, { maxSteps = 6000, onStep } = {}) {
+export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'normalno' } = {}) {
   const growth = { rast: 14, protiv: -14, prosjecan: 5 }[plan] || 0;
   const style = growth ? 'dobar' : plan;
-  const s = Game.newGame(partyId, seed);
+  const s = Game.newGame(partyId, seed, level);
   let r = seed * 7919 + 13;
   const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
   let coin = [-1, false];

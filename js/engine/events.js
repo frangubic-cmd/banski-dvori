@@ -2,6 +2,7 @@ import { D } from './data.js';
 import { pick, shuffle } from './rng.js';
 import { applyEffects, changeRelation, scheduleDelayed, clock } from './effects.js';
 import { fill, roleHolder } from './text.js';
+import { byDifficulty } from './difficulty.js';
 import { note } from './chronicle.js';
 import { byCompetence, traits } from './cabinet.js';
 
@@ -50,6 +51,7 @@ export function answerEvent(state, index) {
     ministar = { id, resor: s.resor, sposobnost };
     a = { ...a, odmah: byCompetence(a.odmah, sposobnost), odgodjeno: { ...a.odgodjeno, ucinci: byCompetence(a.odgodjeno.ucinci, sposobnost) } };
   }
+  a = { ...a, odmah: byDifficulty(state, a.odmah), odgodjeno: { ...a.odgodjeno, ucinci: byDifficulty(state, a.odgodjeno.ucinci) } };
   const changes = applyEffects(state, a.odmah, { partner: s.partner });
   scheduleDelayed(state, a.odgodjeno, s.naslov);
   changeRelation(state, a.reakcija.lik, a.reakcija.odnos);

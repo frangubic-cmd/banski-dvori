@@ -57,9 +57,11 @@ export function gameMenu() {
 export function confirmQuit() {
   return `<div class="list">${title('Povlačiš se?', 'Partija završava i odmah dobivaš završnu ocjenu.')}${button('Da, povlačim se', 'predajaDa', '', 'opasni')}${button('Ostajem', 'natrag', '', 'sporedni')}</div>`;
 }
-export function partySelect() {
-  return `<div class="list">${title('Koju stranku vodiš?', 'Preuzimaš njezina lidera u proljeće 2028.')}
-  ${D.stranke.igrive.map((p) => `<button type="button" class="stranka" style="--boja:${p.boja}" data-a="stranka" data-v="${p.id}">${portrait(p.lider, 'srednji')}<span><strong>${esc(p.naziv)}</strong><em>${esc(D.lik[p.lider].ime)} · ${p.tezina}</em><small>${esc(p.opis)}</small></span></button>`).join('')}</div>${footer(button('Natrag', 'glavni', '', 'sporedni'))}`;
+export function partySelect(ui) {
+  const at = ui.tezina || 'normalno';
+  return `<div class="list">${title('Nova igra', 'Odaberi težinu i stranku. Preuzimaš njezina lidera u proljeće 2028.')}
+  <h2>Težina</h2><div class="segment">${Object.entries(D.tezine).map(([id, t]) => `<button type="button" class="${id === at ? 'on' : ''}" aria-pressed="${id === at}" data-a="tezina" data-v="${id}">${t.naziv}</button>`).join('')}</div><p>${esc(D.tezine[at].opis)}</p><h2>Stranka</h2>
+  ${D.stranke.igrive.map((p) => `<button type="button" class="stranka" style="--boja:${p.boja}" data-a="stranka" data-v="${p.id}">${portrait(p.lider, 'srednji')}<span><strong>${esc(p.naziv)}</strong><em>${esc(D.lik[p.lider].ime)} · početak: ${p.tezina.toLowerCase()}</em><small>${esc(p.opis)}</small></span></button>`).join('')}</div>${footer(button('Natrag', 'glavni', '', 'sporedni'))}`;
 }
 
 // ---- Preparation ----------------------------------------------------------
@@ -266,6 +268,6 @@ export function ending(s) {
   const b = e.bodovi;
   const row = (n, v, d) => `<div class="stavka"><span>${n}<small>${d}</small></span><b>${v}</b></div>`;
   return `<div class="list"><div class="novine kraj"><p class="rubrika">${esc(e.medij)} · izmišljeni članak</p><h1>${esc(e.naslov)}</h1>${portrait(party(s).lider, 'veliki')}${e.clanak.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-  <div class="kartica ocjena"><small>Ocjena vladavine</small><h1>${esc(e.ocjena.naziv)}</h1><p>${esc(e.ocjena.opis)}</p><p class="velika-brojka">${b.ukupno}<small> bodova</small></p></div>
+  <div class="kartica ocjena"><small>Ocjena vladavine</small><h1>${esc(e.ocjena.naziv)}</h1><p>${esc(e.ocjena.opis)}</p><p class="velika-brojka">${b.ukupno}<small> bodova</small></p>${b.tezina ? `<p>Težina: <b>${esc(b.tezina)}</b>${b.mnozitelj !== 1 ? ` (bodovi × ${num(b.mnozitelj, 1)})` : ''}</p>` : ''}</div>
   <div class="kartica">${row('Mandati', b.mandati, `ukupno osvojeno: ${s.brojac.mandati}`)}${row('Vladanje', b.vladanje, quartersText(s.brojac.tromjesecja))}${row('Nasljedstvo', b.nasljedstvo, `${b.rast ? `rast BDP-a ${signed(b.rast.rast)} i prekretnice (${b.rast.prekretnice}): ${b.rast.bodovi} bodova, ` : ''}reformi: ${s.reforme.length}, ispunjenih obećanja: ${s.obecanja.filter((o) => o.status === 'ispunjeno').length}`)}${row('Stanje države', b.stanje, 'Javnost, Proračun i Bruxelles')}</div><details class="kartica"><summary>Kronika ove partije</summary>${chronicleList(s, 'vazno')}</details>${button('Cijela kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}</div>${footer(button('Nova igra', 'nova') + button('Izbornik', 'glavni', '', 'sporedni'))}`;
 }

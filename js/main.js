@@ -26,7 +26,7 @@ function resetUi() {
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
-const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: S.partySelect, stanje: () => S.overview(state, ui) };
+const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), stanje: () => S.overview(state, ui) };
 const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending };
 
 function render(toTop = true) {
@@ -84,7 +84,8 @@ const ACTIONS = {
   predaja: () => open('predaja'),
   natrag: () => { overlay.pop(); render(); },
   glavni: () => { overlay = ['menu']; render(); },
-  stranka: (id) => { overlay = []; play(() => { state = Game.newGame(id); }); },
+  tezina: (id) => { ui.tezina = id; render(false); },
+  stranka: (id) => { const tezina = ui.tezina || 'normalno'; overlay = []; play(() => { state = Game.newGame(id, undefined, tezina); }); },
   predajaDa: () => { overlay = []; play(() => Game.giveUp(state)); },
   spremi: (slot) => { ui.poruka = Save.save(slot, state) ? `Spremljeno na mjesto ${slot}.` : 'Preglednik ne dopušta spremanje.'; render(false); },
   ucitaj: (slot) => { const d = Save.load(slot); if (d) { begin(d.state); Save.save('auto', state); } },

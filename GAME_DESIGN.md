@@ -179,6 +179,19 @@ Rules in `js/engine/population.js`, numbers in `data/stanovnistvo.json`, 10 even
 
 `js/engine/chronicle.js`: `note()` writes one line with its date (decisions, elections, governments, affairs, budgets, countries overtaken, procedures), `mark()` counts events for achievements. The chronicle is open from the menu and on the last screen, up to 600 lines. 33 achievements (`data/postignuca.json`) are checked after every move and kept on the device for all games together.
 
+## 7j. Difficulty
+
+`data/tezine.json`, chosen with the party at the start of a game. Normal is the base for every other table in this document.
+
+| | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| Start: polls, unity, money, image | +1.5, +6, +10, +4 | 0 | −1.5, −5, −10, −4 |
+| Start of every term: public, budget, Brussels | +6 | 0 | −5 |
+| Good effects of answers | × 1.12 | × 1 | × 0.88 |
+| Crises per quarter | none in 25 % of quarters | 1 | a second one in 30 % |
+| Partners: loss of satisfaction, threshold to sign | × 0.8, −4 | × 1, 0 | × 1.2, +3 |
+| Final score | × 0.8 | × 1 | × 1.3 |
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

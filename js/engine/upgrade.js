@@ -15,6 +15,7 @@ export function upgrade(state) {
   if (!state.stanovnistvo) startPopulation(state);
   // Affairs: running one, the ones already told, and the verdicts.
   state.afere ??= { sada: null, bile: [], sve: [], zadnja: -9 };
+  state.tezina ??= 'normalno';
   state.oznake ??= {};
   // Older saves only remember the decisions of the current game.
   state.kronika ??= state.dnevnik.map((d) => ({ vrsta: 'odluka', kad: quarterName({ mandat: d.mandat }, d.kad), tekst: d.tekst }));
