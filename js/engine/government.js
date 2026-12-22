@@ -109,7 +109,7 @@ export function pendingSpecial(state) {
   const angry = ministers.find((id) => (state.odnosi[id] || 0) <= -16 && id !== party(state).rival);
   if (angry && ready('ministar', 3)) { mark('ministar'); return { id: 'x-ministar', roles: { nezadovoljnik: angry } }; }
   const friend = people.find((id) => (state.odnosi[id] || 0) >= 16);
-  if (friend && ready('saveznik', 5)) { mark('saveznik'); return { id: 'x-saveznik', roles: { saveznik: friend } }; }
+  if (friend && ready('saveznik', 9)) { mark('saveznik'); return { id: 'x-saveznik', roles: { saveznik: friend } }; }
   return null;
 }
 

@@ -4,20 +4,20 @@ import { applyEffects, changeRelation, scheduleDelayed, clock } from './effects.
 import { fill, roleHolder } from './text.js';
 import { byDifficulty } from './difficulty.js';
 import { note } from './chronicle.js';
+import { remember } from './followups.js';
 import { byCompetence, traits } from './cabinet.js';
 
-// Returns the next unused event id from a pool; refills when all were played.
+// Returns the next unused event id from a pool. When all were played, one of those played longest ago
+// returns: `odigrano` is kept in the order of playing.
 export function drawEvent(state, pool, filter = () => true) {
   // Some events need a president from another camp.
   const candidates = D[pool].filter((e) => filter(e) && !(e.bezNasega && state.predsjednik?.odnos === 'nas'));
   let unused = candidates.filter((e) => !state.odigrano.includes(e.id));
   if (!unused.length) {
-    const ids = candidates.map((e) => e.id);
-    state.odigrano = state.odigrano.filter((id) => !ids.includes(id));
-    unused = candidates;
+    unused = [...candidates].sort((a, b) => state.odigrano.lastIndexOf(a.id) - state.odigrano.lastIndexOf(b.id)).slice(0, Math.ceil(candidates.length / 3));
   }
   const ev = pick(state, unused);
-  state.odigrano.push(ev.id);
+  state.odigrano = [...state.odigrano.filter((id) => id !== ev.id), ev.id];
   return ev.id;
 }
 
@@ -56,7 +56,8 @@ export function answerEvent(state, index) {
   scheduleDelayed(state, a.odgodjeno, s.naslov);
   changeRelation(state, a.reakcija.lik, a.reakcija.odnos);
   if (a.obecanje) addPromise(state, a.obecanje);
-  if (['kriza', 'reforma', 'proracun', 'rast'].includes(s.podvrsta)) {
+  remember(state, s.id, index, s.naslov, a.tekst);
+  if (['kriza', 'reforma', 'proracun', 'rast', 'nastavak'].includes(s.podvrsta)) {
     state.dnevnik.push({ tekst: a.tekst.replace(/^“|”$/g, ''), kad: clock(state), mandat: state.mandat });
   }
   if (state.faza === 'vladanje' && !['konferencija', 'aktualni', 'pantovcak', 'utrka', 'zakon', 'veto', 'opstrukcija', 'potez'].includes(s.podvrsta)) {
@@ -66,7 +67,7 @@ export function answerEvent(state, index) {
     vrsta: 'ishod', naslov: s.naslov, odgovor: a.tekst, promjene: changes, reakcija: a.reakcija,
     obecanje: a.obecanje, dogadjaj: s.id, odabir: index, partner: s.partner, podvrsta: s.podvrsta, ministar,
     // The question stays on the screen above the outcome.
-    prije: { podrucje: s.podrucje, donosi: s.donosi, situacija: s.situacija, pitanje: s.pitanje, afera: s.afera, id: s.id },
+    prije: { podsjetnik: s.podsjetnik, podrucje: s.podrucje, donosi: s.donosi, situacija: s.situacija, pitanje: s.pitanje, afera: s.afera, id: s.id },
     odgoda: a.odgodjeno.uvjet === 'pobjeda' ? 'pobjeda' : 'kasnije',
   };
 }

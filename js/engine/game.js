@@ -16,6 +16,7 @@ import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
 import * as Z from './laws.js';
 import * as L from './leadership.js';
+import * as F from './followups.js';
 import * as O from './opponent.js';
 import * as Goals from './goals.js';
 import { mark, note } from './chronicle.js';
@@ -70,7 +71,8 @@ function startWeek(state) {
   // One more event a week: the street in odd weeks, the media in even ones.
   // The opponent's memory takes over the extra event in two weeks.
   const old = D.protivnik.pamti.tjedni.includes(state.tjedan) && O.remembers(state);
-  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' }, { k: 'tjedan' });
+  const back = !old && state.mandat > 1 ? F.due(state, 'kampanja')[0] : null;
+  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : back ? { k: 'nastavak', id: back.id } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' }, { k: 'tjedan' });
   state.sazetak = [];
   state.red = steps;
   next(state);
@@ -88,7 +90,8 @@ const STEPS = {
   vijesti: (s, st) => { s.ekran = { vrsta: 'vijesti', stavke: st.due }; },
   tema: (s) => { s.ekran = { vrsta: 'tema' }; },
   fiksni: (s, st) => openEvent(s, st.id, { kind: 'kampanja' }),
-  posebni: (s, st) => openEvent(s, st.id, { kind: 'posebni', roles: st.roles, tokens: { ruke: s.vlada ? parliamentHands(s) : 0, ...st.tokens }, partner: st.partner }),
+  nastavak: (s, st) => F.openFollowUp(s, st.id),
+  posebni: (s, st) => openEvent(s, drawEvent(s, 'posebni', (e) => (e.okidac || e.id) === st.id), { kind: 'posebni', roles: st.roles, tokens: { ruke: s.vlada ? parliamentHands(s) : 0, ...st.tokens }, partner: st.partner }),
   nasumicni: (s) => openEvent(s, drawEvent(s, 'kampanja_nasumicni'), { kind: 'kampanja' }),
   nastup: (s) => openEvent(s, drawEvent(s, 'nastupi'), { kind: 'nastup' }),
   teren: (s) => { s.ekran = { vrsta: 'teren', plan: C.defaultTerrain(s) }; },
@@ -143,7 +146,8 @@ const STEPS = {
   reforma: (s) => { s.ekran = { vrsta: 'reforme' }; },
   proracunDogadjaj: (s) => {
     const last = s.vlada.tromjesecje > 12;
-    const id = last ? 'b5' : drawEvent(s, 'proracun', (e) => e.id !== 'b5');
+    const election = ['b5', 'b11'];
+    const id = drawEvent(s, 'proracun', (e) => election.includes(e.id) === last);
     openEvent(s, id, { kind: 'proracun' });
   },
   proracun: (s) => { s.ekran = { vrsta: 'proracun', citanje: 1 }; },
@@ -194,13 +198,19 @@ export function confirmTerrain(state, plan) {
   next(state);
 }
 
+// Special events with the same trigger work the same way.
+const trigger = (id) => D.dogadjaj[id]?.okidac || id;
+
 // ---- Answers --------------------------------------------------------------
 export function answer(state, index) {
-  const { id, podvrsta, uloge } = state.ekran;
+  const { podvrsta, uloge } = state.ekran;
+  const id = trigger(state.ekran.id);
   // A reform is a bill first. Its effects come only if the Sabor passes it.
   if (podvrsta === 'reforma' && index < 2) { Z.openReformLaw(state, index); return; }
   answerEvent(state, index);
   if (podvrsta === 'veto') Z.afterVetoAnswer(state, id, index);
+  const tema = F.finishes(id, index);
+  if (tema) { state.reforme = state.reforme.filter((r) => r.tema !== tema); state.ekran.ispunjeno = G.settlePromises(state, tema, 0); }
   if (podvrsta === 'vodstvo') state.ekran.novi = L.afterLeadershipAnswer(state, id, index);
   if (podvrsta === 'potez') O.afterMoveAnswer(state, id, index);
   if (podvrsta === 'afera') state.ekran.novi = afterAffairAnswer(state, id, index);
@@ -214,7 +224,7 @@ export function answer(state, index) {
 
 // After every event: does the party or the majority still stand?
 function checkSituation(state) {
-  if (state.ekran.dogadjaj === 'x-puc' && state.jedinstvo < 12) return finish(state, 'puc');
+  if (trigger(state.ekran.dogadjaj) === 'x-puc' && state.jedinstvo < 12) return finish(state, 'puc');
   if (state.faza === 'vladanje') {
     const gone = G.leavingPartners(state);
     if (gone.length) {
@@ -228,7 +238,7 @@ function checkSituation(state) {
     if (special) return STEPS.posebni(state, special);
   } else if (state.faza === 'kampanja' && state.jedinstvo < 22 && state.tjedan <= C.WEEKS && (state.zadnjiPuc ?? -9) + 3 < state.tjedan + state.mandat * 20) {
     state.zadnjiPuc = state.tjedan + state.mandat * 20;
-    return openEvent(state, 'x-puc', { kind: 'posebni' });
+    return STEPS.posebni(state, { id: 'x-puc' });
   }
   return next(state);
 }
@@ -320,6 +330,9 @@ function everyday(state, q) {
   const l = level(state);
   const list = [];
   if (O.moveDue(state)) list.push({ k: 'protivnik' });
+  // Earlier decisions come before anything random.
+  const back = F.due(state);
+  list.push(...back.slice(0, back.length > 2 ? 2 : 1).map((x) => ({ k: 'nastavak', id: x.id })));
   const affair = affairDue(state);
   if (affair) list.push({ k: 'afera' });
   if (!l.mirnaCetvrt || rand(state) >= l.mirnaCetvrt) list.push({ k: 'kriza' });
@@ -385,6 +398,7 @@ const insideGovernment = (partners, id) => Boolean(partners[PARTY_IDS[D.lik[id].
 
 export function startReform(state, tema) {
   if (!tema) { next(state); return; }
+  state.pokusaji[tema] = F.today(state);
   openEvent(state, D.tema[tema].reforma, { kind: 'reforma' });
 }
 export function proposeLaw(state, id) {
@@ -393,7 +407,12 @@ export function proposeLaw(state, id) {
 }
 export const submitLaw = Z.submitLaw;
 export const withdrawLaw = Z.withdraw;
-export const availableReforms = (state) => D.teme.teme.filter((t) => !state.reforme.some((r) => r.tema === t.id && r.razina === 1));
+// A half-done reform comes back by itself, a rejected one can be tried again in the next term.
+export function availableReforms(state) {
+  const open = D.teme.teme.filter((t) => !state.reforme.some((r) => r.tema === t.id && r.razina === 1));
+  const rested = open.filter((t) => F.today(state) - (state.pokusaji[t.id] ?? -99) >= (state.reforme.some((r) => r.tema === t.id) ? 24 : 14));
+  return rested.length ? rested : open;
+}
 
 export function submitBudget(state, plan) {
   const vote = G.budgetVotes(state, plan);
@@ -445,7 +464,6 @@ function endTerm(state) {
   state.suprotna.plan = null;
   state.suprotna.program = 0;
   state.suprotna.opstrukcija = 0;
-  state.odigrano = state.odigrano.filter((id) => !id.startsWith('m'));
   state.nositelji = C.suggestCandidates(state);
   state.ekran = goals ? { vrsta: 'ocjenaMandata', ...goals, mandat: state.mandat - 1 } : { vrsta: 'priprema', korak: 0, novi: true };
 }

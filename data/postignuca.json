@@ -208,5 +208,10 @@
   "id": "otetaTema",
   "naziv": "To je bila naša ideja",
   "opis": "Triput preuzmi temu oporbi."
+ },
+ {
+  "id": "nastavak",
+  "naziv": "Dugo pamćenje",
+  "opis": "Pet puta riješi posljedicu svoje stare odluke."
  }
 ]

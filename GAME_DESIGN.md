@@ -251,6 +251,18 @@ Rules in `js/engine/opponent.js`, numbers and rumours in `data/protivnik.json`, 
 - **Motion of no confidence**: partners below a limit may stay away, up to four hands can be found among independents. Surviving gives public +3, hands +2, unity +2 and takes 25 strength from the opponent.
 - **Memory**: broken promises, failed laws, failed first readings of the budget, convictions in affairs and bad results in other elections (at most 8). Used in question time (45 % of cases), in weeks 3 and 6 of the next campaign and in the fourth round of the debate. The least used memory comes first.
 
+## 7p. Decisions that come back
+
+Rules in `js/engine/followups.js`, 42 follow-up events in `data/nastavci.json`.
+
+- **Tags.** An answer that has a sequel is kept in `state.odluke` with the date, the number of the answer and its text.
+- **Sequels.** `od` names the earlier event, the keys of `inacice` name the answers they belong to (`0+1` covers two), `min` and `max` give the delay in quarters (4 to 24). A sequel is played at most once per game and is forgotten after 24 quarters.
+- **Chains.** Eleven chains have three steps (hospitals, housing, the data centre, the whistleblower, the earthquake, kindergartens, the shipyard, the chip factory, waste storage, the village school, state companies). Three of them end in the next campaign (`gdje: kampanja`).
+- **Reforms.** A half-done reform comes back after 5 to 12 quarters. Its first answer completes it and fulfils the promise. The list of reforms no longer offers it in the meantime; a rejected reform returns after 14 quarters.
+- **Reminder.** The event shows when and what the player decided.
+- **Priority.** One sequel per quarter comes before affairs, crises and other everyday events, two when more than two wait.
+- **Fewer repeats.** An event returns only after all others of its kind were played, and then only one of the third played longest ago. Special events, the opponent's moves, budget nights, obstruction, vetoes and letters from the Commission got 34 more events, because those repeated most.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

@@ -66,6 +66,7 @@ export const RULES = {
   sviCiljevi: (s) => f(s, 'sviCiljevi') > 0,
   tezakCilj: (s) => f(s, 'tezakCilj') > 0,
   otetaTema: (s) => f(s, 'potez-preuzmi') > 2,
+  nastavak: (s) => f(s, 'nastavak') >= 5,
   tesko: (s) => s.tezina === 'tesko' && f(s, 'mandat') > 0,
   rekord: (s) => s.izbori && (party(s).lista === 'LIJEVI' ? s.izbori.mandati.LIJEVI : s.izbori.vlastiti) >= 70,
 };

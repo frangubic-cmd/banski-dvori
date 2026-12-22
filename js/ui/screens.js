@@ -106,7 +106,7 @@ export function theme(s, ui) {
   ${D.teme.prljaviPotezi.map((m) => `<button type="button" class="kartica izbor ${ui.potez === m.id ? 'on' : ''}" aria-pressed="${ui.potez === m.id}" data-a="potez" data-v="${m.id}" ${(m.id === 'portal' && used.includes('portal')) || s.budzet < -m.ucinci.budzet ? 'disabled' : ''}><strong>${esc(m.naziv)}</strong><small>${esc(m.opis)}</small><small class="minus">${esc(m.cijena)}</small></button>`).join('')}</details></div>${footer(button(ui.potez ? 'Potvrdi temu i prečac' : 'Potvrdi temu', 'potvrdiTemu', '', ui.potez ? 'opasni' : 'glavni', !ui.tema))}`;
 }
 
-const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon', potez: 'Potez oporbe' };
+const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera', vanjska: 'Vanjska politika', demografija: 'Stanovništvo', vodstvo: 'Stranački izbori', opstrukcija: 'Opstrukcija', veto: 'Vraćen zakon', potez: 'Potez oporbe', nastavak: 'Stara odluka se vraća' };
 const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
 // The upper part of an event: who came, what happened and what is asked.
 function question(s, e) {
@@ -248,7 +248,7 @@ export function reforms(s) {
   const open = availableReforms(s);
   const promised = (t) => s.obecanja.some((o) => o.tema === t.id && o.status !== 'ispunjeno');
   open.sort((a, b) => promised(b) - promised(a));
-  return `<div class="list">${title('Velika reforma godine', 'Jednom godišnje Vlada može otvoriti jednu veliku temu. Puna reforma ispunjava obećanja i ostaje iza vas. Prije toga mora proći u Saboru.')}${open.map((t) => `<button type="button" class="kartica izbor" data-a="reforma" data-v="${t.id}"><strong>${esc(D.dogadjaj[t.reforma].naslov)}</strong><small>${esc(t.naziv)}</small>${promised(t) ? '<small class="oznaka">Obećano biračima</small>' : ''}</button>`).join('')}</div>${footer(button('Ove godine ništa', 'reforma', '', 'sporedni'))}`;
+  return `<div class="list">${title('Velika reforma godine', 'Jednom godišnje Vlada može otvoriti jednu veliku temu. Puna reforma ispunjava obećanja i ostaje iza vas. Polovična se kasnije vraća sama. Prije toga mora proći u Saboru.')}${open.map((t) => `<button type="button" class="kartica izbor" data-a="reforma" data-v="${t.id}"><strong>${esc(D.dogadjaj[t.reforma].naslov)}</strong><small>${esc(t.naziv)}</small>${promised(t) ? '<small class="oznaka">Obećano biračima</small>' : ''}</button>`).join('')}</div>${footer(button('Ove godine ništa', 'reforma', '', 'sporedni'))}`;
 }
 const LEVEL = { '-1': 'Manje', 0: 'Isto', 1: 'Više' };
 export function budget(s, ui) {

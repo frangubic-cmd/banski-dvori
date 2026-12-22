@@ -41,6 +41,9 @@ const weakest = (state) => ['javnost', 'proracun', 'bruxelles'].sort((a, b) => s
 const shakiest = (state) => Object.keys(state.vlada.partneri).sort((a, b) => state.vlada.partneri[a].zadovoljstvo - state.vlada.partneri[b].zadovoljstvo)[0];
 const broken = (state) => state.obecanja.filter((o) => ['otvoreno', 'iznevjereno'].includes(o.status));
 
+// The opponent prefers a trick nobody has seen yet.
+const fresh = (state, vrsta) => D.potezi.some((e) => e.vrsta === vrsta && !state.odigrano.includes(e.id));
+
 // How attractive every move is now. Only moves that make sense and can be paid are listed.
 export function options(state) {
   const v = state.vlada;
@@ -57,7 +60,7 @@ export function options(state) {
     nepovjerenje: q >= 3 && q < 14 && now(state) - o.zadnjeGlasanje >= R().nepovjerenje.razmak ? Math.max(0, 0.3 + (80 - hands) * 0.25 + (50 - mood) / 9) : 0,
     program: q >= 12 ? 2.4 : 0,
   };
-  return Object.fromEntries(Object.entries(list).filter(([k, x]) => x > 0 && o.snaga >= R().cijena[k]).map(([k, x]) => [k, x * (k === o.zadnji ? 0.4 : 1)]));
+  return Object.fromEntries(Object.entries(list).filter(([k, x]) => x > 0 && o.snaga >= R().cijena[k]).map(([k, x]) => [k, x * (k === o.zadnji ? 0.4 : 1) * (fresh(state, k) ? 1 : 0.4)]));
 }
 function choose(state) {
   const list = Object.entries(options(state)).map(([k, x]) => [k, x * between(state, 0.7, 1.3)]).sort((a, b) => b[1] - a[1]);

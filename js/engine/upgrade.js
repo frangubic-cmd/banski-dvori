@@ -13,6 +13,10 @@ export function upgrade(state) {
   state.delegati ??= 280;
   state.ciljevi ??= { mandat: 0, sada: [], povijest: [] };
   state.suprotna ??= freshOpponent();
+  // Decisions with a sequel, the sequels that wait, and when each reform was last tried.
+  state.odluke ??= [];
+  state.nastavci ??= [];
+  state.pokusaji ??= {};
   state.zakon ??= null;
   state.zakoni ??= [];
   state.vodstvo ??= { zadnje: 0, duznost: null };

@@ -413,5 +413,481 @@
         ]
       }
     }
+  },
+  {
+    "id": "b6",
+    "podrucje": "Proračun",
+    "naslov": "Brojka koja se ne slaže",
+    "inacice": {
+      "sve": {
+        "donosi": "financije",
+        "situacija": "Zbroj svih resora veći je od zbroja svih prihoda. Provjereno je triput, zadnji put prstima.",
+        "pitanje": "{Vok}, netko mora na vrijeme odustati od nečega. Tko?",
+        "odgovori": [
+          {
+            "tekst": "Svaki resor od jedne stvari, po vlastitom izboru.",
+            "odmah": {
+              "proracun": 4,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "sabor": -1
+              },
+              "tekst": "Resori su sami birali čega se odriču. Većina se odrekla tuđeg."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 4,
+              "tekst": "{financije} skuplja odreknuća u šešir."
+            }
+          },
+          {
+            "tekst": "Obrana i ceste. Ostalo je za ljude.",
+            "odmah": {
+              "proracun": 3,
+              "javnost": 2,
+              "bruxelles": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 1,
+                "bruxelles": -1,
+                "bdp": -0.04
+              },
+              "tekst": "Ceste čekaju godinu dana. Rupe su dobile imena."
+            },
+            "reakcija": {
+              "lik": "obrana",
+              "odnos": -4,
+              "tekst": "{obrana} salutira, hladno."
+            }
+          },
+          {
+            "tekst": "Nitko. Prihode ćemo napisati veće.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": 1,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": -2,
+                "sabor": 1
+              },
+              "tekst": "Veći prihodi ostali su na papiru, a papir je poskupio."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": -7,
+              "tekst": "{@antonio-zigic} uokviruje stranicu s prihodima."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b7",
+    "podrucje": "Proračun",
+    "naslov": "Kultura, znanost i jedna harmonika",
+    "inacice": {
+      "sve": {
+        "donosi": "kultura",
+        "situacija": "U hodniku ministarstva svira harmonika. Umjetnici i znanstvenici došli su zajedno, prvi put. Traže jedan posto svega.",
+        "pitanje": "{Vok}, sviraju dok ne dobiju odgovor. Znaju mnogo pjesama.",
+        "odgovori": [
+          {
+            "tekst": "Dajemo. Pola kulturi, a pola znanosti.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 6,
+              "ucinci": {
+                "bdp": 0.18,
+                "proracun": -1
+              },
+              "tekst": "Jedan posto za kulturu i znanost vratio se s dvije nagrade i jednim patentom."
+            },
+            "reakcija": {
+              "lik": "kultura",
+              "odnos": 6,
+              "tekst": "{kultura} uči pratiti harmoniku."
+            }
+          },
+          {
+            "tekst": "Znanosti sada, kulturi iduće godine.",
+            "odmah": {
+              "proracun": -2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 6,
+              "ucinci": {
+                "bdp": 0.22,
+                "javnost": -1
+              },
+              "tekst": "Laboratoriji imaju opremu, a kazališta publiku u kaputima."
+            },
+            "reakcija": {
+              "lik": "kultura",
+              "odnos": -4,
+              "tekst": "{kultura} čuva zadnju notu za iduću godinu."
+            }
+          },
+          {
+            "tekst": "Zatvaramo vrata. Harmonika se čuje i tako.",
+            "odmah": {
+              "proracun": 3,
+              "javnost": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1
+              },
+              "tekst": "Harmonika je svirala do kraja sjednice. Dvojica ministara su pjevušila."
+            },
+            "reakcija": {
+              "lik": "kultura",
+              "odnos": -6,
+              "tekst": "{kultura} izlazi u hodnik i ostaje."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b8",
+    "podrucje": "Proračun",
+    "naslov": "Plaće, i to baš sve",
+    "inacice": {
+      "sve": {
+        "donosi": "klub",
+        "situacija": "Sindikati javnih službi traže pet posto. Vlastiti klub traži tri, za koeficijente, i šest za sebe. Zadnje je bila šala, uglavnom.",
+        "pitanje": "{Vok}, od čega krećemo?",
+        "odgovori": [
+          {
+            "tekst": "Pet posto najnižima, a ostalima inflacija.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Najniže plaće porasle su najviše. Neki su prvi put vidjeli da se može."
+            },
+            "reakcija": {
+              "lik": "socijala",
+              "odnos": 5,
+              "tekst": "{socijala} zbraja kovanice i osmijehe."
+            }
+          },
+          {
+            "tekst": "Tri posto svima, i mir do ljeta.",
+            "odmah": {
+              "sabor": 3,
+              "javnost": 1,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -1,
+                "sabor": 1
+              },
+              "tekst": "Mir do ljeta trajao je do svibnja, što je blizu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} pita može li ipak šest."
+            }
+          },
+          {
+            "tekst": "Nula. Plaće prate rast, a on tek dolazi.",
+            "odmah": {
+              "proracun": 5,
+              "javnost": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 1,
+                "javnost": -1,
+                "bdp": 0.04
+              },
+              "tekst": "Rast je došao, a plaće su ga čekale na stanici."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} čita koeficijente naglas, tužno."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b9",
+    "podrucje": "Proračun",
+    "naslov": "Pričuva za crne dane",
+    "inacice": {
+      "sve": {
+        "donosi": "financije",
+        "situacija": "U prijedlogu postoji pričuva za nepredviđene događaje. Već je raspoređena, a događaji su poznati po imenu i županiji.",
+        "pitanje": "{Vok}, vraćamo li je u stvarnu pričuvu?",
+        "odgovori": [
+          {
+            "tekst": "Vraćamo, i zaključavamo do sljedeće zime.",
+            "odmah": {
+              "proracun": 4,
+              "bruxelles": 1,
+              "sabor": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "proracun": 2,
+                "sabor": -1
+              },
+              "tekst": "Pričuva je dočekala zimu. Zima je bila impresionirana."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 5,
+              "tekst": "{@antonio-zigic} čuva rezervni ključ."
+            }
+          },
+          {
+            "tekst": "Polovicu. Neki su događaji stvarno mostovi.",
+            "odmah": {
+              "proracun": 1,
+              "sabor": 1,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Pola pričuve postalo je most. Druga je polovica još predviđena."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": 4,
+              "tekst": "{promet} crta most preko stupca."
+            }
+          },
+          {
+            "tekst": "Ne. Svaki je dan nekome crn.",
+            "odmah": {
+              "sabor": 5,
+              "proracun": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "sabor": 1,
+                "proracun": -1
+              },
+              "tekst": "Kad je došao stvarno crn dan, pričuva je bila na rasporedu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} zahvaljuje u ime četiri županije."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b10",
+    "podrucje": "Proračun",
+    "naslov": "Tajna stavka 41",
+    "inacice": {
+      "sve": {
+        "donosi": "savjetnik",
+        "situacija": "Netko je u stavku 41, među uredske potrepštine, upisao novi vozni park. Spajalice su ove godine na četiri kotača.",
+        "pitanje": "{Vok}, novinari čitaju brzo, a do četrdesete su već stigli.",
+        "odgovori": [
+          {
+            "tekst": "Brišemo i kažemo tko je upisao: nepotpisani ured.",
+            "odmah": {
+              "javnost": 3,
+              "proracun": 2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Vozni park je izbrisan. Ured se i dalje ne potpisuje."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} ide pješice, s mukom."
+            }
+          },
+          {
+            "tekst": "Umjesto toga kupujemo vozila hitne pomoći.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1
+              },
+              "tekst": "Nova vozila hitne pomoći u papirima se i dalje vode kao spajalice."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": 6,
+              "tekst": "{zdravstvo} provjerava sirenu na spajalici."
+            }
+          },
+          {
+            "tekst": "Stavka ostaje. Mijenjamo joj ime.",
+            "odmah": {
+              "sabor": 3,
+              "jedinstvo": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Stavka 41 zove se “mobilnost”. Novinari su čitali i dalje."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -5,
+              "tekst": "{glasnogovornik} uvježbava riječ mobilnost."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "b11",
+    "podrucje": "Proračun",
+    "naslov": "Vatromet je već plaćen",
+    "inacice": {
+      "sve": {
+        "donosi": "glasnogovornik",
+        "situacija": "Do izbora je ostalo malo, a četiri su ministra najavila otvorenja. Jedno je otvorenje mosta, drugo pola mosta. Vatromet je plaćen za oba.",
+        "pitanje": "{Vok}, birači vole mostove, a Komisija računa. Što potpisujemo?",
+        "odgovori": [
+          {
+            "tekst": "Samo ono što je gotovo. Vatromet vraćamo.",
+            "odmah": {
+              "proracun": 4,
+              "bruxelles": 2,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 2,
+                "sabor": -1
+              },
+              "tekst": "Otvoren je jedan cijeli most. Birači su prešli preko njega i vratili se pogledati."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} vraća rakete i traži račun."
+            }
+          },
+          {
+            "tekst": "Otvaramo sve. Pola mosta je više nego ništa.",
+            "odmah": {
+              "javnost": 4,
+              "sabor": 3,
+              "proracun": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -2,
+                "javnost": 1,
+                "bdp": -0.1
+              },
+              "tekst": "Na pola mosta postavljena je klupa s pogledom."
+            },
+            "reakcija": {
+              "lik": "promet",
+              "odnos": -4,
+              "tekst": "{promet} drži govor na rubu."
+            }
+          },
+          {
+            "tekst": "Umjesto otvorenja plaćamo dječje udžbenike.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -3,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -1,
+                "bdp": 0.05
+              },
+              "tekst": "Udžbenici su stigli prije rujna. Ministri otvaraju stranicu po stranicu."
+            },
+            "reakcija": {
+              "lik": "obrazovanje",
+              "odnos": 6,
+              "tekst": "{obrazovanje} reže vrpcu na paketu knjiga."
+            }
+          }
+        ]
+      }
+    }
   }
 ]

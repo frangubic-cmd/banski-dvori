@@ -319,5 +319,245 @@
         ]
       }
     }
+  },
+  {
+    "id": "zo3",
+    "podrucje": "Sabor",
+    "naslov": "Replika na repliku",
+    "vrsta": "opstrukcija",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "Prijavljeno je sto osamdeset replika na izlaganje od tri rečenice. Jedan zastupnik replicira sam sebi, i gubi.",
+        "pitanje": "Mogu ih skratiti, saslušati ili pomiriti. Što vam odgovara?",
+        "odgovori": [
+          {
+            "tekst": "Skratite na minutu. Tko je jasan, stigne.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Replike od minute zvuče kao dražba."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": -4,
+              "tekst": "{protivnik} govori dvaput brže."
+            }
+          },
+          {
+            "tekst": "Saslušajte sve. I ja ostajem u klupi.",
+            "odmah": {
+              "javnost": 3,
+              "jedinstvo": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Ostali ste do zadnje replike. Primijetila je i čistačica, s odobravanjem."
+            },
+            "reakcija": {
+              "lik": "sabor",
+              "odnos": 3,
+              "tekst": "{sabor} šalje vam sendvič."
+            }
+          },
+          {
+            "tekst": "Dvije stranke, dva govornika, jedna kava.",
+            "odmah": {
+              "bruxelles": 1,
+              "sabor": 1,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Kava je skratila raspravu za devet sati. Preporučuje se."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 4,
+              "tekst": "{protivnik} plaća svoju kavu, demonstrativno."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zo4",
+    "podrucje": "Sabor",
+    "naslov": "Kvarna ploča za glasanje",
+    "vrsta": "opstrukcija",
+    "inacice": {
+      "vlada": {
+        "donosi": "sabor",
+        "situacija": "Ploča za glasanje pokazuje sve crveno, i kad nitko nije u dvorani. Oporba traži brojenje ruku, i to dvaput.",
+        "pitanje": "Majstor dolazi u četvrtak. Glasamo li danas?",
+        "odgovori": [
+          {
+            "tekst": "Danas. Rukama, polako i pred svima.",
+            "odmah": {
+              "javnost": 2,
+              "sabor": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 1,
+                "sabor": -1
+              },
+              "tekst": "Brojenje ruku trajalo je sat vremena. Jedan je imao podignute obje."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 2,
+              "tekst": "{klub} vježba dizanje."
+            }
+          },
+          {
+            "tekst": "Čekamo četvrtak i majstora.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Majstor je pronašao olovku u ploči. Bila je saborska."
+            },
+            "reakcija": {
+              "lik": "protivnik",
+              "odnos": 3,
+              "tekst": "{protivnik} čuva mjesto majstoru."
+            }
+          },
+          {
+            "tekst": "Uvodimo javno glasanje po imenu, zauvijek.",
+            "odmah": {
+              "javnost": 4,
+              "sabor": -3,
+              "jedinstvo": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": 1,
+                "sabor": -1
+              },
+              "tekst": "Glasanje po imenu produljilo je sjednice i skratilo izgovore."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": 4,
+              "tekst": "{@elise-marchand} hvali običaj star dvije tisuće godina."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zv3",
+    "podrucje": "Sabor",
+    "naslov": "Omotnica s dvije marke",
+    "vrsta": "veto",
+    "inacice": {
+      "vlada": {
+        "donosi": "predsjednik",
+        "situacija": "Zakon se s Pantovčaka vratio poštom, preporučeno, iako je ured udaljen deset minuta. Na omotnici je i poruka: “Lijep pokušaj.”",
+        "pitanje": "Marku sam platio osobno. Zakon ne bih.",
+        "odgovori": [
+          {
+            "tekst": "Glasamo ponovno. Isti zakon, bez marke.",
+            "odmah": {
+              "jedinstvo": 3,
+              "predsjednik": -7
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Ponovno glasanje trajalo je kraće od poštanske dostave."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": -5,
+              "tekst": "{predsjednik} čuva potvrdu o primitku."
+            },
+            "oznaka": "ponovi"
+          },
+          {
+            "tekst": "Popravljamo ono što je podcrtano dvaput.",
+            "odmah": {
+              "predsjednik": 8,
+              "javnost": 1,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "Dvaput podcrtani članak popravljen je. Jednom podcrtani čeka."
+            },
+            "reakcija": {
+              "lik": "predsjednik",
+              "odnos": 6,
+              "tekst": "{predsjednik} šalje zahvalu, pješice."
+            },
+            "oznaka": "ublazi"
+          },
+          {
+            "tekst": "Vraćamo i mi, u arhiv.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "sabor": 1,
+                "javnost": -1
+              },
+              "tekst": "Zakon u arhivu ima lijepu marku. Filatelisti pitaju."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} žali za tri noćne sjednice."
+            },
+            "oznaka": "povuci"
+          }
+        ]
+      }
+    }
   }
 ]

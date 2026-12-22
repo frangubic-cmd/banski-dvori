@@ -16,6 +16,8 @@ export function roleHolder(state, role) {
   if (role === 'protivnik') return opponentLeader(state);
   if (state.ekran?.uloge?.[role]) return state.ekran.uloge[role];
   if (state.kabinet?.[role]) return state.kabinet[role];
+  // Without a named person: the minister who gets along with us the least.
+  if (role === 'nezadovoljnik') return Object.values(state.kabinet || {}).sort((a, b) => (state.odnosi[a] || 0) - (state.odnosi[b] || 0))[0] || p.rival;
   return p.osoblje[role] || p.kabinet[role] || role;
 }
 

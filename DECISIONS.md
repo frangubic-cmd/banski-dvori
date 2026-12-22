@@ -98,3 +98,6 @@
 | The opponent is stronger against popular governments | It keeps careful play interesting without crushing a player who already struggles. |
 | The opponent's memory takes over the extra campaign event in weeks 3 and 6 | The campaign does not get longer. |
 | Growth base raised from 0.005 to 0.04; growth-first play now ends at 84 to 89 after two terms | The opponent lowers public support and with it growth. |
+| Repeats are avoided by order of playing, not by a date | One list is enough, and older saves already have it. |
+| The opponent prefers kinds of moves whose events were not played yet | Fewer repeats without more events. |
+| An ally offers help at most every nine quarters (was five) | It was the most repeated event of all. |

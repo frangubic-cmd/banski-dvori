@@ -1,4 +1,5 @@
 // Public finances under EU rules: deficit and debt as % of GDP and the excessive deficit procedure.
+import { drawEvent } from './events.js';
 import { D } from './data.js';
 import { between, clamp, round1, round2 } from './rng.js';
 import { mark, note } from './chronicle.js';
@@ -29,20 +30,20 @@ export function closeFinance(state, growth) {
 export const budgetDeficit = (plan) => round2(D.resori.resori.reduce((s, r) => s + plan[r.id], 0) * D.financije.proracun.rashod + plan.porezi * D.financije.proracun.porez);
 
 const over = (state) => round1(state.deficit) > D.financije.granica;
-const event = (vrsta, skip = 0) => { const list = D.fiskalno.filter((e) => e.vrsta === vrsta); return list[skip % list.length].id; };
 
 // EU review: every summer, and every half a year once the procedure is open.
 // Returns the id of the event to play, or null.
 export function review(state) {
   const f = state.fiskalno;
   const q = state.vlada.tromjesecje;
+  const event = (vrsta) => drawEvent(state, 'fiskalno', (e) => e.vrsta === vrsta);
   if (q % 2 === 0 || (state.mandat === 1 && q === 1)) return null;
   if (f.postupak) {
     const p = f.postupak;
     if (p.mandat === state.mandat && p.q === q) return null;
     if (!over(state)) { f.postupak = null; f.upozorenja = 0; f.izlazi++; note(state, 'europa', 'Zatvoren je postupak zbog prekomjernog deficita.'); applyEffects(state, D.financije.postupak.izlaz, { soften: false }); return event('izlaz'); }
     p.korak++;
-    return p.korak >= D.financije.postupak.korakSankcije ? event('sankcija') : event('mjere', p.korak - 1);
+    return p.korak >= D.financije.postupak.korakSankcije ? event('sankcija') : event('mjere');
   }
   if (q % 4 !== 1) return null;
   if (!over(state)) { f.upozorenja = 0; return null; }

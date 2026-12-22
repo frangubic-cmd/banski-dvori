@@ -489,5 +489,251 @@
         ]
       }
     }
+  },
+  {
+    "id": "fi7",
+    "podrucje": "Financije",
+    "naslov": "Pristojna opomena s privitkom",
+    "vrsta": "upozorenje",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Iz Bruxellesa stiže tablica. Naš je red u crvenom, a u privitku je stranica “Kako su to riješili drugi”. Najviše se spominje Portugal.",
+        "pitanje": "Deficit je iznad tri posto, ali samo malo i samo prvi put. Što odgovaramo?",
+        "odgovori": [
+          {
+            "tekst": "Odgađamo dvije nabave i jednu obljetnicu.",
+            "odmah": {
+              "deficit": -0.3,
+              "bruxelles": 3,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 2,
+                "jedinstvo": -1
+              },
+              "tekst": "Odgođena obljetnica slavi se iduće godine, s većim brojem."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -3,
+              "tekst": "{klub} otkazuje tribinu i kolače."
+            }
+          },
+          {
+            "tekst": "Učimo od Portugala. Šaljemo dvoje ljudi i bilježnicu.",
+            "odmah": {
+              "bruxelles": 3,
+              "deficit": -0.1,
+              "proracun": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 2,
+                "javnost": -1
+              },
+              "tekst": "Iz Portugala su stigli dobar plan i loš fado."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": 3,
+              "tekst": "{@antonio-zigic} prevodi bilježnicu."
+            }
+          },
+          {
+            "tekst": "Crvena je i na zastavi. Nastavljamo.",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": -4,
+              "deficit": 0.2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 1,
+                "proracun": -2
+              },
+              "tekst": "Sljedeća tablica stigla je bez privitka i bez pozdrava."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -5,
+              "tekst": "{@elise-marchand} sprema privitak za drugu državu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi8",
+    "podrucje": "Financije",
+    "naslov": "Drugi krug, isti stol",
+    "vrsta": "otvaranje",
+    "inacice": {
+      "vlada": {
+        "donosi": "@elise-marchand",
+        "situacija": "Deficit je opet iznad granice, pa Komisija otvara postupak. Na stolu su mapa, satnica i kutija keksa. Keksi su skromni, namjerno.",
+        "pitanje": "Plan mora stati na jednu stranicu. S čime počinje?",
+        "odgovori": [
+          {
+            "tekst": "Zamrzavanjem rashoda na dvije godine.",
+            "odmah": {
+              "deficit": -0.5,
+              "bruxelles": 4,
+              "javnost": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 4,
+                "bdp": -0.1
+              },
+              "tekst": "Zamrznuti rashodi drže se. U ministarstvima se nose veste."
+            },
+            "reakcija": {
+              "lik": "financije",
+              "odnos": 5,
+              "tekst": "{financije} jede keks bez krivnje."
+            }
+          },
+          {
+            "tekst": "Borbom protiv sive ekonomije, s novim inspektorima.",
+            "odmah": {
+              "deficit": -0.35,
+              "bruxelles": 1,
+              "sabor": -3,
+              "javnost": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 5,
+              "ucinci": {
+                "proracun": 3,
+                "javnost": -1
+              },
+              "tekst": "Inspektori su pronašli milijardu i dvije svadbe bez računa."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": -3,
+              "tekst": "{@antonio-zigic} traži račun od inspektora."
+            }
+          },
+          {
+            "tekst": "Molbom za dulji rok. I keksima.",
+            "odmah": {
+              "javnost": 2,
+              "sabor": 1,
+              "bruxelles": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bruxelles": -2,
+                "sabor": 1
+              },
+              "tekst": "Dulji rok odobren je na kraće. Keksi su pohvaljeni."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -4,
+              "tekst": "{@elise-marchand} zatvara kutiju."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fi9",
+    "podrucje": "Financije",
+    "naslov": "Pregled kontrolora, drugi dio",
+    "vrsta": "mjere",
+    "inacice": {
+      "vlada": {
+        "donosi": "financije",
+        "situacija": "Kontrolori Komisije vratili su se. Znaju gdje je kava, gdje je arhiv i gdje su prošli put zapeli. Donijeli su i svoju šalicu.",
+        "pitanje": "Traže nove mjere, a stare znaju napamet. Što im dajemo?",
+        "odgovori": [
+          {
+            "tekst": "Popis subvencija koje nitko nije provjerio deset godina.",
+            "odmah": {
+              "deficit": -0.4,
+              "proracun": 2,
+              "sabor": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 2,
+                "sabor": -1
+              },
+              "tekst": "Ukinuto je četrdeset subvencija. Za šest nitko nije znao komu idu, ni oni kojima su išle."
+            },
+            "reakcija": {
+              "lik": "poljoprivreda",
+              "odnos": -4,
+              "tekst": "{poljoprivreda} brani tri i pušta devet."
+            }
+          },
+          {
+            "tekst": "Viši porez na kocku i luksuz.",
+            "odmah": {
+              "deficit": -0.3,
+              "javnost": 2,
+              "bruxelles": 1,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "proracun": 2,
+                "bdp": -0.05
+              },
+              "tekst": "Kockarnice plaćaju više. Kuća ovaj put nije dobila."
+            },
+            "reakcija": {
+              "lik": "@antonio-zigic",
+              "odnos": -4,
+              "tekst": "{@antonio-zigic} ne kocka, ali prosvjeduje."
+            }
+          },
+          {
+            "tekst": "Istu mapu, u novoj boji.",
+            "odmah": {
+              "sabor": 2,
+              "jedinstvo": 2,
+              "bruxelles": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "bruxelles": -2,
+                "proracun": -1,
+                "sabor": 1
+              },
+              "tekst": "Kontrolori su boju pohvalili, a mapu vratili."
+            },
+            "reakcija": {
+              "lik": "@elise-marchand",
+              "odnos": -5,
+              "tekst": "{@elise-marchand} odnosi šalicu. Loš znak."
+            }
+          }
+        ]
+      }
+    }
   }
 ]
