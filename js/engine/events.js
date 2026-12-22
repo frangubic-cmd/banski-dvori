@@ -2,6 +2,7 @@ import { D } from './data.js';
 import { pick, shuffle } from './rng.js';
 import { applyEffects, changeRelation, scheduleDelayed, clock } from './effects.js';
 import { fill, roleHolder } from './text.js';
+import { byCompetence, traits } from './cabinet.js';
 
 // Returns the next unused event id from a pool; refills when all were played.
 export function drawEvent(state, pool, filter = () => true) {
@@ -24,6 +25,8 @@ export function openEvent(state, id, { roles = {}, tokens = {}, partner = null, 
   const inGov = state.faza === 'vladanje' || state.naVlasti;
   const v = ev.inacice.sve || ev.inacice[inGov ? 'vlada' : 'oporba'];
   state.ekran = { vrsta: 'dogadjaj', id, uloge: roles, partner, podvrsta: kind };
+  // The ministry that brings the matter also carries it out.
+  if (state.faza === 'vladanje' && state.kabinet[v.donosi]) state.ekran.resor = v.donosi;
   const f = (t) => fill(state, t, tokens);
   Object.assign(state.ekran, {
     naslov: f(ev.naslov), podrucje: ev.podrucje, donosi: roleHolder(state, v.donosi),
@@ -38,7 +41,14 @@ export function openEvent(state, id, { roles = {}, tokens = {}, partner = null, 
 
 export function answerEvent(state, index) {
   const s = state.ekran;
-  const a = s.odgovori[index];
+  let a = s.odgovori[index];
+  let ministar = null;
+  if (s.resor && state.kabinet?.[s.resor]) {
+    const id = state.kabinet[s.resor];
+    const { sposobnost } = traits(state, id, s.resor);
+    ministar = { id, resor: s.resor, sposobnost };
+    a = { ...a, odmah: byCompetence(a.odmah, sposobnost), odgodjeno: { ...a.odgodjeno, ucinci: byCompetence(a.odgodjeno.ucinci, sposobnost) } };
+  }
   const changes = applyEffects(state, a.odmah, { partner: s.partner });
   scheduleDelayed(state, a.odgodjeno, s.naslov);
   changeRelation(state, a.reakcija.lik, a.reakcija.odnos);
@@ -48,7 +58,7 @@ export function answerEvent(state, index) {
   }
   state.ekran = {
     vrsta: 'ishod', naslov: s.naslov, odgovor: a.tekst, promjene: changes, reakcija: a.reakcija,
-    obecanje: a.obecanje, dogadjaj: s.id, odabir: index, partner: s.partner, podvrsta: s.podvrsta,
+    obecanje: a.obecanje, dogadjaj: s.id, odabir: index, partner: s.partner, podvrsta: s.podvrsta, ministar,
     odgoda: a.odgodjeno.uvjet === 'pobjeda' ? 'pobjeda' : 'kasnije',
   };
 }

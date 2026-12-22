@@ -57,3 +57,7 @@
 | The comparison lists only countries whose 2025 balance we could confirm | Eurostat's site is not reachable from the build machine, and guessed numbers would look real. |
 | Fiscal reviews start in summer 2029 | The first summer belongs to the previous government. |
 | The procedure ends at the first check with 3.0 % or less | The real rule is slower, but the player needs a clear goal. |
+| Competence and loyalty are calculated from field of work, party and relations, not written per person | It stays neutral towards characters inspired by real people and follows what happens in the game. |
+| "Risk" is shown as risk in the ministry | It is never a statement about the minister. |
+| The proposed cabinet is complete, so one tap is enough | Seventeen choices in a row would be tiring on a phone. |
+| The leader of the opposing party can never be a minister | He or she would sit on both sides of the table. |

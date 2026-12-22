@@ -221,8 +221,12 @@ export function closeRound(state) {
   state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: `Krug ${t.krug} od ${D.pregovori.krugovi}`, tekst: news.join(' '), gumb: 'Natrag za stol', cilj: 'pregovori' };
 }
 export function takeOffice(state) {
-  const gov = K.formGovernment(state);
-  const costs = G.startGovernment(state, gov);
+  state.ekran = { vrsta: 'sastav', gov: K.formGovernment(state) };
+}
+// The player confirms who leads each ministry and the government takes office.
+export function confirmCabinet(state, cabinet) {
+  const gov = state.ekran.gov;
+  const costs = G.startGovernment(state, { ...gov, cabinet });
   state.pregovori = null;
   state.red = [];
   const title = state.premijer ? (D.lik[party(state).lider].spol === 'z' ? 'premijerka' : 'premijer') : (D.lik[party(state).lider].spol === 'z' ? 'potpredsjednica Vlade' : 'potpredsjednik Vlade');

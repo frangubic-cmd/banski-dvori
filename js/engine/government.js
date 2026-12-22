@@ -1,6 +1,7 @@
 import { D, partyInfo } from './data.js';
 import { between, clamp, rand, round1 } from './rng.js';
 import { party, roleHolder } from './text.js';
+import { closeCabinet, eligible } from './cabinet.js';
 import { closeEconomy } from './europe.js';
 import { budgetDeficit, closeFinance, procedureCost } from './finance.js';
 import { applyEffects, scheduleDelayed, bumpPartner, changeRelation, parliamentHands } from './effects.js';
@@ -21,7 +22,7 @@ export function startGovernment(state, gov) {
     javnost: old ? clamp(old.javnost * 0.4 + 32) : 52,
     proracun: old ? clamp(old.proracun * 0.7 + 16) : 54,
     bruxelles: old ? clamp(old.bruxelles * 0.7 + 17) : 58,
-    zadnje: {}, povijest: [], rekonstrukcija: 0,
+    zadnje: {}, povijest: [], rekonstrukcija: 0, resoriPartnera: gov.fromPartners || {}, smjene: 0,
   };
   state.kabinet = gov.cabinet;
   leaveCabinet(state, Object.keys(gov.cabinet).filter((r) => gov.cabinet[r] === state.predsjednik.lik));
@@ -61,6 +62,7 @@ export function closeQuarter(state) {
     const p = v.partneri[id];
     if (p.zadovoljstvo > 70) p.zadovoljstvo = round1(p.zadovoljstvo - 1.5);
   }
+  notes.push(...closeCabinet(state, Object.keys(state.kabinet).filter((r) => canReplace(state, r))));
   const before = state.bdp;
   notes.push({ tekst: 'Gospodarstvo (EU = 100)', promjene: closeEconomy(state) });
   const cost = procedureCost(state);
@@ -165,6 +167,8 @@ export function passBudget(state, plan) {
 // Reshuffle: one minister per quarter, only from the player's own quota.
 export function canReplace(state, resor) {
   const id = state.kabinet[resor];
+  const promised = state.vlada.resoriPartnera;
+  if (promised) return !(promised[resor] && state.vlada.partneri[promised[resor]]);
   return !partnerIds(state).some((p) => state.vlada.partneri[p].lik === id || partyInfo(p).kadar?.includes(id));
 }
 // Party people and non-party experts who hold no office. Experts for this ministry
@@ -172,15 +176,14 @@ export function canReplace(state, resor) {
 export function replacements(state, resor) {
   const p = party(state);
   const busy = new Set([...Object.values(state.kabinet), p.lider, p.rival, state.predsjednik.lik, ...Object.values(p.osoblje)]);
-  const own = p.lista === 'LIJEVI' ? ['SDP', 'Možemo!'] : p.id === 'MOST' ? ['Most', 'HDZ'] : ['HDZ'];
   const fired = state.smijenjeni || [];
-  const rank = (c) => (fired.includes(c.id) ? 2 : c.resori?.includes(resor) ? 0 : 1);
-  return D.likovi.filter((c) => (own.includes(c.stranka) || c.stranka === 'Nestranački') && !busy.has(c.id) && c.poznatost > 1)
-    .sort((a, b) => rank(a) - rank(b) || a.rizik - b.rizik || b.poznatost - a.poznatost).slice(0, 8);
+  const free = eligible(state, resor).filter((id) => !busy.has(id));
+  return [...free.filter((id) => !fired.includes(id)), ...free.filter((id) => fired.includes(id))].slice(0, 8).map((id) => D.lik[id]);
 }
 function appoint(state, resor, newId) {
   state.smijenjeni = [...(state.smijenjeni || []).filter((id) => id !== newId), state.kabinet[resor]];
   state.kabinet[resor] = newId;
+  state.vlada.smjene = (state.vlada.smjene || 0) + 1;
 }
 // Ministers who leave because of an answer in an event. Returns their successors.
 export function leaveCabinet(state, resori) {

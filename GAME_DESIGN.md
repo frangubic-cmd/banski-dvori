@@ -87,7 +87,7 @@ Partners raise the minimum by their full value and the middle by half of it. The
 
 **Croatia per quarter** = base + decisions ± 0.04.
 
-- Base: 0.105 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
+- Base: 0.08 − 0.012 × (index − 82) above 82, or + 0.02 × (81.5 − index) below 81.5. Catching up gets harder near the average and easier far from it.
 - Budget below 32: −0.05, below 20: −0.09.
 - Brussels below 38: −0.05, below 25: −0.09, above 60: +0.04, above 75: +0.07.
 - Public support below 25 (strikes): −0.04.
@@ -135,6 +135,14 @@ Rules in `js/engine/finance.js`, numbers in `data/financije.json`, events in `fi
 - **Debt** (% of GDP, start 55) changes each quarter by deficit / 4 − debt × nominal growth / 400. Nominal growth = 3.6 + 2 × yearly change of `bdp`, so faster growth lowers the ratio.
 - **Review** every summer from 2029. Deficit above 3.0: a warning. Again next summer: an excessive deficit procedure. While it is open there is a check every half a year: measures, deadline, then suspended funds.
 - **Cost of the procedure**: Brussels −1 a quarter, from the third check also budget −1.5. At 3.0 or less it closes: public +3, Brussels +6, 10 legacy points.
+
+## 7c. Ministers
+
+Rules in `js/engine/cabinet.js`. After the talks the player confirms or changes all 17 ministries. Departments promised to a partner go to that partner's people.
+
+- **Competence** (1 to 5): 4 in the person's own field, 3 in a neighbouring one, 2 elsewhere, shifted by at most 1. In events brought by the ministry each step above 3 makes good effects 8 % stronger and bad ones 8 % weaker (half as much for `bdp`); below 3 the other way round.
+- **Loyalty** (1 to 5): own party 4, others 3, the leader's staff 5, the party rival 1, plus relation / 14. Each quarter unity changes by 0.6 × (average − 3.4). A minister with 2 or less may meet the rival: +12 to 26 delegates.
+- **Risk in the ministry** (low, medium, high) says how likely an invented official there causes trouble (section 7d).
 
 ## 8. New term
 

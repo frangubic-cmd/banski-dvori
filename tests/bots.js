@@ -5,6 +5,7 @@ import * as Game from '../js/engine/game.js';
 import * as K from '../js/engine/coalition.js';
 import * as G from '../js/engine/government.js';
 import { startingShare } from '../js/engine/midterm.js';
+import { assign, eligible } from '../js/engine/cabinet.js';
 import { party } from '../js/engine/text.js';
 
 export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
@@ -67,6 +68,16 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep } = {}) {
       case 'ishod': Game.continueGame(s); break;
       case 'izbornaNoc': Game.openPresident(s); break;
       case 'pregovori': talks(s, style, rnd); break;
+      case 'sastav': {
+        let cabinet = { ...e.gov.cabinet };
+        if (style !== 'nasumican') for (const r of Object.keys(cabinet)) {
+          const used = Object.values(cabinet);
+          const list = eligible(s, r, e.gov.fromPartners[r]).filter((id) => id === cabinet[r] || !used.includes(id));
+          cabinet = assign(cabinet, e.gov.fromPartners, r, style === 'los' ? list.at(-1) : list[0]);
+        }
+        Game.confirmCabinet(s, cabinet);
+        break;
+      }
       case 'sastanak': Game.backToTalks(s); break;
       case 'poruka': if (e.cilj === 'pregovori') Game.toTalks(s); else Game.next(s); break;
       case 'reforme': {

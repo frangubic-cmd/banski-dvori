@@ -2,6 +2,7 @@ import { D, partyInfo } from './data.js';
 import { between, clamp, rand, round1 } from './rng.js';
 import { party } from './text.js';
 import { changeRelation } from './effects.js';
+import { partnerPeople, proposeCabinet } from './cabinet.js';
 
 export const MAJORITY = 76;
 
@@ -112,6 +113,7 @@ export function formGovernment(state) {
   const partners = {};
   const costs = [];
   const cabinet = {};
+  const fromPartners = {};
   // The strongest list fills the ministries first, then partners take theirs.
   const baseCast = p.id === 'MOST' ? D.stranka.HDZ.kabinet : p.kabinet;
   Object.assign(cabinet, baseCast);
@@ -123,11 +125,11 @@ export function formGovernment(state) {
     partners[id] = { mandati: a.mandati, zadovoljstvo: Math.round(clamp(46 + (currentInterest(state, id) - D.pregovori.prag) * 0.7, 46, 72)), lik: def.lik, zadnjiUltimatum: -9 };
     for (const z of def.zahtjevi.filter((x) => a.prihvaceno.includes(x.id))) {
       costs.push({ ucinci: z.ucinci, tekst: `${partyInfo(id).naziv}: ${z.tekst}` });
-      if (z.resor) cabinet[z.resor] = partyInfo(id).kadar?.[0] || (id === 'MOST' ? D.stranka.MOST.kabinet[z.resor] : def.lik);
+      if (z.resor) { fromPartners[z.resor] = id; cabinet[z.resor] = id === 'MOST' ? D.stranka.MOST.kabinet[z.resor] : partnerPeople(id)[0]; }
       if (z.premijer) premier = false;
     }
   }
   const taken = D.pregovori.prebjezi.filter((d) => t.prebjezi[d.id] === 'da');
   for (const d of taken) costs.push({ ucinci: d.ucinci, tekst: `${D.lik[d.ime].ime}: ${d.tekst}` });
-  return { partners, costs, cabinet, premier, support: taken.length, own: t.vlastiti };
+  return { partners, costs, cabinet: proposeCabinet(state, cabinet, fromPartners), fromPartners, premier, support: taken.length, own: t.vlastiti };
 }
