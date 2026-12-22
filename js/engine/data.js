@@ -2,7 +2,7 @@
 export const FILES = [
   'likovi', 'stranke', 'partneri', 'pregovori', 'teme', 'jedinice', 'mediji', 'resori', 'kraj', 'izborna_noc', 'bdp', 'izbori', 'financije',
   'kampanja_fiksni', 'kampanja_nasumicni', 'nastupi', 'debata', 'krize', 'konferencije',
-  'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno',
+  'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere',
 ];
 export const D = {};
 
@@ -18,7 +18,7 @@ export async function loadData(readJson) {
   return D;
 }
 export const EVENT_POOLS = ['kampanja_fiksni', 'kampanja_nasumicni', 'nastupi', 'debata', 'krize',
-  'konferencije', 'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno'];
+  'konferencije', 'aktualni_sat', 'proracun', 'reforme', 'posebni', 'rast', 'medjuizbori', 'predsjednik', 'fiskalno', 'afere'];
 
 // Private names: lines "name in the game = my name". They only change what is shown on
 // this device; character ids, and therefore saved games, stay the same.

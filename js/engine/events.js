@@ -20,10 +20,10 @@ export function drawEvent(state, pool, filter = () => true) {
 }
 
 // Builds the event screen: picks the variant and freezes names and tokens.
-export function openEvent(state, id, { roles = {}, tokens = {}, partner = null, kind = '' } = {}) {
+export function openEvent(state, id, { roles = {}, tokens = {}, partner = null, kind = '', variant = null } = {}) {
   const ev = D.dogadjaj[id];
   const inGov = state.faza === 'vladanje' || state.naVlasti;
-  const v = ev.inacice.sve || ev.inacice[inGov ? 'vlada' : 'oporba'];
+  const v = ev.inacice[variant] || ev.inacice.sve || ev.inacice[inGov ? 'vlada' : 'oporba'];
   state.ekran = { vrsta: 'dogadjaj', id, uloge: roles, partner, podvrsta: kind };
   // The ministry that brings the matter also carries it out.
   if (state.faza === 'vladanje' && state.kabinet[v.donosi]) state.ekran.resor = v.donosi;

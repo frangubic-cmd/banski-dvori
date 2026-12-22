@@ -12,6 +12,7 @@ import * as G from './government.js';
 import { eurostat, startEurope } from './europe.js';
 import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
+import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import { review } from './finance.js';
 import { finish } from './ending.js';
 
@@ -90,6 +91,7 @@ const STEPS = {
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
+  afera: (s) => openAffair(s),
   fiskalno: (s, st) => openEvent(s, st.id, { kind: 'fiskalno' }),
   predsjednik: (s, st) => openEvent(s, st.id, { kind: 'pantovcak' }),
   konferencija: (s) => openEvent(s, drawEvent(s, 'konferencije'), { kind: 'konferencija' }),
@@ -139,6 +141,7 @@ export function confirmTerrain(state, plan) {
 export function answer(state, index) {
   const { id, podvrsta, uloge } = state.ekran;
   answerEvent(state, index);
+  if (podvrsta === 'afera') state.ekran.novi = afterAffairAnswer(state, id, index);
   // Answers that dismiss ministers really change the cabinet.
   if (index === 1 && id === 'x-ministar') state.ekran.novi = G.leaveCabinet(state, G.ministriesOf(state, uloge.nezadovoljnik));
   if (index === 1 && id === 'x-prosvjed') state.ekran.novi = G.leaveCabinet(state, G.weakestMinistries(state, 2));
@@ -250,7 +253,9 @@ function startQuarter(state) {
   const races = M.dueElections(state);
   // Pantovčak takes the place of the press conference when it has something to say.
   const fromPresident = races.includes('predsjednicki') ? null : M.presidentEvent(state, rand(state));
-  steps.push(fromPresident ? { k: 'predsjednik', id: fromPresident } : { k: 'konferencija' }, { k: 'aktualni' });
+  if (affairDue(state)) steps.push({ k: 'afera' });
+  else steps.push(fromPresident ? { k: 'predsjednik', id: fromPresident } : { k: 'konferencija' });
+  steps.push({ k: 'aktualni' });
   for (const vrsta of races) steps.push(...M.raceSteps(vrsta));
   if (q % 4 === 0) steps.push({ k: 'eurostat' });
   steps.push({ k: 'tromjesecje' });

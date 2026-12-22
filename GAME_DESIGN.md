@@ -144,6 +144,14 @@ Rules in `js/engine/cabinet.js`. After the talks the player confirms or changes 
 - **Loyalty** (1 to 5): own party 4, others 3, the leader's staff 5, the party rival 1, plus relation / 14. Each quarter unity changes by 0.6 × (average − 3.4). A minister with 2 or less may meet the rival: +12 to 26 delegates.
 - **Risk in the ministry** (low, medium, high) says how likely an invented official there causes trouble (section 7d).
 
+## 7d. Affairs in chapters
+
+Rules in `js/engine/affairs.js`, stories in `data/afere.json`. Eight affairs, one per ministry, four chapters in four consecutive quarters: tip-off, media or search, indictment, verdict (convicted or acquitted).
+
+- **Start**: from the third quarter, at least 4 quarters after the last one ended. Chance each quarter 0.12 + 0.07 × average risk weight (low 1, medium 2.5, high 5). Risky ministries are drawn more often.
+- **Choices**: dismiss the official, inquiry, silence, defence; in chapter 3 the minister can leave for political reasons. After a dismissal or an inquiry, public losses in later chapters are 30 % smaller. Each inquiry adds 10 % to the 55 % chance of a conviction.
+- **Partners**: until somebody is dismissed the least satisfied partner demands it: +4 for a dismissal, −4 for anything else.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per extra term.

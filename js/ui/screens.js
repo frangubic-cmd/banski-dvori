@@ -95,14 +95,14 @@ export function theme(s, ui) {
   ${D.teme.prljaviPotezi.map((m) => `<button type="button" class="kartica izbor ${ui.potez === m.id ? 'on' : ''}" aria-pressed="${ui.potez === m.id}" data-a="potez" data-v="${m.id}" ${(m.id === 'portal' && used.includes('portal')) || s.budzet < -m.ucinci.budzet ? 'disabled' : ''}><strong>${esc(m.naziv)}</strong><small>${esc(m.opis)}</small><small class="minus">${esc(m.cijena)}</small></button>`).join('')}</details></div>${footer(button(ui.potez ? 'Potvrdi temu i prečac' : 'Potvrdi temu', 'potvrdiTemu', '', ui.potez ? 'opasni' : 'glavni', !ui.tema))}`;
 }
 
-const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija' };
+const KIND = { kampanja: '', nastup: 'Medijski nastup', debata: 'TV sučeljavanje', kriza: 'Kriza', konferencija: 'Konferencija za medije', aktualni: 'Aktualni sat', reforma: 'Reforma', rast: 'Razvoj', proracun: 'Proračun', posebni: 'Izvanredno', predsjednik: 'Pantovčak', pantovcak: 'Pantovčak', utrka: 'Kampanja', fiskalno: 'Europska komisija', afera: 'Afera' };
 export function event(s) {
   const e = s.ekran;
   const c = D.lik[e.donosi];
   const isDebate = e.podvrsta === 'debata';
   const quote = (t) => (/[“”]/.test(t) ? esc(t) : `“${esc(t)}”`);
   return `<article class="dogadjaj"><div class="pozornica">${sceneFor(e.podrucje, e.podvrsta)}${portrait(e.donosi, 'veliki')}<div class="plocica"><strong>${esc(c.ime)}</strong><small>${esc(jobTitle(s, e.donosi))}</small></div></div>
-  <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${isDebate ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1><p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>
+  <div class="tijelo"><p class="rubrika">${esc([KIND[e.podvrsta], e.podrucje].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${e.afera ? ` · ${esc(e.afera.naziv)}, ${e.afera.poglavlje}. poglavlje` : ''}${isDebate ? ` · ${D.debata.findIndex((d) => d.id === e.id) + 1}/7` : ''}</p><h1>${esc(e.naslov)}</h1><p>${esc(e.situacija)}</p><blockquote>${quote(e.pitanje)}</blockquote>
   <div class="odgovori">${e.odgovori.map((a, i) => `<button type="button" class="odgovor" data-a="odgovor" data-v="${i}"><span>${esc(a.tekst)}</span>${hints(a.odmah, a.odgodjeno?.ucinci?.bdp)}</button>`).join('')}</div></div></article>`;
 }
 export function outcome(s) {

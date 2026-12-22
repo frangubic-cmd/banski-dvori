@@ -61,3 +61,6 @@
 | "Risk" is shown as risk in the ministry | It is never a statement about the minister. |
 | The proposed cabinet is complete, so one tap is enough | Seventeen choices in a row would be tiring on a phone. |
 | The leader of the opposing party can never be a minister | He or she would sit on both sides of the table. |
+| The accused in affairs are eight invented officials who exist only in the story text | No character of the game, and nobody inspired by a real person, is ever suspected. A test checks it. |
+| Only one affair runs at a time, in place of the press conference | The story stays easy to follow and the quarter does not grow. |
+| The same affair returns only after all eight were played | Variety across several terms. |

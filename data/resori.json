@@ -136,5 +136,39 @@
     "turizam": "turizma",
     "gospodarstvo": "gospodarstva",
     "poljoprivreda": "poljoprivrede"
+  },
+  "afere": {
+    "af1": {
+      "resor": "zdravstvo",
+      "naziv": "Kreveti"
+    },
+    "af2": {
+      "resor": "promet",
+      "naziv": "Nadvožnjak"
+    },
+    "af3": {
+      "resor": "poljoprivreda",
+      "naziv": "Maslinici"
+    },
+    "af4": {
+      "resor": "graditeljstvo",
+      "naziv": "Stanovi"
+    },
+    "af5": {
+      "resor": "okolis",
+      "naziv": "Otpad"
+    },
+    "af6": {
+      "resor": "obrana",
+      "naziv": "Čizme"
+    },
+    "af7": {
+      "resor": "kultura",
+      "naziv": "Festival tišine"
+    },
+    "af8": {
+      "resor": "eufondovi",
+      "naziv": "Tečajevi"
+    }
   }
 }

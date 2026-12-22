@@ -10,6 +10,8 @@ export function upgrade(state) {
   state.delegati ??= 280;
   state.predsjednik ??= { lik: 'zorislav-milanic', odnos: 'zatecen', sljedeci: 2029 };
   if (!state.fiskalno) startFinance(state);
+  // Affairs: running one, the ones already told, and the verdicts.
+  state.afere ??= { sada: null, bile: [], sve: [], zadnja: -9 };
   state.utrka ??= null;
   state.medjuizbori ??= [];
   return state;
