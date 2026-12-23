@@ -1,10 +1,11 @@
-// State machine. `red` is a queue of steps; next() opens the following one.
+// State machine. A period (week or quarter) is an inbox of items the player opens in any order, see
+// inbox.js. `red` holds what must follow at once; when it is empty, next() returns to the hub.
 // The whole game is one plain object, so it can be saved as JSON at any time.
 import { D, partyInfo } from './data.js';
 import { rand, shuffle, round1, round2, clamp } from './rng.js';
 import { party, fill } from './text.js';
 import { applyEffects, takeDueDelayed, parliamentHands } from './effects.js';
-import { answerEvent, drawEvent, openEvent } from './events.js';
+import { answerEvent, openEvent } from './events.js';
 import * as C from './campaign.js';
 import { runElection, majorities } from './election.js';
 import * as K from './coalition.js';
@@ -13,6 +14,7 @@ import { eurostat, startEurope } from './europe.js';
 import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
+import * as I from './inbox.js';
 import { review } from './finance.js';
 import * as Z from './laws.js';
 import * as L from './leadership.js';
@@ -64,39 +66,86 @@ export function startCampaign(state, { partneri, nositelji, teme, ton }) {
 function startWeek(state) {
   state.tjedan++;
   const fixed = D.kampanja_fiksni.find((e) => e.tjedan === state.tjedan).id;
-  const steps = [];
   const due = takeDueDelayed(state);
-  if (due.length) steps.push({ k: 'vijesti', due });
-  steps.push({ k: 'tema' }, { k: 'fiksni', id: fixed });
+  const steps = [{ k: 'tema' }, { k: 'fiksni', id: fixed }];
   const exposed = C.exposure(state);
   if (exposed) steps.push({ k: 'posebni', id: exposed });
   // One more event a week: the street in odd weeks, the media in even ones.
   // The opponent's memory takes over the extra event in two weeks.
   const old = D.protivnik.pamti.tjedni.includes(state.tjedan) && O.remembers(state);
   const back = !old && state.mandat > 1 ? F.due(state, 'kampanja')[0] : null;
-  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : back ? { k: 'nastavak', id: back.id } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' }, { k: 'tjedan' });
+  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : back ? { k: 'nastavak', id: back.id } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' });
   state.sazetak = [];
-  state.red = steps;
-  next(state);
+  begin(state, steps, due);
 }
 
 export function next(state) {
+  started(state);
   const step = state.red.shift();
-  if (!step) return afterQueue(state);
-  if (step.k === 'provjera') return checkSituation(state);
-  const handler = STEPS[step.k];
-  return handler(state, step);
+  if (!step) return state.razdoblje ? toHub(state) : afterQueue(state);
+  return run(state, step);
+}
+const run = (state, step) => (step.k === 'provjera' ? checkSituation(state) : STEPS[step.k](state, step));
+
+// ---- The hub --------------------------------------------------------------
+// Opens a period: what has to come first (goals, the check of the majority), then the hub.
+const FIRST = ['ciljevi', 'provjera'];
+function begin(state, steps, due) {
+  const n = state.novosti?.svjeze ? state.novosti : null;
+  if (n) delete n.svjeze;
+  state.novosti = due.length ? { vrsta: 'pocetak', ...n, vijesti: [...(n?.vijesti || []), ...due] } : n;
+  I.openPeriod(state, steps.filter((x) => !FIRST.includes(x.k)));
+  state.red = steps.filter((x) => FIRST.includes(x.k));
+  next(state);
+}
+function toHub(state) {
+  I.finishItem(state);
+  I.prune(state);
+  state.ekran = { vrsta: 'pregled' };
+}
+const started = (state) => { const item = I.current(state); if (item) item.poceto = true; };
+export const { nextItem } = I;
+
+export function openItem(state, id) {
+  const item = state.inbox.find((x) => x.id === id);
+  if (state.ekran.vrsta !== 'pregled' || !item || !I.ready(state, item)) return false;
+  state.otvorena = id;
+  state.red = (item.ref.lanac || []).map((x) => ({ ...x }));
+  run(state, item.ref);
+  return true;
+}
+// A question can be put back as long as nothing was decided.
+const OPENED = ['dogadjaj', 'tema', 'teren', 'zakoni', 'zakon', 'reforme', 'proracun', 'kandidat', 'oporbaRad', 'poruka'];
+export function canLeave(state) {
+  const item = I.current(state);
+  return Boolean(item) && !item.poceto && !state.ekran.prekid && OPENED.includes(state.ekran.vrsta);
+}
+export function leaveItem(state) {
+  if (!canLeave(state)) return false;
+  Object.assign(state, { otvorena: null, red: [], ekran: { vrsta: 'pregled' } });
+  return true;
+}
+// Closes the period. The overview is one screen of the engine; advance() goes on to the next period,
+// where the same overview stands on the hub as news.
+export const canEnd = (state) => state.ekran.vrsta === 'pregled' && !I.required(state).length;
+export function endPeriod(state) {
+  if (!canEnd(state)) return false;
+  I.clearInbox(state);
+  run(state, state.faza === 'kampanja' ? { k: 'tjedan' } : state.faza === 'oporba' ? { k: 'tromjesecjeOporbe' } : { k: 'tromjesecje', eurostat: state.vlada.tromjesecje % 4 === 0 });
+  state.novosti = lastPeriod(state) ? null : { ...state.ekran, svjeze: true };
+  return true;
+}
+const lastPeriod = (state) => (state.faza === 'kampanja' ? state.tjedan >= C.WEEKS : state.vlada.tromjesecje >= G.QUARTERS || Boolean(state.oporba?.pad));
+export function advance(state) {
+  if (endPeriod(state) && !lastPeriod(state)) next(state);
 }
 
 const STEPS = {
   vijesti: (s, st) => { s.ekran = { vrsta: 'vijesti', stavke: st.due }; },
   tema: (s) => { s.ekran = { vrsta: 'tema' }; },
-  fiksni: (s, st) => openEvent(s, st.id, { kind: 'kampanja' }),
   // A repeated decision earlier in the same quarter moves its follow-up to a later date.
   nastavak: (s, st) => (F.stillDue(s, st.id) ? F.openFollowUp(s, st.id) : next(s)),
-  posebni: (s, st) => openEvent(s, drawEvent(s, 'posebni', (e) => (e.okidac || e.id) === st.id), { kind: 'posebni', roles: st.roles, tokens: { ruke: s.vlada ? parliamentHands(s) : 0, ...st.tokens }, partner: st.partner }),
-  nasumicni: (s) => openEvent(s, drawEvent(s, 'kampanja_nasumicni'), { kind: 'kampanja' }),
-  nastup: (s) => openEvent(s, drawEvent(s, 'nastupi'), { kind: 'nastup' }),
+  posebni: (s, st) => openEvent(s, ...drawn(s, { ...st, tokens: { ruke: s.vlada ? parliamentHands(s) : 0, ...st.tokens } })),
   teren: (s) => { s.ekran = { vrsta: 'teren', plan: C.defaultTerrain(s) }; },
   // One overview a week: own moves, delayed news and the drift.
   tjedan: (s) => {
@@ -109,55 +158,35 @@ const STEPS = {
   debataUvod: (s) => { s.ekran = { vrsta: 'poruka', slika: 'studio', naslov: 'Završno TV sučeljavanje', tekst: fill(s, 'Sedam pitanja, dva stola i cijela zemlja pred ekranom. Preko puta vas je {protivnik}. Nakon ovoga više nema popravka.'), gumb: 'U studio' }; },
   debata: (s, st) => openEvent(s, st.id, { kind: 'debata' }),
   izbori: (s) => holdElection(s),
-  demografija: (s) => openEvent(s, drawEvent(s, 'demografija'), { kind: 'demografija' }),
-  vanjska: (s) => {
-    const id = drawEvent(s, 'vanjska');
-    // With an opposing president some matters have two voices.
-    const variant = s.predsjednik.odnos === 'kohabitacija' && D.dogadjaj[id].inacice.sukob ? 'sukob' : 'vlada';
-    openEvent(s, id, { kind: 'vanjska', variant });
-  },
-  kriza: (s) => openEvent(s, drawEvent(s, 'krize'), { kind: 'kriza' }),
-  rast: (s) => openEvent(s, drawEvent(s, 'rast'), { kind: 'rast' }),
   eurostat: (s) => { s.ekran = eurostat(s); },
   utrka: (s, st) => M.openRace(s, st.vrsta),
   lokalniPlan: (s) => M.openLocalPlan(s),
-  utrkaDogadjaj: (s, st) => M.raceEvent(s, st.vrsta),
+  utrkaDogadjaj: (s, st) => { s.utrka ??= { vrsta: st.vrsta, zalet: 0 }; openEvent(s, ...drawn(s, st)); },
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
   krug: (s, st) => (st.krug === 1 ? M.firstRound(s) : M.secondRound(s)),
-  protivnik: (s) => (O.moveDue(s) ? O.openMove(s) : next(s)),
-  sjecanje: (s, st) => O.openMemory(s, st.vrsta),
+  protivnik: (s, st) => (O.moveDue(s) ? openEvent(s, ...drawn(s, st)) : next(s)),
   oporbenoGlasanje: (s, st) => {
     const vote = O.noConfidence(s, st.force);
     if (!vote.prosla) { X.lose(s, 'nepovjerenje', { ruke: vote.ruke }); return; }
     mark(s, 'prezivio');
     note(s, 'sabor', `Prijedlog oporbe o nepovjerenju je pao. Vlada ima ${vote.ruke} ruku.`);
-    s.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Prijedlog oporbe je pao', tekst: `Uz Vladu je ostalo ${vote.ruke} zastupnika.${vote.izostali.length ? ` Na glasanje nije došao partner: ${vote.izostali.join(', ')}.` : ' Partneri su došli svi i sjeli blizu.'} Plava mapa vraća se u ormar.`, promjene: O.survived(s), gumb: 'Dalje' };
+    s.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Prijedlog oporbe je pao', tekst: `Uz Vladu je ostalo ${vote.ruke} zastupnika.${vote.izostali.length ? ` Na glasanje nije došao partner: ${vote.izostali.join(', ')}.` : ' Partneri su došli svi i sjeli blizu.'} Plava mapa vraća se u ormar.`, promjene: O.survived(s), gumb: 'Dalje', prekid: true };
   },
   ciljevi: (s) => Goals.openGoals(s),
   zakoni: (s) => { s.ekran = { vrsta: 'zakoni' }; },
+  zakon: (s) => Z.showLaw(s),
   zakonGlasanje: (s) => Z.voteLaw(s),
   zakonPotpis: (s) => Z.enact(s),
   vodstvo: (s, st) => L.openLeadership(s, st.vrsta),
   vodstvoBitka: (s) => L.openFight(s),
   vodstvoGlasanje: (s) => L.vote(s),
   raskol: (s, st) => L.openSplit(s, st.ruke),
-  afera: (s) => openAffair(s),
-  fiskalno: (s, st) => openEvent(s, st.id, { kind: 'fiskalno' }),
-  predsjednik: (s, st) => openEvent(s, st.id, { kind: 'pantovcak' }),
-  konferencija: (s) => openEvent(s, drawEvent(s, 'konferencije'), { kind: 'konferencija' }),
-  aktualni: (s) => questionTime(s),
+  afera: (s, st) => openAffair(s, I.prepare(s, st).dog),
   reforma: (s) => { s.ekran = { vrsta: 'reforme' }; },
-  proracunDogadjaj: (s) => {
-    const last = s.vlada.tromjesecje > 12;
-    const election = ['b5', 'b11'];
-    const id = drawEvent(s, 'proracun', (e) => election.includes(e.id) === last);
-    openEvent(s, id, { kind: 'proracun' });
-  },
-  proracun: (s) => { s.ekran = { vrsta: 'proracun', citanje: 1 }; },
+  proracun: (s, st) => { s.ekran = { vrsta: 'proracun', citanje: st.citanje || 1, plan: st.plan, propao: st.propao }; },
   // One overview a quarter: Eurostat, drift and the news that open the next quarter.
   oporbaRad: (s) => X.openWork(s),
-  oporbaDogadjaj: (s) => X.openEveryday(s),
   oporbaVodstvo: (s) => { s.vodstvo.zadnje = absolute(s); X.openContestEvent(s); },
   tromjesecjeOporbe: (s) => X.closeQuarter(s),
   tromjesecje: (s, st) => {
@@ -169,6 +198,10 @@ const STEPS = {
     s.ekran = { vrsta: 'tromjesecje', stavke, vijesti, izvjesce, oporba, ciljevi: Goals.reviewDue(s) ? Goals.snapshotGoals(s) : null, ukupno: difference(start, snapshot(s)) };
   },
 };
+
+// Every step whose event is drawn in advance opens the same way.
+const drawn = (state, step) => { const { dog } = I.prepare(state, step); return [dog.id, dog]; };
+for (const k of ['fiksni', 'nasumicni', 'nastup', 'demografija', 'vanjska', 'kriza', 'rast', 'sjecanje', 'fiskalno', 'predsjednik', 'konferencija', 'aktualni', 'proracunDogadjaj', 'oporbaDogadjaj']) STEPS[k] = (s, st) => openEvent(s, ...drawn(s, st));
 
 const snapshot = (s) => ({ javnost: s.vlada.javnost, proracun: s.vlada.proracun, bruxelles: s.vlada.bruxelles, jedinstvo: s.jedinstvo, delegati: s.delegati, bdp: s.bdp, deficit: s.deficit, dug: s.dug });
 const difference = (a, b) => Object.fromEntries(Object.keys(a).map((k) => [k, ['bdp', 'deficit'].includes(k) ? round2(b[k] - a[k]) : round1(b[k] - a[k])]).filter(([, v]) => v));
@@ -195,21 +228,29 @@ function afterQueue(state) {
     if (state.oporba.raspisani) return earlyElection(state);
     if (state.oporba.pad) return X.openFall(state);
     if (state.vlada.tromjesecje >= G.QUARTERS) return earlyElection(state);
-    X.startQuarter(state);
-    return next(state);
+    return begin(state, X.startQuarter(state), []);
   }
   return undefined;
 }
 
 // ---- Theme, terrain -------------------------------------------------------
 export function pickTheme(state, id, dirtyId = null) {
-  const promjene = C.chooseTheme(state, id, dirtyId);
-  (state.sazetak ??= []).push({ tekst: `Tema tjedna: ${D.tema[id].naziv}${dirtyId ? '. Obavljen je i drugi posao, bolje je ne pitati kako' : ''}`, promjene });
+  const promjene = C.chooseTheme(state, id);
+  (state.sazetak ??= []).push({ tekst: `Tema tjedna: ${D.tema[id].naziv}`, promjene });
+  I.record(state, 'Tema tjedna', D.tema[id].naziv);
+  if (dirtyId) playDirty(state, dirtyId);
   next(state);
+}
+// A shortcut offered by the party's fixer. It does not wait for any item.
+export function playDirty(state, id) {
+  if (C.dirtyBlocked(state, id)) return false;
+  (state.sazetak ??= []).push({ tekst: 'Obavljen je i drugi posao, bolje je ne pitati kako', promjene: C.playDirty(state, id) });
+  return true;
 }
 export function confirmTerrain(state, plan) {
   const promjene = C.applyTerrain(state, plan);
   (state.sazetak ??= []).push({ tekst: 'Lider na terenu i novac po jedinicama', promjene });
+  I.record(state, 'Teren', 'Plan tjedna je na snazi.');
   next(state);
 }
 
@@ -221,8 +262,14 @@ export function answer(state, index) {
   const { podvrsta, uloge } = state.ekran;
   const id = trigger(state.ekran.id);
   // A reform is a bill first. Its effects come only if the Sabor passes it.
-  if (podvrsta === 'reforma' && index < 2) { Z.openReformLaw(state, index); return; }
+  if (podvrsta === 'reforma') state.pokusaji[D.dogadjaj[state.ekran.id].tema] = F.today(state);
+  if (podvrsta === 'reforma' && index < 2) { toSabor(state, state.ekran.naslov, () => Z.openReformLaw(state, index)); return; }
+  started(state);
+  if (podvrsta === 'nastavak') F.closeFollowUp(state, state.ekran.id);
+  const { prekid } = state.ekran;
   answerEvent(state, index);
+  if (prekid) state.ekran.prekid = true;
+  I.record(state, state.ekran.naslov, state.ekran.odgovor, state.ekran.promjene);
   if (podvrsta === 'veto') Z.afterVetoAnswer(state, id, index);
   const tema = F.finishes(id, index);
   if (tema) { state.reforme = state.reforme.filter((r) => r.tema !== tema); state.ekran.ispunjeno = G.settlePromises(state, tema, 0); }
@@ -237,6 +284,8 @@ export function answer(state, index) {
   else if (!state.red.some((r) => r.k === 'provjera') && !['vodstvo', 'veto', 'opstrukcija'].includes(podvrsta)) state.red.unshift({ k: 'provjera' });
 }
 
+const INTERRUPT = ['x-nepovjerenje', 'x-puc', 'x-partner', 'x-prosvjed', 'x-ministar'];
+const interrupt = (state, special) => { STEPS.posebni(state, { ...special, k: 'posebni' }); state.ekran.prekid = true; };
 // After every event: does the party or the majority still stand?
 function checkSituation(state) {
   if (trigger(state.ekran.dogadjaj) === 'x-puc' && state.jedinstvo < 12) return finish(state, 'puc');
@@ -246,20 +295,23 @@ function checkSituation(state) {
       state.vlada.otisli = (state.vlada.otisli || 0) + gone.length;
       state.red.unshift({ k: 'provjera' });
       note(state, 'koalicija', `Koaliciju napušta: ${gone.join(', ')}.`);
-      state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Partner napušta većinu', tekst: `${gone.join(', ')}: suradnja je završena. U Sabornici se premještaju stolci, a novinari ponovno broje ruke.`, gumb: 'Dalje' };
+      state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Partner napušta većinu', tekst: `${gone.join(', ')}: suradnja je završena. U Sabornici se premještaju stolci, a novinari ponovno broje ruke.`, gumb: 'Dalje', prekid: true };
       return undefined;
     }
     const special = G.pendingSpecial(state);
-    if (special) return STEPS.posebni(state, special);
+    // Money, EU funds and favours can wait on the desk; the rest interrupts whatever the player is doing.
+    if (special && state.razdoblje && !INTERRUPT.includes(special.id)) { I.addItem(state, { ...special, k: 'posebni' }); return checkSituation(state); }
+    if (special) return interrupt(state, special);
   } else if (state.faza === 'kampanja' && state.jedinstvo < 22 && state.tjedan <= C.WEEKS && (state.zadnjiPuc ?? -9) + 3 < state.tjedan + state.mandat * 20) {
     state.zadnjiPuc = state.tjedan + state.mandat * 20;
-    return STEPS.posebni(state, { id: 'x-puc' });
+    return interrupt(state, { id: 'x-puc' });
   }
   return next(state);
 }
 
 export function continueGame(state) {
-  if (state.ekran.vrsta === 'glasanje') { if (!state.ekran.ishod && Z.afterVote(state)) return undefined; return next(state); }
+  started(state);
+  if (state.ekran.vrsta === 'glasanje') { I.record(state, state.ekran.naziv, state.ekran.proslo ? 'Zakon je izglasan.' : 'Zakon je pao.', state.ekran.promjene || state.ekran.ishod?.promjene); if (!state.ekran.ishod && Z.afterVote(state)) return undefined; return next(state); }
   if (state.ekran.vrsta === 'stranacki' && !state.ekran.pobjeda) return finish(state, state.faza === 'oporba' ? 'vodstvoOporba' : 'vodstvo');
   if (state.ekran.glasanje) {
     const vote = G.confidenceVote(state);
@@ -268,7 +320,7 @@ export function continueGame(state) {
     mark(state, 'prezivio');
     note(state, 'sabor', `Vlada je preživjela glasanje o povjerenju s ${vote.ruke} ruku.`);
     state.red.unshift({ k: 'provjera' });
-    state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Vlada je preživjela', tekst: `Za povjerenje je glasalo ${vote.ruke} zastupnika. ${vote.nadeno ? `Pronađeno je još ${vote.nadeno} ruku izvan koalicije.` : 'Većina se ipak okupila.'} Do sljedećeg petka.`, gumb: 'Dalje' };
+    state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Vlada je preživjela', tekst: `Za povjerenje je glasalo ${vote.ruke} zastupnika. ${vote.nadeno ? `Pronađeno je još ${vote.nadeno} ruku izvan koalicije.` : 'Većina se ipak okupila.'} Do sljedećeg petka.`, gumb: 'Dalje', prekid: true };
     return undefined;
   }
   return next(state);
@@ -367,7 +419,6 @@ function startQuarter(state) {
   const q = state.vlada.tromjesecje;
   const steps = [];
   const due = takeDueDelayed(state);
-  if (due.length) steps.push({ k: 'vijesti', due });
   if (Goals.needsGoals(state)) steps.push({ k: 'ciljevi' });
   steps.push({ k: 'provjera' });
   const fiscal = review(state);
@@ -382,48 +433,28 @@ function startQuarter(state) {
   else if (q % 4 === 0) steps.push({ k: 'rast' });
   steps.push(...everyday(state, q).slice(0, room(state, contest || races.length)));
   for (const vrsta of races) steps.push(...M.raceSteps(vrsta));
-  steps.push({ k: 'tromjesecje', eurostat: q % 4 === 0 });
-  state.red = steps;
-  next(state);
+  begin(state, steps, due);
 }
-
-function questionTime(state) {
-  if (O.remembers(state) && rand(state) < D.protivnik.pamti.pitanje) { O.openMemory(state, 'pitanje'); return; }
-  const open = state.obecanja.filter((o) => o.status !== 'ispunjeno');
-  const kept = state.obecanja.filter((o) => o.status === 'ispunjeno');
-  const past = state.dnevnik.filter((d) => d.mandat < state.mandat || d.kad < state.vlada.tromjesecje);
-  const ok = (e) => !e.uvjet || (e.uvjet === 'neispunjeno' && open.length && state.vlada.tromjesecje > 3)
-    || (e.uvjet === 'ispunjeno' && kept.length) || (e.uvjet === 'ranije' && past.length);
-  // Every second question should return to something the player said or did.
-  const wantMemory = state.vlada.tromjesecje % 2 === 0;
-  const memory = D.aktualni_sat.filter((e) => e.uvjet && ok(e));
-  const filter = wantMemory && memory.length ? (e) => e.uvjet && ok(e) : (e) => !e.uvjet;
-  const id = drawEvent(state, 'aktualni_sat', filter);
-  const inside = state.vlada.partneri;
-  const askers = D.stranke.ispitivaci[party(state).lista].filter((a) => !insideGovernment(inside, a));
-  const oporba = askers[Math.floor(rand(state) * askers.length)];
-  const kind = D.dogadjaj[id].uvjet;
-  const promise = kind === 'ispunjeno' ? kept : open;
-  const old = past.length ? past[Math.floor(rand(state) * past.length)] : null;
-  openEvent(state, id, { kind: 'aktualni', roles: { oporba }, tokens: {
-    obecanje: promise.length ? promise[Math.floor(rand(state) * promise.length)].tekst : '',
-    ranije: old?.tekst || '', ranijeKad: old ? G.quarterName({ ...state, mandat: old.mandat }, old.kad) : '',
-  } });
-}
-const PARTY_IDS = { Most: 'MOST', DP: 'DP', HDS: 'HDS', DOSIP: 'DOSIP', HDZ: 'HDZ', SDP: 'SDP', 'Možemo!': 'MOZEMO', GLAS: 'GLAS' };
-const insideGovernment = (partners, id) => Boolean(partners[PARTY_IDS[D.lik[id].stranka]]);
 
 export function startReform(state, tema) {
   if (!tema) { next(state); return; }
-  state.pokusaji[tema] = F.today(state);
   openEvent(state, D.tema[tema].reforma, { kind: 'reforma' });
 }
 export function proposeLaw(state, id) {
   if (!id) { next(state); return; }
-  Z.openLaw(state, id);
+  toSabor(state, 'Novi zakon', () => Z.openLaw(state, id));
 }
-export const submitLaw = Z.submitLaw;
-export const withdrawLaw = Z.withdraw;
+// The proposal is done and the vote becomes an item of its own, so the player can go and look for hands first.
+function toSabor(state, naslov, open) {
+  const now = I.current(state);
+  open();
+  if (!now) return;
+  now.zapis = { naslov, odgovor: `U Sabor ide: ${state.zakon.naziv}.` };
+  I.finishItem(state);
+  state.otvorena = I.addItem(state, { k: 'zakon' }).id;
+}
+export function submitLaw(state, concessions) { started(state); Z.submitLaw(state, concessions); }
+export function withdrawLaw(state) { started(state); I.record(state, state.zakon.naziv, 'Prijedlog je povučen.'); Z.withdraw(state); }
 // A half-done reform comes back by itself, a rejected one can be tried again in the next term.
 export function availableReforms(state) {
   const open = D.teme.teme.filter((t) => !state.reforme.some((r) => r.tema === t.id && r.razina === 1));
@@ -436,13 +467,18 @@ export function submitBudget(state, plan) {
   if (vote.za >= 76) {
     if (state.ekran.citanje === 1) mark(state, 'proracunIzPrve');
     note(state, 'sabor', `Proračun je prošao s ${vote.za} glasova${state.ekran.citanje === 2 ? ' u drugom čitanju' : ''}.`);
+    started(state);
     const changes = G.passBudget(state, plan);
+    I.record(state, 'Državni proračun', `Za je glasalo ${vote.za} zastupnika.`, changes);
     state.red.unshift({ k: 'provjera' });
     state.ekran = { vrsta: 'poruka', slika: 'sabor', naslov: 'Proračun je prošao', tekst: `Za je glasalo ${vote.za} zastupnika. Ministri čestitaju jedni drugima, a zatim odmah traže rebalans.`, promjene: changes, gumb: 'Dalje' };
   } else if (state.ekran.citanje === 1) {
     O.remember(state, 'proracun', 'proračun koji nije prošao u prvom čitanju');
     state.vlada.drugoCitanje = (state.vlada.drugoCitanje || 0) + 1;
     state.ekran = { vrsta: 'proracun', citanje: 2, plan, propao: vote };
+    // The second reading can wait while the player talks to the partners.
+    const item = I.current(state);
+    if (item) Object.assign(item.ref, { citanje: 2, plan, propao: vote });
   } else X.lose(state, 'proracun');
 }
 
@@ -488,16 +524,22 @@ function endTerm(state) {
 export { upgrade };
 export function chooseGoals(state, ids) { Goals.chooseGoals(state, ids); next(state); }
 export function toPreparation(state) { state.ekran = { vrsta: 'priprema', korak: 0, novi: true }; }
-export const chooseCandidate = M.chooseCandidate;
-export function localPlan(state, counties) { M.chooseLocalPlan(state, counties); next(state); }
+export function chooseCandidate(state, lik) { started(state); I.record(state, 'Utrka za Pantovčak', D.lik[lik].ime); M.chooseCandidate(state, lik); }
+export function localPlan(state, counties) { I.record(state, 'Lokalni izbori', 'Plan kampanje je složen.'); M.chooseLocalPlan(state, counties); next(state); }
 
 // ---- Opposition -----------------------------------------------------------
 export const enterOpposition = X.enter;
 export const endHere = (state) => finish(state, state.ekran.uzrok);
 export function oppositionGoals(state, ids) { X.chooseGoals(state, ids); next(state); }
-export const oppositionWork = X.work;
+export function oppositionWork(state, plan) {
+  started(state);
+  X.work(state, plan);
+  const { stavke } = state.ekran;
+  I.record(state, 'Potezi oporbe', stavke.map((x) => x.naziv).join(', ') || 'Stranka se odmara.', stavke[0]?.promjene);
+}
 // After the government fell: try to build a majority in the same Sabor, or go to the voters.
 export function newMajority(state) {
+  I.clearInbox(state);
   state.faza = 'pregovori';
   state.kabinet = null;
   K.startTalks(state);

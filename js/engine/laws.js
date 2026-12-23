@@ -94,7 +94,7 @@ export function openReformLaw(state, index) {
   state.zakon = { id: e.id, naziv: e.naslov, opis: e.odgovori[index].tekst, stav: D.zakoni.reforme[tema], tema, kljucni: true, ustupci: [], vracen: false, snaga: 1, ekran: structuredClone(e), odabir: index };
   showLaw(state);
 }
-function showLaw(state) { state.ekran = { vrsta: 'zakon', naziv: state.zakon.naziv }; }
+export function showLaw(state) { state.ekran = { vrsta: 'zakon', naziv: state.zakon.naziv }; }
 
 export function withdraw(state) {
   note(state, 'zakon', `Vlada je povukla prijedlog: ${state.zakon.naziv}.`);

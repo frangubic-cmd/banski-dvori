@@ -22,15 +22,19 @@ export function drawEvent(state, pool, filter = () => true) {
 }
 
 // Builds the event screen: picks the variant and freezes names and tokens.
-export function openEvent(state, id, { roles = {}, tokens = {}, partner = null, kind = '', variant = null } = {}) {
+export function openEvent(state, id, options) { state.ekran = buildEvent(state, id, options); }
+export function buildEvent(state, id, { roles = {}, tokens = {}, partner = null, kind = '', variant = null, podsjetnik = '' } = {}) {
   const ev = D.dogadjaj[id];
   const inGov = state.faza === 'vladanje' || state.naVlasti;
   const v = ev.inacice[variant] || ev.inacice.sve || ev.inacice[inGov ? 'vlada' : 'oporba'];
-  state.ekran = { vrsta: 'dogadjaj', id, uloge: roles, partner, podvrsta: kind };
+  const e = { vrsta: 'dogadjaj', id, uloge: roles, partner, podvrsta: kind };
+  if (podsjetnik) e.podsjetnik = podsjetnik;
+  const before = state.ekran;
+  state.ekran = e; // roles of this event count while its texts are filled in
   // The ministry that brings the matter also carries it out.
-  if (state.faza === 'vladanje' && state.kabinet[v.donosi]) state.ekran.resor = v.donosi;
+  if (state.faza === 'vladanje' && state.kabinet[v.donosi]) e.resor = v.donosi;
   const f = (t) => fill(state, t, tokens);
-  Object.assign(state.ekran, {
+  Object.assign(e, {
     naslov: f(ev.naslov), podrucje: ev.podrucje, donosi: roleHolder(state, v.donosi),
     situacija: f(v.situacija), pitanje: f(v.pitanje),
     odgovori: v.odgovori.map((a) => ({
@@ -39,6 +43,8 @@ export function openEvent(state, id, { roles = {}, tokens = {}, partner = null, 
       obecanje: a.obecanje || null,
     })),
   });
+  state.ekran = before;
+  return e;
 }
 
 export function answerEvent(state, index) {

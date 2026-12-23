@@ -6,6 +6,7 @@ Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave
 
 ## Što sve ima u igri
 
+- **Radni stol**: svaki tjedan i svako tromjesečje počinju na istom mjestu. Vidiš vrpcu s onim što dolazi, stanje i područja (Vlada, Sabor, Proračun, Mediji...). Sam biraš čime ćeš početi.
 - **Izbori između izbora**: lokalni, europski i predsjednički, u pravim godinama.
 - **Javne financije**: deficit, javni dug i mogući postupak Europske komisije.
 - **Sastav Vlade**: sam biraš ministre prema stručnosti, odanosti i riziku od afere.
@@ -18,7 +19,6 @@ Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave
 - **Tri težine**: lako, normalno i teško.
 - **Stranački izbori**: suparnik skuplja delegate. Ako izgubiš vodstvo, igra je gotova.
 - **Zakoni u Saboru**: skupljaš 76 glasova i nudiš ustupke. I reforme prolaze kroz glasanje.
-
 - **Ciljevi mandata**: biraš tri cilja, a birači ih na kraju ocjenjuju.
 - **Pravi protivnik**: vođa oporbe sprema poteze, a ti čuješ što se šuška i odgovaraš.
 - **Odluke koje se vraćaju**: važna odluka može se javiti i nakon nekoliko godina.
@@ -120,6 +120,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `oporba.json` | pravila oporbe, potezi, odluke druge Vlade i ciljevi |
 | `oporba_dogadjaji.json` | događaji dok si u oporbi |
 | `lokalno.json` | županije, gradovi i općine: čelnici, vijeća i rezultati izbora 2025. (izmijenjena imena) |
+| `kategorije.json` | područja na radnom stolu: naziv, ikona, koji događaji i koraci pripadaju kojem području i koje preglede pokazuje |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
@@ -145,7 +146,7 @@ Nakon izmjena možeš upisati `npm test`. To provjerava jesu li svi događaji po
 
 ## Gdje staviti portrete
 
-U mapu `assets/portraits`, s imenom `id` lika, na primjer `andrija-plencic.png`. Vrijede `.png`, `.jpg` i `.webp`. Ako slike nema, igra koristi crtani portret.
+U mapu `assets/portraits`, s imenom `id` lika, na primjer `andrija-plencic.png`. Vrijede `.png`, `.jpg` i `.webp`. Naziv slike upiši i u `assets/portraits/popis.json`. Ako slike nema, igra koristi crtani portret.
 
 ## Ostale datoteke
 

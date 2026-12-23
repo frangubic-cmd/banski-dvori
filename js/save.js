@@ -21,6 +21,10 @@ export function names(text) {
     return true;
   } catch { return text === undefined ? '' : false; }
 }
+// The short hint about the hub is shown once on a device.
+export function hintRead(set = false) {
+  try { if (set) localStorage.setItem('banski-dvori.savjet', '1'); return localStorage.getItem('banski-dvori.savjet') === '1'; } catch { return true; }
+}
 const valid = (d) => Boolean(d?.state?.ekran?.vrsta && d.state.verzija === VERSION);
 
 // Text code for moving a game to another phone.

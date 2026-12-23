@@ -37,9 +37,10 @@ const tone = (v, low = 28, high = 60) => (v < low ? 'los' : v > high ? 'dobar' :
 // Slow national numbers under the four main meters.
 function strip(state) {
   const cell = (label, value, bad) => `<span class="${bad ? 'los' : ''}">${label} <b>${value}</b></span>`;
-  return `<button type="button" class="traka" data-a="europa" aria-label="Deficit ${num(state.deficit, 1)} posto, dug ${num(state.dug, 1)} posto BDP-a. Otvori Hrvatska u Europi">${cell('Deficit', `${num(state.deficit, 1)} %`, state.deficit > 3.04)}${cell('Dug', `${num(state.dug, 1)} %`, state.dug > 60)}${cell('Stanovnici', `${num(state.stanovnistvo.broj / 1000, 2)} mil.`)}</button>`;
+  return `<button type="button" class="traka" data-a="europa" aria-label="BDP po stanovniku ${num(state.bdp, 1)}, ${rank(state)}. u EU-u. Deficit ${num(state.deficit, 1)} posto, dug ${num(state.dug, 1)} posto BDP-a. Otvori Hrvatska u Europi">${cell('BDP', num(state.bdp, 1))}${cell('Deficit', `${num(state.deficit, 1)} %`, state.deficit > 3.04)}${cell('Dug', `${num(state.dug, 1)} %`, state.dug > 60)}${cell('Ljudi', `${num(state.stanovnistvo.broj / 1000, 2)} mil.`)}</button>`;
 }
-export function header(state) {
+// `leave`: the open question can go back to the hub. `line`: the strip of coming periods, on the hub only.
+export function header(state, { leave = false, line = '' } = {}) {
   if (!['kampanja', 'vladanje', 'oporba'].includes(state.faza)) return '';
   let when;
   let meters;
@@ -53,9 +54,9 @@ export function header(state) {
     when = `${quarterName(state)} · ${clock(state)}/${QUARTERS}`;
     meters = meter('Sabor', hands, ((hands - 60) / 40) * 100, hands < 76 ? 'los' : hands > 80 ? 'dobar' : '')
       + ['javnost', 'proracun', 'bruxelles'].map((k) => meter(LABEL[k], num(state.vlada[k]), state.vlada[k], tone(state.vlada[k]))).join('')
-      + `<button type="button" class="mjerac bdp" data-a="europa" aria-label="BDP po stanovniku ${num(state.bdp, 1)}, ${rank(state)}. u EU-u. Otvori Hrvatska u Europi"><span>BDP</span><b>${num(state.bdp, 1)}</b><em>${rank(state)}. u EU ›</em></button>`;
+      + meter('Jedinstvo', num(state.jedinstvo), state.jedinstvo, tone(state.jedinstvo));
   }
-  return `<header class="vrh"><div class="vrh-red"><button type="button" class="stanje-gumb" data-a="stanje"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)} · pregled stanja</small></button><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div><div class="mjeraci ${state.faza}">${meters}</div>${state.faza !== 'kampanja' ? strip(state) : ''}</header>`;
+  return `<header class="vrh"><div class="vrh-red">${leave ? '<button type="button" class="stol-gumb" data-a="naStol">‹ Radni stol</button>' : ''}<div class="stanje-gumb"><strong>${esc(when[0].toUpperCase() + when.slice(1))}</strong><small>${esc(party(state).naziv)}</small></div><button type="button" class="izbornik-gumb" data-a="izbornik" aria-label="Izbornik"><i></i><i></i><i></i></button></div>${line}<div class="mjeraci ${state.faza}">${meters}</div>${state.faza !== 'kampanja' && !line ? strip(state) : ''}</header>`;
 }
 
 export const successors = (list) => (list || []).map((x) => `<p class="obavijest"><b>Iz Vlade odlazi:</b> ${esc(D.lik[x.stari].ime)}. <b>Dolazi:</b> ${esc(D.lik[x.novi].ime)}, ${D.lik[x.novi].spol === 'z' ? 'ministrica' : 'ministar'} ${esc(D.resori.titule[x.resor])}.</p>`).join('');

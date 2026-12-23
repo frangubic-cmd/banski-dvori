@@ -299,6 +299,18 @@ Rules in `js/engine/opposition.js`, numbers and texts in `data/oporba.json`, 29 
 - `state.lokalno` is null until the first local elections in the game, which means the data as it is.
 - `likovi.json` has 151 party people without an office at the start (`kadar`). Lists for a ministry show the player's party first, then allies, then up to five outside experts.
 
+## 7r. Hub and inbox
+
+Every period (campaign week, quarter in government, quarter in opposition) is played from a hub. Rules are in `js/engine/inbox.js` and `js/engine/timeline.js`, screens in `js/ui/hub.js`, `js/ui/status.js` and `js/ui/campaign.js`, the map of events and steps to categories in `data/kategorije.json`.
+
+- **Hub**: a scrollable strip with this period and the next eight (budget, Eurostat, all elections, the party contest, the end of the term, the opponent's announced move), the status line, the news of the period behind, tiles of the categories and the button "Dalje".
+- **Categories**: nine in government, six in a campaign, six in opposition. An event belongs to the category of its pool, single events can be moved, a follow-up goes where its first event was. Under the open items stand the resolved ones and the status pages of the category.
+- **Item**: `{ id, kategorija, vrsta, ref, obavezno, rok, zadano, eskalacija, nakon, cijena }`. `ref` is the step that opens it, with the event drawn in advance (`ref.dog`), so the card can show its title. `nakon` is the item that has to be resolved first (budget event before the vote, race events before the result).
+- **Period**: `startWeek`, `startQuarter` and the opposition quarter make the same list of steps as before, in the same order of dice, and turn it into items. "Dalje" runs the closing step of the period; its overview becomes the news of the next one. Only the last overview of a term stays a full screen.
+- **Queue**: `state.red` now holds only what must follow at once: the check of the situation after every event, its interrupts, a contest or a vote that has begun. Interrupts open over the hub and cannot be put back.
+- **Putting back**: an open question may return to the hub as long as nothing was decided.
+- **Older saves**: a save from the middle of a queue turns the rest of the queue into items of its period. `tests/fixtures` holds such saves and quarters of the old version, and the tests compare them.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per term governed in a row + result of the goals − the programme of the opponent. After opposition see 7q.

@@ -4,7 +4,7 @@ import { D, partyInfo } from './data.js';
 import { between, clamp, pick, rand, round1 } from './rng.js';
 import { fill } from './text.js';
 import { applyEffects, bumpPartner, parliamentHands } from './effects.js';
-import { drawEvent, openEvent } from './events.js';
+import { drawEvent } from './events.js';
 import { level } from './difficulty.js';
 import { mark, note } from './chronicle.js';
 import { absolute } from './time.js';
@@ -32,9 +32,9 @@ function recall(state) {
   return x.tekst;
 }
 export const remembers = (state) => state.suprotna.pamti.length > 0;
-export function openMemory(state, vrsta) {
+export function drawMemory(state, vrsta) {
   const sjecanje = recall(state);
-  openEvent(state, drawEvent(state, 'potezi', (e) => e.vrsta === vrsta), { kind: { pitanje: 'aktualni', debata: 'debata' }[vrsta] || 'kampanja', tokens: { sjecanje } });
+  return { id: drawEvent(state, 'potezi', (e) => e.vrsta === vrsta), kind: { pitanje: 'aktualni', debata: 'debata' }[vrsta] || 'kampanja', tokens: { sjecanje } };
 }
 
 // ---- Choosing the next move -----------------------------------------------
@@ -84,11 +84,11 @@ export const moveDue = (state) => {
   if ((p.partner && !state.vlada.partneri[p.partner]) || (p.vrsta === 'obecanja' && !broken(state).length)) { state.suprotna.plan = null; return false; }
   return true;
 };
-export function openMove(state) {
+export function drawMove(state) {
   const p = state.suprotna.plan;
   const promise = p.vrsta === 'obecanja' ? pick(state, broken(state)).tekst : '';
   const roles = p.partner ? { partner: state.vlada.partneri[p.partner].lik } : {};
-  openEvent(state, drawEvent(state, 'potezi', (e) => e.vrsta === p.vrsta), { kind: 'potez', roles, partner: p.partner, tokens: { ...tokens(state, p), obecanje: promise } });
+  return { id: drawEvent(state, 'potezi', (e) => e.vrsta === p.vrsta), kind: 'potez', roles, partner: p.partner, tokens: { ...tokens(state, p), obecanje: promise } };
 }
 export function afterMoveAnswer(state, id, index) {
   const tag = D.dogadjaj[id].inacice.vlada.odgovori[index].oznaka;

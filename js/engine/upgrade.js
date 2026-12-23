@@ -5,6 +5,7 @@ import { freshOpponent } from './opponent.js';
 import { quarterName } from './government.js';
 import { startPopulation } from './population.js';
 import { startFinance } from './finance.js';
+import { upgradeInbox } from './inbox.js';
 
 export function upgrade(state) {
   upgradeEurope(state);
@@ -38,5 +39,7 @@ export function upgrade(state) {
   state.medjuizbori ??= [];
   // Local power after elections in the game; null means the starting point from the data.
   state.lokalno ??= null;
+  // The hub: items of the period, the open one, the resolved ones and the news.
+  upgradeInbox(state);
   return state;
 }

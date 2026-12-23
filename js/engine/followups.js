@@ -39,16 +39,18 @@ export function due(state, where = 'vladanje') {
   return state.nastavci.filter((x) => (D.dogadjaj[x.id].gdje || 'vladanje') === where && (where === 'kampanja' ? age(x) >= 4 : x.kad <= now)).sort((a, b) => a.kad - b.kad);
 }
 export const stillDue = (state, id) => { const x = state.nastavci.find((y) => y.id === id); return Boolean(x) && today(state) - state.odluke.find((d) => d.id === x.od).kad >= 4; };
-export function openFollowUp(state, id) {
-  const x = state.nastavci.find((y) => y.id === id);
-  const d = state.odluke.find((y) => y.id === x.od);
-  const ev = D.dogadjaj[id];
-  state.nastavci = state.nastavci.filter((y) => y !== x);
+// The version that follows from the old answer, with the reminder.
+export function versionOf(state, id) {
+  const d = state.odluke.find((y) => y.id === state.nastavci.find((x) => x.id === id).od);
+  const end = /[.!?…]$/.test(d.tekst) ? '' : '.';
+  return { kind: 'nastavak', variant: variant(D.dogadjaj[id], d.izbor), podsjetnik: `${when(d)} “${d.naslov}”. Vaša odluka: ${d.tekst}${end}` };
+}
+export const openFollowUp = (state, id) => openEvent(state, id, versionOf(state, id));
+// Once answered, it never returns.
+export function closeFollowUp(state, id) {
+  state.nastavci = state.nastavci.filter((y) => y.id !== id);
   state.odigrano.push(id);
   mark(state, 'nastavak');
-  openEvent(state, id, { kind: 'nastavak', variant: variant(ev, d.izbor) });
-  const end = /[.!?…]$/.test(d.tekst) ? '' : '.';
-  state.ekran.podsjetnik = `${when(d)} “${d.naslov}”. Vaša odluka: ${d.tekst}${end}`;
 }
 // Finishing a half-done reform counts as the full reform.
 export function finishes(id, index) { return index === 0 ? D.dogadjaj[id]?.dovrsava : null; }

@@ -19,7 +19,7 @@ function chartData(state) {
   return { series, n, x: (i) => L + (i * (W - L - R)) / Math.max(1, n - 1) };
 }
 
-function chart(state) {
+export function chart(state) {
   const { series, n, x } = chartData(state);
   const points = state.europa.povijest;
   if (n < 2) return '<p>Graf se pojavljuje na kraju prvog tromjesečja.</p>';
@@ -72,13 +72,13 @@ function trend(points, label, digits) {
   const marks = hi - lo > 0.004 ? [lo, hi] : [points[0]];
   return `<svg class="graf" viewBox="0 0 ${W} 96" role="img" aria-label="${esc(label)}: od ${num(points[0], digits)} do ${num(points.at(-1), digits)}">${marks.map((v) => `<path d="M${L + 14} ${y(v)}H${W - 56}" stroke="#e4d9c0"/><text x="${L + 8}" y="${y(v) + 4}" text-anchor="end">${num(v, digits)}</text>`).join('')}<polyline points="${points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#23477a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(points.length - 1)}" cy="${y(points.at(-1))}" r="4" fill="#23477a"/><text class="kraj-crte" x="${x(points.length - 1) + 8}" y="${y(points.at(-1)) + 4}">${num(points.at(-1), digits)}</text></svg><small>${esc(label)}, po tromjesečjima</small>`;
 }
-function population(state) {
+export function population(state) {
   const s = state.stanovnistvo;
   const row = (name, note, value) => `<div class="stavka"><span>${name}<small>${note}</small></span><b>${value}</b></div>`;
   return `<h2>Stanovništvo</h2><div class="kartica">${row('Broj stanovnika', 'Manje ljudi znači skuplje mirovine', `${num(s.broj / 1000, 3)} mil.`)}${row('Neto useljavanje', 'Doseljeni minus odseljeni, na godinu', `${signed(Math.round(s.migracije * 10) / 10)} tis.`)}${row('Rođeni minus umrli', 'Na godinu', `${signed(Math.round(s.prirodno * 10) / 10)} tis.`)}${row('Strani radnici', `Pomažu rastu. Iznad ${D.stanovnistvo.veze.raspravaOd} tisuća rasprava u javnosti jača`, `${num(s.radnici, 0)} tis.`)}
   ${trend(s.povijest.map((p) => p.b / 1000), 'Broj stanovnika u milijunima', 2)}${trend(s.povijest.map((p) => p.n), 'Neto useljavanje u tisućama na godinu', 0)}<p class="mali-tekst">${esc(D.stanovnistvo.napomena)} ${esc(D.stanovnistvo.izvor)}</p></div>`;
 }
-function finance(state) {
+export function finance(state) {
   const f = D.financije;
   const u = f.usporedba;
   const h = state.fiskalno.povijest;

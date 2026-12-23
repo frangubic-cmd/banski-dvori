@@ -70,12 +70,12 @@ export function avatarSvg(id) {
 // ---- Real portraits by file name ------------------------------------------
 const found = new Map(); // id -> url | null
 const tryLoad = (url) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(url); i.onerror = () => ok(null); i.src = url; });
+// The names of the pictures stand in one small file, so the browser never asks for missing ones.
+let names;
+const list = () => (names ??= fetch('assets/portraits/popis.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
 async function lookup(id) {
-  for (const ext of ['png', 'jpg', 'webp']) {
-    const url = await tryLoad(`assets/portraits/${id}.${ext}`);
-    if (url) return url;
-  }
-  return null;
+  const name = (await list()).find((x) => x.replace(/\.\w+$/, '') === id);
+  return name ? tryLoad(`assets/portraits/${name}`) : null;
 }
 export const portrait = (id, cls = '') => `<span class="portret ${cls}" data-portret="${id}">${found.get(id) ? `<img src="${found.get(id)}" alt="${D.lik[id]?.ime || ''}">` : avatarSvg(id)}</span>`;
 

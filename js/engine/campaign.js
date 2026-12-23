@@ -59,18 +59,24 @@ export function themeGain(state, id) {
   return round1(base * 0.6 ** used);
 }
 
-export function chooseTheme(state, id, dirtyId) {
+export function chooseTheme(state, id) {
   const changes = applyEffects(state, { rejting: themeGain(state, id) }, { soften: false });
   if (party(state).afinitet[id] < 0) Object.assign(changes, applyEffects(state, { imidz: -1 }));
   state.tjedneTeme.push(id);
-  if (dirtyId) {
-    const move = D.teme.prljaviPotezi.find((m) => m.id === dirtyId);
-    for (const [k, v] of Object.entries(applyEffects(state, move.ucinci, { soften: false }))) {
-      changes[k] = round1((changes[k] || 0) + v);
-    }
-    state.prljavo.push({ id: dirtyId, tjedan: state.tjedan, otkriveno: false });
-  }
   return changes;
+}
+// One shortcut a week at most, and the portal only once in a campaign.
+export function dirtyBlocked(state, id) {
+  const move = D.teme.prljaviPotezi.find((m) => m.id === id);
+  if (state.prljavo.some((m) => m.tjedan === state.tjedan)) return 'Jedan prečac tjedno je dovoljan. I previše.';
+  if (id === 'portal' && state.prljavo.some((m) => m.id === 'portal')) return 'Portal je već plaćen.';
+  if (state.budzet < -move.ucinci.budzet) return 'Nema dovoljno novca.';
+  return '';
+}
+export function playDirty(state, id) {
+  const move = D.teme.prljaviPotezi.find((m) => m.id === id);
+  state.prljavo.push({ id, tjedan: state.tjedan, otkriveno: false });
+  return applyEffects(state, move.ucinci, { soften: false });
 }
 
 // Hidden chance that a dirty move comes out. It grows with every new move.

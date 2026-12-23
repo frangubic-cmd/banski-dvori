@@ -116,3 +116,12 @@
 | Local elections start from the result in each unit, not from national polls | The strength of parties by region is the point of local elections. |
 | Independent lists are one group in the tables | There are hundreds of them, each in one town. |
 | The mapping test checks whole names, not surnames, for people added later | With hundreds of people common surnames repeat. |
+| The queue became an inbox, but interrupts stay in a short queue | The order of topics is the player's choice. A coup is not. |
+| Events are drawn when the period opens, not when the card is opened | The card needs a title, and closing and opening again must not change the question. |
+| The overview of a period moved to the hub of the next one | One screen less, and the news stands where decisions are made. |
+| The reform and the bill split into a proposal and a vote | The player can look for hands first and vote later in the same quarter. |
+| Shortcuts of the campaign are played from their own panel, still one a week | They used to hide under the theme of the week. |
+| GDP moved from the main meters to the national strip, unity took its place | Unity decides votes and the leadership. GDP stands in the economy category. |
+| "Sljedeća tema" stands on the hub too | It keeps the number of taps close to the old one. |
+| Pictures of characters are listed in `popis.json` | Looking for missing files filled the console with errors. |
+| Follow-ups in a campaign stand under Događaji | A campaign has no Vlada or Sabor. |

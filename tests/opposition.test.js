@@ -118,7 +118,7 @@ test('long games through opposition stay whole and quarters stay short', () => {
       last = e;
       assert.ok(!/undefined|NaN|\{[a-zA-Z@]+\}/.test(JSON.stringify(e)), JSON.stringify(e).slice(0, 200));
       if (x.faza !== 'oporba') return;
-      if (e.vrsta !== 'ishod') screens++;
+      if (!['ishod', 'pregled'].includes(e.vrsta)) screens++;
       if (e.vrsta === 'tromjesecjeOporbe') quarters++;
       assert.ok(x.vlada.tromjesecje <= 16);
     } });

@@ -14,6 +14,8 @@ import { chooseGoals, judgement } from './ui/goals.js';
 import * as Loc from './ui/local.js';
 import * as Mid from './ui/midterm.js';
 import * as Opp from './ui/opposition.js';
+import { hub, isPanel, tiles, timelineStrip } from './ui/hub.js';
+import * as C from './engine/campaign.js';
 import { header } from './ui/parts.js';
 import { upgradePortraits } from './ui/avatar.js';
 
@@ -22,6 +24,16 @@ let state = null;
 let overlay = ['menu']; // pages above the running game; empty = the game itself
 let ui = {};
 
+// What is being prepared on the hub (theme, terrain, moves) waits until its period ends.
+let kat = null; // the open category
+let stol = null;
+function desk() {
+  const cost = stol ? stol.plan.reduce((t, x) => t + x.novac, 0) * C.MONEY_STEP : 0;
+  const razdoblje = `${state.faza}${state.mandat}/${state.faza === 'kampanja' ? state.tjedan : state.vlada.tromjesecje}`;
+  if (stol?.razdoblje !== razdoblje) stol = null;
+  if (!stol || cost > state.budzet) stol = { razdoblje, tema: null, jedinica: 0, rad: [], ...stol, plan: state.faza === 'kampanja' ? C.defaultTerrain(state) : [] };
+  return stol;
+}
 function resetUi() {
   const e = state?.ekran;
   ui = {};
@@ -29,6 +41,7 @@ function resetUi() {
   if (e?.vrsta === 'sastav') ui = { kabinet: { ...e.gov.cabinet }, biraj: null };
   if (e?.vrsta === 'ciljevi') ui = { ciljevi: [] };
   if (e?.vrsta === 'oporbaPocetak') ui = { ciljevi: [] };
+  if (e?.vrsta === 'pregled') ui = desk();
   if (e?.vrsta === 'oporbaRad') ui = { rad: [] };
   if (e?.vrsta === 'lokalniPlan') ui = { tezista: [] };
   if (e?.vrsta === 'zakon') ui = { ustupci: [] };
@@ -36,14 +49,21 @@ function resetUi() {
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
-const PAGES = { lokalno: () => Loc.localPower(state, ui), menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), stanje: () => S.overview(state, ui) };
-const SCREENS = { lokalniPlan: Loc.plan, priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, ciljevi: chooseGoals, ocjenaMandata: judgement, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending, poraz: Opp.defeat, oporbaPocetak: Opp.start, oporbaRad: Opp.work, oporbaIshod: Opp.workResult, tromjesecjeOporbe: Opp.quarter, padVlade: Opp.fallen, ocjenaOporbe: Opp.judged };
+const PAGES = { lokalno: () => Loc.localPower(state, ui), menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), zamjena: () => S.replaceMinister(state, ui) };
+const SCREENS = { pregled: () => hub(state, ui, { kat, savjet: !Save.hintRead() }), lokalniPlan: Loc.plan, priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, ciljevi: chooseGoals, ocjenaMandata: judgement, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending, poraz: Opp.defeat, oporbaPocetak: Opp.start, oporbaRad: Opp.work, oporbaIshod: Opp.workResult, tromjesecjeOporbe: Opp.quarter, padVlade: Opp.fallen, ocjenaOporbe: Opp.judged };
 
 function render(toTop = true) {
   const page = overlay.at(-1);
   const talking = !page && state.ekran.vrsta === 'pregovori' && ui.akter;
-  const body = page ? PAGES[page]() : (talking ? S.negotiation : SCREENS[state.ekran.vrsta])(state, ui);
-  app.innerHTML = `${page ? '' : header(state)}<main tabindex="-1" class="${toTop ? 'ulaz' : ''}">${body}</main>`;
+  const onHub = !page && state.ekran.vrsta === 'pregled';
+  let body = page ? PAGES[page]() : (talking ? S.negotiation : SCREENS[state.ekran.vrsta])(state, ui);
+  // What cannot wait stands over the hub.
+  const modal = !page && state.razdoblje && state.ekran.prekid;
+  if (modal) body = `<div class="pozadina" inert>${tiles(state)}</div><div class="prozor" role="dialog" aria-modal="true" aria-label="${state.ekran.naslov ? 'Izvanredno' : 'Obavijest'}"><p class="prozor-naslov">Izvanredno</p>${body}</div>`;
+  const line = app.querySelector('.vrpca')?.scrollLeft || 0;
+  app.className = onHub ? 'siroko' : '';
+  app.innerHTML = `${page ? '' : header(state, { leave: Game.canLeave(state), line: onHub ? timelineStrip(state) : '' })}<main tabindex="-1" class="${toTop ? 'ulaz' : ''} ${modal ? 'prekid' : ''}">${body}</main>`;
+  if (!toTop && line) app.querySelector('.vrpca').scrollLeft = line;
   if (toTop) { window.scrollTo(0, 0); app.querySelector('main').focus({ preventScroll: true }); }
   upgradePortraits(app);
 }
@@ -51,6 +71,7 @@ function render(toTop = true) {
 // Runs an engine step, saves the game and draws the new screen.
 function play(step) {
   step();
+  if (state.ekran.vrsta === 'pregled' && kat && !state.inbox.some((x) => x.kategorija === kat)) kat = null; // the category is empty
   Save.save('auto', state);
   resetUi();
   // An outcome opens under its question, so the page stays and moves only to the answer.
@@ -71,7 +92,15 @@ function celebrate(ids) {
 }
 const toggle = (list, id, max) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
 const open = (page) => { overlay.push(page); render(); };
-function begin(loaded) { state = Game.upgrade(loaded); overlay = []; resetUi(); render(); }
+// Opens an item: its question, or its panel in the category.
+function openItem(item) {
+  if (!item) return;
+  kat = item.kategorija;
+  if (!isPanel(item)) Game.openItem(state, item.id);
+}
+// Panels are confirmed on the hub; the engine opens their item first. Older saves already stand on the screen.
+const panel = (vrsta, step) => play(() => { const item = state.inbox.find((x) => x.vrsta === vrsta); if (item) Game.openItem(state, item.id); step(); });
+function begin(loaded) { state = Game.upgrade(loaded); kat = null; stol = null; overlay = []; resetUi(); render(); }
 
 const ACTIONS = {
   // Menus
@@ -89,7 +118,14 @@ const ACTIONS = {
   },
   vratiImena: () => { Save.names(''); applyNames(''); ui.imena = ''; ui.poruka = 'Vraćena su izvorna imena.'; render(); },
   izbornik: () => open('izbornik'),
-  stanje: () => { ui.promjene = null; ui.novi = null; open('stanje'); },
+  // The hub
+  kategorija: (id) => { kat = id || null; Save.hintRead(true); render(); },
+  otvori: (id) => play(() => openItem(state.inbox.find((x) => x.id === id))),
+  naStol: () => play(() => Game.leaveItem(state)),
+  sljedeca: () => play(() => { if (state.ekran.vrsta === 'oporbaIshod') Game.next(state); else if (state.ekran.vrsta !== 'pregled') Game.continueGame(state); if (state.ekran.vrsta === 'pregled') openItem(Game.nextItem(state, kat)); }),
+  zakljuci: () => play(() => { kat = null; stol = null; Game.advance(state); }),
+  novosti: () => { state.novosti.procitano = !state.novosti.procitano; Save.save('auto', state); render(); },
+  savjetProcitan: () => { Save.hintRead(true); render(false); },
   europa: () => open('europa'),
   kronika: () => { ui.filtar = ''; open('kronika'); },
   filtar: (f) => { ui.filtar = f || ''; render(false); },
@@ -105,7 +141,7 @@ const ACTIONS = {
   natrag: () => { overlay.pop(); render(); },
   glavni: () => { overlay = ['menu']; render(); },
   tezina: (id) => { ui.tezina = id; render(false); },
-  stranka: (id) => { const tezina = ui.tezina || 'normalno'; overlay = []; play(() => { state = Game.newGame(id, undefined, tezina); }); },
+  stranka: (id) => { const tezina = ui.tezina || 'normalno'; overlay = []; kat = null; stol = null; play(() => { state = Game.newGame(id, undefined, tezina); }); },
   predajaDa: () => { overlay = []; play(() => Game.giveUp(state)); },
   spremi: (slot) => { ui.poruka = Save.save(slot, state) ? `Spremljeno na mjesto ${slot}.` : 'Preglednik ne dopušta spremanje.'; render(false); },
   ucitaj: (slot) => { const d = Save.load(slot); if (d) { begin(d.state); Save.save('auto', state); } },
@@ -126,8 +162,8 @@ const ACTIONS = {
   kreni: () => play(() => Game.startCampaign(state, ui)),
   // Campaign
   tema: (id) => { ui.tema = id; render(false); },
-  potez: (id) => { ui.potez = ui.potez === id ? null : id; render(false); },
-  potvrdiTemu: () => play(() => Game.pickTheme(state, ui.tema, ui.potez || null)),
+  potez: (id) => { Game.playDirty(state, id); Save.save('auto', state); resetUi(); render(false); },
+  potvrdiTemu: () => { const { tema } = ui; panel('tema', () => Game.pickTheme(state, tema)); },
   odgovor: (i) => play(() => Game.answer(state, Number(i))),
   nastaviKorak: () => play(() => Game.continueGame(state)),
   dalje: () => play(() => Game.next(state)),
@@ -135,7 +171,7 @@ const ACTIONS = {
   posjet: (i) => { ui.plan[i].posjet = ui.plan[i].posjet ? 0 : 1; render(false); },
   novacPlus: (i) => { ui.plan[i].novac++; render(false); },
   novacMinus: (i) => { ui.plan[i].novac--; render(false); },
-  potvrdiTeren: () => play(() => Game.confirmTerrain(state, ui.plan)),
+  potvrdiTeren: () => { const { plan } = ui; panel('teren', () => Game.confirmTerrain(state, plan)); },
   // Election and talks
   jedinicaDalje: () => { state.ekran.otkriveno++; Save.save('auto', state); render(false); },
   sveJedinice: () => { state.ekran.otkriveno = 10; Save.save('auto', state); render(false); },
@@ -169,7 +205,7 @@ const ACTIONS = {
     render(false);
   },
   metaPoteza: (v) => { const [id, cilj] = v.split(':'); ui.rad.find((x) => x.id === id).cilj = cilj; render(false); },
-  kreniOporba: () => play(() => Game.oppositionWork(state, ui.rad)),
+  kreniOporba: () => { const { rad } = ui; panel('oporbaRad', () => Game.oppositionWork(state, rad)); },
   novaVecina: () => play(() => Game.newMajority(state)),
   raniIzbori: () => play(() => Game.earlyElection(state)),
   reforma: (id) => play(() => Game.startReform(state, id || null)),
@@ -179,8 +215,8 @@ const ACTIONS = {
   glasajZakon: () => play(() => Game.submitLaw(state, ui.ustupci)),
   resor: (v) => { const [id, n] = v.split(':'); ui.proracun[id] = Number(n); render(false); },
   glasajProracun: () => play(() => Game.submitBudget(state, ui.proracun)),
-  odaberiResor: (id) => { ui.resor = id || null; render(); },
-  zamijeni: (id) => { ui.promjene = Game.reshuffle(state, ui.resor, id); ui.novi = id; ui.resor = null; Save.save('auto', state); render(); },
+  odaberiResor: (id) => { ui.resor = id; open('zamjena'); },
+  zamijeni: (id) => { ui.smjena = { promjene: Game.reshuffle(state, ui.resor, id), novi: id }; overlay.pop(); Save.save('auto', state); render(); },
 };
 
 app.addEventListener('click', (e) => {

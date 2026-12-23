@@ -1,0 +1,63 @@
+{
+  "faze": {
+    "vladanje": ["vlada", "sabor", "proracun", "stranka", "mediji", "izbori", "vanjska", "drustvo", "ciljevi"],
+    "kampanja": ["teme", "teren", "dogadjaji", "mediji", "prljavi", "stranka"],
+    "oporba": ["potezi", "sabor", "mediji", "stranka", "izbori", "program"]
+  },
+  "kategorije": {
+    "vlada": { "naziv": "Vlada", "ikona": "vlada", "opis": "Krize, afere i ministri", "stranice": { "vladanje": ["kabinet"] } },
+    "sabor": { "naziv": "Sabor", "ikona": "sabor", "opis": "Zakoni, pitanja i ruke", "stranice": { "vladanje": ["ruke", "zakoni"], "oporba": ["tudjaVlada"] } },
+    "proracun": { "naziv": "Proračun i gospodarstvo", "ikona": "proracun", "opis": "Novac, rast i Komisija", "stranice": { "vladanje": ["gospodarstvo"] } },
+    "stranka": { "naziv": "Stranka i partneri", "ikona": "stranka", "opis": "Jedinstvo, suparnik i partneri", "stranice": { "vladanje": ["partneri", "delegati"], "kampanja": ["rival"], "oporba": ["vodstvo"] } },
+    "mediji": { "naziv": "Mediji", "ikona": "mediji", "opis": "Naslovnice i protivnik", "stranice": { "vladanje": ["naslovnice", "protivnik"], "kampanja": ["anketa", "naslovnice"], "oporba": ["naslovnice"] } },
+    "izbori": { "naziv": "Izbori", "ikona": "izbori", "opis": "Lokalni, europski i predsjednički", "stranice": { "vladanje": ["kalendar", "karta"], "oporba": ["kalendar"] } },
+    "vanjska": { "naziv": "Vanjska politika i EU", "ikona": "vanjska", "opis": "Susjedi, saveznici i Bruxelles", "stranice": { "vladanje": ["europa"] } },
+    "drustvo": { "naziv": "Društvo", "ikona": "drustvo", "opis": "Stanovništvo i useljavanje", "stranice": { "vladanje": ["stanovnistvo"] } },
+    "ciljevi": { "naziv": "Ciljevi i kronika", "ikona": "ciljevi", "opis": "Ciljevi, obećanja i povijest", "stranice": { "vladanje": ["ciljevi", "obecanja", "kronika"] } },
+    "teme": { "naziv": "Teme", "ikona": "teme", "opis": "O čemu stranka govori", "stranice": { "kampanja": ["teme"] } },
+    "teren": { "naziv": "Teren", "ikona": "teren", "opis": "Dolasci lidera i novac", "stranice": { "kampanja": ["teren"] } },
+    "dogadjaji": { "naziv": "Događaji", "ikona": "dogadjaji", "opis": "Što je donio tjedan", "stranice": { "kampanja": ["obecanja", "kronika"] } },
+    "prljavi": { "naziv": "Prljavi potezi", "ikona": "prljavi", "opis": "Vedran Skok nudi prečac", "stranice": { "kampanja": ["prljavi"] } },
+    "potezi": { "naziv": "Potezi", "ikona": "potezi", "opis": "Što radi oporba", "stranice": { "oporba": ["rad"] } },
+    "program": { "naziv": "Vlada u sjeni i program", "ikona": "program", "opis": "Priprema za povratak", "stranice": { "oporba": ["ciljeviOporbe", "europa", "kronika"] } }
+  },
+  "skupine": {
+    "krize": "vlada", "afere": "vlada", "predsjednik": "vlada",
+    "aktualni_sat": "sabor", "reforme": "sabor", "sabor": "sabor",
+    "proracun": "proracun", "rast": "proracun", "fiskalno": "proracun",
+    "vodstvo": "stranka", "posebni": "stranka",
+    "konferencije": "mediji", "nastupi": "mediji", "potezi": "mediji", "debata": "mediji",
+    "medjuizbori": "izbori", "vanjska": "vanjska", "demografija": "drustvo",
+    "kampanja_fiksni": "dogadjaji", "kampanja_nasumicni": "dogadjaji", "oporba_dogadjaji": "stranka"
+  },
+  "dogadjaji": {
+    "x-nepovjerenje": "sabor", "x-prosvjed": "vlada", "x-ministar": "vlada", "x-manjak": "proracun", "x-fondovi": "vanjska",
+    "x-curenje": "prljavi", "x-oglasi": "prljavi", "x-portal": "prljavi", "x-mandat": "stranka",
+    "opk1": "dogadjaji", "opk2": "dogadjaji", "opa1": "sabor", "opa2": "sabor", "opa3": "sabor",
+    "opo3": "sabor", "opo9": "sabor", "opo16": "sabor", "opo21": "sabor",
+    "opo4": "mediji", "opo12": "mediji", "opo20": "mediji", "opo23": "mediji", "opo25": "mediji",
+    "opo7": "program", "opo8": "program", "opo14": "program", "opo17": "program", "opo24": "program", "opo26": "program"
+  },
+  "koraci": {
+    "tema": "teme", "teren": "teren", "reforma": "sabor", "zakoni": "sabor", "zakon": "sabor", "proracun": "proracun", "vodstvo": "stranka",
+    "utrka": "izbori", "lokalniPlan": "izbori", "kandidat": "izbori", "utrkaDogadjaj": "izbori", "utrkaRezultat": "izbori", "krug": "izbori",
+    "oporbaRad": "potezi", "oporbaVodstvo": "stranka"
+  },
+  "naslovi": {
+    "tema": ["Tema tjedna", "O čemu ovaj tjedan govori cijela stranka?"],
+    "teren": ["Teren", "Tri dolaska lidera i novac po jedinicama."],
+    "reforma": ["Velika reforma godine", "Jednom godišnje Vlada može otvoriti jednu veliku temu."],
+    "zakoni": ["Novi zakon", "Ministri čekaju s prijedlozima. Jedan može u Sabor."],
+    "zakon": ["Glasanje o zakonu", "Prijedlog je u Saboru. Treba prebrojiti ruke."],
+    "proracun": ["Državni proračun", "Resori čekaju novac. Sabor čeka prijedlog."],
+    "vodstvo": ["Izbori za vodstvo stranke", "Delegati se broje. Suparnik ih broji češće."],
+    "utrka:lokalni": ["Lokalni izbori", "Svibanj je. Biraju se župani, gradonačelnici i načelnici."],
+    "utrka:europski": ["Izbori za Europski parlament", "Lipanj je. Hrvatska bira dvanaest zastupnika."],
+    "lokalniPlan": ["Plan lokalne kampanje", "Gdje lider provodi kampanju?"],
+    "kandidat": ["Tko ide na Pantovčak?", "Stranka mora stati iza nekoga. Netko mora stati i ispred kamera."],
+    "utrkaRezultat": ["Izborna večer", "Biračka mjesta se zatvaraju. Rezultati stižu."],
+    "krug": ["Prvi krug predsjedničkih izbora", "Biračka mjesta se zatvaraju. Rezultati stižu."],
+    "oporbaRad": ["Potezi oporbe", "Do dva poteza u tromjesečju."],
+    "oporbaVodstvo": ["Stranka bira vodstvo", "Delegati su sazvani. Poraz na glasanju završava igru."]
+  }
+}

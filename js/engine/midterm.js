@@ -3,7 +3,7 @@ import { D, partyInfo } from './data.js';
 import { between, clamp, pick, round1 } from './rng.js';
 import { applyEffects, changeRelation } from './effects.js';
 import { candidatePool } from './campaign.js';
-import { drawEvent, openEvent } from './events.js';
+import { drawEvent } from './events.js';
 import { splitActive } from './leadership.js';
 import { remember } from './opponent.js';
 import { note } from './chronicle.js';
@@ -49,10 +49,6 @@ const INTRO_OPP = {
 export function openRace(state, vrsta) {
   state.utrka = { vrsta, zalet: 0 };
   state.ekran = { vrsta: 'poruka', slika: 'teren', ...(opposition(state) ? INTRO_OPP : INTRO)[vrsta], gumb: 'U kampanju' };
-}
-export function raceEvent(state, vrsta) {
-  state.utrka ??= { vrsta, zalet: 0 };
-  openEvent(state, drawEvent(state, 'medjuizbori', (e) => e.vrsta === vrsta), { kind: 'utrka' });
 }
 
 // How much better or worse than usual the player's camp does, in percentage points.

@@ -5,6 +5,7 @@ import { quartersText } from '../engine/ending.js';
 import { quarterName } from '../engine/government.js';
 import { party } from '../engine/text.js';
 import { SCENES } from './art.js';
+import { after } from './screens.js';
 import { feed } from './feed.js';
 import { button, chips, esc, footer, num, person, signed } from './parts.js';
 
@@ -45,33 +46,34 @@ function target(s, x) {
   if (!list) return '';
   return `<div class="mete"><small>${x.id === 'zakon' ? 'O čemu je zakon?' : 'Kome se javljaš?'}</small>${list.map(([id, name]) => `<button type="button" class="${x.cilj === id ? 'on' : ''}" aria-pressed="${x.cilj === id}" data-a="metaPoteza" data-v="${x.id}:${id}">${esc(name)}</button>`).join('')}</div>`;
 }
-export function work(s, ui) {
+export function workPanel(s, ui) {
   const r = D.oporba;
   const o = s.oporba;
   const spent = ui.rad.reduce((t, x) => t + X.move(x.id).snaga, 0);
   const money = ui.rad.reduce((t, x) => t + X.move(x.id).budzet, 0);
   const left = o.snaga - spent;
-  return `<div class="list">${title('Što radi oporba?', `Do ${r.potezaPoTromjesecju} poteza u tromjesečju. Snaga stranke obnavlja se po ${r.snaga.prihod}.`)}
-  <div class="kartica snaga-stranke"><span>Snaga</span><b aria-label="Preostalo ${left} od ${r.snaga.najvise}">${dots(left, r.snaga.najvise)}</b></div>
+  return `<div class="kartica snaga-stranke"><span>Snaga</span><b aria-label="Preostalo ${left} od ${r.snaga.najvise}">${dots(left, r.snaga.najvise)}</b></div>
   ${r.potezi.map((p) => {
     const x = ui.rad.find((y) => y.id === p.id);
     const why = x ? '' : X.blocked(s, p.id) || (ui.rad.length >= r.potezaPoTromjesecju ? 'Već su odabrana dva poteza.' : p.snaga > left ? 'Nema dovoljno snage.' : p.budzet > s.budzet - money ? 'Nema dovoljno novca.' : '');
     return `<div class="potez ${x ? 'on' : ''}"><button type="button" class="kartica izbor ${x ? 'on' : ''}" aria-pressed="${Boolean(x)}" data-a="radOporbe" data-v="${p.id}" ${why ? 'disabled' : ''}><strong>${esc(p.naziv)}</strong><span class="cijena">Snaga ${p.snaga} · Budžet ${p.budzet}</span><p>${esc(p.opis)}</p><small>${esc(why || odds(s, p.id))}</small></button>${x ? target(s, x) : ''}</div>`;
-  }).join('')}</div>${footer(button(ui.rad.length ? `Kreni (${ui.rad.length})` : 'Odmori stranku (+1 snaga)', 'kreniOporba', '', ui.rad.length ? 'glavni' : 'sporedni'))}`;
+  }).join('')}${button(ui.rad.length ? `Kreni (${ui.rad.length})` : 'Odmori stranku (+1 snaga)', 'kreniOporba', '', `${ui.rad.length ? 'glavni' : 'sporedni'} razmak`)}`;
 }
+// The old screen of its own, for saves that stand on it.
+export const work = (s, ui) => `<div class="list">${title('Što radi oporba?', `Do ${D.oporba.potezaPoTromjesecju} poteza u tromjesečju. Snaga stranke obnavlja se po ${D.oporba.snaga.prihod}.`)}${workPanel(s, ui)}</div>`;
 export function workResult(s) {
   const e = s.ekran;
-  if (e.odmor) return `<div class="poruka">${SCENES.ured()}<div class="tijelo"><h1>Mirno tromjesečje</h1><p>Stranka se odmara. Klub je prvi put ručao za istim stolom i nitko nije ustao prije kave.</p></div></div>${footer(button('Dalje', 'dalje'))}`;
+  if (e.odmor) return `<div class="poruka">${SCENES.ured()}<div class="tijelo"><h1>Mirno tromjesečje</h1><p>Stranka se odmara. Klub je prvi put ručao za istim stolom i nitko nije ustao prije kave.</p></div></div>${after(s)}`;
   const best = e.stavke.find((x) => x.uspjeh) || e.stavke[0];
-  return `<div class="list">${title(e.stavke.some((x) => x.pad) ? 'Vlada je pala' : 'Što je ispalo')}${e.stavke.map((x) => `<div class="kartica"><p class="rubrika ${x.uspjeh ? '' : 'minus'}">${esc(x.naziv)}${x.uspjeh ? '' : ' · nije uspjelo'}</p><p>${esc(x.tekst)}</p>${chips(x.promjene)}</div>`).join('')}${feed(s, best.naziv, best.tekst, best.promjene)}</div>${footer(button('Dalje', 'dalje'))}`;
+  return `<div class="list">${title(e.stavke.some((x) => x.pad) ? 'Vlada je pala' : 'Što je ispalo')}${e.stavke.map((x) => `<div class="kartica"><p class="rubrika ${x.uspjeh ? '' : 'minus'}">${esc(x.naziv)}${x.uspjeh ? '' : ' · nije uspjelo'}</p><p>${esc(x.tekst)}</p>${chips(x.promjene)}</div>`).join('')}${feed(s, best.naziv, best.tekst, best.promjene)}</div>${after(s)}`;
 }
-export function quarter(s) {
-  const e = s.ekran;
-  return `<div class="list">${title('Kraj tromjesečja', quarterName(s).replace(/^./, (c) => c.toUpperCase()))}
-  ${e.pad ? '<p class="obavijest"><b>Vlada nema većinu.</b> Sljedeći potez je vaš.</p>' : ''}
+export const quarterBody = (s, e) => `${e.pad ? '<p class="obavijest"><b>Vlada nema većinu.</b> Sljedeći potez je vaš.</p>' : ''}
   <div class="novine"><p class="rubrika">Vlada je odlučila</p><h2>${esc(e.odluka.naslov)}</h2><p>${esc(e.odluka.tekst)}</p>${chips(e.odluka.promjene)}</div>
   ${e.vijesti.length ? `<div class="kartica"><strong>Još se dogodilo</strong>${e.vijesti.map((x) => `<p>${x.izvor ? `<small>${esc(x.izvor)}</small>` : ''}${esc(x.tekst)}</p>${chips(x.promjene)}`).join('')}</div>` : ''}
-  <div class="kartica"><strong>Vi i država u ovom tromjesečju</strong>${chips(e.ukupno) || '<p>Sve je ostalo kako je bilo.</p>'}</div>
+  <div class="kartica"><strong>Vi i država u ovom tromjesečju</strong>${chips(e.ukupno) || '<p>Sve je ostalo kako je bilo.</p>'}</div>`;
+export function quarter(s) {
+  const e = s.ekran;
+  return `<div class="list">${title('Kraj tromjesečja', quarterName(s).replace(/^./, (c) => c.toUpperCase()))}${quarterBody(s, e)}
   <div class="kartica"><strong>Vlada danas</strong>${row('Javnost', num(s.vlada.javnost), 'Što je niža, lakša je tvoja kampanja')}${row('Ruke u Saboru', `${X.rivalHands(s.oporba)} / 76`)}</div></div>${footer(button(e.pad ? 'Dalje' : s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Na izbore', 'dalje'))}`;
 }
 
@@ -89,14 +91,8 @@ export function judged(s) {
   <div class="kartica"><strong>Polazište kampanje</strong>${row('Kako stoji Vlada', signed(d.vlada))}${row('Tvoj rejting', signed(d.rejting))}${row('Program', signed(d.program))}${row('Ciljevi', signed(d.ciljevi))}${row('Ukupno', signed(e.bonus), 'Zbroj ima gornju i donju granicu')}</div></div>${footer(button('U novu kampanju', 'uPripremu'))}`;
 }
 
-export function overview(s) {
-  const o = s.oporba;
-  const p = party(s);
-  const left = 16 - s.vlada.tromjesecje;
-  return `<div class="list">${title('Stanje u oporbi', `${o.tromjesecja ? `Iza tebe: ${quartersText(o.tromjesecja)}. ` : ''}Do redovnih izbora: ${quartersText(left)}.`)}
-  ${o.ciljevi.length ? `<h2>Ciljevi</h2><div class="kartica">${o.ciljevi.map(goalRow(s)).join('')}</div>` : ''}
-  <h2>Vlada</h2>${rivalsCard(s)}<div class="kartica">${row('Javnost Vlade', num(s.vlada.javnost))}${row('Državni proračun', num(s.vlada.proracun))}${row('Bruxelles', num(s.vlada.bruxelles))}</div>
-  <h2>Tvoj rad</h2><div class="kartica">${row('Vlastiti zakoni', o.zakoni)}${row('Program', `${o.program} / 4`)}${row('Kabinet u sjeni', `${o.sjena} / 4`)}${row('Obilasci regija', o.regije)}</div>
-  <h2>Vodstvo stranke</h2><div class="kartica">${person(p.rival, '<small class="oznaka">Suparnik u stranci</small>')}${row('Delegati uz suparnika', s.delegati, `S ${D.oporba.delegati.pragIzbora} traži nove izbore. Poraz na njima završava igru.`, s.delegati >= 450 ? 'minus' : '')}</div>
-  ${button(`Hrvatska u Europi<small>BDP po stanovniku: ${num(s.bdp, 1)} (EU = 100)</small>`, 'europa', '', 'sporedni')}</div>${footer(button('Natrag', 'natrag'))}`;
-}
+// ---- Status pages ----------------------------------------------------------
+export const oppositionGoals = (s) => (s.oporba.ciljevi.length ? `<h2>Ciljevi</h2><div class="kartica">${s.oporba.ciljevi.map(goalRow(s)).join('')}</div>` : '');
+export const ownWork = (s) => { const o = s.oporba; return `<h2>Dosadašnji rad</h2><div class="kartica">${row('Vlastiti zakoni', o.zakoni)}${row('Program', `${o.program} / 4`)}${row('Kabinet u sjeni', `${o.sjena} / 4`)}${row('Obilasci regija', o.regije)}${row('U oporbi', quartersText(o.tromjesecja))}</div>`; };
+export const countryCard = (s) => `<div class="kartica">${row('Javnost Vlade', num(s.vlada.javnost), 'Što je niža, lakša je tvoja kampanja')}${row('Državni proračun', num(s.vlada.proracun))}${row('Bruxelles', num(s.vlada.bruxelles))}</div>`;
+export const leadershipCard = (s) => `<h2>Vodstvo stranke</h2><div class="kartica">${row('Jedinstvo stranke', `${num(s.jedinstvo)}/100`)}${person(party(s).rival, '<small class="oznaka">Suparnik u stranci</small>')}${row('Delegati uz suparnika', s.delegati, `S ${D.oporba.delegati.pragIzbora} traži nove izbore. Poraz na njima završava igru.`, s.delegati >= 450 ? 'minus' : '')}</div>`;

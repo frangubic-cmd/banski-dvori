@@ -10,6 +10,7 @@ import { closePopulation } from './population.js';
 import { computeScore } from './ending.js';
 import { dueElections, raceSteps } from './midterm.js';
 import { mark, note } from './chronicle.js';
+import { clearInbox } from './inbox.js';
 import { byDifficulty } from './difficulty.js';
 import { MAJORITY } from './coalition.js';
 import { party } from './text.js';
@@ -27,6 +28,7 @@ export function lose(state, uzrok, extra = {}) {
   state.ekran = { vrsta: 'poraz', uzrok, faza: state.faza, bodovi, ...extra };
   state.faza = 'poraz';
   state.red = [];
+  clearInbox(state);
 }
 
 // ---- The other government -------------------------------------------------
@@ -139,15 +141,9 @@ export function startQuarter(state) {
   if (state.delegati >= r.delegati.pragIzbora && absolute(state) - state.vodstvo.zadnje >= r.delegati.razmak) steps.push(...contest());
   else if (!races.length) for (let i = rand(state) < 0.5 ? 2 : 1; i > 0; i--) steps.push({ k: 'oporbaDogadjaj' });
   steps.push(...races);
-  steps.push({ k: 'tromjesecjeOporbe' });
-  state.red.push(...steps);
+  return steps;
 }
 export function openWork(state) { state.ekran = { vrsta: 'oporbaRad' }; }
-export function openEveryday(state) {
-  const first = state.oporba.tromjesecja === 1 && !state.odigrano.includes('opo1');
-  const governed = (state.oznake.vlada || 0) > 0 || party(state).naVlasti;
-  openEvent(state, drawEvent(state, 'oporba_dogadjaji', (e) => (first ? e.vrsta === 'prvi' : !e.vrsta || (e.vrsta === 'bivsi' && governed))), { kind: 'oporba' });
-}
 
 // ---- The player's moves ---------------------------------------------------
 export const move = (id) => R().potezi.find((p) => p.id === id);
@@ -193,7 +189,7 @@ export function work(state, plan) {
   }
   if (!out.length) { state.ekran = { vrsta: 'oporbaIshod', stavke: [], odmor: true }; state.oporba.snaga = Math.min(R().snaga.najvise, state.oporba.snaga + 1); return; }
   // After a lost vote nobody has time for anything else this quarter, except elections already called.
-  if (state.oporba.pad) state.red = state.red.filter((x) => !['oporbaDogadjaj', 'oporbaVodstvo', 'vodstvoGlasanje'].includes(x.k));
+  if (state.oporba.pad) state.inbox = state.inbox.filter((x) => x.id === state.otvorena || !['oporbaDogadjaj', 'oporbaVodstvo'].includes(x.vrsta));
   state.ekran = { vrsta: 'oporbaIshod', stavke: out };
 }
 const sum = (...list) => list.reduce((t, x) => { for (const [k, v] of Object.entries(x || {})) t[k] = round1((t[k] || 0) + v); return t; }, {});

@@ -33,14 +33,17 @@ export function affairDue(state) {
   return true;
 }
 
-export function openAffair(state) {
+export function drawChapter(state) {
   const a = state.afere.sada;
   if (!a.ishod && a.poglavlje === 4) {
     a.ishod = rand(state) < 0.55 + 0.1 * a.istraga ? 'osudjen' : 'osloboden';
-    note(state, 'afera', `Presuda u aferi “${D.resori.afere[a.id].naziv}”: ${a.ishod === 'osudjen' ? 'osuda' : 'oslobađajuća presuda'}.`);
   }
-  const e = chapter(a.id, a.poglavlje);
-  openEvent(state, e.id, { kind: 'afera', variant: a.poglavlje === 4 ? a.ishod : 'vlada' });
+  return { id: chapter(a.id, a.poglavlje).id, kind: 'afera', variant: a.poglavlje === 4 ? a.ishod : 'vlada' };
+}
+export function openAffair(state, dog) {
+  const a = state.afere.sada;
+  const e = D.dogadjaj[dog.id];
+  openEvent(state, e.id, dog);
   state.ekran.afera = { naziv: D.resori.afere[a.id].naziv, poglavlje: a.poglavlje };
   // An early dismissal or an inquiry makes later chapters cheaper.
   if (a.poglavlje > 1 && (a.smjena || a.istraga)) for (const o of state.ekran.odgovori) {
@@ -66,6 +69,7 @@ export function afterAffairAnswer(state, id, index) {
   let left = [];
   const r = ministry(a.id);
   if (tag === 'ministar') { a.smjena = true; if (canReplace(state, r)) left = leaveCabinet(state, [r]); }
+  if (a.poglavlje === 4) note(state, 'afera', `Presuda u aferi “${D.resori.afere[a.id].naziv}”: ${a.ishod === 'osudjen' ? 'osuda' : 'oslobađajuća presuda'}.`);
   a.poglavlje++;
   if (a.poglavlje > 4) {
     state.afere.sve.push({ id: a.id, ishod: a.ishod, mandat: state.mandat, q: state.vlada.tromjesecje });

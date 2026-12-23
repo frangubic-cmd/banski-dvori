@@ -1,3 +1,4 @@
+import { clearInbox } from './inbox.js';
 import { D } from './data.js';
 import { growthScore, rank } from './europe.js';
 import { level } from './difficulty.js';
@@ -50,6 +51,7 @@ export function finish(state, uzrok) {
   note(state, 'kraj', heads[(q + state.brojac.mandati) % heads.length]);
   state.faza = 'kraj';
   state.red = [];
+  clearInbox(state);
   state.ekran = { vrsta: 'kraj', uzrok, bodovi: b, ocjena: grade, medij, naslov: heads[(q + state.brojac.mandati) % heads.length], clanak: parts };
 }
 export function quartersText(n) {

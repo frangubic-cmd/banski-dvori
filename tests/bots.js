@@ -9,6 +9,7 @@ import { startingShare } from '../js/engine/midterm.js';
 import { assign, eligible } from '../js/engine/cabinet.js';
 import { party } from '../js/engine/text.js';
 import * as X from '../js/engine/opposition.js';
+import { ready } from '../js/engine/inbox.js';
 
 export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
 
@@ -28,14 +29,15 @@ function value(state, effects) {
   return sum;
 }
 
+// `from`: goes on from a saved state. `until`: stops when this is true.
 // `oporba`: after losing power the bot goes into opposition instead of ending the game.
 // style: 'dobar' looks at visible effects, 'nasumican' is random, 'los' picks the worst.
 // 'prosjecan' answers half of the events well, with some regard for later growth, and half at random.
 // 'rast' plays well and also looks at later growth, 'protiv' plays well but ignores the harm to growth.
-export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'normalno', oporba = false } = {}) {
+export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'normalno', oporba = false, from = null, until = null } = {}) {
   const growth = { rast: 14, protiv: -14, prosjecan: 5 }[plan] || 0;
   const style = growth ? 'dobar' : plan;
-  const s = Game.newGame(partyId, seed, level);
+  const s = from || Game.newGame(partyId, seed, level);
   let r = seed * 7919 + 13;
   const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
   let coin = [-1, false];
@@ -45,7 +47,21 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
     const sorted = [...list].sort((a, b) => score(b) - score(a));
     return style === 'dobar' ? sorted[0] : sorted.at(-1);
   };
+  // On the hub: random play opens anything, the others go category by category. This costs no step.
+  const hub = () => {
+    for (let guard = 0; s.ekran.vrsta === 'pregled' && guard < 60; guard++) {
+      onStep?.(s);
+      const open = s.inbox.filter((x) => ready(s, x));
+      const item = style === 'nasumican' ? open[Math.floor(rnd() * open.length)] : Game.nextItem(s, last);
+      if (!item) { Game.endPeriod(s); continue; }
+      last = item.kategorija;
+      Game.openItem(s, item.id);
+    }
+  };
+  let last = null;
   for (let i = 0; i < maxSteps; i++) {
+    hub();
+    if (until?.(s)) return s;
     // Every state must survive a save and load.
     if (i % 50 === 0) JSON.parse(JSON.stringify(s));
     onStep?.(s);
