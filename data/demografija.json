@@ -166,6 +166,7 @@
   },
   {
     "id": "de3",
+    "zanemareno": {"ucinci": {"javnost": -1.5, "radnici": 1}, "tekst": "Poslodavci čekaju dozvole, a stanari kuhinju. Jedni su izgubili strpljenje.", "eskalacija": {"vrsta": "dogadjaj", "id": "k5", "sansa": 0.4}},
     "podrucje": "Strani radnici",
     "naslov": "Kuhar iz Nepala ima pitanje",
     "vrsta": "radnici",
@@ -249,6 +250,7 @@
   },
   {
     "id": "de4",
+    "zanemareno": {"ucinci": {"javnost": -2.5, "jedinstvo": -1}, "tekst": "O napadu na dostavljača Vlada nije rekla ništa. Ulica nije bila tako suzdržana.", "eskalacija": {"vrsta": "dogadjaj", "id": "es3", "sansa": 0.8}},
     "podrucje": "Strani radnici",
     "naslov": "Prosvjed protiv dostavljača",
     "vrsta": "radnici",
@@ -415,6 +417,7 @@
   },
   {
     "id": "de6",
+    "zanemareno": {"ucinci": {"javnost": -2, "proracun": -1}, "tekst": "Izračun o mirovinama vraćen je u ladicu. Umirovljenici imaju kopiju.", "eskalacija": {"vrsta": "dogadjaj", "id": "k8", "sansa": 0.6}},
     "podrucje": "Mirovine",
     "naslov": "Jedan radi, jedan čeka",
     "vrsta": "mirovine",
@@ -747,6 +750,7 @@
   },
   {
     "id": "de10",
+    "zanemareno": {"ucinci": {"javnost": -2, "migracije": -1}, "tekst": "Mladi su liječnici čekali odgovor do isteka putovnice. Nove su već podignute.", "eskalacija": {"vrsta": "dogadjaj", "id": "k7", "sansa": 0.7}},
     "podrucje": "Zdravstvo",
     "naslov": "Liječnica s kartom u jednom smjeru",
     "vrsta": "mladi",

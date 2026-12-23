@@ -1,6 +1,7 @@
 [
   {
     "id": "fi1",
+    "zanemareno": {"ucinci": {"bruxelles": -3, "proracun": -1}, "tekst": "Na pismo s crvenom brojkom nismo odgovorili. Sljedeće stiže s pečatom.", "eskalacija": {"vrsta": "postupak", "sansa": 1}},
     "podrucje": "Javne financije",
     "naslov": "Pismo s jednom crvenom brojkom",
     "vrsta": "upozorenje",
@@ -163,6 +164,7 @@
   },
   {
     "id": "fi3",
+    "zanemareno": {"ucinci": {"bruxelles": -4, "proracun": -1}, "tekst": "Kontrolori su sami otvorili sve ladice. U trećoj su našli račun za svečanu večeru.", "eskalacija": {"vrsta": "postupak", "sansa": 1}},
     "podrucje": "Javne financije",
     "naslov": "Kontrolori za trećim stolom",
     "vrsta": "mjere",
@@ -245,6 +247,7 @@
   },
   {
     "id": "fi4",
+    "zanemareno": {"ucinci": {"bruxelles": -4, "proracun": -2}, "tekst": "Rok je prošao dvaput. U Bruxellesu to zovu dosljednošću, ali ne kao pohvalu.", "eskalacija": {"vrsta": "postupak", "sansa": 1}},
     "podrucje": "Javne financije",
     "naslov": "Rok koji je prošao jučer",
     "vrsta": "mjere",
@@ -492,6 +495,7 @@
   },
   {
     "id": "fi7",
+    "zanemareno": {"ucinci": {"bruxelles": -3, "proracun": -1}, "tekst": "Privitak “Kako su to riješili drugi” nije otvoren. Drugi su to riješili.", "eskalacija": {"vrsta": "postupak", "sansa": 1}},
     "podrucje": "Financije",
     "naslov": "Pristojna opomena s privitkom",
     "vrsta": "upozorenje",
@@ -655,6 +659,7 @@
   },
   {
     "id": "fi9",
+    "zanemareno": {"ucinci": {"bruxelles": -4, "proracun": -1}, "tekst": "Kontrolore je primio portir. Izvještaj hvali portira i nikoga više.", "eskalacija": {"vrsta": "postupak", "sansa": 1}},
     "podrucje": "Financije",
     "naslov": "Pregled kontrolora, drugi dio",
     "vrsta": "mjere",

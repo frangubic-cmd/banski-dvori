@@ -80,6 +80,7 @@
   },
   {
     "id": "va2",
+    "zanemareno": {"ucinci": {"bruxelles": -3}, "tekst": "Tablica o izdvajanjima ostala je bez našeg retka. Saveznici su ga popunili upitnikom.", "eskalacija": {"vrsta": "dogadjaj", "id": "k39", "sansa": 0.6}},
     "podrucje": "NATO",
     "naslov": "Dva posto, pa tri, pa više",
     "vrsta": "nato",
@@ -1034,6 +1035,7 @@
   },
   {
     "id": "va12",
+    "zanemareno": {"ucinci": {"bruxelles": -2, "javnost": -2}, "tekst": "Dvostruke smjene postale su trostruke. Kamp na granici postao je selo.", "eskalacija": {"vrsta": "dogadjaj", "id": "k37", "sansa": 0.7}},
     "podrucje": "Migracije",
     "naslov": "Noć na zelenoj granici",
     "vrsta": "migracije",
@@ -1190,6 +1192,7 @@
   },
   {
     "id": "va13",
+    "zanemareno": {"ucinci": {"bruxelles": -1.5, "bdp": -0.05}, "tekst": "O proširenju terminala nismo rekli ništa. Tržište plina reklo je svoje.", "eskalacija": {"vrsta": "dogadjaj", "id": "k40", "sansa": 0.5}},
     "podrucje": "Energija",
     "naslov": "Brod koji mogu svi vidjeti",
     "vrsta": "energija",

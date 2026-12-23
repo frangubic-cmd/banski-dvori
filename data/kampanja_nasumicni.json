@@ -1539,6 +1539,7 @@
   },
   {
     "id": "n13",
+    "zanemareno": {"ucinci": {"rejting": -0.5}, "tekst": "Kolona traktora nije dobila sugovornika, pa je potražila adresu stožera.", "eskalacija": {"vrsta": "dogadjaj", "id": "es8", "sansa": 0.8}},
     "podrucje": "Poljoprivreda",
     "naslov": "Traktori na autocesti",
     "inacice": {
@@ -2028,6 +2029,7 @@
   },
   {
     "id": "n17",
+    "zanemareno": {"ucinci": {"jedinstvo": -3, "rejting": -0.2}, "tekst": "Dvoje zastupnika čekalo je poziv sat vremena. Onda su zvali tiskaru.", "eskalacija": {"vrsta": "dogadjaj", "id": "es7", "sansa": 0.8}},
     "podrucje": "Stranka",
     "naslov": "Svađa oko mjesta na listi",
     "inacice": {
@@ -2512,6 +2514,7 @@
   },
   {
     "id": "n21",
+    "zanemareno": {"ucinci": {"rejting": -0.6, "protivnik": 0.3}, "tekst": "Letak nitko nije demantirao. U Splitu ga već citiraju kao program."},
     "podrucje": "Prljava igra",
     "naslov": "Lažni letak",
     "inacice": {

@@ -1,0 +1,237 @@
+{
+  "vrste": {
+    "konferencija": {
+      "ucinci": {
+        "javnost": -1.5,
+        "snagaOporbe": 4
+      },
+      "tekstovi": [
+        "Ministarstvo je šutjelo, priču su ispričali drugi.",
+        "Novinari su pitanje postavili praznoj stolici. Stolica je dobro prošla.",
+        "Glasnogovornik je poslao rečenicu bez glagola. Objavljena je kao citat.",
+        "Odgovora nije bilo, pa je naslov dobio upitnik i ostao cijeli dan."
+      ]
+    },
+    "aktualni": {
+      "ucinci": {
+        "javnost": -1,
+        "jedinstvo": -1,
+        "snagaOporbe": 5
+      },
+      "tekstovi": [
+        "Oporba je preuzela temu i vratila je bez ruku.",
+        "Odgovor stiže pisanim putem, u zakonskom roku i bez čitatelja.",
+        "U Saboru je ministar pogledao u papire, a papiri u njega.",
+        "Pitanje je ostalo u zapisniku. Zapisnik je ostao na mrežama."
+      ]
+    },
+    "sjecanje": {
+      "ucinci": {
+        "rejting": -0.4,
+        "imidz": -1
+      },
+      "tekstovi": [
+        "Oglas se vrtio cijeli tjedan, a mi smo raspravljali o fontu odgovora.",
+        "Na optužbu nismo odgovorili. Birači su to shvatili kao odgovor.",
+        "Stožer je čekao da se slegne. Slegnulo se na naš rejting.",
+        "Protivnik je rekao svoje dvaput, jer mu nitko nije upao u riječ."
+      ]
+    },
+    "nastup": {
+      "ucinci": {
+        "imidz": -2,
+        "rejting": -0.2
+      },
+      "tekstovi": [
+        "Gostovanje je otkazano. Voditelj je najavio praznu stolicu i dobru večer.",
+        "Umjesto vas u studio je došao protivnik, s vašim minutama.",
+        "Mediji pišu da ste nedostupni. To je prvi put da se svi slažu.",
+        "Intervju je pao. Na naslovnici je umjesto njega recept za pitu."
+      ]
+    },
+    "nasumicni": {
+      "ucinci": {
+        "rejting": -0.3,
+        "protivnik": 0.2
+      },
+      "tekstovi": [
+        "Stožer nije stigao reagirati. Protivnik jest, i to u gumenim čizmama.",
+        "Vijest je prošla bez nas, a ljudi su to primijetili.",
+        "Priopćenje je napisano na vrijeme, a poslano tjedan kasnije.",
+        "Na poziv nitko nije odgovorio. Sada nitko ne odgovara na naše."
+      ]
+    },
+    "teren": {
+      "ucinci": {
+        "jedinstvo": -1
+      },
+      "tekstovi": [
+        "Ovaj tjedan lider nije izašao iz stožera. Dvorane su vraćene vatrogascima.",
+        "Autobus kampanje stajao je na parkiralištu i dobio kaznu.",
+        "Mjesni odbori ispekli su kolače. Pojeli su ih sami.",
+        "Tri mjesta čekala su dolazak. Čekaju i dalje, ali manje srdačno."
+      ]
+    },
+    "vanjska": {
+      "ucinci": {
+        "bruxelles": -2,
+        "javnost": -0.5
+      },
+      "tekstovi": [
+        "Saveznici su odluku donijeli bez nas i ljubazno poslali zapisnik.",
+        "Ministarstvo je poslalo izraze pozornosti. Partneri su očekivali odgovor.",
+        "Stolica s našom zastavicom ostala je prazna. Netko je na nju stavio kaput.",
+        "Susjedi su šutnju protumačili kao pristanak, i to na svoje."
+      ]
+    },
+    "rast": {
+      "ucinci": {
+        "bdp": -0.12,
+        "proracun": -1
+      },
+      "tekstovi": [
+        "Ulagač je čekao, popio kavu i otišao korak istočnije.",
+        "Prilika je prošla. U ladici je ostala mapa s natpisom “hitno”.",
+        "Rok je istekao u petak popodne, kao i svi rokovi.",
+        "Radna skupina nije se sastala jer nitko nije sazvao radnu skupinu."
+      ]
+    },
+    "demografija": {
+      "ucinci": {
+        "javnost": -1,
+        "migracije": -0.5
+      },
+      "tekstovi": [
+        "Dok se čekala strategija, još je jedan autobus otišao pun.",
+        "Povjerenstvo za demografiju nema kvorum. Dvoje se odselilo.",
+        "Pismo je ostalo bez odgovora, a adresa pošiljatelja sada je strana.",
+        "Tema je odgođena za sljedeću generaciju. Ona je manja."
+      ]
+    },
+    "predsjednik": {
+      "ucinci": {
+        "javnost": -1,
+        "predsjednik": -4
+      },
+      "tekstovi": [
+        "S Pantovčaka su zvali triput. Četvrti put zvali su novinare.",
+        "Dva brda i dalje komuniciraju dimnim signalima. Danas je bilo oblačno.",
+        "Predsjednički ured objavio je da Vlada ne odgovara. Vlada nije odgovorila.",
+        "Mapa je vraćena na Pantovčak neotvorena, s mrljom od kave."
+      ]
+    },
+    "fiskalno": {
+      "ucinci": {
+        "bruxelles": -3,
+        "proracun": -1
+      },
+      "tekstovi": [
+        "Bruxelles je dobio automatski odgovor. Bio je na godišnjem.",
+        "Rok za očitovanje prošao je tiše od samog očitovanja.",
+        "Komisija je našu šutnju upisala u stupac “rizici”.",
+        "Tablica je vraćena prazna. U Bruxellesu to nije šala."
+      ]
+    },
+    "nastavak": {
+      "ucinci": {
+        "javnost": -1.5,
+        "jedinstvo": -0.5
+      },
+      "tekstovi": [
+        "Stara odluka vratila se po odgovor i otišla bez njega. Ali ne tiho.",
+        "Nitko se nije sjetio tko je to obećao. Novinari jesu.",
+        "Predmet je vraćen u ladicu iz koje je jednom već pobjegao.",
+        "Ministarstva su tjednima prosljeđivala dopis jedno drugome. Kruži i danas."
+      ]
+    },
+    "nastavak:kampanja": {
+      "ucinci": {
+        "rejting": -0.3,
+        "imidz": -1
+      },
+      "tekstovi": [
+        "Oporba je o staroj odluci pričala sama, bez ispravka s naše strane.",
+        "Odgovor je bio spreman, ali se nitko nije sjetio što je pitanje.",
+        "Prošlost je održala skup. Mi nismo došli.",
+        "Birači su čekali objašnjenje. Dobili su letak o budućnosti."
+      ]
+    },
+    "posebni:x-saveznik": {
+      "ucinci": {
+        "jedinstvo": -2
+      },
+      "tekstovi": [
+        "Ponuda je propala, a s njom i osmijeh u hodniku.",
+        "Saveznik je čekao pred vratima pola sata. Zna točno koliko.",
+        "Tko nudi uslugu, pamti i kad je nitko ne uzme.",
+        "Od danas vas pozdravlja punim imenom i titulom."
+      ]
+    },
+    "posebni:x-fondovi": {
+      "ucinci": {
+        "bruxelles": -3,
+        "proracun": -3
+      },
+      "tekstovi": [
+        "Novac je ostao zamrznut. Objašnjenje je zamrznuto s njim.",
+        "Isplata je preusmjerena državi koja je odgovorila na dopis.",
+        "Gradilišta stoje. Ploča s dvanaest zvjezdica zasad ostaje.",
+        "Bruxelles je pričekao još malo, a onda prestao čekati."
+      ]
+    },
+    "protivnik": {
+      "ucinci": {
+        "snagaOporbe": 3
+      },
+      "tekstovi": [
+        "Na potez oporbe nismo odgovorili. Oni kažu da su nas ostavili bez riječi.",
+        "Pravili smo se da se ne događa. Događa se.",
+        "Savjet je bio ne davati im prostor. Uzeli su ga sami.",
+        "Oporba je imala pozornicu, svjetlo i nijednog protivnika."
+      ]
+    },
+    "reforma": {
+      "ucinci": {
+        "javnost": -1
+      },
+      "tekstovi": [
+        "Reformska je godina prošla bez reforme. Povjerenstvo za reforme ostaje.",
+        "Velika reforma odgođena je za godinu koja nije izborna. Takve nema.",
+        "Mapa s natpisom “Reforma” iskorištena je za jelovnik protokola.",
+        "Vlada je odlučila da još nije odlučila. Pljesak je izostao."
+      ]
+    },
+    "zakoni": {
+      "ucinci": {
+        "sabor": -0.5
+      },
+      "tekstovi": [
+        "Ministri su prijedloge odnijeli kući. Jedan je uramljen.",
+        "Zakonodavna zima prošla je bez zakona. Snijega također nije bilo.",
+        "U Sabor nije stiglo ništa, pa je rasprava trajala samo dva dana.",
+        "Prijedlozi čekaju bolje dane. Dani čekaju bolje prijedloge."
+      ]
+    },
+    "oporbaRad": {
+      "ucinci": {},
+      "tekstovi": [
+        "Stranka se odmara. Klub je prvi put ručao za istim stolom.",
+        "Ovo smo tromjesečje proveli skupljajući snagu i stolce po dvoranama.",
+        "Nijedna konferencija za medije. Glasnogovornik je naučio svirati ukulele.",
+        "Mirno tromjesečje. Vlada je bila zbunjena više od nas."
+      ]
+    },
+    "oporbaDogadjaj": {
+      "ucinci": {
+        "jedinstvo": -1.5,
+        "rejting": -0.2
+      },
+      "tekstovi": [
+        "Dok smo vijećali tko će odgovoriti, tema je zastarjela.",
+        "Oporba koja šuti zove se publika.",
+        "Poziv je preusmjeren na tajništvo, a tajništvo na telefonsku sekretaricu.",
+        "Nitko nije preuzeo temu, pa je tema preuzela nas."
+      ]
+    }
+  }
+}

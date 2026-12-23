@@ -314,6 +314,7 @@
   },
   {
     "id": "opo5",
+    "zanemareno": {"ucinci": {"budzet": -3, "jedinstvo": -1}, "tekst": "Računi su složeni po abecedi i ostavljeni. Ovrhovoditelj također zna abecedu.", "eskalacija": {"vrsta": "dogadjaj", "id": "es6", "sansa": 0.7}},
     "podrucje": "Novac",
     "naslov": "Računi stižu i poraženima",
     "inacice": {
@@ -393,6 +394,7 @@
   },
   {
     "id": "opo6",
+    "zanemareno": {"ucinci": {"jedinstvo": -3}, "tekst": "Zastupnika s torbom nitko nije pitao što je u torbi.", "eskalacija": {"vrsta": "dogadjaj", "id": "es5", "sansa": 0.7}},
     "podrucje": "Ljudi",
     "naslov": "Zastupnik s torbom",
     "inacice": {
@@ -785,6 +787,7 @@
   },
   {
     "id": "opo11",
+    "zanemareno": {"ucinci": {"jedinstvo": -1, "delegati": 30}, "tekst": "Na roštilj niste ni došli ni poslali ispriku. Zdravica je bila duga i nije bila vama."},
     "podrucje": "Stranka",
     "naslov": "Suparnik priređuje roštilj",
     "inacice": {
@@ -863,6 +866,7 @@
   },
   {
     "id": "opo12",
+    "zanemareno": {"ucinci": {"imidz": -3, "rejting": -0.3}, "tekst": "Snimku s tajnikom nismo komentirali. Rođak jest, u tri emisije."},
     "podrucje": "Mediji",
     "naslov": "Snimka s privatne večere",
     "inacice": {

@@ -68,9 +68,18 @@ export function categoryOf(state, step) {
 const follows = (step, last) => (step.k === 'lokalniPlan' && last?.vrsta === 'utrka') || (['oporbaVodstvo', 'vodstvoGlasanje'].includes(step.k) && last?.vrsta === 'oporbaVodstvo');
 const RACE = ['utrka', 'lokalniPlan', 'kandidat', 'utrkaDogadjaj', 'utrkaRezultat', 'krug'];
 
+// Required, or optional with a deadline in periods. An event may have its own `rok` (0 = required).
+function classify(item) {
+  const { ref } = item;
+  const own = D.dogadjaj[ref.dog?.id || ref.id];
+  const rok = own?.rok ?? D.kategorije.neobavezno[`${item.vrsta}:${ref.id}`] ?? D.kategorije.neobavezno[item.vrsta] ?? 0;
+  if (!rok) return;
+  Object.assign(item, { obavezno: false, rok, zadano: own?.zanemareno ? own.id : item.vrsta, eskalacija: own?.zanemareno?.eskalacija?.vrsta || null });
+}
 export function addItem(state, raw, { nakon = null } = {}) {
   const ref = prepare(state, raw);
   const item = { id: `i${++state.brojStavki}`, kategorija: categoryOf(state, ref), vrsta: raw.k, ref, obavezno: true, rok: null, zadano: null, eskalacija: null, nakon, cijena: null };
+  classify(item);
   state.inbox.push(item);
   return item;
 }
@@ -94,12 +103,16 @@ export const required = (state) => state.inbox.filter((x) => x.obavezno);
 // Things change while an item waits: a partner may leave, a promise may be kept.
 const stands = (state, item) => (item.vrsta === 'protivnik' ? O.moveDue(state) : item.vrsta === 'nastavak' ? F.stillDue(state, item.ref.id) : true);
 
+// The event behind an item as it would open now, or null.
+export function preview(state, item) {
+  const { ref } = item;
+  if (item.vrsta === 'nastavak') return F.stillDue(state, ref.id) ? buildEvent(state, ref.id, F.versionOf(state, ref.id)) : null;
+  return ref.dog ? buildEvent(state, ref.dog.id, ref.dog) : null;
+}
 // Title and first sentence for the card in a category.
 export function describe(state, item) {
   const { ref } = item;
-  let e = null;
-  if (item.vrsta === 'nastavak') e = F.stillDue(state, ref.id) ? buildEvent(state, ref.id, F.versionOf(state, ref.id)) : null;
-  else if (ref.dog) e = buildEvent(state, ref.dog.id, ref.dog);
+  const e = preview(state, item);
   if (e) return { naslov: e.naslov, uvod: firstSentence(e.situacija), lik: e.donosi };
   if (item.vrsta === 'zakon') return { naslov: state.zakon?.naziv || 'Zakon', uvod: D.kategorije.naslovi.zakon[1] };
   const [naslov, uvod] = D.kategorije.naslovi[`${item.vrsta}:${ref.vrsta}`] || D.kategorije.naslovi[item.vrsta] || [item.vrsta, ''];
@@ -132,10 +145,10 @@ export function record(state, naslov, odgovor, promjene = null) {
   if (item && !state.ekran.prekid) item.zapis = { naslov, odgovor };
   if (promjene && Object.keys(promjene).length) state.naslovnice = [...state.naslovnice, { naslov, odgovor, promjene, rng: state.rng }].slice(-4);
 }
-// The next open item: the same category first, then what is required, in the order of the categories.
+// The next open item: what is required first, then the same category, then the nearest deadline.
 export function nextItem(state, kategorija = null) {
   const order = D.kategorije.faze[state.faza] || [];
-  const score = (x) => (x.kategorija === kategorija ? 0 : 100) + (x.obavezno ? 0 : 50) + order.indexOf(x.kategorija);
+  const score = (x) => (x.obavezno ? 0 : 200) + (x.kategorija === kategorija ? 0 : 100) + (x.rok || 0) * 20 + order.indexOf(x.kategorija);
   return state.inbox.filter((x) => ready(state, x)).sort((a, b) => score(a) - score(b))[0] || null;
 }
 
@@ -143,7 +156,13 @@ export function nextItem(state, kategorija = null) {
 const CLOSING = ['tjedan', 'tromjesecje', 'tromjesecjeOporbe'];
 const AT_ONCE = ['provjera', 'ciljevi', 'vijesti', 'vodstvoBitka', 'vodstvoGlasanje', 'raskol', 'zakonGlasanje', 'zakonPotpis', 'oporbenoGlasanje'];
 export function upgradeInbox(state) {
-  if (state.inbox) return;
+  if (state.inbox) {
+    // Saves from the first version of the hub: everything was required.
+    if (!state.eskalacije) state.inbox.forEach(classify);
+    state.eskalacije ??= [];
+    return;
+  }
+  state.eskalacije = [];
   Object.assign(state, { brojStavki: 0, novosti: null, naslovnice: [] });
   clearInbox(state);
   const end = state.red.findIndex((x) => CLOSING.includes(x.k));

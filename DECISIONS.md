@@ -125,3 +125,12 @@
 | "Sljedeća tema" stands on the hub too | It keeps the number of taps close to the old one. |
 | Pictures of characters are listed in `popis.json` | Looking for missing files filled the console with errors. |
 | Follow-ups in a campaign stand under Događaji | A campaign has no Vlada or Sabor. |
+| Growth event, reform and law proposals are optional with a deadline of one or two periods | They are chances, not duties. Missing one costs little, so the budget and crises keep their weight. |
+| The card shows the cost of silence before the topic is opened | A choice between topics needs something to compare. |
+| Silence has its own multiplier per level instead of the usual one for good effects | Default outcomes are all bad, so the usual multiplier would change nothing. |
+| A closing campaign or term settles all optional topics at once | Nothing may be carried into another phase. |
+| Eight new events for escalation, the other thirty lead to existing crises, affairs and ultimatums | Players already know those, and they get a second way to appear. |
+| An escalated affair starts only when none is running | One affair at a time is an old rule. |
+| Automatic players see only what the card shows when they choose a topic | "Careful" must not know the answers in advance. They handle at most three optional topics a period, which stands for limited attention until energy exists. |
+| Four places for everyday topics instead of three | With three nobody had to skip anything. |
+| "Average" picks by importance half of the time and otherwise takes any topic | Skipping half of the topics made it nearly as weak as random play. |

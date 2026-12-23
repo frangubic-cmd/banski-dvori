@@ -10,7 +10,7 @@ export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const num = (v, digits = 0) => Number(v).toFixed(digits).replace('.', ',').replace('-', '−');
 export const signed = (v) => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : Math.abs(v * 10 % 1) > 0.01 ? 2 : 1);
 
-export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bdp: 'BDP', bruxelles: 'Bruxelles', partner: 'Partner', kampanja: 'Kampanja', delegati: 'Delegati suparnika', predsjednik: 'Pantovčak', deficit: 'Deficit', dug: 'Dug', migracije: 'Useljavanje', radnici: 'Strani radnici', natalitet: 'Rođeni', stanovnici: 'Stanovnici' };
+export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bdp: 'BDP', bruxelles: 'Bruxelles', partner: 'Partner', kampanja: 'Kampanja', delegati: 'Delegati suparnika', snagaOporbe: 'Snaga oporbe', predsjednik: 'Pantovčak', deficit: 'Deficit', dug: 'Dug', migracije: 'Useljavanje', radnici: 'Strani radnici', natalitet: 'Rođeni', stanovnici: 'Stanovnici' };
 const BAD = ['protivnik', 'delegati', 'deficit', 'dug'];
 const goodSign = (key, v) => (BAD.includes(key) ? v < 0 : v > 0);
 

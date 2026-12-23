@@ -10,14 +10,16 @@ import { assign, eligible } from '../js/engine/cabinet.js';
 import { party } from '../js/engine/text.js';
 import * as X from '../js/engine/opposition.js';
 import { ready } from '../js/engine/inbox.js';
+import { growsWorse, price } from '../js/engine/neglect.js';
 
 export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
 
-const W = { rejting: 6, protivnik: -2.5, imidz: 0.25, jedinstvo: 0.25, budzet: 0.08, sabor: 0.8, javnost: 0.7, proracun: 0.6, bruxelles: 0.5, partner: 0.6, kampanja: 1.5, delegati: -0.04, predsjednik: 0.15, deficit: -4 };
+const W = { rejting: 6, protivnik: -2.5, imidz: 0.25, jedinstvo: 0.25, budzet: 0.08, sabor: 0.8, javnost: 0.7, proracun: 0.6, bruxelles: 0.5, partner: 0.6, kampanja: 1.5, delegati: -0.04, snagaOporbe: -0.1, predsjednik: 0.15, deficit: -4 };
 function value(state, effects) {
   let sum = 0;
   for (const [k, v] of Object.entries(effects)) {
     let w = W[k];
+    if (!w) continue;
     const now = state.vlada && k in state.vlada ? state.vlada[k] : state[k];
     if (typeof now === 'number' && k !== 'rejting' && k !== 'protivnik' && now < 35) w *= 2;
     if (k === 'sabor' && state.vlada) {
@@ -47,12 +49,41 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
     const sorted = [...list].sort((a, b) => score(b) - score(a));
     return style === 'dobar' ? sorted[0] : sorted.at(-1);
   };
-  // On the hub: random play opens anything, the others go category by category. This costs no step.
+  // On the hub: everything required, then some of what may wait. Careful play takes the most important
+  // visible things, average play does so half of the time, random play takes a random half, poor play none.
+  const LIMIT = 3; // optional items a period
+  const coins = new Map();
+  const heads = (id) => { if (!coins.has(id)) coins.set(id, rnd() < 0.5); return coins.get(id); };
+  const importance = (x) => {
+    if (x.vrsta === 'oporbaRad') return 99;
+    if (x.vrsta === 'teren') return 5;
+    if (x.vrsta === 'reforma') return growth > 5 || s.obecanja.some((o) => o.status !== 'ispunjeno') ? 4 : 0;
+    if (x.vrsta === 'zakoni') return growth > 5 ? 6 : 1.5;
+    // The card shows what silence costs, the deadline and whether it may grow; the answers are not visible yet.
+    return 1 - value(s, price(s, x)) + (growsWorse(x) ? 2 : 0) - (x.rok - 1);
+  };
+  let taken = { kad: '', n: 0 };
+  const optional = (open) => {
+    const kad = `${s.faza}${s.mandat}/${s.faza === 'kampanja' ? s.tjedan : s.vlada.tromjesecje}`;
+    if (taken.kad !== kad) taken = { kad, n: 0 };
+    const list = open.filter((x) => !x.obavezno);
+    if (style === 'los') return null;
+    if (style === 'nasumican') { const some = list.filter((x) => heads(x.id)); return some[Math.floor(rnd() * some.length)]; }
+    if (taken.n >= LIMIT) return null;
+    const some = list.map((x) => [x, importance(x)]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+    if (some.length) taken.n++;
+    // Average play has a good eye half of the time; otherwise it takes whatever lies on top.
+    if (plan === 'prosjecan' && some.length && rnd() < 0.5) return some[Math.floor(rnd() * some.length)][0];
+    return some[0]?.[0];
+  };
+  // This costs no step.
   const hub = () => {
     for (let guard = 0; s.ekran.vrsta === 'pregled' && guard < 60; guard++) {
       onStep?.(s);
+      if (until?.(s)) return;
       const open = s.inbox.filter((x) => ready(s, x));
-      const item = style === 'nasumican' ? open[Math.floor(rnd() * open.length)] : Game.nextItem(s, last);
+      const must = open.filter((x) => x.obavezno);
+      const item = !must.length ? optional(open) : style === 'nasumican' ? must[Math.floor(rnd() * must.length)] : Game.nextItem(s, last);
       if (!item) { Game.endPeriod(s); continue; }
       last = item.kategorija;
       Game.openItem(s, item.id);

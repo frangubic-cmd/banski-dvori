@@ -103,7 +103,7 @@ test('two lost terms in a row bring a leadership contest', () => {
 test('governing is worth more than opposition, even with every goal', () => {
   const p = D.oporba.bodovi;
   assert.ok(p.tromjesecje * 2 < 12);
-  const s = working('HDZ', 'los');
+  const s = working('HDZ');
   const a = computeScore(s).ukupno;
   s.brojac.oporba += 16; s.brojac.oporbaZakoni += 3; s.brojac.oporbaCiljevi += 2;
   assert.ok(computeScore(s).ukupno - a < 16 * 12);

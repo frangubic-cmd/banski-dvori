@@ -13,7 +13,7 @@ const R = () => D.protivnik;
 export const freshOpponent = () => ({ snaga: R().pocetak, plan: null, zadnji: null, zadnjeGlasanje: -9, pamti: [], opstrukcija: 0, program: 0 });
 const now = absolute;
 const skill = (state) => level(state).protivnik;
-const strength = (state, by) => { state.suprotna.snaga = clamp(round1(state.suprotna.snaga + by), 0, R().najvise); };
+export const strength = (state, by) => { state.suprotna.snaga = clamp(round1(state.suprotna.snaga + by), 0, R().najvise); };
 
 // ---- Memory: broken promises, failed laws, affairs, lost elections --------
 export function remember(state, vrsta, tekst) {
@@ -39,7 +39,7 @@ export function drawMemory(state, vrsta) {
 
 // ---- Choosing the next move -----------------------------------------------
 const weakest = (state) => ['javnost', 'proracun', 'bruxelles'].sort((a, b) => state.vlada[a] - state.vlada[b])[0];
-const shakiest = (state) => Object.keys(state.vlada.partneri).sort((a, b) => state.vlada.partneri[a].zadovoljstvo - state.vlada.partneri[b].zadovoljstvo)[0];
+export const shakiest = (state) => Object.keys(state.vlada.partneri).sort((a, b) => state.vlada.partneri[a].zadovoljstvo - state.vlada.partneri[b].zadovoljstvo)[0];
 const broken = (state) => state.obecanja.filter((o) => ['otvoreno', 'iznevjereno'].includes(o.status));
 
 // The opponent prefers a trick nobody has seen yet.

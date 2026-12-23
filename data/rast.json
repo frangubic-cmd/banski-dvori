@@ -1,6 +1,7 @@
 [
   {
     "id": "g1",
+    "zanemareno": {"ucinci": {"bruxelles": -3, "proracun": -2, "bdp": -0.1}, "tekst": "Milijarda se i dalje ugovara. Kazaljka ugovara brže.", "eskalacija": {"vrsta": "fondovi", "sansa": 0.6}},
     "podrucje": "EU",
     "naslov": "Milijarda koja istječe",
     "inacice": {
@@ -406,6 +407,7 @@
   },
   {
     "id": "g6",
+    "zanemareno": {"ucinci": {"bdp": -0.12, "proracun": -1}, "tekst": "Radnika nema ni ove zime. Poslodavci su odlučili pokazati kako izgleda dan bez njih.", "eskalacija": {"vrsta": "dogadjaj", "id": "k5", "sansa": 0.6}},
     "podrucje": "Tržište rada",
     "naslov": "Tko će raditi u ponedjeljak",
     "inacice": {
@@ -731,6 +733,7 @@
   },
   {
     "id": "g10",
+    "zanemareno": {"ucinci": {"proracun": -3, "bdp": -0.08}, "tekst": "Trideset i devet državnih tvrtki nastavilo je kako zna. Jedna ne zna.", "eskalacija": {"vrsta": "dogadjaj", "id": "k3", "sansa": 0.7}},
     "podrucje": "Državne tvrtke",
     "naslov": "Uprava bez dobiti",
     "inacice": {

@@ -1,6 +1,7 @@
 [
   {
     "id": "ns1",
+    "zanemareno": {"ucinci": {"javnost": -3}, "tekst": "Rodilište iza tri brda ostalo je iza tri brda. Sestre koje onamo putuju prestale su putovati.", "eskalacija": {"vrsta": "dogadjaj", "id": "es1", "sansa": 0.7}},
     "podrucje": "Zdravstvo",
     "naslov": "Rodilište iza tri brda",
     "od": "k7",
@@ -845,6 +846,7 @@
   },
   {
     "id": "ns7",
+    "zanemareno": {"ucinci": {"javnost": -3, "bruxelles": -1}, "tekst": "Zviždačica i dalje sjedi kraj kotlovnice. Ondje se, kaže, sve lijepo čuje.", "eskalacija": {"vrsta": "afera", "sansa": 0.7}},
     "podrucje": "Pravosuđe",
     "naslov": "Što je bilo s trećim redom",
     "od": "k24",
@@ -3894,6 +3896,7 @@
   },
   {
     "id": "ns26",
+    "zanemareno": {"ucinci": {"jedinstvo": -3}, "tekst": "Kružni tok ostao je bez ceste, a zastupnik bez strpljenja.", "eskalacija": {"vrsta": "dogadjaj", "id": "k20", "sansa": 0.6}},
     "podrucje": "Koalicija",
     "naslov": "Kružni tok bez ceste",
     "od": "k17",

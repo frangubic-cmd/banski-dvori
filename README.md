@@ -7,6 +7,7 @@ Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave
 ## Što sve ima u igri
 
 - **Radni stol**: svaki tjedan i svako tromjesečje počinju na istom mjestu. Vidiš vrpcu s onim što dolazi, stanje i područja (Vlada, Sabor, Proračun, Mediji...). Sam biraš čime ćeš početi.
+- **Obavezno i neobavezno**: krize i proračun moraš riješiti, a ostalo može čekati do roka. Šutnja ima svoju cijenu, a zanemareni problem može narasti.
 - **Izbori između izbora**: lokalni, europski i predsjednički, u pravim godinama.
 - **Javne financije**: deficit, javni dug i mogući postupak Europske komisije.
 - **Sastav Vlade**: sam biraš ministre prema stručnosti, odanosti i riziku od afere.
@@ -121,6 +122,8 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `oporba_dogadjaji.json` | događaji dok si u oporbi |
 | `lokalno.json` | županije, gradovi i općine: čelnici, vijeća i rezultati izbora 2025. (izmijenjena imena) |
 | `kategorije.json` | područja na radnom stolu: naziv, ikona, koji događaji i koraci pripadaju kojem području i koje preglede pokazuje |
+| `zanemareno.json` | što se dogodi kad tema ostane bez odgovora: učinci i tekstovi po vrsti |
+| `eskalacije.json` | događaji u koje prerastu zanemarene teme |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |

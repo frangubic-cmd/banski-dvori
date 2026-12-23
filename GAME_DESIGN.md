@@ -221,7 +221,7 @@ Numbers in `data/tempo.json`, measured with `node tools/pace.js`.
 
 - **Outcome in place.** After an answer the question stays, only the chosen answer remains and the effects, the reaction and the headlines open under it. A passed law shows the vote and its effects together, coalition talks show the reply on the table.
 - **One overview a week and one a quarter.** Theme, terrain, delayed news, Eurostat and the drift are joined there. The two strongest consequences are in front, everything else opens on tap. News of the next quarter arrive at the end of the current one.
-- **Everyday events** (affair, crisis, Pantovčak, world, population, question time, press) compete for 3 places in a quarter, in that order. A quarter with elections or a leadership contest has 2, and so has a calm one (30 %).
+- **Everyday events** (affair, crisis, Pantovčak, world, population, question time, press) compete for 4 places in a quarter, in that order (see 7s; numbers for a busy or calm quarter can be set apart).
 - **Campaign week**: theme, fixed event, one more event (street in odd weeks, media in even ones), terrain, overview. The campaign score starts at 52 instead of 50, because there are fewer chances to gain.
 
 | | Before | After |
@@ -311,6 +311,17 @@ Every period (campaign week, quarter in government, quarter in opposition) is pl
 - **Putting back**: an open question may return to the hub as long as nothing was decided.
 - **Older saves**: a save from the middle of a queue turns the rest of the queue into items of its period. `tests/fixtures` holds such saves and quarters of the old version, and the tests compare them.
 
+## 7s. Required, optional, deadlines and silence
+
+Rules by type are in `data/kategorije.json` (`neobavezno`: type and number of periods it may wait), default outcomes in `data/zanemareno.json`, exceptions in the events themselves. Code: `js/engine/neglect.js`.
+
+- **Required** (blocks "Dalje"): theme and fixed event of the week, budget event and vote, crises, affair chapters, laws already put to a vote, party contests, all election steps, an empty treasury, escalated topics, everything that interrupts.
+- **Optional**: press, question time, the opponent's move, memory attacks, media appearances, random campaign events, terrain, reform of the year, law proposals, the work of the opposition: 1 period. Pantovčak, foreign policy, growth, population, letters of the Commission, opposition events, follow-ups, frozen funds: 2. An ally's favour: 3. An event may set its own `rok` (0 makes it required).
+- **Deadline**: `rok` drops at every "Dalje". The card says how long it still waits, what silence costs and whether it can grow into something worse; the strip marks the periods in which topics run out. In the last period of a term or a campaign everything optional runs out.
+- **Silence**: effects and one of at least four texts by type, or the event's own `zanemareno` (41 events). The opponent's move counts as the answer "ignore". The result stands in the next "Novosti" and on the front pages. The costs are multiplied by `zanemarivanje` of the level: 0.7 / 1.3 / 1.4.
+- **Escalation**: 38 events can grow (`eskalacija` with a chance): into an existing crisis, one of eight new events in `data/eskalacije.json`, an affair, a partner's ultimatum, a protest, frozen funds or a step in the excessive deficit procedure. What grew is required in the next period.
+- **How many**: a quarter has 4 places for everyday topics (carried-over ones count, at least 2 new); on hard half of the quarters have 5. Measured per period, required / new optional / open optional: campaign 2.0 / 2.0 / 2.0, government 2.7 / 3.2 / 3.5, opposition 0.7 / 2.3 / 2.3.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per term governed in a row + result of the goals − the programme of the opponent. After opposition see 7q.
@@ -329,19 +340,19 @@ Grades: 0 Predizborni plakat, 220 Tehnički premijer, 400 Krizni upravitelj, 560
 
 ## 10. Balance and pace
 
-"Careful" always picks the best visible effects, "average" does so half of the time, "random" picks blindly, "poor" picks the worst.
+"Careful" always picks the best visible effects, "average" does so half of the time, "random" picks blindly, "poor" picks the worst. On the hub they choose among the optional topics in the same spirit; "poor" ignores them all.
 
 ### Finished the first term
 
-50 automatic games per number, order HDZ / SDP / Možemo! / Most, in percent.
+100 automatic games per number, order HDZ / SDP / Možemo! / Most, in percent.
 
-| Level | Careful | Target | Average | Random | Poor |
-| --- | --- | --- | --- | --- | --- |
-| Easy | 100 / 100 / 100 / 98 | 97 to 100 | 100 / 98 / 100 / 100 | 84 / 68 / 58 / 76 | 0 |
-| Normal | 98 / 96 / 96 / 100 | 88 to 96 | 62 / 54 / 64 / 54 | 20 / 12 / 6 / 12 | 0 |
-| Hard | 70 / 76 / 80 / 78 | 65 to 85 | 6 / 12 / 6 / 22 | 4 / 0 / 0 / 0 | 0 |
+| Level | Careful | Target | Average | Target | Random | Poor |
+| --- | --- | --- | --- | --- | --- | --- |
+| Easy | 100 / 100 / 100 / 100 | 95 to 100 | 100 / 97 / 96 / 97 | | 56 / 32 / 19 / 48 | 0 |
+| Normal | 96 / 87 / 82 / 86 | 80 to 90 | 60 / 58 / 56 / 46 | 50 to 65 | 2 / 0 / 0 / 2 | 0 |
+| Hard | 74 / 65 / 65 / 55 | 55 to 70 | 17 / 19 / 14 / 18 | | 2 / 0 / 0 / 0 | 0 |
 
-Careful play on normal is one to four points above the target for HDZ and Most.
+Measured with `node tools/survival.js 100`. Targets hold for the average of the four parties.
 
 ### Opposition
 

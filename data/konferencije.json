@@ -156,6 +156,7 @@
   },
   {
     "id": "p3",
+    "zanemareno": {"ucinci": {"jedinstvo": -3}, "tekst": "Na šaputanje niste odgovorili, pa je postalo razgovor.", "eskalacija": {"vrsta": "dogadjaj", "id": "k20", "sansa": 0.6}},
     "podrucje": "Koalicija",
     "naslov": "Zdravlje većine",
     "inacice": {
@@ -233,6 +234,7 @@
   },
   {
     "id": "p4",
+    "zanemareno": {"ucinci": {"javnost": -2.5, "snagaOporbe": 4}, "tekst": "O opremi iz skladišta nitko nije rekao ništa. Sestre jesu, i to sve što misle.", "eskalacija": {"vrsta": "dogadjaj", "id": "es1", "sansa": 0.6}},
     "podrucje": "Zdravstvo",
     "naslov": "Nabava maski iz ormara",
     "inacice": {
@@ -388,6 +390,7 @@
   },
   {
     "id": "p6",
+    "zanemareno": {"ucinci": {"bruxelles": -3}, "tekst": "Dvadeset i dvije primjedbe ostale su bez ijednog odgovora. Stiže i dvadeset treća.", "eskalacija": {"vrsta": "postupak", "sansa": 0.8}},
     "podrucje": "EU",
     "naslov": "Pismo iz Bruxellesa",
     "inacice": {
@@ -468,6 +471,7 @@
   },
   {
     "id": "p7",
+    "zanemareno": {"ucinci": {"javnost": -2, "snagaOporbe": 4}, "tekst": "Ministarstvo zdravstva i dalje ne odgovara na upite. Liječnici su odgovorili umjesto njega, iz Graza.", "eskalacija": {"vrsta": "dogadjaj", "id": "k7", "sansa": 0.6}},
     "podrucje": "Vlada",
     "naslov": "Ministar koji šuti",
     "inacice": {
@@ -547,6 +551,7 @@
   },
   {
     "id": "p8",
+    "zanemareno": {"ucinci": {"javnost": -2, "jedinstvo": -1, "snagaOporbe": 5}, "tekst": "Vlada o izvidima doznaje iz novina. Novine o izvidima znaju više od Vlade.", "eskalacija": {"vrsta": "afera", "sansa": 0.7}},
     "podrucje": "Pravosuđe",
     "naslov": "Pitanje o istrazi",
     "inacice": {
@@ -945,6 +950,7 @@
   },
   {
     "id": "p13",
+    "zanemareno": {"ucinci": {"javnost": -2}, "tekst": "Mjerna postaja ne radi ni dalje. Ljudi su počeli mjeriti sami, žlicom.", "eskalacija": {"vrsta": "dogadjaj", "id": "es2", "sansa": 0.7}},
     "podrucje": "Okoliš",
     "naslov": "Mjerna postaja u kvaru",
     "inacice": {
@@ -1025,6 +1031,7 @@
   },
   {
     "id": "p14",
+    "zanemareno": {"ucinci": {"jedinstvo": -2, "delegati": 20}, "tekst": "Riječ “obnova” nitko nije komentirao. Sada stoji na četrdeset transparenata.", "eskalacija": {"vrsta": "dogadjaj", "id": "es4", "sansa": 0.5}},
     "podrucje": "Stranka",
     "naslov": "Glas iz stranke",
     "inacice": {
@@ -1345,6 +1352,7 @@
   },
   {
     "id": "p18",
+    "zanemareno": {"ucinci": {"javnost": -2.5}, "tekst": "U školi u Belišću klupe se i dalje pomiču. Učitelji se više ne pomiču, nego dogovaraju.", "eskalacija": {"vrsta": "dogadjaj", "id": "k6", "sansa": 0.6}},
     "podrucje": "Obrazovanje",
     "naslov": "Školski krov",
     "inacice": {
@@ -1427,6 +1435,7 @@
   },
   {
     "id": "p19",
+    "zanemareno": {"ucinci": {"bruxelles": -1.5, "proracun": -2}, "tekst": "Izgledi su promijenjeni bez našeg objašnjenja. Banke su ga napisale same.", "eskalacija": {"vrsta": "dogadjaj", "id": "k2", "sansa": 0.6}},
     "podrucje": "Gospodarstvo",
     "naslov": "Rejting države",
     "inacice": {

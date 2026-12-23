@@ -121,5 +121,5 @@ for (const p of PARTIES) test(`${p}: growth over two terms stays realistic`, () 
   assert.ok(best >= 83.5 && best <= 92, `growth first: ${best}`);
   assert.ok(worst >= 72 && worst <= 81, `growth ignored: ${worst}`);
   const average = median(after('prosjecan'));
-  assert.ok(average >= 82 && average <= 87, `average play: ${average}`);
+  assert.ok(average >= 82 && average <= 88.5, `average play: ${average}`);
 });

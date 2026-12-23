@@ -321,6 +321,7 @@
   },
   {
     "id": "a5",
+    "zanemareno": {"ucinci": {"javnost": -2, "snagaOporbe": 6}, "tekst": "Bačve u Gospiću nitko nije spomenuo. Netko je zato pronašao izvješće o njima.", "eskalacija": {"vrsta": "dogadjaj", "id": "k23", "sansa": 0.6}},
     "podrucje": "Afera",
     "naslov": "Sjena Gospića",
     "inacice": {
@@ -402,6 +403,7 @@
   },
   {
     "id": "a6",
+    "zanemareno": {"ucinci": {"javnost": -2.5, "snagaOporbe": 5}, "tekst": "Na odrezak od 412 eura nije odgovorio nitko. Umirovljenici dolaze po odgovor osobno.", "eskalacija": {"vrsta": "dogadjaj", "id": "k8", "sansa": 0.7}},
     "podrucje": "Socijala",
     "naslov": "Četrdeset eura",
     "inacice": {
@@ -480,6 +482,7 @@
   },
   {
     "id": "a7",
+    "zanemareno": {"ucinci": {"javnost": -2, "jedinstvo": -1, "snagaOporbe": 6}, "tekst": "Rođak je i dalje savjetnik za strateško nešto. Državno odvjetništvo zanima strateško što.", "eskalacija": {"vrsta": "afera", "sansa": 0.6}},
     "podrucje": "Imenovanja",
     "naslov": "Rođak u upravi",
     "inacice": {
@@ -644,6 +647,7 @@
   },
   {
     "id": "a9",
+    "zanemareno": {"ucinci": {"javnost": -2.5, "snagaOporbe": 5}, "tekst": "Stolac s tri noge ostao je na govornici. U bolnicama je ostao umor.", "eskalacija": {"vrsta": "dogadjaj", "id": "es1", "sansa": 0.7}},
     "podrucje": "Zdravstvo",
     "naslov": "Čekaonica",
     "inacice": {
@@ -1043,6 +1047,7 @@
   },
   {
     "id": "a14",
+    "zanemareno": {"ucinci": {"javnost": -2, "snagaOporbe": 6}, "tekst": "Popis savjetnika nije objavljen. Objavio ga je savjetnik, uz naknadu.", "eskalacija": {"vrsta": "afera", "sansa": 0.4}},
     "podrucje": "Mediji",
     "naslov": "Tko vas savjetuje",
     "inacice": {

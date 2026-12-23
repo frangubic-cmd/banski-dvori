@@ -46,7 +46,11 @@ test('every item met in play has a category, a title and no holes in the text', 
   } });
   assert.ok(kinds.size >= 20, [...kinds].join());
 });
-test('the inbox holds exactly what the old queue would bring', async () => {
+test('the inbox holds exactly what the old queue would bring', async (t) => {
+  const tempo = { ...D.tempo };
+  t.after(() => Object.assign(D.tempo, tempo));
+  // The fixture was made when a quarter had room for fewer topics.
+  Object.assign(D.tempo, { mjesta: 3, mjestaMirno: 2 });
   for (const { ocekivano, stanje } of await fixture('queues')) {
     const s = Game.upgrade(stanje);
     Game.next(s);

@@ -5,7 +5,7 @@ import { quartersText } from '../engine/ending.js';
 import { quarterName } from '../engine/government.js';
 import { party } from '../engine/text.js';
 import { SCENES } from './art.js';
-import { after } from './screens.js';
+import { after, unanswered } from './screens.js';
 import { feed } from './feed.js';
 import { button, chips, esc, footer, num, person, signed } from './parts.js';
 
@@ -73,7 +73,7 @@ export const quarterBody = (s, e) => `${e.pad ? '<p class="obavijest"><b>Vlada n
   <div class="kartica"><strong>Vi i država u ovom tromjesečju</strong>${chips(e.ukupno) || '<p>Sve je ostalo kako je bilo.</p>'}</div>`;
 export function quarter(s) {
   const e = s.ekran;
-  return `<div class="list">${title('Kraj tromjesečja', quarterName(s).replace(/^./, (c) => c.toUpperCase()))}${quarterBody(s, e)}
+  return `<div class="list">${title('Kraj tromjesečja', quarterName(s).replace(/^./, (c) => c.toUpperCase()))}${unanswered(s, e.zanemareno)}${quarterBody(s, e)}
   <div class="kartica"><strong>Vlada danas</strong>${row('Javnost', num(s.vlada.javnost), 'Što je niža, lakša je tvoja kampanja')}${row('Ruke u Saboru', `${X.rivalHands(s.oporba)} / 76`)}</div></div>${footer(button(e.pad ? 'Dalje' : s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Na izbore', 'dalje'))}`;
 }
 

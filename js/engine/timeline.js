@@ -9,7 +9,13 @@ const mark = (vrsta, naziv) => ({ vrsta, naziv });
 const RACES = { lokalni: 'Lokalni', europski: 'EU izbori', predsjednicki: 'Pantovčak' };
 
 export function timeline(state) {
-  return state.faza === 'kampanja' ? weeks(state) : quarters(state);
+  const out = state.faza === 'kampanja' ? weeks(state) : quarters(state);
+  // How many optional topics run out in this period and in the next ones.
+  out.forEach((x, i) => {
+    const n = state.inbox.filter((y) => !y.obavezno && y.rok === i + 1).length;
+    if (n) x.oznake.push(mark('rok', n === 1 ? 'Ističe 1 tema' : n < 5 ? `Ističu ${n} teme` : `Ističe ${n} tema`));
+  });
+  return out;
 }
 function weeks(state) {
   const out = [];

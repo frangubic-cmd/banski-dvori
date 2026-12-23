@@ -4,12 +4,13 @@ import { describe, ready, required } from '../engine/inbox.js';
 import { canEnd } from '../engine/game.js';
 import { quarterName } from '../engine/government.js';
 import { timeline } from '../engine/timeline.js';
-import { newsList, quarterBody, weekBody } from './screens.js';
+import { newsList, quarterBody, unanswered, weekBody } from './screens.js';
 import { quarterBody as oppositionBody, workPanel } from './opposition.js';
 import { themePanel, terrainPanel } from './campaign.js';
 import { statusPages } from './status.js';
+import { growsWorse, price } from '../engine/neglect.js';
 import { icon } from './icons.js';
-import { button, esc, portrait } from './parts.js';
+import { button, chips, esc, portrait } from './parts.js';
 
 const K = () => D.kategorije;
 export const topics = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'tema' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'teme' : 'tema'}`;
@@ -26,7 +27,7 @@ export function timelineStrip(s) {
   return `<ol class="vrpca" tabindex="0" aria-label="Što dolazi">${timeline(s).map(cell).join('')}</ol>`;
 }
 
-const HINT = `<div class="kartica savjet"><strong>Ovo je vaš radni stol</strong><p>Gore je vrpca: što dolazi. Ispod nje je stanje, a zatim područja. Crvena brojka znači da vas ondje nešto čeka. Redoslijed birate sami, a “Dalje” se otključa kad je obavezno riješeno.</p>${button('Razumijem', 'savjetProcitan', '', 'maleni')}</div>`;
+const HINT = `<div class="kartica savjet"><strong>Ovo je vaš radni stol</strong><p>Gore je vrpca: što dolazi. Ispod nje je stanje, a zatim područja. Crvena brojka znači da vas ondje nešto čeka. “Dalje” se otključa kad je obavezno riješeno. Ostalo možete preskočiti, ali svaka tema ima rok i svoju cijenu šutnje.</p>${button('Razumijem', 'savjetProcitan', '', 'maleni')}</div>`;
 
 // The overview of the period behind us.
 function news(s) {
@@ -35,7 +36,7 @@ function news(s) {
   const title = n.vrsta === 'tjedan' ? `Kraj ${s.tjedan - 1}. tjedna` : n.vrsta === 'pocetak' ? 'Ranije odluke' : `Kraj razdoblja: ${quarterName(s, Math.max(1, s.vlada.tromjesecje - 1))}`;
   if (n.procitano) return `<button type="button" class="kartica novosti-red" data-a="novosti">${icon('mediji')}<span>Novosti<small>${esc(title)}</small></span><b>Otvori</b></button>`;
   const body = { tjedan: weekBody, tromjesecje: quarterBody, tromjesecjeOporbe: oppositionBody }[n.vrsta]?.(s, n, true) || newsList(s, n.vijesti);
-  return `<section class="novosti"><header>${icon('mediji')}<h2>Novosti</h2><small>${esc(title)}</small></header>${body}${button('Zatvori novosti', 'novosti', '', 'sporedni')}</section>`;
+  return `<section class="novosti"><header>${icon('mediji')}<h2>Novosti</h2><small>${esc(title)}</small></header>${unanswered(s, n.zanemareno)}${body}${button('Zatvori novosti', 'novosti', '', 'sporedni')}</section>`;
 }
 
 export function tiles(s, at) {
@@ -47,13 +48,20 @@ export function tiles(s, at) {
   }).join('')}</div>`;
 }
 
+export const deadline = (s, x) => `još ${x.rok} ${s.faza === 'kampanja' ? (x.rok === 1 ? 'tjedan' : 'tjedna') : x.rok === 1 ? 'tromjesečje' : 'tromjesečja'}`;
+// What happens when nobody answers.
+const silence = (s, x) => {
+  const cost = chips(price(s, x));
+  return `<small class="sutnja">${cost ? `Bez odgovora: ${cost}` : 'Bez odgovora: bez posljedica'}${growsWorse(x) ? '<b>Može prerasti u veću nevolju.</b>' : ''}</small>`;
+};
 function card(s, x) {
   const d = describe(s, x);
   const open = ready(s, x);
   const before = open ? null : describe(s, s.inbox.find((y) => y.id === x.nakon));
-  const tag = x.obavezno ? '<i class="oznaka-obavezno">obavezno</i>' : '';
-  if (open && isPanel(x)) return `<section class="kartica ploca"><h2>${esc(d.naslov)} ${tag}</h2><p>${esc(d.uvod)}</p>${PANELS[x.vrsta](s, s.uiPloca)}</section>`;
-  return `<button type="button" class="kartica izbor tema-kartica" data-a="otvori" data-v="${x.id}" ${open ? '' : 'disabled'}>${d.lik ? portrait(d.lik, 'mali') : `<span class="tema-ikona">${icon(K().kategorije[x.kategorija].ikona)}</span>`}<span><strong>${esc(d.naslov)}</strong><small>${esc(d.uvod)}</small>${before ? `<small class="oznaka">Prvo: ${esc(before.naslov)}</small>` : ''}${tag}</span></button>`;
+  const tag = x.obavezno ? '<i class="oznaka-obavezno">obavezno</i>' : `<i class="oznaka-rok">${icon('rok')}${deadline(s, x)}</i>`;
+  const silent = x.obavezno ? '' : silence(s, x);
+  if (open && isPanel(x)) return `<section class="kartica ploca"><h2>${esc(d.naslov)} ${tag}</h2><p>${esc(d.uvod)}</p>${silent}${PANELS[x.vrsta](s, s.uiPloca)}</section>`;
+  return `<button type="button" class="kartica izbor tema-kartica" data-a="otvori" data-v="${x.id}" ${open ? '' : 'disabled'}>${d.lik ? portrait(d.lik, 'mali') : `<span class="tema-ikona">${icon(K().kategorije[x.kategorija].ikona)}</span>`}<span><strong>${esc(d.naslov)}</strong><small>${esc(d.uvod)}</small>${before ? `<small class="oznaka">Prvo: ${esc(before.naslov)}</small>` : ''}${tag}${silent}</span></button>`;
 }
 function category(s, ui, id) {
   const c = K().kategorije[id];

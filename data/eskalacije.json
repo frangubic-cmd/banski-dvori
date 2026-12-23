@@ -1,0 +1,639 @@
+[
+  {
+    "id": "es1",
+    "podrucje": "Zdravstvo",
+    "naslov": "Štrajk bijelih cipela",
+    "vrsta": "vladanje",
+    "inacice": {
+      "sve": {
+        "donosi": "zdravstvo",
+        "situacija": "Medicinske sestre ušle su u štrajk. Pred ministarstvom stoji tri tisuće bijelih cipela, uredno složenih po bolnicama. Hitni slučajevi rade, sve ostalo čeka.",
+        "pitanje": "{Vok}, prvi su put zvali prije mjesec dana. Što im sada nudimo?",
+        "odgovori": [
+          {
+            "tekst": "Dajte im dodatak na smjene, i to odmah.",
+            "odmah": {
+              "javnost": 4,
+              "proracun": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "proracun": -2,
+                "javnost": 2
+              },
+              "tekst": "Dodatak na smjene isplaćen je. Sada ga traže i vozači hitne."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": 4,
+              "tekst": "{zdravstvo} osobno vraća cipele u parovima."
+            }
+          },
+          {
+            "tekst": "Pregovori od nule, s posrednikom i rokom od deset dana.",
+            "odmah": {
+              "sabor": 2,
+              "javnost": -2,
+              "proracun": -1
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": 3,
+                "proracun": -2
+              },
+              "tekst": "Posrednik je postigao dogovor. Naplatio je više od jedne sestre godišnje."
+            },
+            "reakcija": {
+              "lik": "socijala",
+              "odnos": 3,
+              "tekst": "{socijala} vodi zapisnik i kuha kavu objema stranama."
+            }
+          },
+          {
+            "tekst": "Uvedite radnu obvezu dok traje sezona gripe.",
+            "odmah": {
+              "proracun": 3,
+              "javnost": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 1,
+                "bdp": -0.05
+              },
+              "tekst": "Radna obveza je ukinuta, a četrdeset je otkaza ostalo."
+            },
+            "reakcija": {
+              "lik": "zdravstvo",
+              "odnos": -5,
+              "tekst": "{zdravstvo} potpisuje obvezu drugom rukom, da se rukopis ne prepozna."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es2",
+    "podrucje": "Okoliš",
+    "naslov": "Grad s maskama",
+    "vrsta": "vladanje",
+    "inacice": {
+      "sve": {
+        "donosi": "okolis",
+        "situacija": "U Slavonskom Brodu na trg je izašlo osam tisuća ljudi s maskama. Mjerna postaja i dalje ne radi, a djeca crtaju nebo sivom bojom.",
+        "pitanje": "Traže mjerenja, filtre i nečiji potpis. Čiji?",
+        "odgovori": [
+          {
+            "tekst": "Moj. Novi filtri i javna mjerenja, svaki sat.",
+            "odmah": {
+              "javnost": 4,
+              "bruxelles": 2,
+              "proracun": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 2,
+                "proracun": -1
+              },
+              "tekst": "Zrak se sada mjeri svaki sat. Loš je, ali barem točno."
+            },
+            "reakcija": {
+              "lik": "okolis",
+              "odnos": 4,
+              "tekst": "{okolis} donosi sat koji mjeri i zrak i vrijeme."
+            }
+          },
+          {
+            "tekst": "Zatvorite pogon dok inspekcija ne završi.",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": 2,
+              "sabor": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "bdp": -0.1,
+                "javnost": 1
+              },
+              "tekst": "Pogon se otvara s novim dimnjakom i trideset radnika manje."
+            },
+            "reakcija": {
+              "lik": "gospodarstvo",
+              "odnos": -4,
+              "tekst": "{gospodarstvo} pita tko će objasniti radnicima da je zrak sada čist, a novčanik prazan."
+            }
+          },
+          {
+            "tekst": "Mjerenja su u nadležnosti grada.",
+            "odmah": {
+              "proracun": 2,
+              "javnost": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "javnost": -2,
+                "sabor": 1
+              },
+              "tekst": "Grad je poslao račun za postaju. Priložio je masku."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -3,
+              "tekst": "{glasnogovornik} rečenicu izgovara s prozorom zatvorenim."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es3",
+    "podrucje": "Sigurnost",
+    "naslov": "Noć razbijenih izloga",
+    "vrsta": "vladanje",
+    "inacice": {
+      "sve": {
+        "donosi": "policija",
+        "situacija": "Nakon dva skupa u tri dana, u noći je razbijeno jedanaest izloga i spaljen jedan dostavni bicikl. Vlasnik bicikla ima dvadeset i tri godine i doktorat iz kemije.",
+        "pitanje": "Javnost čeka jednu jasnu rečenicu. Imate li je?",
+        "odgovori": [
+          {
+            "tekst": "Nasilje je nasilje. Večeras idem u tu ulicu.",
+            "odmah": {
+              "javnost": 3,
+              "bruxelles": 3,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": 1,
+                "jedinstvo": -1
+              },
+              "tekst": "U ulici je otvorena radionica za bicikle. Naručitelja ima previše."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": 4,
+              "tekst": "{policija} raspoređuje ljude i nosi termosicu."
+            }
+          },
+          {
+            "tekst": "Više policije i stroži uvjeti za skupove.",
+            "odmah": {
+              "jedinstvo": 3,
+              "javnost": 1,
+              "bruxelles": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "javnost": 1,
+                "bruxelles": -1
+              },
+              "tekst": "Skupova je manje, a prijava o skupovima više."
+            },
+            "reakcija": {
+              "lik": "policija",
+              "odnos": 2,
+              "tekst": "{policija} pita vrijedi li to i za proslave naslova prvaka."
+            }
+          },
+          {
+            "tekst": "Osudite sve strane jednako.",
+            "odmah": {
+              "jedinstvo": 1,
+              "sabor": 2,
+              "javnost": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "javnost": -2,
+                "jedinstvo": 1
+              },
+              "tekst": "Izjava je bila toliko uravnotežena da je nitko nije prenio."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -3,
+              "tekst": "{glasnogovornik} broji strane i dolazi do pet."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es4",
+    "podrucje": "Stranka",
+    "naslov": "Obnova se piše velikim slovom",
+    "vrsta": "vladanje",
+    "inacice": {
+      "sve": {
+        "donosi": "klub",
+        "situacija": "Četrdeset potpisnika unutar stranke osnovalo je platformu “Obnova”. {rival} kaže da s time nema ništa, samo je posudio dvoranu, zvučnik i popis gostiju.",
+        "pitanje": "Predsjedništvo pita: pregovaramo li s njima ili s njim?",
+        "odgovori": [
+          {
+            "tekst": "Pozovite platformu na izvanredno predsjedništvo.",
+            "odmah": {
+              "jedinstvo": 4,
+              "javnost": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "delegati": -30,
+                "jedinstvo": -1
+              },
+              "tekst": "Platforma je dobila svoj odbor. Odbor je dobio svoju podskupinu."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 4,
+              "tekst": "{klub} donosi još četrdeset stolaca."
+            }
+          },
+          {
+            "tekst": "Ponudite suparniku javnu ulogu u Vladi.",
+            "odmah": {
+              "jedinstvo": 3,
+              "sabor": -2,
+              "delegati": -20
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 4,
+              "ucinci": {
+                "jedinstvo": 1,
+                "javnost": -1
+              },
+              "tekst": "Suparnik obilazi zemlju kao vladin izaslanik. Ljudi ga lijepo dočekuju, možda i prelijepo."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": 5,
+              "tekst": "{rival} prihvaća skromno, pred šest kamera."
+            }
+          },
+          {
+            "tekst": "Tko nije za nas, neka vrati iskaznicu.",
+            "odmah": {
+              "javnost": 2,
+              "jedinstvo": -6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "delegati": 40,
+                "jedinstvo": 2
+              },
+              "tekst": "Vraćeno je dvanaest iskaznica. Dvije su bile vaše."
+            },
+            "reakcija": {
+              "lik": "rival",
+              "odnos": -6,
+              "tekst": "{rival} skuplja iskaznice u kutiju za cipele."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es5",
+    "podrucje": "Ljudi",
+    "naslov": "Prazan stolac u klubu",
+    "vrsta": "oporba",
+    "inacice": {
+      "sve": {
+        "donosi": "klub",
+        "situacija": "Zastupnik s torbom prešao je Vladi. Objavio je to u šest i petnaest, a u šest i dvadeset imao je novi ured. Naš stolac još je topao.",
+        "pitanje": "Novinari su pred vratima. Što kažemo o njemu?",
+        "odgovori": [
+          {
+            "tekst": "Kažemo cijenu. Onu za koju je otišao.",
+            "odmah": {
+              "rejting": 0.5,
+              "imidz": 2,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.3,
+                "jedinstvo": -1
+              },
+              "tekst": "Cijena je bila most. Vlada je počela graditi most."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} crta most na ploči i precrtava ga."
+            }
+          },
+          {
+            "tekst": "Zahvalimo mu i zaključamo ostale.",
+            "odmah": {
+              "jedinstvo": 4,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": 1,
+                "rejting": -0.2
+              },
+              "tekst": "Nitko više nije otišao. Nitko više nije ni govorio."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 2,
+              "tekst": "{savjetnik} mijenja bravu i broji ključeve."
+            }
+          },
+          {
+            "tekst": "Vratite ga s boljom ponudom.",
+            "odmah": {
+              "budzet": -4,
+              "jedinstvo": -1,
+              "protivnik": -0.4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": -2,
+                "jedinstvo": 2
+              },
+              "tekst": "Vratio se nakon tri tjedna, s istom torbom i novim zahtjevima."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -3,
+              "tekst": "{stozer} pita imamo li i mi negdje višak mosta."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es6",
+    "podrucje": "Novac",
+    "naslov": "Ovrha u središnjici",
+    "vrsta": "oporba",
+    "inacice": {
+      "sve": {
+        "donosi": "stozer",
+        "situacija": "Ovrhovoditelj obilazi središnjicu stranke s blokom naljepnica. Zasad je označio fotokopirni stroj, govornicu i portret osnivača.",
+        "pitanje": "Portret ili govornica, pita čovjek. Što mu dajemo?",
+        "odgovori": [
+          {
+            "tekst": "Platite sve iz pričuve, danas.",
+            "odmah": {
+              "imidz": 3,
+              "budzet": -7
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "jedinstvo": 2,
+                "budzet": 2
+              },
+              "tekst": "Dugovi su plaćeni, a članovi su sami skupili za novi toner."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": 4,
+              "tekst": "{stozer} odlijepi naljepnicu s portreta i zalijepi je na ladicu s računima."
+            }
+          },
+          {
+            "tekst": "Obročna otplata i aukcija starih plakata.",
+            "odmah": {
+              "budzet": 2,
+              "imidz": -2
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 3,
+              "ucinci": {
+                "budzet": 1,
+                "rejting": 0.2
+              },
+              "tekst": "Najviše je postigao plakat s tiskarskom pogreškom."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 3,
+              "tekst": "{savjetnik} vodi aukciju i sam kupuje dva plakata."
+            }
+          },
+          {
+            "tekst": "Neka nosi govornicu. Ionako smo govorili previše.",
+            "odmah": {
+              "rejting": 0.3,
+              "budzet": 1,
+              "jedinstvo": -4
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "imidz": 2,
+                "jedinstvo": -1
+              },
+              "tekst": "Govori se sada drže s gajbe. Snimke imaju dvostruko više pregleda."
+            },
+            "reakcija": {
+              "lik": "glasnogovornik",
+              "odnos": -3,
+              "tekst": "{glasnogovornik} proba gajbu i traži višu."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es7",
+    "podrucje": "Stranka",
+    "naslov": "Neovisna lista s poznatim licima",
+    "vrsta": "kampanja",
+    "inacice": {
+      "sve": {
+        "donosi": "klub",
+        "situacija": "Dvoje otpisanih zastupnika predstavilo je neovisnu listu. Imaju svoj logotip, svoju pjesmu i naš popis telefonskih brojeva.",
+        "pitanje": "Skupljaju glasove na našem dvorištu. Što radimo?",
+        "odgovori": [
+          {
+            "tekst": "Idemo u njihovu jedinicu i razgovaramo s ljudima.",
+            "odmah": {
+              "rejting": 0.5,
+              "jedinstvo": 2,
+              "budzet": -5
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.2,
+                "jedinstvo": -1
+              },
+              "tekst": "Dio članova vratio se nakon tri večere. Računi za večere nisu se vratili."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": 3,
+              "tekst": "{klub} rezervira tri dvorane i jednog tamburaša."
+            }
+          },
+          {
+            "tekst": "Ponudimo im povlačenje u našu korist.",
+            "odmah": {
+              "rejting": 0.3,
+              "imidz": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": -2,
+                "rejting": 0.3
+              },
+              "tekst": "Lista je povučena. Uvjeti povlačenja objavljeni su isti dan."
+            },
+            "reakcija": {
+              "lik": "savjetnik",
+              "odnos": 3,
+              "tekst": "{savjetnik} piše sporazum olovkom, za svaki slučaj."
+            }
+          },
+          {
+            "tekst": "Pravimo se da ih ne poznajemo.",
+            "odmah": {
+              "imidz": 2,
+              "rejting": -0.6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "jedinstvo": 1,
+                "rejting": -0.2
+              },
+              "tekst": "Fotografije s dvadeset zajedničkih kongresa podsjetile su nas da ih poznajemo."
+            },
+            "reakcija": {
+              "lik": "klub",
+              "odnos": -4,
+              "tekst": "{klub} pokazuje fotografiju na kojoj ih grlite."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "es8",
+    "podrucje": "Poljoprivreda",
+    "naslov": "Traktori pred stožerom",
+    "vrsta": "kampanja",
+    "inacice": {
+      "sve": {
+        "donosi": "stozer",
+        "situacija": "Pedeset traktora stoji pred našim stožerom. Jedan je parkiran na mjestu za osobe s invaliditetom, jedan u izlogu cvjećarnice. {@mato-bosnjakovic} traži da izađete, i to u cipelama koje se mogu oprati.",
+        "pitanje": "Ne idu kući bez odgovora. Izlazite li?",
+        "odgovori": [
+          {
+            "tekst": "Izlazim odmah i sjedam na prikolicu.",
+            "odmah": {
+              "rejting": 0.7,
+              "imidz": 2,
+              "budzet": -3
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": 0.2,
+                "jedinstvo": -1
+              },
+              "tekst": "Snimka s prikolice obišla je zemlju. Cipele su bačene."
+            },
+            "reakcija": {
+              "lik": "@mato-bosnjakovic",
+              "odnos": 5,
+              "tekst": "{@mato-bosnjakovic} pruža ruku i komad slanine."
+            }
+          },
+          {
+            "tekst": "Potpisujem im jamstvo za sušnu pomoć.",
+            "odmah": {
+              "rejting": 0.6,
+              "jedinstvo": -3
+            },
+            "odgodjeno": {
+              "uvjet": "pobjeda",
+              "nakon": 1,
+              "ucinci": {
+                "proracun": -3,
+                "javnost": 2
+              },
+              "tekst": "Sušna pomoć stigla je na naplatu prije nove suše."
+            },
+            "reakcija": {
+              "lik": "@mato-bosnjakovic",
+              "odnos": 4,
+              "tekst": "{@mato-bosnjakovic} papir sprema u kapu."
+            }
+          },
+          {
+            "tekst": "Pošaljite delegaciju i kavu.",
+            "odmah": {
+              "jedinstvo": 2,
+              "rejting": -0.6
+            },
+            "odgodjeno": {
+              "uvjet": null,
+              "nakon": 2,
+              "ucinci": {
+                "rejting": -0.2,
+                "imidz": 1
+              },
+              "tekst": "Kava je popijena, delegacija je ispitana, a gume su ostavile trag."
+            },
+            "reakcija": {
+              "lik": "stozer",
+              "odnos": -3,
+              "tekst": "{stozer} pere pločnik do kasno u noć."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

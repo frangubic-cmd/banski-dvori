@@ -407,6 +407,7 @@
   },
   {
     "id": "ko6",
+    "zanemareno": {"ucinci": {"javnost": -2, "predsjednik": -4}, "tekst": "Na poziv za sjednicu o cijenama nismo odgovorili. Trg jest.", "eskalacija": {"vrsta": "prosvjed", "sansa": 0.4}},
     "podrucje": "Pantovčak",
     "naslov": "Poziv na izvanrednu sjednicu",
     "vrsta": "kohabitacija",
@@ -974,6 +975,7 @@
   },
   {
     "id": "na5",
+    "zanemareno": {"ucinci": {"sabor": -2, "predsjednik": -4}, "tekst": "Večera se ohladila, a partner je otišao kući gladan i uvrijeđen.", "eskalacija": {"vrsta": "ultimatum", "sansa": 0.8}},
     "podrucje": "Pantovčak",
     "naslov": "Savjet koji nitko nije tražio",
     "vrsta": "naklonost",

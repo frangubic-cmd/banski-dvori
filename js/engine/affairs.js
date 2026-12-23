@@ -19,13 +19,19 @@ export function affairDue(state) {
   const a = state.afere;
   if (a.sada) return true;
   if (now(state) - a.zadnja < 4 || now(state) < 3) return false;
+  return draw(state, (total, n) => 0.12 + 0.07 * (total / n));
+}
+// A small scandal nobody answered grows into an affair.
+export const startAffair = (state) => !state.afere.sada && draw(state, () => 1);
+function draw(state, chance) {
+  const a = state.afere;
   const ids = Object.keys(D.resori.afere);
   let free = ids.filter((id) => !a.bile.includes(id));
   if (!free.length) { a.bile = []; free = ids; }
   const weight = (id) => WEIGHT[traits(state, state.kabinet[ministry(id)], ministry(id)).rizik];
   const total = free.reduce((s, id) => s + weight(id), 0);
   // Risky cabinets meet an affair about twice as often as careful ones.
-  if (rand(state) > 0.12 + 0.07 * (total / free.length)) return false;
+  if (rand(state) > chance(total, free.length)) return false;
   let x = rand(state) * total;
   const id = free.find((f) => (x -= weight(f)) <= 0) || free[0];
   a.bile.push(id);

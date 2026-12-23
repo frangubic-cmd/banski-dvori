@@ -54,6 +54,11 @@ export function review(state) {
   f.postupak = { mandat: state.mandat, q, korak: 0 };
   return event('otvaranje');
 }
+// A letter from Brussels without an answer: the procedure moves on, or the next review opens it.
+export function tighten(state) {
+  const f = state.fiskalno;
+  if (f.postupak) f.postupak.korak++; else f.upozorenja = Math.max(1, f.upozorenja);
+}
 // What an open procedure costs every quarter.
 export function procedureCost(state) {
   const p = state.fiskalno.postupak;

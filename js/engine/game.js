@@ -15,6 +15,7 @@ import { upgrade } from './upgrade.js';
 import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import * as I from './inbox.js';
+import * as N from './neglect.js';
 import { review } from './finance.js';
 import * as Z from './laws.js';
 import * as L from './leadership.js';
@@ -73,7 +74,7 @@ function startWeek(state) {
   // One more event a week: the street in odd weeks, the media in even ones.
   // The opponent's memory takes over the extra event in two weeks.
   const old = D.protivnik.pamti.tjedni.includes(state.tjedan) && O.remembers(state);
-  const back = !old && state.mandat > 1 ? F.due(state, 'kampanja')[0] : null;
+  const back = !old && state.mandat > 1 ? F.due(state, 'kampanja').find((x) => !waits(state, x.id)) : null;
   steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : back ? { k: 'nastavak', id: back.id } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' });
   state.sazetak = [];
   begin(state, steps, due);
@@ -89,11 +90,12 @@ const run = (state, step) => (step.k === 'provjera' ? checkSituation(state) : ST
 
 // ---- The hub --------------------------------------------------------------
 // Opens a period: what has to come first (goals, the check of the majority), then the hub.
-const FIRST = ['ciljevi', 'provjera'];
+const FIRST = ['ciljevi', 'provjera', 'prekid'];
 function begin(state, steps, due) {
   const n = state.novosti?.svjeze ? state.novosti : null;
   if (n) delete n.svjeze;
   state.novosti = due.length ? { vrsta: 'pocetak', ...n, vijesti: [...(n?.vijesti || []), ...due] } : n;
+  steps.push(...N.escalations(state));
   I.openPeriod(state, steps.filter((x) => !FIRST.includes(x.k)));
   state.red = steps.filter((x) => FIRST.includes(x.k));
   next(state);
@@ -130,9 +132,14 @@ export function leaveItem(state) {
 export const canEnd = (state) => state.ekran.vrsta === 'pregled' && !I.required(state).length;
 export function endPeriod(state) {
   if (!canEnd(state)) return false;
-  I.clearInbox(state);
+  const last = lastPeriod(state);
+  // What stayed without an answer takes its course before the period is counted up.
+  const zanemareno = N.expire(state, last);
+  if (state.faza === 'kampanja') for (const x of zanemareno) state.sazetak.push({ tekst: `Bez odgovora: ${x.izvor}`, promjene: x.promjene });
+  if (last) I.clearInbox(state); else Object.assign(state, { razdoblje: false, otvorena: null, rijeseno: [] });
   run(state, state.faza === 'kampanja' ? { k: 'tjedan' } : state.faza === 'oporba' ? { k: 'tromjesecjeOporbe' } : { k: 'tromjesecje', eurostat: state.vlada.tromjesecje % 4 === 0 });
-  state.novosti = lastPeriod(state) ? null : { ...state.ekran, svjeze: true };
+  state.ekran.zanemareno = zanemareno;
+  state.novosti = last || state.ekran.pad ? null : { ...state.ekran, svjeze: true };
   return true;
 }
 const lastPeriod = (state) => (state.faza === 'kampanja' ? state.tjedan >= C.WEEKS : state.vlada.tromjesecje >= G.QUARTERS || Boolean(state.oporba?.pad));
@@ -143,6 +150,7 @@ export function advance(state) {
 const STEPS = {
   vijesti: (s, st) => { s.ekran = { vrsta: 'vijesti', stavke: st.due }; },
   tema: (s) => { s.ekran = { vrsta: 'tema' }; },
+  prekid: (s, st) => interrupt(s, st.special),
   // A repeated decision earlier in the same quarter moves its follow-up to a later date.
   nastavak: (s, st) => (F.stillDue(s, st.id) ? F.openFollowUp(s, st.id) : next(s)),
   posebni: (s, st) => openEvent(s, ...drawn(s, { ...st, tokens: { ruke: s.vlada ? parliamentHands(s) : 0, ...st.tokens } })),
@@ -201,7 +209,7 @@ const STEPS = {
 
 // Every step whose event is drawn in advance opens the same way.
 const drawn = (state, step) => { const { dog } = I.prepare(state, step); return [dog.id, dog]; };
-for (const k of ['fiksni', 'nasumicni', 'nastup', 'demografija', 'vanjska', 'kriza', 'rast', 'sjecanje', 'fiskalno', 'predsjednik', 'konferencija', 'aktualni', 'proracunDogadjaj', 'oporbaDogadjaj']) STEPS[k] = (s, st) => openEvent(s, ...drawn(s, st));
+for (const k of ['fiksni', 'nasumicni', 'nastup', 'demografija', 'vanjska', 'kriza', 'rast', 'sjecanje', 'fiskalno', 'predsjednik', 'konferencija', 'aktualni', 'proracunDogadjaj', 'oporbaDogadjaj', 'eskalacija']) STEPS[k] = (s, st) => openEvent(s, ...drawn(s, st));
 
 const snapshot = (s) => ({ javnost: s.vlada.javnost, proracun: s.vlada.proracun, bruxelles: s.vlada.bruxelles, jedinstvo: s.jedinstvo, delegati: s.delegati, bdp: s.bdp, deficit: s.deficit, dug: s.dug });
 const difference = (a, b) => Object.fromEntries(Object.keys(a).map((k) => [k, ['bdp', 'deficit'].includes(k) ? round2(b[k] - a[k]) : round1(b[k] - a[k])]).filter(([, v]) => v));
@@ -390,9 +398,12 @@ export function confirmCabinet(state, cabinet) {
 
 // ---- Governing ------------------------------------------------------------
 // How many everyday events fit: fewer when the quarter is full anyway, and sometimes it is just calm.
+// What was carried over from the last quarter takes its place too.
+const waits = (state, id) => state.inbox.some((x) => x.vrsta === 'nastavak' && x.ref.id === id);
 function room(state, busy) {
   const calm = rand(state) < D.tempo.mirno;
-  return busy || calm ? D.tempo.mjestaMirno : D.tempo.mjesta;
+  const extra = level(state).dodatneTeme;
+  return Math.max(D.tempo.najmanje, (busy || calm ? D.tempo.mjestaMirno : D.tempo.mjesta) + (extra && rand(state) < extra ? 1 : 0) - state.inbox.length);
 }
 // Everyday events in order of importance. Those that do not fit are simply not told.
 function everyday(state, q) {
@@ -400,7 +411,7 @@ function everyday(state, q) {
   const list = [];
   if (O.moveDue(state)) list.push({ k: 'protivnik' });
   // Earlier decisions come before anything random.
-  const back = F.due(state);
+  const back = F.due(state).filter((x) => !waits(state, x.id));
   list.push(...back.slice(0, back.length > 2 ? 2 : 1).map((x) => ({ k: 'nastavak', id: x.id })));
   const affair = affairDue(state);
   if (affair) list.push({ k: 'afera' });

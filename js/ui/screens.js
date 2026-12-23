@@ -33,6 +33,7 @@ export function menu() {
 export function help() {
   return `<div class="list">${title('Kako se igra')}
   <h2>Radni stol</h2><p>Svaki tjedan kampanje i svako tromjesečje počinju na radnom stolu. Na vrhu je vrpca s onim što dolazi, ispod nje stanje, a zatim područja: Vlada, Sabor, Proračun, Mediji i ostala. Brojka na području znači da te ondje nešto čeka, a crvena da se to mora riješiti. Redoslijed je tvoj. U svakom području ispod tema stoje i pregledi: ministri, zakoni, partneri, karta, kronika. Otvorenu temu možeš vratiti na stol sve do odgovora. “Sljedeća tema” vodi ravno do iduće. Kad je obavezno gotovo, otključava se gumb “Dalje”. Novosti na početku razdoblja govore što se dogodilo u prošlom.</p>
+  <h2>Rokovi i šutnja</h2><p>Obavezno se mora riješiti prije “Dalje”: proračun, krize, afere, glasanja i izbori. Sve ostalo možeš ostaviti. Na kartici piše koliko tema još čeka i što se gubi ako ostane bez odgovora. Kad rok istekne, tema se riješi sama, a ishod stoji u Novostima. Neke zanemarene teme prerastu u krizu, aferu ili ultimatum.</p>
   <h2>Kampanja</h2><p>Osam tjedana odgovaraš na događaje, biraš temu i šalješ lidera na teren. Strelice uz odgovore pokazuju što se mijenja odmah. Odgođene posljedice stižu poslije i ne vide se unaprijed.</p>
   <h2>Izbori i pregovori</h2><p>Kampanja daje ocjenu od 0 do 100, a ocjena mandate. Nijedna lista ne može sama do 76. Imaš šest krugova da skupiš potpise, a protivnik pregovara u isto vrijeme.</p>
   <h2>Vladanje</h2><p>Mandat traje 16 tromjesečja. Pazi na Sabor, Javnost, Proračun i Bruxelles. BDP pokazuje koliko je Hrvatska blizu prosjeku EU-a (100). Oznaka “Rast kasnije” znači da će odluka za jednu do dvije godine ubrzati ili usporiti gospodarstvo. Usporedba s drugim državama je u području Vanjska politika i EU, a ministre mijenjaš u području Vlada.</p>
@@ -142,6 +143,8 @@ export function outcome(s) {
 }
 const newsItem = (s, n) => `<section><small>${esc(n.izvor)}</small><p>${esc(fill(s, n.tekst))}</p>${chips(n.promjene)}</section>`;
 // The two strongest consequences stand in front, the others open on tap.
+// Topics nobody answered in time.
+export const unanswered = (s, list) => (list?.length ? `<div class="kartica zanemareno"><strong>Bez odgovora</strong>${list.map((x) => `<p><small>${esc(x.izvor)}</small>${esc(x.tekst)}</p>${chips(x.promjene)}${x.dalje ? '<p class="odgoda">Ovo još nije gotovo.</p>' : ''}`).join('')}</div>` : '');
 export function newsList(s, list) {
   if (!list?.length) return '';
   const weight = (n) => Object.entries(n.promjene || {}).reduce((t, [k, v]) => t + Math.abs(v) * ({ bdp: 15, deficit: 12, delegati: 0.05 }[k] || 1), 0);
@@ -162,7 +165,7 @@ export function weekBody(s, e) {
   return `<div class="kartica"><p class="velika-brojka">${num(e.poslije, 1)} % <small class="${diff >= 0 ? 'plus' : 'minus'}">${signed(Math.round(diff * 10) / 10)}</small></p>${pollChart(s)}</div>
   ${newsList(s, e.vijesti)}<details class="kartica"><summary>Što je pomaknulo anketu</summary>${e.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene)}</div>`).join('')}</details>`;
 }
-export const week = (s) => `<div class="list">${title(`Kraj ${s.tjedan}. tjedna`, 'Nova anketa je stigla.')}${weekBody(s, s.ekran)}</div>${footer(button(s.tjedan < 8 ? 'Sljedeći tjedan' : 'Prema sučeljavanju', 'dalje'))}`;
+export const week = (s) => `<div class="list">${title(`Kraj ${s.tjedan}. tjedna`, 'Nova anketa je stigla.')}${unanswered(s, s.ekran.zanemareno)}${weekBody(s, s.ekran)}</div>${footer(button(s.tjedan < 8 ? 'Sljedeći tjedan' : 'Prema sučeljavanju', 'dalje'))}`;
 
 // ---- Election night -------------------------------------------------------
 export function electionNight(s) {
@@ -261,7 +264,7 @@ export function quarterBody(s, e, brief = false) {
   ${e.izvjesce && !brief ? eurostatCard(e.izvjesce) : ''}${opponentNews(e.oporba)}${newsList(s, e.vijesti)}${e.izvjesce && brief ? `<details class="kartica"><summary>Eurostat: ${esc(e.izvjesce.naslov)}</summary>${eurostatCard(e.izvjesce)}</details>` : ''}
   <details class="kartica" ${e.ukupno ? '' : 'open'}><summary>Odakle promjene</summary>${h.length > 1 ? `<svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje pokazatelja"><path d="M14 54H386" stroke="#d9ccb1" stroke-width="1.5"/>${line('javnost', '#a63228')}${line('proracun', '#b98a2f')}${line('bruxelles', '#23477a')}</svg><div class="legenda"><span><i style="background:#a63228"></i>Javnost</span><span><i style="background:#b98a2f"></i>Proračun</span><span><i style="background:#23477a"></i>Bruxelles</span></div>` : ''}${e.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene) || '<small>bez promjene</small>'}</div>`).join('')}</details>`;
 }
-export const quarter = (s) => `<div class="list">${title('Kraj tromjesečja', esc(G.quarterName(s)))}${quarterBody(s, s.ekran)}</div>${footer(button(s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Raspiši izbore', 'dalje'))}`;
+export const quarter = (s) => `<div class="list">${title('Kraj tromjesečja', esc(G.quarterName(s)))}${unanswered(s, s.ekran.zanemareno)}${quarterBody(s, s.ekran)}</div>${footer(button(s.vlada.tromjesecje < 16 ? 'Sljedeće tromjesečje' : 'Raspiši izbore', 'dalje'))}`;
 // Who takes over a ministry. Opened from the list of ministers.
 export const replaceMinister = (s, ui) => `<div class="list">${title(D.resori.ministarstva[ui.resor], 'Tko dolazi umjesto dosadašnjeg ministra? Smijenjeni se neće razveseliti.')}${candidateGroups(s, G.replacements(s, ui.resor).map((c) => c.id), (id) => candidateCard(s, id, ui.resor, 'zamijeni'))}</div>${footer(button('Odustani', 'natrag', '', 'sporedni'))}`;
 
