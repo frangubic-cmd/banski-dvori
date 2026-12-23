@@ -190,6 +190,7 @@ function afterQueue(state) {
     return startQuarter(state);
   }
   if (state.faza === 'oporba') {
+    if (state.oporba.raspisani) return earlyElection(state);
     if (state.oporba.pad) return X.openFall(state);
     if (state.vlada.tromjesecje >= G.QUARTERS) return earlyElection(state);
     X.startQuarter(state);
@@ -502,6 +503,7 @@ export function newMajority(state) {
 }
 // Early or regular, the way out of opposition leads through a campaign.
 export function earlyElection(state) {
+  if (X.waitForSpring(state)) { next(state); return; }
   X.endOpposition(state);
   resetCampaign(state);
   state.red = [];

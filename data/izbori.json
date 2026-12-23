@@ -281,7 +281,12 @@
   "jedinstvo": 0.1,
   "zalet": 0.9,
   "granicaDobro": 2,
-  "granicaLose": -3
+  "granicaLose": -3,
+  "oporba": {
+   "javnost": 0.16,
+   "sredina": 45,
+   "rejting": 0.6
+  }
  },
  "lokalni": {
   "prva": 2029,
@@ -299,6 +304,21 @@
    "jedinstvo": -5,
    "javnost": -2,
    "delegati": 60
+  },
+  "oporba": {
+   "dobro": {
+    "rejting": 1,
+    "jedinstvo": 5,
+    "delegati": -40
+   },
+   "osrednje": {
+    "jedinstvo": 1
+   },
+   "lose": {
+    "rejting": -0.8,
+    "jedinstvo": -5,
+    "delegati": 60
+   }
   }
  },
  "europski": {
@@ -332,6 +352,22 @@
    "javnost": -2,
    "bruxelles": -3,
    "delegati": 45
+  },
+  "oporba": {
+   "dobro": {
+    "rejting": 0.8,
+    "jedinstvo": 3,
+    "imidz": 3,
+    "delegati": -30
+   },
+   "osrednje": {
+    "imidz": 1
+   },
+   "lose": {
+    "rejting": -0.6,
+    "jedinstvo": -4,
+    "delegati": 45
+   }
   }
  },
  "predsjednicki": {
@@ -364,6 +400,51 @@
    "delegati": 40
   },
   "sansaKohabitacije": 0.45,
-  "sansaNaklonosti": 0.25
+  "sansaNaklonosti": 0.25,
+  "oporba": {
+   "pobjeda": {
+    "rejting": 1.2,
+    "jedinstvo": 5,
+    "delegati": -50
+   },
+   "poraz": {
+    "rejting": -0.6,
+    "jedinstvo": -4,
+    "delegati": 40
+   }
+  },
+  "protuteza": {
+   "prvi": {
+    "vlada": -3.0,
+    "oporba": 0.0
+   },
+   "drugi": {
+    "vlada": -2.0,
+    "oporba": -1.0
+   }
+  },
+  "zajednicki": {
+   "vlada": {
+    "sabor": 3,
+    "jedinstvo": -4
+   },
+   "oporba": {
+    "imidz": 3,
+    "jedinstvo": -4
+   }
+  },
+  "vlastiti": {
+   "vlada": {
+    "jedinstvo": 2,
+    "sabor": -1
+   },
+   "oporba": {
+    "jedinstvo": 2,
+    "budzet": -4
+   }
+  },
+  "pomocPriVecini": 4,
+  "osoba": 0.5,
+  "neizvjesnost": 8.0
  }
 }

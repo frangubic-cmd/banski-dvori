@@ -8,7 +8,7 @@ import { closeEconomy } from './europe.js';
 import { closeFinance } from './finance.js';
 import { closePopulation } from './population.js';
 import { computeScore } from './ending.js';
-import { autoRaces } from './midterm.js';
+import { dueElections, raceSteps } from './midterm.js';
 import { mark, note } from './chronicle.js';
 import { byDifficulty } from './difficulty.js';
 import { MAJORITY } from './coalition.js';
@@ -135,8 +135,10 @@ export function startQuarter(state) {
   o.tromjesecja++;
   o.snaga = Math.min(r.snaga.najvise, o.snaga + (o.tromjesecja > 1 ? r.snaga.prihod : 0));
   const steps = [{ k: 'oporbaRad' }];
+  const races = dueElections(state).flatMap(raceSteps);
   if (state.delegati >= r.delegati.pragIzbora && absolute(state) - state.vodstvo.zadnje >= r.delegati.razmak) steps.push(...contest());
-  else for (let i = rand(state) < 0.5 ? 2 : 1; i > 0; i--) steps.push({ k: 'oporbaDogadjaj' });
+  else if (!races.length) for (let i = rand(state) < 0.5 ? 2 : 1; i > 0; i--) steps.push({ k: 'oporbaDogadjaj' });
+  steps.push(...races);
   steps.push({ k: 'tromjesecjeOporbe' });
   state.red.push(...steps);
 }
@@ -190,8 +192,8 @@ export function work(state, plan) {
     if (done.pad) break;
   }
   if (!out.length) { state.ekran = { vrsta: 'oporbaIshod', stavke: [], odmor: true }; state.oporba.snaga = Math.min(R().snaga.najvise, state.oporba.snaga + 1); return; }
-  // After a lost vote nobody has time for anything else this quarter.
-  if (state.oporba.pad) state.red = [{ k: 'tromjesecjeOporbe' }];
+  // After a lost vote nobody has time for anything else this quarter, except elections already called.
+  if (state.oporba.pad) state.red = state.red.filter((x) => !['oporbaDogadjaj', 'oporbaVodstvo', 'vodstvoGlasanje'].includes(x.k));
   state.ekran = { vrsta: 'oporbaIshod', stavke: out };
 }
 const sum = (...list) => list.reduce((t, x) => { for (const [k, v] of Object.entries(x || {})) t[k] = round1((t[k] || 0) + v); return t; }, {});
@@ -299,7 +301,6 @@ export function closeQuarter(state) {
   const d = r.delegati;
   applyEffects(state, { delegati: Math.round(clamp(d.osnova + (o.pocetniRejting - state.rejting) * d.rejting + (s.jedinstvo - state.jedinstvo) * d.jedinstvo + between(state, -6, 6), ...d.granice)) });
   state.brojac.oporba++;
-  vijesti.push(...autoRaces(state));
   vijesti.push(...takeDueDelayed(state, v.tromjesecje + 1));
   if (o.tromjesecja === 4) mark(state, 'godinaOporbe');
   const end = snapshot(state);
@@ -323,7 +324,7 @@ export function warmTalks(state) {
   const t = state.pregovori;
   t.srednji = true;
   t.krug = 3;
-  for (const [id, a] of Object.entries(t.akteri)) a.interes = round1(a.interes + 6 + 4 * (state.oporba.partneri[id]?.naklonost || state.oporba.bivsi?.[id] || 0));
+  for (const [id, a] of Object.entries(t.akteri)) a.interes = round1(a.interes + 6 + (state.predsjednik.odnos === 'nas' ? D.izbori.predsjednicki.pomocPriVecini : 0) + 4 * (state.oporba.partneri[id]?.naklonost || state.oporba.bivsi?.[id] || 0));
 }
 // The talks failed: the old majority glues itself together again.
 export function patchRivals(state, signed) {
@@ -336,11 +337,22 @@ export function patchRivals(state, signed) {
 
 // ---- Elections ------------------------------------------------------------
 // Elections are always in spring, so an early vote waits for the end of the political year.
+// Local or presidential elections on the way are still played: then true is returned.
+export function waitForSpring(state) {
+  const v = state.vlada;
+  state.oporba.raspisani = true;
+  while (v.tromjesecje % 4 !== 0 && v.tromjesecje < TERM) {
+    v.tromjesecje++;
+    closeCountry(state);
+    state.red = dueElections(state).flatMap(raceSteps);
+    if (state.red.length) return true;
+  }
+  return false;
+}
 export function endOpposition(state) {
   const o = state.oporba;
   const v = state.vlada;
   const r = R();
-  while (v.tromjesecje % 4 !== 0 && v.tromjesecje < TERM) { v.tromjesecje++; closeCountry(state); }
   const early = v.tromjesecje < TERM;
   const popis = o.ciljevi.map((g) => ({ naziv: goalTitle(g), postignuto: goalMet(state, g), sada: round1(goalNow(state, g)) }));
   const done = popis.filter((g) => g.postignuto).length;

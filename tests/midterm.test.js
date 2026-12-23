@@ -39,3 +39,23 @@ test('all three elections are played, give valid results and lead to a new presi
   assert.ok(kinds.lokalni > 5 && kinds.europski > 5);
   assert.deepEqual([...relations].sort(), ['kohabitacija', 'nas']);
 });
+
+test('all three elections are also played from opposition, and Pantovčak is easier to win there', () => {
+  const seen = {};
+  const won = { vladanje: [0, 0], oporba: [0, 0] };
+  for (const p of PARTIES) for (let i = 1; i <= 10; i++) {
+    let last = null;
+    play(p, i + 40, i % 2 ? 'prosjecan' : 'nasumican', { maxSteps: 1100, oporba: true, onStep: (s) => {
+      const e = s.ekran;
+      if (e === last) return;
+      last = e;
+      const opp = s.faza === 'oporba';
+      if (opp && s.utrka) assert.equal(s.kabinet, null);
+      if (opp && e.vrsta === 'izboriRezultat') seen[e.izbori] = (seen[e.izbori] || 0) + 1;
+      if (e.vrsta === 'krug' && e.kraj && won[s.faza]) { won[s.faza][1]++; if (e.pobjeda) won[s.faza][0]++; if (opp) seen.predsjednicki = (seen.predsjednicki || 0) + 1; }
+    } });
+  }
+  for (const k of ['lokalni', 'europski', 'predsjednicki']) assert.ok(seen[k] >= 5, `${k}: ${seen[k]}`);
+  const share = ([a, b]) => a / b;
+  assert.ok(share(won.oporba) > share(won.vladanje) + 0.1, JSON.stringify(won));
+});

@@ -285,7 +285,8 @@ Rules in `js/engine/opposition.js`, numbers and texts in `data/oporba.json`, 29 
 - **When it falls** the player may talk to parties in the same Sabor (three rounds of the usual talks, courted parties are warmer) or ask for early elections. A new majority inherits the rest of the term. Failed talks give the same party a second government. Early elections are always held next spring, so seasons stay in step; the first quarter of each term is in `state.pocetci`.
 - **Way back**: campaign bonus = −3 + (50 − government support) × 0.3 + (rating − base poll) × 0.8 + programme + 1.5 per goal, from −12 to 11. The wear of long rule (`state.niz`) starts again from zero. Laws, reforms, growth decisions and follow-ups stay.
 - **Two goals** out of five offered. Points: 4 a quarter, 8 per law, 12 per goal, 20 for a government brought down, 30 for a return. A quarter in power is worth 12.
-- Local, European and presidential elections in these years are one line in the report.
+- Local, European and presidential elections are full races here too: the same steps as in government, with `oporba` variants of the events. In such a quarter there are no everyday opposition events. An unpopular government, the player's rating above the usual one and unity help the opposition. If the parliament is dissolved early, elections on the way to spring are still played (`waitForSpring`).
+- Presidential elections favour the camp outside the government (`predsjednicki.protuteza` in `data/izbori.json`). Bots win about 40–45 % of them from government and about 70 % from opposition. A friendly president raises partners' interest when the player collects a new majority.
 
 ## 8. New term
 

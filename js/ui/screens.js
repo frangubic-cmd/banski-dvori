@@ -39,7 +39,7 @@ export function help() {
   <h2>Zakoni</h2><p>Reforme i zakoni trebaju 76 glasova. Prije glasanja vidiš tko je za, tko protiv, a tko neodlučan. Ustupci donose glasove, ali koštaju.</p>
   <h2>Stranka</h2><p>Suparnik u stranci skuplja delegate kad su Javnost i jedinstvo niski. Izbori za vodstvo su svake četiri godine, a mogu doći i ranije. Broj delegata vidiš u pregledu stanja.</p>
   <h2>Ciljevi, protivnik i stare odluke</h2><p>Na početku mandata biraš tri cilja, a na kraju ih birači ocjenjuju. Vođa oporbe sprema poteze: u pregledu stanja piše što se šuška. Važne odluke vraćaju se godinama kasnije, uz podsjetnik što je odlučeno.</p>
-  <h2>Oporba</h2><p>Izgubljeni izbori, propali pregovori ili izglasano nepovjerenje nisu kraj. Iz oporbe napadaš ministre, predlažeš zakone, udvaraš se partnerima Vlade i pišeš program. Potezi troše snagu stranke. Druga Vlada za to vrijeme mijenja državu koju ćeš naslijediti. Nakon dva poraza zaredom stranka bira vodstvo.</p>
+  <h2>Oporba</h2><p>Izgubljeni izbori, propali pregovori ili izglasano nepovjerenje nisu kraj. Iz oporbe napadaš ministre, predlažeš zakone, udvaraš se partnerima Vlade i pišeš program. Potezi troše snagu stranke. Druga Vlada za to vrijeme mijenja državu koju ćeš naslijediti. I iz oporbe vodiš kampanje za lokalne, europske i predsjedničke izbore. Birači vole protutežu Vladi, pa je Pantovčak iz oporbe lakše osvojiti. Nakon dva poraza zaredom stranka bira vodstvo.</p>
   <h2>Kraj</h2><p>Partiju završavaš sam ili je završava poraz u stranci. Bodove nose mandati, tromjesečja na vlasti, reforme, ispunjena obećanja, ciljevi i stanje države. Oporba nosi manje.</p>
   <h2>Spremanje</h2><p>Igra se sama sprema u ovom pregledniku nakon svakog poteza.</p></div>${footer(button('Natrag', 'natrag'))}`;
 }

@@ -110,3 +110,5 @@
 | Open promises are dropped after a lost election, but broken after a fall inside the term | Without power nobody could keep them. |
 | Growth of the other government's decisions was halved | Long opposition made the country richer than careful play. |
 | Follow-ups wait during opposition and are still forgotten after 24 quarters | Their texts speak to the government. |
+| The camp outside the government starts ahead in presidential elections, but does not always win | Voters like a counterweight; a certain result would leave nothing to play for. |
+| Most in opposition may back the presidential candidate of the big party next to it | Its own candidate starts far behind. |
