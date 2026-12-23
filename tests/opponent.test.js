@@ -10,7 +10,7 @@ await load();
 const PARTIES = ['HDZ', 'SDP', 'MOZEMO', 'MOST'];
 function sample(party, seed, q) {
   let out = null;
-  play(party, seed, 'dobar', { maxSteps: 900, onStep: (s) => { if (!out && s.ekran.vrsta === 'tromjesecje' && s.mandat === 1 && s.vlada.tromjesecje === q) out = structuredClone(s); } });
+  play(party, seed, 'dobar', { level: 'lako', maxSteps: 900, onStep: (s) => { if (!out && s.ekran.vrsta === 'tromjesecje' && s.mandat === 1 && s.vlada.tromjesecje === q) out = structuredClone(s); } });
   return out;
 }
 

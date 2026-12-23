@@ -7,7 +7,7 @@ import * as Game from '../js/engine/game.js';
 import * as Z from '../js/engine/laws.js';
 
 await load();
-const at = (kind, party = 'HDZ', seed = 1) => { let s = null; play(party, seed, 'dobar', { maxSteps: 700, onStep: (x) => { if (!s && x.ekran.vrsta === kind) s = structuredClone(x); } }); return s; };
+const at = (kind, party = 'HDZ', seed = 1) => { let s = null; for (let i = seed; i < seed + 20 && !s; i++) play(party, i, 'rast', { maxSteps: 700, onStep: (x) => { if (!s && x.ekran.vrsta === kind) s = structuredClone(x); } }); return s; };
 
 test('every ministry has a law and every reform has positions', () => {
   for (const r of Object.keys(D.resori.ministarstva)) assert.ok(D.zakoni.zakoni.some((z) => z.resor === r), r);

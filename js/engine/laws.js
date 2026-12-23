@@ -53,7 +53,7 @@ function target(kind, rows, already) {
 // Expected votes with the chosen concessions. Undecided groups are counted apart.
 export function forecast(state, stav, concessions = []) {
   const r = P();
-  const rows = chamber(state).map((g) => ({ ...g, bod: ['partner', 'oporba'].includes(g.uloga) ? stance(state, g, stav) : 99 }));
+  const rows = chamber(state).map((g) => ({ ...g, bod: ['partner', 'oporba'].includes(g.uloga) ? stance(state, g, stav) + state.energija.lobi : 99 }));
   const own = rows[0];
   const rebels = Math.min(own.mandati, Math.max(0, Math.ceil((r.vlastiti.jedinstvo - state.jedinstvo) / r.vlastiti.poRuci)) + Math.max(0, -attitude(stav, party(state).lista)) * r.vlastiti.stav);
   own.protiv = rebels;

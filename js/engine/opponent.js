@@ -10,7 +10,7 @@ import { mark, note } from './chronicle.js';
 import { absolute } from './time.js';
 
 const R = () => D.protivnik;
-export const freshOpponent = () => ({ snaga: R().pocetak, plan: null, zadnji: null, zadnjeGlasanje: -9, pamti: [], opstrukcija: 0, program: 0 });
+export const freshOpponent = () => ({ snaga: R().pocetak, plan: null, zadnji: null, zadnjeGlasanje: -9, pamti: [], opstrukcija: 0, program: 0, skriveno: null });
 const now = absolute;
 const skill = (state) => level(state).protivnik;
 export const strength = (state, by) => { state.suprotna.snaga = clamp(round1(state.suprotna.snaga + by), 0, R().najvise); };
@@ -63,11 +63,20 @@ export function options(state) {
   };
   return Object.fromEntries(Object.entries(list).filter(([k, x]) => x > 0 && o.snaga >= R().cijena[k]).map(([k, x]) => [k, x * (k === o.zadnji ? 0.4 : 1) * (fresh(state, k) ? 1 : 0.4)]));
 }
+const planFor = (state, vrsta) => ({ vrsta, partner: vrsta === 'partner' ? shakiest(state) : null, najava: Math.floor(rand(state) * 2), odgovor: null });
+// Intelligence: the next move is decided now, so the player can hear of it before the rumour.
+export function peek(state) {
+  const list = Object.entries(options(state)).sort((a, b) => b[1] - a[1]);
+  state.suprotna.skriveno = list.length && rand(state) <= skill(state).sansa ? list[0][0] : 'nista';
+}
 function choose(state) {
+  const secret = state.suprotna.skriveno;
+  state.suprotna.skriveno = null;
+  if (secret === 'nista') return null;
+  if (secret && options(state)[secret]) return planFor(state, secret);
   const list = Object.entries(options(state)).map(([k, x]) => [k, x * between(state, 0.7, 1.3)]).sort((a, b) => b[1] - a[1]);
   if (!list.length || rand(state) > skill(state).sansa) return null;
-  const vrsta = list[0][0];
-  return { vrsta, partner: vrsta === 'partner' ? shakiest(state) : null, najava: Math.floor(rand(state) * 2), odgovor: null };
+  return planFor(state, list[0][0]);
 }
 const tokens = (state, plan) => ({ partnerIme: plan.partner ? partyInfo(plan.partner).naziv : '', slabost: R().slabosti[weakest(state)], ruke: parliamentHands(state) });
 // The rumour the player hears a quarter before the move.

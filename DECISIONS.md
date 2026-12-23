@@ -134,3 +134,19 @@
 | Automatic players see only what the card shows when they choose a topic | "Careful" must not know the answers in advance. They handle at most three optional topics a period, which stands for limited attention until energy exists. |
 | Four places for everyday topics instead of three | With three nobody had to skip anything. |
 | "Average" picks by importance half of the time and otherwise takes any topic | Skipping half of the topics made it nearly as weak as random play. |
+| One energy for all three phases, the old strength of the opposition is gone | One resource is easier to learn than two. |
+| Base income 4 / 5 / 4 instead of the suggested 5 a week and 6 a quarter | With 6 or 7 careful players won 96 to 99 % on normal, because nothing had to be left out. |
+| Fatigue counts quarters in power, not terms | It grows inside a long rule instead of jumping at an election. |
+| Own moves run on the hub without a screen of their own | A move is one tap and its result stands in the same place. |
+| The meter opens a list of all moves, and each card offers a target | With moves only inside categories a quarter needed about 24 taps. |
+| Laws, reforms and ministers are paid when chosen | Looking at the list must not cost anything. |
+| New games no longer get "reform of the year", "law proposals", "terrain" and "opposition work" as topics | They are moves now. Older saves that still hold them can finish them. |
+| The period can end straight from the last outcome | It saves a tap when nothing else can be done. |
+| Three places for everyday topics instead of four, on hard no fifth one | Energy already makes the player skip some. Fewer questions keep the pace. |
+| Campaign score starts lower (−6), partners on hard 1.1 instead of 1.2 | Tuned with starting values, counts, income and costs. No existing answer changed. |
+| Ratings are a range, partners and opponent words; changes after an answer stay exact | The player must see what a choice did. Only the level is uncertain. |
+| The range is fixed for a period | It would otherwise give the true number after a few openings of the page. |
+| The shape of the poll chart stays | The trend is public, the number is not. |
+| Intelligence decides the opponent's move at that moment | What the sources say must come true, unless the move becomes impossible. |
+| Questions from Pantovčak are dropped when a new president is elected | A topic could outlive the president it was about. |
+| Reports give both focused and careful play | Careful play spends every point of energy, so it taps the most. |

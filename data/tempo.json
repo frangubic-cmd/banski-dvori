@@ -1,7 +1,7 @@
 {
-  "mjesta": 4,
-  "mjestaMirno": 4,
-  "najmanje": 2,
+  "mjesta": 3,
+  "mjestaMirno": 3,
+  "najmanje": 1,
   "mirno": 0.3,
-  "osnovaKampanje": 2
+  "osnovaKampanje": -6
 }

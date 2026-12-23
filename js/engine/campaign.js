@@ -106,6 +106,13 @@ export function defaultTerrain(state) {
   return plan;
 }
 
+// One move on the ground. Every repeated visit to the same district is worth less, and so is more money.
+export function districtGain(state, i, visit, base) {
+  const t = state.teren[i];
+  const gain = base / (visit ? 1 + 0.45 * t.posjeti : 1 + 0.35 * t.novac);
+  if (visit) t.posjeti++; else t.novac++;
+  return round1(gain);
+}
 export function applyTerrain(state, plan) {
   let gain = 0;
   let spent = 0;

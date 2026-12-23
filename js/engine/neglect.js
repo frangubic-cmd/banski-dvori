@@ -52,7 +52,6 @@ function neglect(state, item) {
     promjene = apply(state, price(state, item), item.ref.dog?.partner);
   }
   if (item.vrsta === 'nastavak') F.closeFollowUp(state, item.ref.id);
-  if (item.vrsta === 'oporbaRad') state.oporba.snaga = Math.min(D.oporba.snaga.najvise, state.oporba.snaga + 1);
   if (item.ref.roles?.saveznik) changeRelation(state, item.ref.roles.saveznik, -8);
   const dalje = own?.eskalacija ? escalate(state, own.eskalacija, naslov) : false;
   state.naslovnice = [...state.naslovnice, { naslov, odgovor: tekst, promjene, rng: state.rng }].slice(-4);

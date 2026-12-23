@@ -5,13 +5,14 @@ import { clock, parliamentHands } from '../engine/effects.js';
 import { quarterName, QUARTERS } from '../engine/government.js';
 import { rank } from '../engine/europe.js';
 import { party } from '../engine/text.js';
+import { knows, range } from '../engine/energy.js';
 
 export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (v, digits = 0) => Number(v).toFixed(digits).replace('.', ',').replace('-', '−');
 export const signed = (v) => (v > 0 ? '+' : '') + num(v, Number.isInteger(v) ? 0 : Math.abs(v * 10 % 1) > 0.01 ? 2 : 1);
 
 export const LABEL = { rejting: 'Rejting', budzet: 'Budžet', jedinstvo: 'Jedinstvo', imidz: 'Imidž', protivnik: 'Protivnik', sabor: 'Koalicija', javnost: 'Javnost', proracun: 'Proračun', bdp: 'BDP', bruxelles: 'Bruxelles', partner: 'Partner', kampanja: 'Kampanja', delegati: 'Delegati suparnika', snagaOporbe: 'Snaga oporbe', predsjednik: 'Pantovčak', deficit: 'Deficit', dug: 'Dug', migracije: 'Useljavanje', radnici: 'Strani radnici', natalitet: 'Rođeni', stanovnici: 'Stanovnici' };
-const BAD = ['protivnik', 'delegati', 'deficit', 'dug'];
+const BAD = ['protivnik', 'snagaOporbe', 'delegati', 'deficit', 'dug'];
 const goodSign = (key, v) => (BAD.includes(key) ? v < 0 : v > 0);
 
 // The number of foreign workers is neither good nor bad in itself.
@@ -26,6 +27,12 @@ export function hints(effects, later = 0) {
   return `<span class="nagovjestaj">${Object.entries(effects).map(([k, v]) => `<i class="${chipTone(k, v)}">${LABEL[k]} ${v > 0 ? '▲' : '▼'}</i>`).join('')}${later ? `<i class="kasnije ${later > 0 ? 'plus' : 'minus'}">Rast kasnije ${later > 0 ? '▲' : '▼'}</i>` : ''}</span>`;
 }
 
+// Party ratings are exact only for a while after a poll; otherwise a range that surely holds the true number.
+export function rating(state, key = 'rejting') {
+  if (knows(state, 'anketa')) return `${num(state[key], 1)} %`;
+  const r = range(state, state[key], key);
+  return `${r.od}–${r.do} %`;
+}
 export const button = (label, action, value = '', cls = 'glavni', disabled = false) => `<button type="button" class="gumb ${cls}" data-a="${action}" data-v="${esc(value)}" ${disabled ? 'disabled' : ''}>${label}</button>`;
 export const footer = (html) => `<div class="podnozje">${html}</div>`;
 
@@ -46,8 +53,9 @@ export function header(state, { leave = false, line = '' } = {}) {
   let meters;
   if (state.faza !== 'vladanje') {
     const diff = state.rejting - state.polazniRejting;
+    const known = knows(state, 'anketa');
     when = state.faza === 'oporba' ? `${quarterName(state)} · oporba` : state.tjedan > 8 ? 'Sučeljavanje' : `Tjedan ${state.tjedan} od 8`;
-    meters = meter('Rejting', `${num(state.rejting, 1)} %`, state.rejting * 2, diff < -1 ? 'los' : diff > 1 ? 'dobar' : '')
+    meters = meter('Rejting', rating(state), known ? state.rejting * 2 : range(state, state.rejting).od * 2 + 4, !known ? '' : diff < -1 ? 'los' : diff > 1 ? 'dobar' : '')
       + ['budzet', 'jedinstvo', 'imidz'].map((k) => meter(LABEL[k], num(state[k]), state[k], tone(state[k]))).join('');
   } else {
     const hands = parliamentHands(state);

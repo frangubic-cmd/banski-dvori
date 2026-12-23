@@ -10,6 +10,8 @@ import { assign, eligible } from '../js/engine/cabinet.js';
 import { party } from '../js/engine/text.js';
 import * as X from '../js/engine/opposition.js';
 import { ready } from '../js/engine/inbox.js';
+import * as A from '../js/engine/actions.js';
+import * as E from '../js/engine/energy.js';
 import { growsWorse, price } from '../js/engine/neglect.js';
 
 export const load = () => loadData(async (n) => JSON.parse(await readFile(new URL(`../data/${n}.json`, import.meta.url))));
@@ -36,9 +38,12 @@ function value(state, effects) {
 // style: 'dobar' looks at visible effects, 'nasumican' is random, 'los' picks the worst.
 // 'prosjecan' answers half of the events well, with some regard for later growth, and half at random.
 // 'rast' plays well and also looks at later growth, 'protiv' plays well but ignores the harm to growth.
-export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'normalno', oporba = false, from = null, until = null } = {}) {
+export function play(partyId, seed, plan, { maxSteps = 6000, onStep, onAct, level = 'normalno', oporba = false, from = null, until = null } = {}) {
   const growth = { rast: 14, protiv: -14, prosjecan: 5 }[plan] || 0;
-  const style = growth ? 'dobar' : plan;
+  // `usmjeren`: careful play that spends energy at most twice a period and follows the order the game offers.
+  const focused = plan === 'usmjeren';
+  const style = growth || focused ? 'dobar' : plan;
+  let used = { kad: -1, n: 0 };
   const s = from || Game.newGame(partyId, seed, level);
   let r = seed * 7919 + 13;
   const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
@@ -49,44 +54,77 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
     const sorted = [...list].sort((a, b) => score(b) - score(a));
     return style === 'dobar' ? sorted[0] : sorted.at(-1);
   };
-  // On the hub: everything required, then some of what may wait. Careful play takes the most important
-  // visible things, average play does so half of the time, random play takes a random half, poor play none.
-  const LIMIT = 3; // optional items a period
-  const coins = new Map();
-  const heads = (id) => { if (!coins.has(id)) coins.set(id, rnd() < 0.5); return coins.get(id); };
+  // On the hub: everything required first, then energy goes to what may wait and to own moves. Careful play takes
+  // the best visible value for its cost, average play does so half of the time, random play spends blindly, poor play not at all.
   const importance = (x) => {
-    if (x.vrsta === 'oporbaRad') return 99;
     if (x.vrsta === 'teren') return 5;
-    if (x.vrsta === 'reforma') return growth > 5 || s.obecanja.some((o) => o.status !== 'ispunjeno') ? 4 : 0;
+    if (x.vrsta === 'reforma') return growth > 5 || promised() ? 4 : 0;
     if (x.vrsta === 'zakoni') return growth > 5 ? 6 : 1.5;
     // The card shows what silence costs, the deadline and whether it may grow; the answers are not visible yet.
     return 1 - value(s, price(s, x)) + (growsWorse(x) ? 2 : 0) - (x.rok - 1);
   };
-  let taken = { kad: '', n: 0 };
-  const optional = (open) => {
-    const kad = `${s.faza}${s.mandat}/${s.faza === 'kampanja' ? s.tjedan : s.vlada.tromjesecje}`;
-    if (taken.kad !== kad) taken = { kad, n: 0 };
-    const list = open.filter((x) => !x.obavezno);
-    if (style === 'los') return null;
-    if (style === 'nasumican') { const some = list.filter((x) => heads(x.id)); return some[Math.floor(rnd() * some.length)]; }
-    if (taken.n >= LIMIT) return null;
-    const some = list.map((x) => [x, importance(x)]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-    if (some.length) taken.n++;
-    // Average play has a good eye half of the time; otherwise it takes whatever lies on top.
-    if (plan === 'prosjecan' && some.length && rnd() < 0.5) return some[Math.floor(rnd() * some.length)][0];
-    return some[0]?.[0];
+  const promised = () => Game.availableReforms(s).some((t) => s.obecanja.some((o) => o.tema === t.id && o.status !== 'ispunjeno'));
+  // What a move is worth by its card, and at whom it is aimed.
+  const worth = (a) => {
+    if (a.prljavo) return 0; // the card warns of the price when it comes out
+    const by = { anketa: E.knows(s, 'anketa') ? 0 : 1.2, izvidi: E.knows(s, 'protivnik') || s.suprotna?.plan ? 0 : 1.2, revizija: 0.9, lobiranje: 0, rekonstrukcija: 0, sjednica: 0.8, posjetZupaniji: 1.4, kandidati: 2.4,
+      zakon: growth > 5 ? 8 : 2.6, reforma: growth > 5 || (growth >= 0 && promised()) ? 5 : 0 }[a.id];
+    if (a.oporbeni) return { nepovjerenje: s.vlada.tudja && !s.oporba.pad && X.noConfidenceOdds(s).sansa >= 0.4 ? 12 : -1, regije: s.delegati > 350 ? 4 : 2.5, program: 3.2, sjena: 3, ministar: 2.6, zakon: X.lawChance(s) * 6, partner: s.jedinstvo > 40 ? 2.7 : 0 }[a.oporbeni];
+    const good = value(s, a.ucinci || {}) + (by || 0) + growth * (a.kasnije?.ucinci.bdp || 0);
+    const v = a.rizik ? good * (1 - a.rizik) + value(s, a.neuspjeh) * a.rizik : good;
+    return a.meta === 'jedinica' ? v * (s.teren.some((t) => !(a.id === 'dolazak' ? t.posjeti : t.novac)) ? 1 : 0.7) : v;
   };
+  const target = (a) => {
+    const list = A.targets(s, a);
+    if (!list) return null;
+    if (style === 'nasumican') return list[Math.floor(rnd() * list.length)][0];
+    return A.suggested(s, a)[0];
+  };
+  // A screen that was looked at and left unpaid is not opened again in the same period.
+  let looked = { kad: -1, ids: [] };
+  const free = () => A.actionsOf(s).filter((a) => a.ekran !== 'kabinet' && !(looked.kad === s.energija.razdoblje && looked.ids.includes(a.id)) && !A.blocked(s, a.id));
+  const take = (a) => {
+    if (a.ekran) { if (looked.kad !== s.energija.razdoblje) looked = { kad: s.energija.razdoblje, ids: [] }; looked.ids.push(a.id); }
+    onAct?.(s, a); return Game.act(s, a.id, target(a)); };
+  let blind = { kad: -1, n: 0 };
+  // One step with the energy: true when something was done.
+  const useEnergy = (open) => {
+    if (s.energija.ima < 1) return false;
+    const items = open.filter((x) => !x.obavezno && x.cijena <= s.energija.ima);
+    if (style === 'los') { const dirty = free().find((a) => a.prljavo); return Boolean(dirty && s.tjedan < 7 && take(dirty)); }
+    if (style === 'nasumican') {
+      if (blind.kad !== s.energija.razdoblje) blind = { kad: s.energija.razdoblje, n: 1 + Math.floor(rnd() * 5) };
+      const all = [...items, ...free()];
+      if (!all.length || blind.n-- <= 0) return false;
+      const x = all[Math.floor(rnd() * all.length)];
+      return x.vrsta ? openIt(x) : take(x);
+    }
+    if (focused) {
+      if (used.kad !== s.energija.razdoblje) used = { kad: s.energija.razdoblje, n: 0 };
+      if (used.n++ >= 2) return false;
+      const x = Game.nextItem(s, last);
+      const best = free().map((a) => [a, worth(a) / a.cijena]).sort((a, b) => b[1] - a[1])[0];
+      if (x && !(best?.[1] > importance(x))) return openIt(x);
+      return Boolean(best?.[1] > 0.4) && take(best[0]);
+    }
+    const all = [...items.map((x) => [x, importance(x)]), ...free().map((a) => [a, worth(a) / a.cijena])].filter(([, v]) => v > 0.4).sort((a, b) => b[1] - a[1]);
+    if (!all.length) return false;
+    const [x] = plan === 'prosjecan' && rnd() < 0.5 ? all[Math.floor(rnd() * Math.ceil(all.length / 2))] : all[0];
+    return x.vrsta ? openIt(x) : take(x);
+  };
+  const openIt = (x) => { last = x.kategorija; onAct?.(s, { id: `tema:${x.vrsta}`, cijena: x.cijena, item: x }); return Game.openItem(s, x.id); };
   // This costs no step.
   const hub = () => {
-    for (let guard = 0; s.ekran.vrsta === 'pregled' && guard < 60; guard++) {
+    for (let guard = 0; s.ekran.vrsta === 'pregled' && guard < 80; guard++) {
       onStep?.(s);
       if (until?.(s)) return;
       const open = s.inbox.filter((x) => ready(s, x));
       const must = open.filter((x) => x.obavezno);
-      const item = !must.length ? optional(open) : style === 'nasumican' ? must[Math.floor(rnd() * must.length)] : Game.nextItem(s, last);
-      if (!item) { Game.endPeriod(s); continue; }
-      last = item.kategorija;
-      Game.openItem(s, item.id);
+      if (must.length) {
+        const law = style === 'dobar' && s.zakon && must.some((x) => x.vrsta === 'zakon') && !A.blocked(s, 'lobiranje') && forecast(s, s.zakon.stav);
+        if (law && law.za < 76 && law.za + law.neodlucno > 66) { take(A.action(s, 'lobiranje')); continue; }
+        openIt(style === 'nasumican' ? must[Math.floor(rnd() * must.length)] : Game.nextItem(s, last));
+      } else if (!useEnergy(open)) Game.endPeriod(s);
     }
   };
   let last = null;
@@ -109,8 +147,7 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
       }
       case 'tema': {
         const t = choose(D.teme.teme, (x) => { const n = s.tjedneTeme.filter((y) => y === x.id).length; return (party(s).afinitet[x.id] * 0.14 + 0.35 + (s.teme.includes(x.id) ? 0.25 : 0)) * 0.6 ** n; });
-        const dirty = style === 'los' && s.tjedan < 7 ? ['oglasi', 'curenje', 'portal'][s.tjedan % 3] : null;
-        Game.pickTheme(s, t.id, dirty);
+        Game.pickTheme(s, t.id);
         break;
       }
       case 'teren': Game.confirmTerrain(s, e.plan); break;
@@ -174,7 +211,6 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
       case 'proracun': budget(s, style, rnd, growth); break;
       case 'poraz': if (oporba) Game.enterOpposition(s); else Game.endHere(s); break;
       case 'oporbaPocetak': Game.oppositionGoals(s, style === 'dobar' ? [...e.ponuda].sort((a, b) => ['sjena', 'program', 'regije', 'rejting', 'delegati'].indexOf(b.id) - ['sjena', 'program', 'regije', 'rejting', 'delegati'].indexOf(a.id)).slice(0, 2).map((g) => g.id) : e.ponuda.slice(0, 2).map((g) => g.id)); break;
-      case 'oporbaRad': Game.oppositionWork(s, oppositionPlan(s, style, rnd)); break;
       case 'ocjenaOporbe': Game.toPreparation(s); break;
       case 'padVlade': if (!e.kasno && style !== 'los' && rnd() < 0.5) Game.newMajority(s); else Game.earlyElection(s); break;
       case 'kraj': return s;
@@ -183,16 +219,6 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
   }
   s.ekran.beskonacno = true;
   return s;
-}
-
-function oppositionPlan(s, style, rnd) {
-  if (style === 'los') return [];
-  const free = D.oporba.potezi.map((p) => p.id).filter((id) => !X.blocked(s, id));
-  if (style === 'nasumican') return [...free].sort(() => rnd() - 0.5).slice(0, 2).map((id) => ({ id }));
-  const o = s.oporba;
-  const worth = { nepovjerenje: X.noConfidenceOdds(s).sansa >= 0.4 ? 9 : -1, regije: s.delegati > 350 ? 4 : 2.5, program: 3.2, sjena: 3, ministar: 2.6, zakon: X.lawChance(s) * 6, partner: s.jedinstvo > 40 ? 2.7 : 0 };
-  let left = o.snaga;
-  return free.sort((a, b) => worth[b] - worth[a]).filter((id) => { const c = X.move(id).snaga; if (worth[id] < 0 || c > left) return false; left -= c; return true; }).slice(0, 2).map((id) => ({ id }));
 }
 
 function talks(s, style, rnd) {

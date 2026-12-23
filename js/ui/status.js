@@ -15,12 +15,15 @@ import { opponentCard } from './opponent.js';
 import { oppositionGoals, ownWork, rivalsCard, countryCard, leadershipCard } from './opposition.js';
 import { supportMap } from './map.js';
 import { feed } from './feed.js';
-import { dirtyPanel, terrainTable, themeTable } from './campaign.js';
+import { dirtyPast, terrainTable, themeTable } from './campaign.js';
 import { chronicleList } from './chronicle.js';
-import { button, esc, num, person, signed } from './parts.js';
+import { action, blocked } from '../engine/actions.js';
+import { knows } from '../engine/energy.js';
+import { button, chips, esc, num, person, rating, signed } from './parts.js';
 
 const row = (name, value, small = '', tone = '') => `<div class="stavka"><span>${esc(name)}${small ? `<small>${esc(small)}</small>` : ''}</span><b class="${tone}">${esc(value)}</b></div>`;
 const mood = (v) => (v < 30 ? 'Prijeti izlaskom' : v < 45 ? 'Nezadovoljan' : v < 62 ? 'Suzdržan' : 'Zadovoljan');
+const known = (s, what) => { const n = s.energija.zna[what] - s.energija.razdoblje + 1; return `${n} ${s.faza === 'kampanja' ? (n === 1 ? 'tjedan' : 'tjedna') : n === 1 ? 'tromjesečje' : 'tromjesečja'}`; };
 const KEPT = { otvoreno: 'Otvoreno', ispunjeno: 'Ispunjeno', djelomicno: 'Djelomično', iznevjereno: 'Iznevjereno' };
 
 export function pollChart(s) {
@@ -30,11 +33,12 @@ export function pollChart(s) {
   const hi = Math.max(...v, s.polazniRejting) + 1;
   const x = (i) => 14 + (i * 372) / 8;
   const y = (n) => 100 - ((n - lo) / (hi - lo)) * 84;
-  return `<svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje rejtinga"><path d="M14 ${y(s.polazniRejting)}H386" stroke="#b9a98a" stroke-dasharray="5 5" stroke-width="2"/><polyline points="${v.map((n, i) => `${x(i)},${y(n)}`).join(' ')}" fill="none" stroke="${party(s).boja}" stroke-width="4" stroke-linejoin="round"/>${v.map((n, i) => `<circle cx="${x(i)}" cy="${y(n)}" r="5" fill="${party(s).boja}"/>`).join('')}</svg><small>Isprekidana crta je polazna anketa (${num(s.polazniRejting, 1)} %). Protivnik: ${num(s.protivnik, 1)} %.</small>`;
+  return `<svg class="graf" viewBox="0 0 400 112" role="img" aria-label="Kretanje rejtinga"><path d="M14 ${y(s.polazniRejting)}H386" stroke="#b9a98a" stroke-dasharray="5 5" stroke-width="2"/><polyline points="${v.map((n, i) => `${x(i)},${y(n)}`).join(' ')}" fill="none" stroke="${party(s).boja}" stroke-width="4" stroke-linejoin="round"/>${v.map((n, i) => `<circle cx="${x(i)}" cy="${y(n)}" r="5" fill="${party(s).boja}"/>`).join('')}</svg><small>Isprekidana crta je polazna anketa (${num(s.polazniRejting, 1)} %). Protivnik: ${rating(s, 'protivnik')}.</small>`;
 }
 function cabinet(s, ui) {
-  const may = s.vlada.rekonstrukcija !== s.vlada.tromjesecje && s.faza !== 'kraj';
-  return `<h2>Ministri</h2><p class="mali-tekst">${may ? 'Jednom u tromjesečju možete zamijeniti jednog ministra. Ministre partnera biraju partneri.' : 'Ministar je ovog tromjesečja već zamijenjen.'}</p>${ui.smjena ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.smjena.novi].ime)}</b>: ${esc(jobTitle(s, ui.smjena.novi))}</p>${chips(ui.smjena.promjene)}` : ''}<div class="kartica">${Object.keys(D.resori.ministarstva).map((id) => { const m = s.kabinet[id]; const o = s.odnosi[m] || 0; return `<div class="ministar">${person(m, `<small class="${o < 0 ? 'minus' : o > 0 ? 'plus' : ''}">Odnos ${signed(o)}</small>${traitLine(s, m, id)}`, jobTitle(s, m))}${G.canReplace(s, id) ? button('Zamijeni', 'odaberiResor', id, 'maleni', !may) : '<small>Partner</small>'}</div>`; }).join('')}</div>`;
+  const why = blocked(s, 'rekonstrukcija');
+  const may = !why;
+  return `<h2>Ministri</h2><p class="mali-tekst">${may ? `Jednom u tromjesečju možete zamijeniti jednog ministra, za ${action(s, 'rekonstrukcija').cijena} energiju. Ministre partnera biraju partneri.` : esc(why)}</p>${ui.smjena ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.smjena.novi].ime)}</b>: ${esc(jobTitle(s, ui.smjena.novi))}</p>${chips(ui.smjena.promjene)}` : ''}<div class="kartica">${Object.keys(D.resori.ministarstva).map((id) => { const m = s.kabinet[id]; const o = s.odnosi[m] || 0; return `<div class="ministar">${person(m, `<small class="${o < 0 ? 'minus' : o > 0 ? 'plus' : ''}">Odnos ${signed(o)}</small>${traitLine(s, m, id)}`, jobTitle(s, m))}${G.canReplace(s, id) ? button('Zamijeni', 'odaberiResor', id, 'maleni', !may) : '<small>Partner</small>'}</div>`; }).join('')}</div>`;
 }
 function hands(s) {
   const total = parliamentHands(s);
@@ -42,7 +46,7 @@ function hands(s) {
 }
 const laws = (s) => `<h2>Izglasani zakoni</h2><div class="kartica">${s.zakoni.length ? [...s.zakoni].reverse().map((z) => `<div class="stavka"><span>${esc(z.naziv)}</span><b>${z.mandat}. mandat</b></div>`).join('') : '<p>Još nijedan. Narodne novine za sada tiskaju samo oglase.</p>'}</div>`;
 const economy = (s) => `<h2>Gospodarstvo</h2><div class="kartica">${row('BDP po stanovniku', num(s.bdp, 1), `Prosjek EU-a je 100. Mjesto u Uniji: ${rank(s)}. od 27`)}</div>${finance(s)}`;
-const partners = (s) => `<h2>Koalicija</h2><div class="kartica">${row('Vaša stranka', `${num(s.jedinstvo)}/100`, 'Jedinstvo', s.jedinstvo < 30 ? 'minus' : '')}${Object.entries(s.vlada.partneri).map(([id, p]) => row(partyInfo(id).naziv, `${num(p.zadovoljstvo)}/100`, mood(p.zadovoljstvo), p.zadovoljstvo < 35 ? 'minus' : '')).join('')}</div>`;
+const partners = (s) => `<h2>Koalicija</h2><div class="kartica">${row('Vaša stranka', `${num(s.jedinstvo)}/100`, 'Jedinstvo', s.jedinstvo < 30 ? 'minus' : '')}${Object.entries(s.vlada.partneri).map(([id, p]) => row(partyInfo(id).naziv, knows(s, 'anketa') ? `${num(p.zadovoljstvo)}/100` : mood(p.zadovoljstvo), knows(s, 'anketa') ? mood(p.zadovoljstvo) : '', p.zadovoljstvo < 45 ? 'minus' : '')).join('')}</div>${knows(s, 'anketa') ? `<p class="mali-tekst">Brojke su točne još ${known(s, 'anketa')}.</p>` : '<p class="mali-tekst">Točne brojke daje anketa iz područja Mediji.</p>'}`;
 const headlines = (s) => (s.naslovnice.length ? [...s.naslovnice].reverse().slice(0, 2).map((n) => feed({ rng: n.rng }, n.naslov, n.odgovor, n.promjene)).join('') : '<h2>Naslovnice</h2><div class="kartica"><p>Novinari još pišu. Prva odluka bit će i prva naslovnica.</p></div>');
 function calendar(s) {
   const I = D.izbori;
@@ -65,7 +69,7 @@ const rival = (s) => `<h2>Stranka</h2><div class="kartica">${row('Jedinstvo', `$
 const PAGES = {
   kabinet: cabinet, ruke: hands, zakoni: laws, gospodarstvo: economy, partneri: partners, delegati: delegates, naslovnice: headlines, protivnik: opponentCard,
   kalendar: calendar, karta: (s) => (s.izbori?.jedinice ? `<h2>Potpora po regijama</h2>${supportMap(s)}` : ''), europa: europe, stanovnistvo: population, ciljevi: goalCard, obecanja: promises, kronika: story,
-  rival, anketa: (s) => `<h2>Anketa</h2><div class="kartica"><p class="velika-brojka">${num(s.rejting, 1)} %</p>${pollChart(s)}</div>`, teme: themeTable, teren: terrainTable, prljavi: dirtyPanel,
+  rival, anketa: (s) => `<h2>Anketa</h2><div class="kartica"><p class="velika-brojka">${rating(s)}</p><small>${knows(s, 'anketa') ? `Brojke su točne još ${known(s, 'anketa')}.` : `Točne brojke daje samo naručena anketa.`}</small>${pollChart(s)}</div>`, teme: themeTable, teren: terrainTable, prljavi: dirtyPast,
   tudjaVlada: (s) => `<h2>Vlada</h2>${rivalsCard(s)}${countryCard(s)}`, vodstvo: leadershipCard, rad: ownWork, ciljeviOporbe: oppositionGoals,
 };
 export const pageNames = Object.keys(PAGES);

@@ -26,9 +26,9 @@ Failed talks, a rival who reaches 76 first, a lost confidence vote or a budget r
 ## 3. Campaign week
 
 1. **Theme.** Gain = (0.3 + 0.14 × party affinity (−2 to 2) + 0.25 if it is a main theme) × 0.6 ^ times already used.
-2. **Dirty move (optional).** Leak and unsigned ads come out each week with chance 7 % + 6 % × number of moves. The portal can break only in week 8, with chance 45 % + 10 % × number of moves.
+2. **Dirty moves** are own moves now (7t). Leak and unsigned ads come out each week with chance 7 % + 6 % × number of moves. The portal can break only in week 8, with chance 45 % + 10 % × number of moves.
 3. **Fixed event, random event, media appearance.** Three answers each.
-4. **Terrain.** Three visits, 3 budget per money unit. Visit gain 0.12 / (1 + 0.45 × earlier visits), money 0.08 / (1 + 0.22 × earlier units).
+4. **The ground.** Visits and money are own moves (7t): +0.2 rating each, visit / (1 + 0.45 × earlier visits), money / (1 + 0.35 × earlier units). At most two of each a week.
 5. **Close.** Poll wear per week is `trosenje` ± 0.4 (HDZ 2.0, SDP 2.5, Možemo! 2.8, Most 2.5). Image moves 12 % towards 50 and unity 8 % towards 60. Income is 6, or 8 with image above 60. Unity below 40, image below 30 and an empty treasury in weeks 7–8 cost extra poll points.
 
 ## 4. Score to seats
@@ -60,7 +60,7 @@ Partners raise the minimum by their full value and the middle by half of it. The
 ## 6. Governing quarter
 
 1. Results of earlier decisions.
-2. First quarter of the year: one major reform or none.
+2. Own moves at any time: reforms, laws, reshuffles, polls, visits (7t).
 3. Crisis (40, no repeats until all are used).
 4. Autumn: a budget event, then the budget.
 5. Winter and spring: one growth event (14 in `rast.json`).
@@ -221,8 +221,8 @@ Numbers in `data/tempo.json`, measured with `node tools/pace.js`.
 
 - **Outcome in place.** After an answer the question stays, only the chosen answer remains and the effects, the reaction and the headlines open under it. A passed law shows the vote and its effects together, coalition talks show the reply on the table.
 - **One overview a week and one a quarter.** Theme, terrain, delayed news, Eurostat and the drift are joined there. The two strongest consequences are in front, everything else opens on tap. News of the next quarter arrive at the end of the current one.
-- **Everyday events** (affair, crisis, Pantovčak, world, population, question time, press) compete for 4 places in a quarter, in that order (see 7s; numbers for a busy or calm quarter can be set apart).
-- **Campaign week**: theme, fixed event, one more event (street in odd weeks, media in even ones), terrain, overview. The campaign score starts at 52 instead of 50, because there are fewer chances to gain.
+- **Everyday events** (affair, crisis, Pantovčak, world, population, question time, press) compete for 3 places in a quarter, in that order (see 7s; numbers for a busy or calm quarter can be set apart).
+- **Campaign week**: theme, fixed event, one more event (street in odd weeks, media in even ones), terrain, overview. The campaign score starts at 44 (`osnovaKampanje` −6), because energy gives the player more chances to gain.
 
 | | Before | After |
 | --- | --- | --- |
@@ -269,9 +269,9 @@ Rules in `js/engine/opposition.js`, numbers and texts in `data/oporba.json`, 29 
 
 - **When**: lost election, failed talks, a rival who signs 76 first, a lost confidence vote or a budget rejected twice. The screen offers two ways: go on in opposition, or end the game with the score shown. A lost party leadership, a party coup and giving up still end the game.
 - **Cost of defeat**: rival +80 delegates (+45 when the government falls inside a term), and 130 more for a second defeat in a row, which also opens a leadership contest at once. At 560 delegates the rival can call one at any time.
-- **A quarter** (4 to 6 screens): moves, their result, one or two events, the report. Strength grows by 3 a quarter up to 7, at most two moves.
+- **A quarter**: moves paid with energy (7t), one or two events, the report.
 
-| Move | Strength / budget | What it does |
+| Move | Energy / budget | What it does |
 | --- | --- | --- |
 | Attack a minister | 2 / 2 | rating up, government support and its partners down; may backfire |
 | Own law | 2 / 3 | better chance with unhappy or courted partners and a good image |
@@ -279,7 +279,7 @@ Rules in `js/engine/opposition.js`, numbers and texts in `data/oporba.json`, 29 
 | Visit the regions | 1 / 4 | rating +0.7, unity +2, rival −12 delegates |
 | Shadow cabinet (4 steps) | 1 / 2 | image, delegates; +2 public support a step after the return |
 | Programme (4 chapters) | 2 / 3 | +1.4 campaign score each |
-| No-confidence vote | 4 / 3 | once in 4 quarters; hands and odds are shown before |
+| No-confidence vote | 3 / 3 | once in 4 quarters; hands and odds are shown before |
 
 - **The other government** gets a coalition from the real seats of the last election. Every quarter it makes one of 18 decisions, picked by its weakest indicator, and GDP, deficit, debt and population move by the same formulas as for the player. Partners under 20 leave.
 - **When it falls** the player may talk to parties in the same Sabor (three rounds of the usual talks, courted parties are warmer) or ask for early elections. A new majority inherits the rest of the term. Failed talks give the same party a second government. Early elections are always held next spring, so seasons stay in step; the first quarter of each term is in `state.pocetci`.
@@ -316,11 +316,25 @@ Every period (campaign week, quarter in government, quarter in opposition) is pl
 Rules by type are in `data/kategorije.json` (`neobavezno`: type and number of periods it may wait), default outcomes in `data/zanemareno.json`, exceptions in the events themselves. Code: `js/engine/neglect.js`.
 
 - **Required** (blocks "Dalje"): theme and fixed event of the week, budget event and vote, crises, affair chapters, laws already put to a vote, party contests, all election steps, an empty treasury, escalated topics, everything that interrupts.
-- **Optional**: press, question time, the opponent's move, memory attacks, media appearances, random campaign events, terrain, reform of the year, law proposals, the work of the opposition: 1 period. Pantovčak, foreign policy, growth, population, letters of the Commission, opposition events, follow-ups, frozen funds: 2. An ally's favour: 3. An event may set its own `rok` (0 makes it required).
+- **Optional**: press, question time, the opponent's move, memory attacks, media appearances, random campaign events: 1 period. Pantovčak, foreign policy, growth, population, letters of the Commission, opposition events, follow-ups, frozen funds: 2. An ally's favour: 3. An event may set its own `rok` (0 makes it required).
 - **Deadline**: `rok` drops at every "Dalje". The card says how long it still waits, what silence costs and whether it can grow into something worse; the strip marks the periods in which topics run out. In the last period of a term or a campaign everything optional runs out.
 - **Silence**: effects and one of at least four texts by type, or the event's own `zanemareno` (41 events). The opponent's move counts as the answer "ignore". The result stands in the next "Novosti" and on the front pages. The costs are multiplied by `zanemarivanje` of the level: 0.7 / 1.3 / 1.4.
 - **Escalation**: 38 events can grow (`eskalacija` with a chance): into an existing crisis, one of eight new events in `data/eskalacije.json`, an affair, a partner's ultimatum, a protest, frozen funds or a step in the excessive deficit procedure. What grew is required in the next period.
-- **How many**: a quarter has 4 places for everyday topics (carried-over ones count, at least 2 new); on hard half of the quarters have 5. Measured per period, required / new optional / open optional: campaign 2.0 / 2.0 / 2.0, government 2.7 / 3.2 / 3.5, opposition 0.7 / 2.3 / 2.3.
+- **How many**: a quarter has 3 places for everyday topics (carried-over ones count, at least 1 new).
+
+## 7t. Energy and own moves
+
+Numbers, texts and moves are in `data/akcije.json`, rules in `js/engine/energy.js` and `js/engine/actions.js`, cards in `js/ui/actions.js`.
+
+- **Income** at the start of every period: 4 in a campaign, 5 in government, 4 in opposition. One more or one less for unity (under 38, from 72), public support in government (under 38, from 66) or the poll against the usual one (−2, +2), and image (under 35, from 65). One less after 8 and again after 40 quarters in power in a row. One more on easy. Always between 3 and 9. Up to 3 unused points carry over, none into another phase.
+- **Costs**: required topics are free, an optional topic costs 1, a move 1 to 3. An optional topic put back without an answer returns the energy. A law, a reform and a reshuffle are paid when something is chosen, not when the list is opened.
+- **Move**: `{ id, kategorija, naziv, opis, cijena, hladenje, ucinci, rizik, neuspjeh, meta, uvjet, kasnije, otkriva, zalet, uspjehTekst, neuspjehTekst }`. `kategorija` gives a category for every phase in which the move exists, a block named after a phase replaces fields there. `hladenje` is the rest in periods, `rizik` the chance to backfire with `neuspjeh` and its own texts, `meta` the kind of target. 41 moves: 26 in government, 11 in a campaign, 13 in opposition (some in more than one).
+- **Folded in**: reshuffle, law proposals, reforms, visits and money in the campaign, dirty moves and all moves of the opposition (`oporbeni` points to `data/oporba.json`). Opposition strength is gone, energy took its place.
+- **Special effects**: an audit lowers the weight of affairs in that ministry to 15 % for 4 quarters and the relation with the minister by 8; lobbying adds 7 to the mood of partner and opposition groups for the votes of this quarter; visits to counties add up to 3 points of head start (`zalet`) for the next race and count as extra focus in local elections; stronger candidates add 2.5 for local ones; investments and the returnees' programme act on growth or population later.
+- **What is known**: ratings are shown as a range about five points wide that always holds the true number, partners' satisfaction and the opponent's strength as words. A poll makes them exact for 3 periods. Intelligence shows the opponent's strength and picks and reveals the next move before the rumour. Hands in the Sabor are always exact.
+- **Screen**: the meter stands above "Dalje" and opens the list of all moves with the source of energy. Every card shows cost, direction of effects, risk, rest and the offered target, so a move takes one tap; another target is behind a link. The same cards stand under the topics of their category. Moves that cannot be made are folded together with the reason.
+- **Older saves** get the income of the running period; the old work plan of the opposition is dropped (`upgradeEnergy`).
+- **Automatic players** (`tests/bots.js`): careful play takes the best visible value per point among topics and moves, average play does so half of the time and otherwise picks from the better half, random play spends blindly, poor play only on dirty moves. "Focused" play is careful, but uses energy at most twice a period. `node tools/energy.js` shows where the energy goes.
 
 ## 8. New term
 
@@ -340,7 +354,7 @@ Grades: 0 Predizborni plakat, 220 Tehnički premijer, 400 Krizni upravitelj, 560
 
 ## 10. Balance and pace
 
-"Careful" always picks the best visible effects, "average" does so half of the time, "random" picks blindly, "poor" picks the worst. On the hub they choose among the optional topics in the same spirit; "poor" ignores them all.
+"Careful" always picks the best visible effects, "average" does so half of the time, "random" picks blindly, "poor" picks the worst. They spend energy in the same spirit (7t).
 
 ### Finished the first term
 
@@ -348,9 +362,9 @@ Grades: 0 Predizborni plakat, 220 Tehnički premijer, 400 Krizni upravitelj, 560
 
 | Level | Careful | Target | Average | Target | Random | Poor |
 | --- | --- | --- | --- | --- | --- | --- |
-| Easy | 100 / 100 / 100 / 100 | 95 to 100 | 100 / 97 / 96 / 97 | | 56 / 32 / 19 / 48 | 0 |
-| Normal | 96 / 87 / 82 / 86 | 80 to 90 | 60 / 58 / 56 / 46 | 50 to 65 | 2 / 0 / 0 / 2 | 0 |
-| Hard | 74 / 65 / 65 / 55 | 55 to 70 | 17 / 19 / 14 / 18 | | 2 / 0 / 0 / 0 | 0 |
+| Easy | 100 / 100 / 100 / 100 | 95 to 100 | 100 / 99 / 99 / 100 | | 70 / 31 / 17 / 37 | 0 |
+| Normal | 98 / 87 / 84 / 90 | 80 to 90 | 68 / 46 / 36 / 56 | 50 to 65 | 2 / 0 / 0 / 0 | 0 |
+| Hard | 82 / 61 / 70 / 60 | 55 to 70 | 15 / 12 / 9 / 18 | | 0 | 0 |
 
 Measured with `node tools/survival.js 100`. Targets hold for the average of the four parties.
 
@@ -360,56 +374,64 @@ Measured with `node tools/survival.js 100`. Targets hold for the average of the 
 
 | Level | Party | Play | Went into opposition | Returned | Governments fell | Party votes | Ended there | Screens / quarter | Quarters governing / opposition per game |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Easy | HDZ | careful | 2 | 0% | 1 | 0 | 0 | 4.6 | 88 / 3 |
-| Easy | HDZ | average | 6 | 100% | 0 | 0 | 0 | 4.6 | 87 / 5 |
-| Easy | HDZ | random | 22 | 91% | 14 | 0 | 0 | 4.7 | 70 / 19 |
-| Easy | SDP | careful | 10 | 100% | 3 | 0 | 0 | 4.6 | 80 / 16 |
-| Easy | SDP | average | 13 | 92% | 2 | 0 | 0 | 4.6 | 76 / 19 |
-| Easy | SDP | random | 31 | 90% | 14 | 0 | 0 | 4.6 | 58 / 35 |
-| Easy | Možemo! | careful | 11 | 100% | 4 | 0 | 0 | 4.6 | 78 / 17 |
-| Easy | Možemo! | average | 18 | 83% | 2 | 0 | 0 | 4.6 | 69 / 27 |
-| Easy | Možemo! | random | 32 | 91% | 24 | 1 | 0 | 4.7 | 53 / 40 |
-| Easy | Most | careful | 10 | 100% | 0 | 0 | 0 | 4.5 | 79 / 16 |
-| Easy | Most | average | 11 | 91% | 1 | 0 | 0 | 4.6 | 77 / 18 |
-| Easy | Most | random | 30 | 70% | 21 | 5 | 0 | 4.7 | 45 / 33 |
-| Normal | HDZ | careful | 12 | 75% | 2 | 2 | 1 | 4.9 | 73 / 5 |
-| Normal | HDZ | average | 21 | 76% | 2 | 1 | 0 | 4.6 | 65 / 17 |
-| Normal | HDZ | random | 30 | 77% | 13 | 4 | 3 | 4.7 | 47 / 26 |
-| Normal | SDP | careful | 22 | 86% | 9 | 0 | 0 | 4.5 | 65 / 30 |
-| Normal | SDP | average | 40 | 88% | 10 | 1 | 1 | 4.6 | 54 / 40 |
-| Normal | SDP | random | 46 | 83% | 26 | 4 | 3 | 4.7 | 34 / 40 |
-| Normal | Možemo! | careful | 29 | 93% | 13 | 0 | 0 | 4.6 | 57 / 42 |
-| Normal | Možemo! | average | 37 | 84% | 7 | 1 | 1 | 4.6 | 48 / 37 |
-| Normal | Možemo! | random | 50 | 72% | 23 | 9 | 5 | 4.7 | 27 / 40 |
-| Normal | Most | careful | 16 | 75% | 4 | 2 | 1 | 4.6 | 55 / 22 |
-| Normal | Most | average | 33 | 94% | 6 | 2 | 1 | 4.6 | 51 / 32 |
-| Normal | Most | random | 36 | 67% | 14 | 12 | 6 | 4.8 | 22 / 28 |
-| Hard | HDZ | careful | 15 | 93% | 1 | 3 | 1 | 4.7 | 53 / 12 |
-| Hard | HDZ | average | 28 | 82% | 6 | 3 | 2 | 4.7 | 43 / 24 |
-| Hard | HDZ | random | 36 | 75% | 15 | 8 | 7 | 4.8 | 30 / 29 |
-| Hard | SDP | careful | 33 | 91% | 14 | 2 | 1 | 4.6 | 50 / 39 |
-| Hard | SDP | average | 44 | 82% | 5 | 6 | 4 | 4.7 | 37 / 35 |
-| Hard | SDP | random | 51 | 61% | 31 | 13 | 7 | 4.8 | 17 / 44 |
-| Hard | Možemo! | careful | 28 | 93% | 6 | 4 | 1 | 4.6 | 44 / 39 |
-| Hard | Možemo! | average | 49 | 82% | 7 | 7 | 1 | 4.7 | 42 / 43 |
-| Hard | Možemo! | random | 56 | 45% | 36 | 23 | 6 | 4.8 | 13 / 53 |
-| Hard | Most | careful | 18 | 72% | 2 | 3 | 2 | 4.6 | 33 / 17 |
-| Hard | Most | average | 24 | 79% | 4 | 3 | 2 | 4.6 | 26 / 25 |
-| Hard | Most | random | 42 | 38% | 16 | 21 | 8 | 4.8 | 12 / 36 |
+| Easy | HDZ | careful | 4 | 0% | 1 | 0 | 0 | 3.5 | 99 / 4 |
+| Easy | HDZ | average | 7 | 100% | 2 | 1 | 0 | 2.8 | 98 / 3 |
+| Easy | HDZ | random | 39 | 92% | 12 | 1 | 1 | 2.6 | 82 / 46 |
+| Easy | SDP | careful | 10 | 100% | 11 | 0 | 0 | 3.3 | 92 / 13 |
+| Easy | SDP | average | 18 | 89% | 20 | 0 | 0 | 3.3 | 85 / 18 |
+| Easy | SDP | random | 57 | 77% | 22 | 8 | 0 | 2.5 | 65 / 76 |
+| Easy | Možemo! | careful | 16 | 63% | 13 | 0 | 0 | 3.1 | 85 / 22 |
+| Easy | Možemo! | average | 19 | 89% | 17 | 0 | 0 | 3.3 | 82 / 25 |
+| Easy | Možemo! | random | 71 | 59% | 32 | 22 | 0 | 2.7 | 52 / 92 |
+| Easy | Most | careful | 13 | 77% | 8 | 0 | 0 | 3.2 | 88 / 16 |
+| Easy | Most | average | 15 | 80% | 10 | 0 | 0 | 3.2 | 88 / 18 |
+| Easy | Most | random | 59 | 56% | 21 | 21 | 3 | 2.7 | 47 / 69 |
+| Normal | HDZ | careful | 17 | 100% | 3 | 0 | 0 | 3.2 | 86 / 18 |
+| Normal | HDZ | average | 30 | 97% | 17 | 2 | 0 | 3.2 | 74 / 27 |
+| Normal | HDZ | random | 70 | 64% | 11 | 20 | 6 | 2.6 | 32 / 74 |
+| Normal | SDP | careful | 26 | 92% | 11 | 0 | 0 | 3.4 | 72 / 37 |
+| Normal | SDP | average | 52 | 88% | 20 | 2 | 0 | 3.2 | 56 / 57 |
+| Normal | SDP | random | 55 | 15% | 8 | 38 | 9 | 2.7 | 4 / 65 |
+| Normal | Možemo! | careful | 35 | 83% | 12 | 1 | 1 | 3.3 | 59 / 42 |
+| Normal | Možemo! | average | 50 | 88% | 15 | 0 | 0 | 3.2 | 55 / 64 |
+| Normal | Možemo! | random | 60 | 15% | 11 | 43 | 10 | 2.7 | 5 / 76 |
+| Normal | Most | careful | 30 | 87% | 7 | 0 | 0 | 3.3 | 70 / 39 |
+| Normal | Most | average | 43 | 86% | 5 | 1 | 0 | 3.1 | 62 / 45 |
+| Normal | Most | random | 35 | 6% | 5 | 25 | 10 | 2.8 | 2 / 38 |
+| Hard | HDZ | careful | 23 | 83% | 3 | 3 | 2 | 3.2 | 50 / 22 |
+| Hard | HDZ | average | 47 | 89% | 11 | 4 | 0 | 3.2 | 66 / 39 |
+| Hard | HDZ | random | 59 | 37% | 11 | 33 | 9 | 2.6 | 10 / 69 |
+| Hard | SDP | careful | 35 | 86% | 9 | 1 | 1 | 3.3 | 51 / 46 |
+| Hard | SDP | average | 56 | 86% | 14 | 6 | 2 | 3.2 | 47 / 56 |
+| Hard | SDP | random | 51 | 2% | 11 | 40 | 10 | 2.7 | 1 / 64 |
+| Hard | Možemo! | careful | 30 | 83% | 9 | 4 | 1 | 3.3 | 45 / 37 |
+| Hard | Možemo! | average | 55 | 82% | 17 | 5 | 0 | 3.2 | 39 / 58 |
+| Hard | Možemo! | random | 50 | 2% | 4 | 40 | 10 | 2.7 | 0 / 63 |
+| Hard | Most | careful | 42 | 81% | 10 | 4 | 3 | 3.3 | 42 / 47 |
+| Hard | Most | average | 40 | 75% | 1 | 8 | 4 | 3.3 | 31 / 38 |
+| Hard | Most | random | 34 | 6% | 1 | 26 | 10 | 2.7 | 1 / 39 |
+
+### Energy
+
+`node tools/energy.js 3`, careful play on normal. Energy at the start of a period: campaign 4.3, government 3.4, opposition 5.3. Optional topics take a third to a half of it in government and opposition. The most used move takes 13 % of all energy (a visit in the campaign), the next ones about 6 % (reform, regions); the limit is 25 %. Focused play finishes the first term in 57 % of games on normal.
 
 ### Pace
 
-`node tools/pace.js 8 normalno`. Before the five changes: about 15 screens per quarter, 120 before government, repeats 6 to 10 / 23 / 60 %.
+`node tools/pace.js 6 normalno`. Taps are counted as a player of the hub would make them (`tools/taps.js`): question, outcome, own moves from the list of moves, "Dalje".
 
-| Party | Play | Screens / quarter | Events / quarter | Before government | Repeated, 1st term | 2nd | 3rd | Opposition screens / quarter |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HDZ | careful | 7.8 | 4.5 | 55.3 | 1% | 7% | 30% | 4.7 |
-| HDZ | average | 8.3 | 4.6 | 55.4 | 0% | 6% | 23% | 4.7 |
-| SDP | careful | 7.5 | 4.2 | 57.0 | 0% | 7% | 11% | 4.6 |
-| SDP | average | 8.0 | 4.4 | 58.0 | 1% | 9% | 9% | 4.6 |
-| Možemo! | careful | 7.3 | 4.0 | 58.0 | 0% | 6% | 8% | 4.6 |
-| Možemo! | average | 8.2 | 4.6 | 58.3 | 1% | 2% | 12% | 4.6 |
-| Most | careful | 7.8 | 4.4 | 57.0 | 0% | 7% | 8% | 4.6 |
-| Most | average | 8.3 | 4.5 | 56.5 | 1% | 8% | 13% | 4.6 |
+| Party | Play | Taps / campaign week | Taps / quarter | Taps / opposition quarter | Screens / quarter | Events / quarter | Screens before government | Repeated by term | Opposition screens / quarter |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HDZ | focused | 13.7 | 13.7 | 7.9 | 6.3 | 3.4 | 47.0 | 0% / 2% / 17% | 3.1 |
+| HDZ | careful | 15.9 | 15.6 | 10.7 | 6.6 | 3.7 | 47.3 | 1% / 7% / 19% | 3.3 |
+| HDZ | average | 15.8 | 16.8 | 9.9 | 7.0 | 3.7 | 46.5 | 0% / 3% / 16% | 3.2 |
+| SDP | focused | 13.6 | 13.7 | 8.0 | 6.2 | 3.3 | 50.2 | 0% / 3% / 8% | 3.2 |
+| SDP | careful | 15.5 | 16.0 | 11.2 | 6.6 | 3.8 | 49.5 | 0% / 5% / 13% | 3.5 |
+| SDP | average | 15.4 | 18.0 | 10.2 | 7.1 | 3.8 | 49.7 | 0% / 5% / 12% | 3.2 |
+| Možemo! | focused | 13.6 | 13.6 | 7.9 | 6.2 | 3.3 | 52.5 | 0% / 6% / 12% | 3.1 |
+| Možemo! | careful | 15.4 | 16.1 | 10.7 | 6.7 | 3.7 | 50.5 | 1% / 13% / 13% | 3.4 |
+| Možemo! | average | 15.3 | 18.3 | 10.2 | 7.7 | 4.0 | 50.7 | 0% / 4% / 8% | 3.3 |
+| Most | focused | 13.7 | 13.7 | 8.2 | 6.2 | 3.4 | 50.5 | 0% / 12% / 17% | 3.2 |
+| Most | careful | 15.4 | 15.8 | 10.8 | 6.5 | 3.7 | 49.5 | 1% / 8% / 17% | 3.4 |
+| Most | average | 15.0 | 16.8 | 10.0 | 6.9 | 3.8 | 49.3 | 1% / 6% / 18% | 3.3 |
 
-Targets: 8 to 9 screens (met or a little shorter), at most 80 before government (met), under 10 % repeats in the second term (met), under 25 % in the third (met except for HDZ with careful play, about 30 %, because HDZ stays in power without a break).
+Taps per quarter before the hub: 12 to 13.7, after the first phase 13.7 to 15.5, after the second 15.1 to 16. The goal of 8 to 12 taps for a focused player is **not** met in government (about 13.7) and in the campaign (13.6), it is in opposition (about 8). Crises, affairs and votes alone need about ten taps, two for every question. Going lower would mean fewer events.

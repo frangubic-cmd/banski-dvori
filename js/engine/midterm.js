@@ -46,8 +46,16 @@ const INTRO_OPP = {
   lokalni: { naslov: 'Lokalni izbori', tekst: 'Svibanj je. Biraju se župani, gradonačelnici, načelnici i sva vijeća, od Zagreba do najmanje općine. Za oporbu je to prva prilika da negdje opet pobijedi.' },
   europski: { naslov: 'Izbori za Europski parlament', tekst: 'Lipanj je. Hrvatska bira dvanaest zastupnika, a birači rado šalju Vladi razglednicu. Pred vama su dvije odluke.' },
 };
+// Work done in the counties and better candidates count in the first race that follows.
+function headStart(state, vrsta) {
+  const z = state.energija.zalet;
+  const by = z.svi + (vrsta === 'lokalni' ? z.lokalni : 0);
+  z.svi = 0;
+  if (vrsta === 'lokalni') z.lokalni = 0;
+  return by;
+}
 export function openRace(state, vrsta) {
-  state.utrka = { vrsta, zalet: 0 };
+  state.utrka = { vrsta, zalet: headStart(state, vrsta) };
   state.ekran = { vrsta: 'poruka', slika: 'teren', ...(opposition(state) ? INTRO_OPP : INTRO)[vrsta], gumb: 'U kampanju' };
 }
 
@@ -99,7 +107,8 @@ export function chooseLocalPlan(state, counties) {
 export function localResult(state) {
   const own = party(state).lista;
   const delta = swing(state);
-  const { before, now } = holdLocal(state, own, own === 'HDZ' ? 'LIJEVI' : 'HDZ', delta, state.utrka.tezista || [], summerYear(state) + 1);
+  const { before, now } = holdLocal(state, own, own === 'HDZ' ? 'LIJEVI' : 'HDZ', delta, [...new Set([...(state.utrka.tezista || []), ...state.energija.zupanije])], summerYear(state) + 1);
+  state.energija.zupanije = [];
   const a = count(before);
   const b = count(now);
   const mine = (c) => ({ z: ofCamp(c.z, own), g: ofCamp(c.g, own), o: ofCamp(c.o, own), v: ofCamp(c.v, own) });
@@ -145,7 +154,7 @@ const counterweight = (state, krug) => D.izbori.predsjednicki.protuteza[krug][op
 export const startingShare = (c) => D.izbori.predsjednicki.tabor[c.tabor] + (D.lik[c.lik].poznatost - 4) * 3 + (c.partner ? 1 : 0);
 
 export function openCandidates(state) {
-  state.utrka = { vrsta: 'predsjednicki', zalet: 0 };
+  state.utrka = { vrsta: 'predsjednicki', zalet: headStart(state, 'predsjednicki') };
   state.ekran = { vrsta: 'kandidat', kandidati: candidates(state) };
 }
 export function chooseCandidate(state, lik) {

@@ -15,7 +15,6 @@
   "partneri": 0.8,
   "prag": -4,
   "zanemarivanje": 0.7,
-  "dodatneTeme": 0,
   "bodovi": 0.8,
   "protivnik": {
    "vjestina": 0.7,
@@ -34,7 +33,6 @@
   "partneri": 1,
   "prag": 0,
   "zanemarivanje": 1.3,
-  "dodatneTeme": 0,
   "bodovi": 1,
   "protivnik": {
    "vjestina": 1.9,
@@ -55,10 +53,9 @@
   "dobro": 0.88,
   "dodatnaKriza": 0.3,
   "mirnaCetvrt": 0,
-  "partneri": 1.2,
+  "partneri": 1.1,
   "prag": 3,
   "zanemarivanje": 1.4,
-  "dodatneTeme": 0.5,
   "bodovi": 1.3,
   "protivnik": {
    "vjestina": 1.65,

@@ -6,6 +6,7 @@ import { quarterName } from './government.js';
 import { startPopulation } from './population.js';
 import { startFinance } from './finance.js';
 import { upgradeInbox } from './inbox.js';
+import { upgradeEnergy } from './energy.js';
 
 export function upgrade(state) {
   upgradeEurope(state);
@@ -41,5 +42,8 @@ export function upgrade(state) {
   state.lokalno ??= null;
   // The hub: items of the period, the open one, the resolved ones and the news.
   upgradeInbox(state);
+  // Political energy, rests of the player's moves and what is known for certain.
+  upgradeEnergy(state);
+  state.suprotna.skriveno ??= null;
   return state;
 }

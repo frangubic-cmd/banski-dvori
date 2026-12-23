@@ -93,7 +93,7 @@ export function enter(state) {
     state.obecanja.forEach((o) => { if (o.status === 'otvoreno') o.status = 'iznevjereno'; });
   } else state.obecanja = state.obecanja.filter((o) => o.status !== 'otvoreno'); // never had the chance
   const q = midterm ? old.tromjesecje : 0;
-  state.oporba = { ...formRivals(state, signed), od: q, tromjesecja: 0, snaga: r.snaga.pocetak, zadnjeGlasanje: -9, zakoni: 0, regije: 0, sjena: 0, program: 0, padovi: 0, odluke: [], ciljevi: [], pocetniRejting: state.rejting };
+  state.oporba = { ...formRivals(state, signed), od: q, tromjesecja: 0, zadnjeGlasanje: -9, zakoni: 0, regije: 0, sjena: 0, program: 0, padovi: 0, odluke: [], ciljevi: [], pocetniRejting: state.rejting };
   state.vlada = {
     tudja: true, tromjesecje: q, vlastiti: ownSeats(state), partneri: {}, potpora: 0, zadnje: {}, povijest: [], rekonstrukcija: 0, smjene: 0,
     javnost: v.javnost, proracun: old ? clamp(old.proracun * 0.8 + 10) : 52, bruxelles: old ? clamp(old.bruxelles * 0.8 + 11) : 56,
@@ -135,15 +135,13 @@ export function startQuarter(state) {
   const r = R();
   state.vlada.tromjesecje++;
   o.tromjesecja++;
-  o.snaga = Math.min(r.snaga.najvise, o.snaga + (o.tromjesecja > 1 ? r.snaga.prihod : 0));
-  const steps = [{ k: 'oporbaRad' }];
+  const steps = [];
   const races = dueElections(state).flatMap(raceSteps);
   if (state.delegati >= r.delegati.pragIzbora && absolute(state) - state.vodstvo.zadnje >= r.delegati.razmak) steps.push(...contest());
   else if (!races.length) for (let i = rand(state) < 0.5 ? 2 : 1; i > 0; i--) steps.push({ k: 'oporbaDogadjaj' });
   steps.push(...races);
   return steps;
 }
-export function openWork(state) { state.ekran = { vrsta: 'oporbaRad' }; }
 
 // ---- The player's moves ---------------------------------------------------
 export const move = (id) => R().potezi.find((p) => p.id === id);
@@ -155,7 +153,6 @@ export function blocked(state, id) {
   if (full && o[id] >= full) return id === 'program' ? 'Program je dovršen.' : 'Kabinet u sjeni je potpun.';
   if (id === 'partner' && !Object.keys(o.partneri).length) return 'Vlada nema partnera.';
   if (id === 'nepovjerenje' && noConfidenceWait(state)) return `Novi prijedlog moguć je za ${noConfidenceWait(state)} tromj.`;
-  if (move(id).snaga > o.snaga) return 'Nema dovoljno snage.';
   if (move(id).budzet > state.budzet) return 'Nema dovoljno novca.';
   return '';
 }
@@ -175,22 +172,19 @@ export function noConfidenceOdds(state) {
   return { ruke: base, sansa: round2(odds.filter(([h]) => h >= MAJORITY).reduce((s, [, w]) => s + w, 0)) };
 }
 
-// `plan` is a list of at most two moves: { id, cilj }. Returns through the result screen.
-export function work(state, plan) {
-  const out = [];
-  for (const { id, cilj } of plan.slice(0, R().potezaPoTromjesecju)) {
-    if (!move(id) || blocked(state, id)) continue;
-    state.oporba.snaga -= move(id).snaga;
-    const cost = applyEffects(state, { budzet: -move(id).budzet });
-    const done = MOVES[id](state, R().ucinci[id], cilj);
-    out.push({ id, naziv: move(id).naziv, uspjeh: true, ...done, promjene: sum(cost, done.promjene) });
-    mark(state, `rad-${id}`);
-    if (done.pad) break;
-  }
-  if (!out.length) { state.ekran = { vrsta: 'oporbaIshod', stavke: [], odmor: true }; state.oporba.snaga = Math.min(R().snaga.najvise, state.oporba.snaga + 1); return; }
+// Effects shown before the move: what a good outcome brings, and the money.
+export function preview(id) {
+  const u = R().ucinci[id];
+  return { ...(u.uspjeh || u.cijena || Object.fromEntries(Object.entries(u).filter(([k]) => ['rejting', 'jedinstvo', 'delegati', 'imidz'].includes(k)))), budzet: -move(id).budzet };
+}
+// Makes one move of the opposition. Energy and rest are paid in actions.js.
+export function makeMove(state, id, cilj) {
+  const cost = applyEffects(state, { budzet: -move(id).budzet });
+  const done = MOVES[id](state, R().ucinci[id], cilj);
+  mark(state, `rad-${id}`);
   // After a lost vote nobody has time for anything else this quarter, except elections already called.
-  if (state.oporba.pad) state.inbox = state.inbox.filter((x) => x.id === state.otvorena || !['oporbaDogadjaj', 'oporbaVodstvo'].includes(x.vrsta));
-  state.ekran = { vrsta: 'oporbaIshod', stavke: out };
+  if (state.oporba.pad) state.inbox = state.inbox.filter((x) => !['oporbaDogadjaj', 'oporbaVodstvo', 'eskalacija'].includes(x.vrsta));
+  return { uspjeh: true, ...done, promjene: sum(cost, done.promjene) };
 }
 const sum = (...list) => list.reduce((t, x) => { for (const [k, v] of Object.entries(x || {})) t[k] = round1((t[k] || 0) + v); return t; }, {});
 const act = (state, effects) => applyEffects(state, byDifficulty(state, effects));

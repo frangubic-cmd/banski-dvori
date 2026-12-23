@@ -18,7 +18,7 @@ function at(p, seed, style, test, opts = {}) {
   assert.ok(found, `${p} ${style}`);
   return found;
 }
-const working = (p, style = 'nasumican') => at(p, 1, style, (s) => s.ekran.vrsta === 'oporbaRad');
+const working = (p, style = 'nasumican') => at(p, 1, style, (s) => s.ekran.vrsta === 'pregled' && s.faza === 'oporba' && s.vlada.tromjesecje < 9);
 
 test('at least 25 opposition events use only campaign indicators', () => {
   assert.ok(D.oporba_dogadjaji.length >= 25);
@@ -42,16 +42,19 @@ test('a loss offers a choice; stopping there gives the score that was shown', ()
     assert.ok(s.ekran.ponuda.length >= 2 && s.ekran.ponuda.every((g) => !X.goalMet(s, g)));
   }
 });
-test('moves cost strength and money, at most two a quarter, never more than there is', () => {
+test('moves cost energy and money and rest for a quarter', () => {
   const s = working('SDP');
-  Object.assign(s, { budzet: 60 }); s.oporba.snaga = 3;
+  Object.assign(s, { budzet: 60 }); s.energija.ima = 4;
   const law = structuredClone(s);
-  Game.oppositionWork(s, [{ id: 'regije' }, { id: 'nepovjerenje' }, { id: 'sjena' }]);
-  assert.equal(s.ekran.stavke.length, 1, 'the vote is too expensive and the third move does not count');
-  assert.equal(s.oporba.snaga, 2);
+  assert.ok(Game.act(s, 'regije'));
+  assert.equal(s.energija.ima, 3);
   assert.ok(s.budzet < 60);
-  Game.oppositionWork(law, [{ id: 'zakon', cilj: 'cijene' }]);
-  assert.ok(law.ekran.stavke[0].tekst.includes(D.tema.cijene.naziv));
+  assert.equal(Game.act(s, 'regije'), false, 'the same move only once a quarter');
+  assert.ok(Game.act(s, 'sjena'));
+  assert.equal(Game.act(s, 'nepovjerenje'), false, 'the vote is too expensive now');
+  assert.equal(s.energija.ima, 1);
+  const done = Game.act(law, 'zakon-oporbe', 'cijene');
+  assert.ok(done.tekst.includes(D.tema.cijene.naziv));
 });
 test('courting partners makes a vote of no confidence and a law more likely', () => {
   const s = working('SDP');
@@ -71,7 +74,7 @@ test('the other government changes the country and its parties stay in range', (
 test('early elections come in spring and the calendar goes on without a jump', () => {
   // Without a local or presidential race on the way to spring.
   const direct = (x) => { const c = structuredClone(x); Game.earlyElection(c); return c.mandat === x.mandat + 1; };
-  const s = at('SDP', 1, 'dobar', (x) => x.ekran.vrsta === 'padVlade' && x.vlada.tromjesecje < 12 && direct(x));
+  const s = at('SDP', 1, 'prosjecan', (x) => x.ekran.vrsta === 'padVlade' && x.vlada.tromjesecje < 12 && direct(x));
   const m = s.mandat;
   const now = absolute(s);
   Game.earlyElection(s);
@@ -85,7 +88,7 @@ test('a new majority inherits the rest of the term and the state of the country'
   let checked = 0;
   for (let i = 1; i < 25 && !checked; i++) {
     let from = null;
-    play('SDP', i, 'nasumican', { oporba: true, maxSteps: 900, onStep: (s) => {
+    play('SDP', i, 'prosjecan', { oporba: true, maxSteps: 900, onStep: (s) => {
       if (s.pregovori?.srednji && s.ekran.vrsta === 'sastav') from = { q: s.vlada.tromjesecje, bdp: s.bdp, m: s.mandat };
       else if (from && s.faza === 'vladanje') { assert.equal(s.mandat, from.m); assert.equal(s.vlada.tromjesecje, from.q); assert.equal(s.bdp, from.bdp); assert.equal(s.oporba, null); assert.equal(s.niz, 0); from = null; checked++; }
     } });
@@ -125,7 +128,7 @@ test('long games through opposition stay whole and quarters stay short', () => {
     back += s.brojac.povratci;
   }
   assert.ok(back > 0);
-  assert.ok(screens / quarters >= 4 && screens / quarters <= 6, String(screens / quarters));
+  assert.ok(screens / quarters >= 2.5 && screens / quarters <= 6, String(screens / quarters));
 });
 test('a save from before this change gets the new fields', () => {
   const s = at('HDZ', 1, 'dobar', (x) => x.faza === 'vladanje' && x.mandat === 2);

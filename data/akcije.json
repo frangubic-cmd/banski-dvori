@@ -1,0 +1,974 @@
+{
+ "energija": {
+  "osnova": {
+   "kampanja": 4,
+   "vladanje": 5,
+   "oporba": 4
+  },
+  "prenosi": 3,
+  "najmanje": 3,
+  "najvise": 9,
+  "tema": 1,
+  "jedinstvo": [
+   38,
+   72
+  ],
+  "javnost": [
+   38,
+   66
+  ],
+  "imidz": [
+   35,
+   65
+  ],
+  "rejting": [
+   -2,
+   2
+  ],
+  "umorNakon": [
+   8,
+   40
+  ],
+  "teret": {
+   "lako": 1,
+   "normalno": 0,
+   "tesko": 0
+  }
+ },
+ "znanje": 3,
+ "raspon": {
+  "rejting": 2,
+  "partner": 0,
+  "snaga": 0
+ },
+ "lobi": 7,
+ "revizija": {
+  "traje": 4,
+  "rizik": 0.15,
+  "odnos": -8
+ },
+ "zaletIzbora": {
+  "prije": 4,
+  "najvise": 3
+ },
+ "akcije": [
+  {
+   "id": "rekonstrukcija",
+   "kategorija": {
+    "vladanje": "vlada"
+   },
+   "naziv": "Rekonstrukcija Vlade",
+   "opis": "Zamijeni jednog ministra. Javnost to voli, stranka malo manje.",
+   "cijena": 1,
+   "hladenje": 1,
+   "ucinci": {
+    "javnost": 2,
+    "jedinstvo": -4
+   },
+   "ekran": "kabinet",
+   "uspjehTekst": [
+    "Novi ministar preuzeo je ured, telefon i ladicu punu tuđih rokova.",
+    "Primopredaja je trajala četiri minute. Stari je ministar ponio samo biljku."
+   ]
+  },
+  {
+   "id": "sjednica",
+   "kategorija": {
+    "vladanje": "vlada"
+   },
+   "naziv": "Sjednica Vlade u županiji",
+   "opis": "Cijela Vlada na jedan dan seli u županiju po izboru. Tamo će se pamtiti na lokalnim izborima.",
+   "cijena": 2,
+   "hladenje": 2,
+   "ucinci": {
+    "javnost": 2,
+    "proracun": -1.5
+   },
+   "meta": "zupanija",
+   "uspjehTekst": [
+    "Sjednica je održana u školskoj dvorani, ispod koša. Odluke su pale, koš nije.",
+    "Županija je dobila tri obećanja, dva asfalta i jednu zajedničku fotografiju.",
+    "Ministri su prvi put vidjeli cestu o kojoj odlučuju. Vratili su se drugom."
+   ]
+  },
+  {
+   "id": "revizija",
+   "kategorija": {
+    "vladanje": "vlada"
+   },
+   "naziv": "Unutarnja revizija ministarstva",
+   "opis": "Revizori pregledavaju jedan resor. Afera je ondje godinu dana puno manje vjerojatna, ali ministar to doživljava osobno.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "javnost": 0.5,
+    "jedinstvo": -1.5
+   },
+   "meta": "resor",
+   "uspjehTekst": [
+    "Revizori su otvorili sve ladice. U jednoj je bila druga ladica.",
+    "Izvješće ima sto stranica i nijednu aferu. Ministar je uvrijeđen, ali čist.",
+    "Pronađena su tri računa bez potpisa i jedan potpis bez računa. Sve je riješeno na vrijeme."
+   ]
+  },
+  {
+   "id": "reforma",
+   "kategorija": {
+    "vladanje": "vlada"
+   },
+   "naziv": "Velika reforma",
+   "opis": "Odaberi temu i pošalji reformu u Sabor. Ispunjava obećanja, ali traži 76 ruku.",
+   "cijena": 2,
+   "hladenje": 4,
+   "ekran": "reforme",
+   "uspjehTekst": [
+    "Reforma je krenula iz ladice prema Saboru.",
+    "Radna skupina prvi je put dobila rok."
+   ]
+  },
+  {
+   "id": "zakon",
+   "kategorija": {
+    "vladanje": "sabor"
+   },
+   "naziv": "Predloži zakon",
+   "opis": "Zakon s popisa ministarstava ide na glasanje. Prije glasanja vidiš tko je za.",
+   "cijena": 2,
+   "hladenje": 3,
+   "ekran": "zakoni",
+   "uspjehTekst": [
+    "Prijedlog je upućen u proceduru.",
+    "Zakon je dobio broj, a broj je dobio zakon."
+   ]
+  },
+  {
+   "id": "lobiranje",
+   "kategorija": {
+    "vladanje": "sabor"
+   },
+   "naziv": "Uvjeri neodlučne",
+   "opis": "Krug po hodnicima prije glasanja. Do kraja tromjesečja svi izvan stranke malo su skloniji tvojim zakonima.",
+   "cijena": 1,
+   "hladenje": 1,
+   "ucinci": {
+    "jedinstvo": -1
+   },
+   "uvjet": "zakon",
+   "uspjehTekst": [
+    "Obiđena su tri hodnika i dva šanka. Neodlučni su sada barem neodlučni u našu korist.",
+    "Popis neodlučnih kraći je za nekoliko imena, a popis usluga duži.",
+    "Kava u sabornici nikad nije bila uvjerljivija."
+   ]
+  },
+  {
+   "id": "klub",
+   "kategorija": {
+    "vladanje": "sabor"
+   },
+   "naziv": "Sastanak s klubom partnera",
+   "opis": "Saslušaj zastupnike partnera, i to do kraja. Partner je zadovoljniji, a riznica lakša.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "partner": 4,
+    "proracun": -1.5
+   },
+   "meta": "partner",
+   "uspjehTekst": [
+    "Klub partnera govorio je dva sata. Slušanje je upisano kao ustupak.",
+    "Partneri su dobili odgovore, kolače i jednu lokalnu cestu.",
+    "Na kraju sastanka svi su znali ime svojeg ministra. Napredak je zabilježen."
+   ]
+  },
+  {
+   "id": "rebalans",
+   "kategorija": {
+    "vladanje": "proracun"
+   },
+   "naziv": "Rebalans proračuna",
+   "opis": "Rezovi usred godine. Blagajna diše, a ministri ne.",
+   "cijena": 2,
+   "hladenje": 4,
+   "ucinci": {
+    "proracun": 5,
+    "deficit": -0.1,
+    "javnost": -2,
+    "sabor": -2
+   },
+   "uspjehTekst": [
+    "Rebalans je prošao. Najviše je srezano ondje gdje nitko nije došao na sastanak.",
+    "Brojke se opet zbrajaju u istu brojku. U Riznici su otvorili prozor.",
+    "Ministri su predali tablice s po jednim praznim retkom. Taj je bio najskuplji."
+   ]
+  },
+  {
+   "id": "fondovi",
+   "kategorija": {
+    "vladanje": "proracun"
+   },
+   "naziv": "Investicijski paket iz EU fondova",
+   "opis": "Veliki projekti novcem Unije. Rast dolazi za godinu i pol, a domaći dio plaća se odmah.",
+   "cijena": 2,
+   "hladenje": 4,
+   "ucinci": {
+    "bruxelles": 2,
+    "proracun": -3
+   },
+   "rizik": 0.2,
+   "neuspjeh": {
+    "bruxelles": -3,
+    "javnost": -1
+   },
+   "kasnije": {
+    "nakon": 5,
+    "ucinci": {
+     "bdp": 0.18
+    },
+    "tekst": "Prvi projekti iz paketa rade. Jedan čak i nedjeljom."
+   },
+   "uspjehTekst": [
+    "Paket je potpisan. Rampe se dižu, vrpce se režu, a mostovi zasad čekaju.",
+    "Bruxelles je odobrio sve osim naslovnice. Naslovnica je popravljena.",
+    "Prvi put natječaj ima više ponuda nego žalbi."
+   ],
+   "neuspjehTekst": [
+    "Paket je vraćen zbog pogrešnog obrasca. Obrazac je bio naš.",
+    "Izvođač i pobjednik natječaja dijele adresu, telefon i prezime. Komisija je to primijetila."
+   ]
+  },
+  {
+   "id": "porezDolje",
+   "kategorija": {
+    "vladanje": "proracun"
+   },
+   "naziv": "Smanji jedan porez",
+   "opis": "Mali rez koji se vidi na plaći. Vidi se i u blagajni.",
+   "cijena": 1,
+   "hladenje": 4,
+   "ucinci": {
+    "javnost": 3.5,
+    "proracun": -5
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "bdp": 0.04
+    },
+    "tekst": "Niži porez vratio se kroz potrošnju. Barem jedan njegov dio."
+   },
+   "skupina": "porez",
+   "uspjehTekst": [
+    "Porez je manji za jedan bod. Plaća je veća za jednu kavu, i to s mlijekom.",
+    "Građani su dobili nekoliko eura, a Vlada nekoliko lijepih dana."
+   ]
+  },
+  {
+   "id": "porezGore",
+   "kategorija": {
+    "vladanje": "proracun"
+   },
+   "naziv": "Povećaj jedan porez",
+   "opis": "Blagajna to osjeti brzo. Birači još brže.",
+   "cijena": 1,
+   "hladenje": 4,
+   "ucinci": {
+    "proracun": 4,
+    "javnost": -2.5
+   },
+   "skupina": "porez",
+   "uspjehTekst": [
+    "Novi namet zove se “doprinos solidarnosti”. Solidarni su svi, htjeli ili ne.",
+    "Porez je veći za jedan bod. U priopćenju piše “usklađen”."
+   ]
+  },
+  {
+   "id": "ogranci",
+   "kategorija": {
+    "vladanje": "stranka",
+    "kampanja": "stranka"
+   },
+   "naziv": "Obilazak ogranaka",
+   "opis": "Večeri po županijskim organizacijama. Suparnik gubi delegate, a stranka se smiruje.",
+   "cijena": 2,
+   "hladenje": 2,
+   "ucinci": {
+    "jedinstvo": 4,
+    "delegati": -25,
+    "javnost": -0.5
+   },
+   "kampanja": {
+    "cijena": 1,
+    "ucinci": {
+     "jedinstvo": 5,
+     "budzet": -2
+    }
+   },
+   "uspjehTekst": [
+    "Osam ogranaka, osam govora i osam puta isti gulaš. Delegati su siti i mirni.",
+    "Ljudi na terenu željeli su samo da netko dođe. I da ostane do harmonike.",
+    "Predsjednici ogranaka vratili su se kući s osjećajem važnosti i novim privjeskom."
+   ]
+  },
+  {
+   "id": "suparnik",
+   "kategorija": {
+    "vladanje": "stranka",
+    "oporba": "stranka"
+   },
+   "naziv": "Smiri suparnika",
+   "opis": "Razgovor u četiri oka s onim tko želi tvoj stolac. Može pomoći, a može ga i ohrabriti.",
+   "cijena": 1,
+   "hladenje": 3,
+   "ucinci": {
+    "delegati": -30,
+    "jedinstvo": 2
+   },
+   "rizik": 0.25,
+   "neuspjeh": {
+    "delegati": 20,
+    "jedinstvo": -1
+   },
+   "uspjehTekst": [
+    "Razgovor je trajao tri sata. Suparnik je dobio odbor, a odbor je dobio suparnika.",
+    "Rukovanje je bilo dugo i pred kamerama. Obje su ruke ostale cijele."
+   ],
+   "neuspjehTekst": [
+    "Suparnik je razgovor prepričao dvadesetorici delegata, s glumom.",
+    "Ponuđeni odbor je odbijen. Suparnik traži veći, onaj glavni."
+   ]
+  },
+  {
+   "id": "vecera",
+   "kategorija": {
+    "vladanje": "stranka"
+   },
+   "naziv": "Večera s čelnikom partnera",
+   "opis": "Bez zapisnika i bez savjetnika. Koalicije se često drže na desertu.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "partner": 8,
+    "jedinstvo": -2
+   },
+   "rizik": 0.15,
+   "neuspjeh": {
+    "partner": -3,
+    "javnost": -1
+   },
+   "meta": "partner",
+   "uspjehTekst": [
+    "Do deserta su riješena dva spora. Treći je ostavljen za kavu.",
+    "Čelnik partnera otišao je zadovoljan i s vašim kišobranom."
+   ],
+   "neuspjehTekst": [
+    "Netko je snimio račun. Partner sada objašnjava tko je naručio škampe.",
+    "Do glavnog jela sve je išlo dobro. Onda je netko spomenuo ministarstva."
+   ]
+  },
+  {
+   "id": "konferencija",
+   "kategorija": {
+    "vladanje": "mediji",
+    "oporba": "mediji"
+   },
+   "naziv": "Konferencija za medije o svojoj temi",
+   "opis": "Umjesto odgovora na tuđa pitanja, biraš o čemu se danas govori.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "javnost": 2,
+    "snagaOporbe": -4,
+    "imidz": -1
+   },
+   "rizik": 0.2,
+   "neuspjeh": {
+    "javnost": -1.5
+   },
+   "meta": "tema",
+   "oporba": {
+    "ucinci": {
+     "rejting": 0.5,
+     "budzet": -2
+    },
+    "neuspjeh": {
+     "imidz": -2,
+     "budzet": -1
+    }
+   },
+   "uspjehTekst": [
+    "Novinari su došli zbog druge teme, a otišli s vašom.",
+    "Grafikon je imao samo dvije boje i svi su ga razumjeli.",
+    "Tema dana bila je naša do Dnevnika, a u Dnevniku je bila prva."
+   ],
+   "neuspjehTekst": [
+    "Prvo pitanje bilo je o nečemu drugom. I sva ostala.",
+    "Mikrofon nije radio, a kad je proradio, bilo je kasno za sve osim za smijeh."
+   ]
+  },
+  {
+   "id": "intervju",
+   "kategorija": {
+    "vladanje": "mediji",
+    "oporba": "mediji"
+   },
+   "naziv": "Veliki intervju",
+   "opis": "Sat vremena, bez montaže. Dobar razgovor vrijedi tjednima, a loš još duže.",
+   "cijena": 2,
+   "hladenje": 3,
+   "ucinci": {
+    "javnost": 3,
+    "imidz": 3,
+    "jedinstvo": -1
+   },
+   "rizik": 0.3,
+   "neuspjeh": {
+    "imidz": -4,
+    "javnost": -2
+   },
+   "oporba": {
+    "ucinci": {
+     "rejting": 0.7,
+     "imidz": 3,
+     "jedinstvo": -1
+    },
+    "neuspjeh": {
+     "imidz": -4,
+     "rejting": -0.3
+    }
+   },
+   "uspjehTekst": [
+    "Intervju je pregledan dvjesto tisuća puta. Najviše minuta o psu, ali i o zdravstvu.",
+    "Voditelj je ostao bez potpitanja. U studiju se to dosad nije dogodilo."
+   ],
+   "neuspjehTekst": [
+    "Četrdeseta minuta kruži mrežama bez prethodnih trideset i devet.",
+    "Na pitanje o cijeni kruha odgovorili ste cijenom kroasana."
+   ]
+  },
+  {
+   "id": "mreze",
+   "kategorija": {
+    "vladanje": "mediji",
+    "kampanja": "mediji"
+   },
+   "naziv": "Kampanja na mrežama",
+   "opis": "Kratki videi i dugi komentari. Mladi to gledaju, a ozbiljni ljudi okreću očima.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "javnost": 1.8,
+    "imidz": -1.5
+   },
+   "rizik": 0.2,
+   "neuspjeh": {
+    "javnost": -1.5,
+    "imidz": -1
+   },
+   "kampanja": {
+    "ucinci": {
+     "rejting": 0.2,
+     "budzet": -3
+    },
+    "neuspjeh": {
+     "imidz": -3,
+     "budzet": -2
+    }
+   },
+   "uspjehTekst": [
+    "Video u kojem kuhate kavu imao je više pregleda od proračuna.",
+    "Tim za mreže spava u smjenama. Komentari ne spavaju uopće."
+   ],
+   "neuspjehTekst": [
+    "Objava je zakazana za pogrešan dan i čestitala je pogrešan blagdan.",
+    "Netko je u videu prepoznao tuđi ured. Bio je to protivnikov."
+   ]
+  },
+  {
+   "id": "anketa",
+   "kategorija": {
+    "vladanje": "mediji",
+    "kampanja": "mediji",
+    "oporba": "mediji"
+   },
+   "naziv": "Naruči anketu",
+   "opis": "Tri razdoblja točno znaš rejting, zadovoljstvo partnera i snagu protivnika. Bez nje vidiš samo raspone.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "proracun": -1
+   },
+   "otkriva": [
+    "anketa"
+   ],
+   "kampanja": {
+    "ucinci": {
+     "budzet": -3
+    }
+   },
+   "oporba": {
+    "ucinci": {
+     "budzet": -3
+    }
+   },
+   "uspjehTekst": [
+    "Anketari su obišli tisuću vrata. Iza osamsto netko je i odgovorio.",
+    "Brojke su stigle u zatvorenoj omotnici. Otvorile su je tri osobe prije vas."
+   ]
+  },
+  {
+   "id": "izvidi",
+   "kategorija": {
+    "vladanje": "mediji"
+   },
+   "naziv": "Izvidi protivnika",
+   "opis": "Naši ljudi slušaju što se sprema. Sljedeći potez oporbe znaš prije nego što se počne šuškati.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "imidz": -1.5
+   },
+   "otkriva": [
+    "protivnik"
+   ],
+   "uspjehTekst": [
+    "Čovjek iz njihova stožera voli pričati, a naš voli slušati. Sve je zapisano.",
+    "Protivnikov raspored ostao je u fotokopirnom stroju. Kopija je uredna."
+   ]
+  },
+  {
+   "id": "posjetZupaniji",
+   "kategorija": {
+    "vladanje": "izbori",
+    "oporba": "izbori"
+   },
+   "naziv": "Kampanja u županiji",
+   "opis": "Prije lokalnih, europskih i predsjedničkih izbora. Zalet se zbraja do prvih izbora, a županija ga pamti do lokalnih.",
+   "cijena": 1,
+   "hladenje": 1,
+   "ucinci": {
+    "javnost": 0.6,
+    "proracun": -1
+   },
+   "meta": "zupanija",
+   "uvjet": "izbori",
+   "zalet": 1,
+   "oporba": {
+    "ucinci": {
+     "jedinstvo": 1.5,
+     "budzet": -3
+    }
+   },
+   "uspjehTekst": [
+    "Trg je bio pun, a govornik je znao ime mjesta. Oboje je pomoglo.",
+    "Kandidati su dobili fotografiju s vama i popis onoga što ne smiju obećati.",
+    "U županiji se još priča o dolasku. O odlasku manje, jer je kasnio."
+   ]
+  },
+  {
+   "id": "kandidati",
+   "kategorija": {
+    "vladanje": "izbori",
+    "oporba": "izbori"
+   },
+   "naziv": "Dovedi jače lokalne kandidate",
+   "opis": "Poznata imena na lokalnim listama. Koštaju, a domaći se pitaju što nije u redu s njima.",
+   "cijena": 2,
+   "hladenje": 16,
+   "ucinci": {
+    "jedinstvo": -2,
+    "proracun": -2
+   },
+   "uvjet": "lokalni",
+   "zaletLokalni": 2.5,
+   "oporba": {
+    "ucinci": {
+     "jedinstvo": -2,
+     "budzet": -6
+    }
+   },
+   "uspjehTekst": [
+    "Kirurg, ravnatelj i bivši vratar pristali su na kandidaturu. Vratar jedini s uvjetima.",
+    "Nove kandidate prepoznaju i na placu. Stari kandidati ondje kupuju u tišini."
+   ]
+  },
+  {
+   "id": "bruxelles",
+   "kategorija": {
+    "vladanje": "vanjska"
+   },
+   "naziv": "Posjet Bruxellesu",
+   "opis": "Dva dana sastanaka i jedna dobra rečenica za svakog povjerenika.",
+   "cijena": 1,
+   "hladenje": 3,
+   "ucinci": {
+    "bruxelles": 4,
+    "javnost": -1
+   },
+   "uspjehTekst": [
+    "Šest sastanaka, pet rukovanja i jedna isporučena rečenica o koheziji.",
+    "Povjerenica je zapisala ime. Drugi put bez pomoći pločice."
+   ]
+  },
+  {
+   "id": "susjed",
+   "kategorija": {
+    "vladanje": "vanjska"
+   },
+   "naziv": "Bilateralni posjet susjedu",
+   "opis": "Granica, manjine, energija i more, sve za istim stolom. Ako uspije, svi su veliki državnici.",
+   "cijena": 2,
+   "hladenje": 3,
+   "ucinci": {
+    "javnost": 2.5,
+    "bruxelles": 4,
+    "jedinstvo": -1.5
+   },
+   "rizik": 0.35,
+   "neuspjeh": {
+    "javnost": -3,
+    "jedinstvo": -1
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "bdp": 0.08
+    },
+    "tekst": "Sporazum sa susjedom otvorio je novu cestu i tri stare rasprave."
+   },
+   "uspjehTekst": [
+    "Potpisana su dva sporazuma i jedna jelovnička karta. Granica je ostala gdje je bila.",
+    "Susjed je pustio našu himnu do kraja i bez skraćivanja."
+   ],
+   "neuspjehTekst": [
+    "Susjed je na zajedničkoj konferenciji pokazao kartu. Nije bila naša verzija.",
+    "Zajednička izjava ima dvije verzije. Svaka je zajednička samo jednoj strani."
+   ]
+  },
+  {
+   "id": "summit",
+   "kategorija": {
+    "vladanje": "vanjska"
+   },
+   "naziv": "Inicijativa na summitu",
+   "opis": "Hrvatski prijedlog na stolu EU-a ili NATO-a. Velika pozornica, skupa rasvjeta.",
+   "cijena": 2,
+   "hladenje": 4,
+   "ucinci": {
+    "bruxelles": 4.5,
+    "imidz": 3,
+    "proracun": -2.5
+   },
+   "rizik": 0.2,
+   "neuspjeh": {
+    "imidz": -3,
+    "proracun": -1
+   },
+   "uspjehTekst": [
+    "Inicijativa je ušla u zaključke, u trideset i četvrtu točku. Prevedena je na sve jezike.",
+    "Za mikrofonom ste bili četvrti, a u prijenosu prvi put uživo."
+   ],
+   "neuspjehTekst": [
+    "Inicijativu su podržale tri države. Dvije su poslije pitale što su podržale.",
+    "Govor je prekinut zbog ručka. Ručak se nije prekidao."
+   ]
+  },
+  {
+   "id": "teren",
+   "kategorija": {
+    "vladanje": "drustvo"
+   },
+   "naziv": "Obiđi problem na terenu",
+   "opis": "Poplava, dotrajali dom ili selo bez vode. Ljudi žele da netko dođe i da ima čizme.",
+   "cijena": 1,
+   "hladenje": 2,
+   "ucinci": {
+    "javnost": 2.5,
+    "proracun": -1.5
+   },
+   "rizik": 0.15,
+   "neuspjeh": {
+    "javnost": -2.5
+   },
+   "uspjehTekst": [
+    "Čizme su bile prave, a blato također. Pomoć stiže do petka.",
+    "Došli ste bez protokola. Mještani su to prvo provjerili pa tek onda skuhali kavu."
+   ],
+   "neuspjehTekst": [
+    "Čizme su bile nove, s cijenom. Fotografija cijene obišla je zemlju.",
+    "Kolona službenih automobila zatvorila je jedinu cestu za pomoć."
+   ]
+  },
+  {
+   "id": "povratnici",
+   "kategorija": {
+    "vladanje": "drustvo"
+   },
+   "naziv": "Program za povratnike",
+   "opis": "Stan, vrtić i pola poreza za one koji se vraćaju. Brojke o stanovništvu mijenjaju se tek poslije.",
+   "cijena": 2,
+   "hladenje": 4,
+   "ucinci": {
+    "javnost": 1,
+    "proracun": -3.5
+   },
+   "kasnije": {
+    "nakon": 4,
+    "ucinci": {
+     "migracije": 4,
+     "bdp": 0.08
+    },
+    "tekst": "Program za povratnike vratio je i ljude, a ne samo razglednice."
+   },
+   "uspjehTekst": [
+    "Prvih dvjesto obitelji ispunilo je obrazac. Obrazac je imao samo jednu stranicu.",
+    "Na autobusnom kolodvoru prvi je put bila gužva na dolascima."
+   ]
+  },
+  {
+   "id": "dolazak",
+   "kategorija": {
+    "kampanja": "teren"
+   },
+   "naziv": "Dolazak lidera u jedinicu",
+   "opis": "Trg, tržnica i dvorana. Svaki novi dolazak u istu jedinicu vrijedi manje.",
+   "cijena": 1,
+   "hladenje": 0,
+   "ucinci": {
+    "rejting": 0.2
+   },
+   "meta": "jedinica",
+   "uspjehTekst": [
+    "Rukovanja: šesto. Zapamćenih imena: jedno, ali ono pravo.",
+    "Dvorana je bila puna, a ozvučenje skoro.",
+    "Na tržnici ste dobili tri savjeta i jednu glavicu kupusa."
+   ]
+  },
+  {
+   "id": "oglasavanje",
+   "kategorija": {
+    "kampanja": "teren"
+   },
+   "naziv": "Novac u jedinicu",
+   "opis": "Plakati, letci i lokalni radio. Troši budžet i brzo se zasiti.",
+   "cijena": 1,
+   "hladenje": 0,
+   "ucinci": {
+    "rejting": 0.2,
+    "budzet": -4
+   },
+   "meta": "jedinica",
+   "uspjehTekst": [
+    "Vaše lice sada je na svakoj autobusnoj stanici. Netko mu je već nacrtao brkove.",
+    "Lokalni radio pušta vaš oglas između glazbene čestitke i vodostaja."
+   ]
+  },
+  {
+   "id": "skup",
+   "kategorija": {
+    "kampanja": "teren"
+   },
+   "naziv": "Veliki skup",
+   "opis": "Pozornica, zastave i autobusi. Stranka raste u vlastitim očima, a ponekad i u tuđima.",
+   "cijena": 2,
+   "hladenje": 2,
+   "ucinci": {
+    "rejting": 0.4,
+    "jedinstvo": 4,
+    "budzet": -7
+   },
+   "rizik": 0.15,
+   "neuspjeh": {
+    "imidz": -3,
+    "budzet": -6
+   },
+   "uspjehTekst": [
+    "Dvadeset autobusa i nijedan nije zalutao. Trg je pjevao, uglavnom isto.",
+    "Govor je imao tri dobre rečenice. Publika je pljeskala na sve četiri."
+   ],
+   "neuspjehTekst": [
+    "Dvorana za tri tisuće, a došlo ih je osamsto. Kamere su snimale odozgo.",
+    "Kiša je počela s himnom i završila s govorom."
+   ]
+  },
+  {
+   "id": "spot",
+   "kategorija": {
+    "kampanja": "mediji"
+   },
+   "naziv": "TV spot",
+   "opis": "Trideset sekundi ozbiljnog pogleda. Najskuplja minuta kampanje, a traje pola.",
+   "cijena": 2,
+   "hladenje": 3,
+   "ucinci": {
+    "rejting": 0.6,
+    "budzet": -9
+   },
+   "rizik": 0.15,
+   "neuspjeh": {
+    "imidz": -2,
+    "budzet": -9
+   },
+   "uspjehTekst": [
+    "Spot je emitiran prije vremenske prognoze. Zapamtili su oboje.",
+    "Slogan je ušao u uho. I u dva vica, oba dobra."
+   ],
+   "neuspjehTekst": [
+    "U spotu se vidi strana registracija. Traktor je bio posuđen.",
+    "Netko je pronašao isti kadar u reklami za osiguranje."
+   ]
+  },
+  {
+   "id": "gostovanje",
+   "kategorija": {
+    "kampanja": "mediji"
+   },
+   "naziv": "Gostovanje u emisiji",
+   "opis": "Popularna emisija i voditelj koji voli prekidati. Imidž može samo gore ili dolje.",
+   "cijena": 1,
+   "hladenje": 1,
+   "ucinci": {
+    "imidz": 3,
+    "rejting": 0.1,
+    "jedinstvo": -1
+   },
+   "rizik": 0.3,
+   "neuspjeh": {
+    "imidz": -4,
+    "rejting": -0.2
+   },
+   "uspjehTekst": [
+    "Voditelj vas je prekinuo jedanaest puta. Publika je brojila i navijala za vas.",
+    "Priča o prvom poslu nasmijala je studio. Račun za struju ga je smirio."
+   ],
+   "neuspjehTekst": [
+    "Pitanje je bilo jednostavno, a odgovor je imao tri dijela i nijedan kraj.",
+    "Pauza za oglase došla je kao spas. Predugo nakon pitanja."
+   ]
+  },
+  {
+   "id": "prljavo-curenje",
+   "kategorija": {
+    "kampanja": "prljavi"
+   },
+   "naziv": "Curenje internog dokumenta",
+   "opis": "Protivnikov dokument stiže do novinara. Ako se sazna, padaju Imidž i Rejting.",
+   "cijena": 1,
+   "hladenje": 0,
+   "ucinci": {
+    "protivnik": -1.2,
+    "rejting": 0.5,
+    "budzet": -3
+   },
+   "prljavo": "curenje",
+   "uspjehTekst": [
+    "Dokument je stigao do novinara sam od sebe. Tako barem piše u zapisniku.",
+    "Omotnica bez pošiljatelja našla je točnu adresu."
+   ]
+  },
+  {
+   "id": "prljavo-oglasi",
+   "kategorija": {
+    "kampanja": "prljavi"
+   },
+   "naziv": "Negativni oglasi",
+   "opis": "Oglasi bez potpisa o protivnikovim promašajima. Rizik raste sa svakim prečacem.",
+   "cijena": 1,
+   "hladenje": 0,
+   "ucinci": {
+    "protivnik": -1.3,
+    "rejting": 0.5,
+    "budzet": -6,
+    "imidz": -4
+   },
+   "prljavo": "oglasi",
+   "uspjehTekst": [
+    "Oglasi su osvanuli preko noći. Naručitelj nije osvanuo.",
+    "Mreže su pune tuđih grijeha. Račun je plaćen gotovinom."
+   ]
+  },
+  {
+   "id": "prljavo-portal",
+   "kategorija": {
+    "kampanja": "prljavi"
+   },
+   "naziv": "Plaćeni “neovisni” portal",
+   "opis": "Do kraja kampanje svaki tjedan Rejting +0,3. Ako pukne, puca u zadnjem tjednu.",
+   "cijena": 1,
+   "hladenje": 0,
+   "ucinci": {
+    "rejting": 0.3,
+    "budzet": -4
+   },
+   "prljavo": "portal",
+   "uspjehTekst": [
+    "Portal je danas otkrio da ste odlični. Bit će toga još.",
+    "Nova neovisna redakcija ima dva novinara i jednog naručitelja."
+   ]
+  },
+  {
+   "id": "napad",
+   "kategorija": {
+    "oporba": "potezi"
+   },
+   "oporbeni": "ministar",
+   "cijena": 2,
+   "hladenje": 1
+  },
+  {
+   "id": "zakon-oporbe",
+   "kategorija": {
+    "oporba": "sabor"
+   },
+   "oporbeni": "zakon",
+   "cijena": 2,
+   "hladenje": 1,
+   "meta": "tema"
+  },
+  {
+   "id": "partner-vlade",
+   "kategorija": {
+    "oporba": "potezi"
+   },
+   "oporbeni": "partner",
+   "cijena": 2,
+   "hladenje": 1,
+   "meta": "partnerVlade"
+  },
+  {
+   "id": "regije",
+   "kategorija": {
+    "oporba": "stranka"
+   },
+   "oporbeni": "regije",
+   "cijena": 1,
+   "hladenje": 1
+  },
+  {
+   "id": "sjena",
+   "kategorija": {
+    "oporba": "program"
+   },
+   "oporbeni": "sjena",
+   "cijena": 2,
+   "hladenje": 1
+  },
+  {
+   "id": "program",
+   "kategorija": {
+    "oporba": "program"
+   },
+   "oporbeni": "program",
+   "cijena": 2,
+   "hladenje": 1
+  },
+  {
+   "id": "nepovjerenje",
+   "kategorija": {
+    "oporba": "sabor"
+   },
+   "oporbeni": "nepovjerenje",
+   "cijena": 3,
+   "hladenje": 1
+  }
+ ]
+}

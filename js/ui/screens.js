@@ -17,7 +17,9 @@ import { terrainPanel, themePanel } from './campaign.js';
 import { pollChart } from './status.js';
 import { feed } from './feed.js';
 import { nightMap } from './map.js';
-import { button, chips, esc, footer, hints, num, person, portrait, signed, successors } from './parts.js';
+import { ready } from '../engine/inbox.js';
+import { knows } from '../engine/energy.js';
+import { button, chips, esc, footer, hints, num, person, portrait, rating, signed, successors } from './parts.js';
 
 const title = (t, sub = '') => `<div class="naslov"><h1>${esc(t)}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
 const when = (ms) => new Date(ms).toLocaleString('hr-HR', { dateStyle: 'short', timeStyle: 'short' });
@@ -34,13 +36,15 @@ export function help() {
   return `<div class="list">${title('Kako se igra')}
   <h2>Radni stol</h2><p>Svaki tjedan kampanje i svako tromjesečje počinju na radnom stolu. Na vrhu je vrpca s onim što dolazi, ispod nje stanje, a zatim područja: Vlada, Sabor, Proračun, Mediji i ostala. Brojka na području znači da te ondje nešto čeka, a crvena da se to mora riješiti. Redoslijed je tvoj. U svakom području ispod tema stoje i pregledi: ministri, zakoni, partneri, karta, kronika. Otvorenu temu možeš vratiti na stol sve do odgovora. “Sljedeća tema” vodi ravno do iduće. Kad je obavezno gotovo, otključava se gumb “Dalje”. Novosti na početku razdoblja govore što se dogodilo u prošlom.</p>
   <h2>Rokovi i šutnja</h2><p>Obavezno se mora riješiti prije “Dalje”: proračun, krize, afere, glasanja i izbori. Sve ostalo možeš ostaviti. Na kartici piše koliko tema još čeka i što se gubi ako ostane bez odgovora. Kad rok istekne, tema se riješi sama, a ishod stoji u Novostima. Neke zanemarene teme prerastu u krizu, aferu ili ultimatum.</p>
-  <h2>Kampanja</h2><p>Osam tjedana odgovaraš na događaje, biraš temu i šalješ lidera na teren. Strelice uz odgovore pokazuju što se mijenja odmah. Odgođene posljedice stižu poslije i ne vide se unaprijed.</p>
+  <h2>Energija i vlastiti potezi</h2><p>Mjerač uz gumb “Dalje” pokazuje koliko energije imaš. Obavezne teme su besplatne, neobavezna tema stoji 1, a vlastiti potezi od 1 do 3. Potezi stoje u svakom području ispod tema, s cijenom, učinkom i rizikom. Neki se mogu ponoviti tek nakon stanke. Više energije donose složna stranka, dobra anketa ili javnost i imidž lidera, a dugo vladanje je troši. U sljedeće razdoblje prenosi se najviše 3. Dodirni mjerač: otvara se popis svih mogućih poteza i vidi se odakle energija dolazi. Svaki potez već nudi metu, a možeš odabrati i drugu.</p>
+  <h2>Što se zna, a što naslućuje</h2><p>Rejting je bez ankete samo raspon, a raspoloženje partnera i snaga oporbe samo riječ. Naručena anketa (područje Mediji) na tri razdoblja otkriva točne brojke. Izvidi otkrivaju što oporba sprema. Ruke u Saboru uvijek su točne.</p>
+  <h2>Kampanja</h2><p>Osam tjedana odgovaraš na događaje, biraš temu i vučeš vlastite poteze: dolaske na teren, oglase, skupove, spotove, gostovanja. Strelice uz odgovore pokazuju što se mijenja odmah. Odgođene posljedice stižu poslije i ne vide se unaprijed.</p>
   <h2>Izbori i pregovori</h2><p>Kampanja daje ocjenu od 0 do 100, a ocjena mandate. Nijedna lista ne može sama do 76. Imaš šest krugova da skupiš potpise, a protivnik pregovara u isto vrijeme.</p>
   <h2>Vladanje</h2><p>Mandat traje 16 tromjesečja. Pazi na Sabor, Javnost, Proračun i Bruxelles. BDP pokazuje koliko je Hrvatska blizu prosjeku EU-a (100). Oznaka “Rast kasnije” znači da će odluka za jednu do dvije godine ubrzati ili usporiti gospodarstvo. Usporedba s drugim državama je u području Vanjska politika i EU, a ministre mijenjaš u području Vlada.</p>
   <h2>Zakoni</h2><p>Reforme i zakoni trebaju 76 glasova. Prije glasanja vidiš tko je za, tko protiv, a tko neodlučan. Ustupci donose glasove, ali koštaju.</p>
   <h2>Stranka</h2><p>Suparnik u stranci skuplja delegate kad su Javnost i jedinstvo niski. Izbori za vodstvo su svake četiri godine, a mogu doći i ranije. Broj delegata vidiš u području Stranka i partneri.</p>
   <h2>Ciljevi, protivnik i stare odluke</h2><p>Na početku mandata biraš tri cilja, a na kraju ih birači ocjenjuju. Vođa oporbe sprema poteze: u području Mediji piše što se šuška. Važne odluke vraćaju se godinama kasnije, uz podsjetnik što je odlučeno.</p>
-  <h2>Oporba</h2><p>Izgubljeni izbori, propali pregovori ili izglasano nepovjerenje nisu kraj. Iz oporbe napadaš ministre, predlažeš zakone, udvaraš se partnerima Vlade i pišeš program. Potezi troše snagu stranke. Druga Vlada za to vrijeme mijenja državu koju ćeš naslijediti. I iz oporbe vodiš kampanje za lokalne, europske i predsjedničke izbore. Birači vole protutežu Vladi, pa je Pantovčak iz oporbe lakše osvojiti. Nakon dva poraza zaredom stranka bira vodstvo.</p>
+  <h2>Oporba</h2><p>Izgubljeni izbori, propali pregovori ili izglasano nepovjerenje nisu kraj. Iz oporbe napadaš ministre, predlažeš zakone, udvaraš se partnerima Vlade i pišeš program. I ti potezi troše energiju. Druga Vlada za to vrijeme mijenja državu koju ćeš naslijediti. I iz oporbe vodiš kampanje za lokalne, europske i predsjedničke izbore. Birači vole protutežu Vladi, pa je Pantovčak iz oporbe lakše osvojiti. Nakon dva poraza zaredom stranka bira vodstvo.</p>
   <h2>Kraj</h2><p>Partiju završavaš sam ili je završava poraz u stranci. Bodove nose mandati, tromjesečja na vlasti, reforme, ispunjena obećanja, ciljevi i stanje države. Oporba nosi manje.</p>
   <h2>Spremanje</h2><p>Igra se sama sprema u ovom pregledniku nakon svakog poteza.</p></div>${footer(button('Natrag', 'natrag'))}`;
 }
@@ -82,7 +86,7 @@ export function preparation(s, ui) {
   if (step === 0) {
     const all = D.partneri.partneri.filter((x) => x.lista === p.lista);
     return `<div class="list">${dots}${title(s.mandat > 1 ? 'Nova kampanja' : 'Predizborna koalicija', `Odaberi najviše ${D.partneri.najvise} partnera. Svaki donosi glasove i svaki nešto traži.`)}
-    ${s.mandat > 1 ? `<p class="obavijest">Četiri godine su prošle. Birači ocjenjuju vaš mandat: polazna anketa je ${num(s.rejting, 1)} %.</p>` : ''}
+    ${s.mandat > 1 ? `<p class="obavijest">Četiri godine su prošle. Birači ocjenjuju vaš mandat: polazna anketa je ${rating(s)}.</p>` : ''}
     ${all.map((x) => { const on = ui.partneri.includes(x.id); return `<button type="button" class="kartica izbor ${on ? 'on' : ''}" aria-pressed="${on}" data-a="partner" data-v="${x.id}" ${!on && ui.partneri.length >= D.partneri.najvise ? 'disabled' : ''}>${person(x.lik, `<small class="oznaka">${esc(x.naziv)}</small>`)}<p>“${esc(x.citat)}”</p><p><b>Traži:</b> ${esc(x.trazi)}</p>${chips({ rejting: x.rejting, jedinstvo: x.jedinstvo })}<small>Najmanje mandata +${x.minimum}, jači u ${x.jedinica}. jedinici</small></button>`; }).join('')}</div>${footer(button(ui.partneri.length ? 'Dalje' : 'Dalje bez partnera', 'korak', 1))}`;
   }
   if (step === 1) {
@@ -131,7 +135,10 @@ export function result(s, e) {
 export function after(s, label = 'Dalje') {
   const free = label === 'Dalje' && s.razdoblje && s.otvorena && !s.red.some((x) => x.k !== 'provjera') && !s.ekran.prekid;
   if (!free) return footer(button(label, 'nastaviKorak'));
-  const more = s.inbox.length > 1;
+  const rest = s.inbox.filter((x) => x.id !== s.otvorena);
+  const more = rest.some((x) => ready(s, x) && x.cijena <= s.energija.ima);
+  // Nothing required is left and nothing else can be opened, so the period may end from here.
+  if (!more && !rest.some((x) => x.obavezno)) return footer(button('Na radni stol', 'nastaviKorak', '', 'sporedni uski') + button(s.faza === 'kampanja' ? 'Završi tjedan' : 'Završi tromjesečje', 'zavrsiRazdoblje'));
   return footer(button(more ? 'Natrag' : 'Na radni stol', 'nastaviKorak', '', more ? 'sporedni uski' : 'glavni') + (more ? button('Sljedeća tema', 'sljedeca') : ''));
 }
 export function outcome(s) {
@@ -162,7 +169,9 @@ export function message(s) {
 // The body of an overview stands on its own screen at the end of a term and on the hub as news.
 export function weekBody(s, e) {
   const diff = e.poslije - e.prije;
-  return `<div class="kartica"><p class="velika-brojka">${num(e.poslije, 1)} % <small class="${diff >= 0 ? 'plus' : 'minus'}">${signed(Math.round(diff * 10) / 10)}</small></p>${pollChart(s)}</div>
+  // Without a poll only the direction is known.
+  const change = knows(s, 'anketa') ? signed(Math.round(diff * 10) / 10) : diff > 0.3 ? 'raste' : diff < -0.3 ? 'pada' : 'stoji';
+  return `<div class="kartica"><p class="velika-brojka">${rating(s)} <small class="${diff >= 0 ? 'plus' : 'minus'}">${change}</small></p>${pollChart(s)}</div>
   ${newsList(s, e.vijesti)}<details class="kartica"><summary>Što je pomaknulo anketu</summary>${e.stavke.map((n) => `<div class="stavka"><span>${esc(n.tekst)}</span>${chips(n.promjene)}</div>`).join('')}</details>`;
 }
 export const week = (s) => `<div class="list">${title(`Kraj ${s.tjedan}. tjedna`, 'Nova anketa je stigla.')}${unanswered(s, s.ekran.zanemareno)}${weekBody(s, s.ekran)}</div>${footer(button(s.tjedan < 8 ? 'Sljedeći tjedan' : 'Prema sučeljavanju', 'dalje'))}`;

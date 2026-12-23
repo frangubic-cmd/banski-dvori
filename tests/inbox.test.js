@@ -55,16 +55,18 @@ test('the inbox holds exactly what the old queue would bring', async (t) => {
     const s = Game.upgrade(stanje);
     Game.next(s);
     const now = [...s.red, ...s.inbox.flatMap((x) => [x.ref, ...(x.ref.lanac || [])])].map((x) => `${x.k}${x.id ? `:${x.id}` : ''}`);
-    const want = ocekivano.filter((k) => !['provjera', 'tjedan', 'tromjesecje', 'tromjesecjeOporbe'].includes(k));
+    // The ground, laws, reforms and the work of the opposition are now own moves paid with energy.
+    const want = ocekivano.filter((k) => !['provjera', 'tjedan', 'tromjesecje', 'tromjesecjeOporbe', 'teren', 'zakoni', 'reforma', 'oporbaRad'].includes(k));
     // A favour, an empty treasury or frozen funds may join from the check of the situation.
     assert.deepEqual(now.filter((k) => k !== 'provjera' && !k.startsWith('posebni:x-')).sort(), want.filter((k) => !k.startsWith('posebni:x-')).sort());
   }
 });
 test('saves from the middle of an old queue go on in the hub', async () => {
   for (const [name, old] of Object.entries(await fixture('saves-queue'))) {
-    const waiting = old.red.filter((x) => !['provjera', 'tjedan', 'tromjesecje', 'tromjesecjeOporbe', 'lokalniPlan'].includes(x.k)).length;
+    const waiting = old.red.filter((x) => !['provjera', 'tjedan', 'tromjesecje', 'tromjesecjeOporbe', 'lokalniPlan', 'oporbaRad'].includes(x.k)).length;
     const s = Game.upgrade(structuredClone(old));
-    assert.deepEqual(s.ekran, old.ekran);
+    // The screen of the opposition's old plan is gone; its moves stand on the hub.
+    assert.deepEqual(s.ekran, old.ekran.vrsta === 'oporbaRad' ? { vrsta: 'pregled' } : old.ekran);
     if (['debata', 'tromjesecje'].includes(name)) { assert.equal(s.razdoblje, false); assert.equal(s.inbox.length, 0); } else {
       assert.equal(s.razdoblje, true, name);
       assert.equal(s.inbox.length, waiting, name);

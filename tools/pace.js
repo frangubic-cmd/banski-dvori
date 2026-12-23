@@ -7,7 +7,7 @@ const n = Number(process.argv[2]) || 12;
 const level = process.argv[3] || 'normalno';
 const avg = (a, b) => (b ? (a / b).toFixed(1) : '-');
 const share = ([a, b]) => (b ? `${Math.round((100 * a) / b)}%` : '-');
-for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) for (const style of ['dobar', 'prosjecan']) {
+for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) for (const style of ['usmjeren', 'dobar', 'prosjecan']) {
   let screens = 0; let events = 0; let quarters = 0; let before = 0; let opp = 0; let oppQ = 0;
   const taps = {};
   const again = [[0, 0], [0, 0], [0, 0]];
@@ -15,7 +15,7 @@ for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) for (const style of ['dobar', 
     const seen = new Set();
     let last = null; let started = false;
     const count = tapCounter(taps);
-    play(p, i, style, { level, maxSteps: 2500, oporba: true, onStep: (s) => {
+    play(p, i, style, { level, maxSteps: 2500, oporba: true, onAct: (s, a) => { if (s.mandat <= 3) count.act(s, a); }, onStep: (s) => {
       const e = s.ekran;
       if (e === last || s.mandat > 3) return;
       last = e;

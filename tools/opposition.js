@@ -11,7 +11,7 @@ for (const p of ['HDZ', 'SDP', 'MOZEMO', 'MOST']) for (const style of (process.a
       const e = x.ekran;
       if (e === last) return;
       last = e;
-      if (x.faza === 'oporba' && e.vrsta !== 'ishod') screens++;
+      if (x.faza === 'oporba' && !['ishod', 'pregled'].includes(e.vrsta)) screens++;
       if (e.vrsta === 'tromjesecjeOporbe') quarters++;
       if (e.vrsta === 'oporbaPocetak') entered++;
       if (e.vrsta === 'padVlade') falls++;

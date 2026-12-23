@@ -1,10 +1,4 @@
 {
- "snaga": {
-  "pocetak": 4,
-  "prihod": 3,
-  "najvise": 7
- },
- "potezaPoTromjesecju": 2,
  "poraz": {
   "delegati": 80,
   "jedinstvo": -5,
@@ -20,49 +14,42 @@
   {
    "id": "ministar",
    "naziv": "Napadni ministra",
-   "snaga": 2,
    "budzet": 2,
    "opis": "Cilja najslabije područje Vlade. Ako uspije, Vlada i njezina stranka gube potporu."
   },
   {
    "id": "zakon",
    "naziv": "Predloži svoj zakon",
-   "snaga": 2,
    "budzet": 3,
    "opis": "Većina je njihova, ali nezadovoljni partneri znaju glasati i za dobar prijedlog."
   },
   {
    "id": "partner",
    "naziv": "Udvaraj se partneru Vlade",
-   "snaga": 2,
    "budzet": 1,
    "opis": "Partner se hladi prema Vladi i grije prema vama. Vaši to ne vole gledati."
   },
   {
    "id": "regije",
    "naziv": "Obiđi regije",
-   "snaga": 1,
    "budzet": 4,
    "opis": "Najsigurniji put do rejtinga. I do slavonskih ručkova."
   },
   {
    "id": "sjena",
    "naziv": "Gradi kabinet u sjeni",
-   "snaga": 1,
    "budzet": 2,
    "opis": "Ljudi za svaki resor. Diže imidž i olakšava povratak na vlast."
   },
   {
    "id": "program",
    "naziv": "Piši program",
-   "snaga": 2,
    "budzet": 3,
    "opis": "Svako poglavlje vrijedi u sljedećoj kampanji."
   },
   {
    "id": "nepovjerenje",
    "naziv": "Zatraži nepovjerenje Vladi",
-   "snaga": 4,
    "budzet": 3,
    "opis": "Ako Vlada izgubi većinu, pada. Ako preživi, ojačat će."
   }
@@ -250,10 +237,12 @@
    "Još jedno poglavlje programa. Lektorica je izbacila “iskorak” na šest mjesta."
   ],
   "nepovjerenjeNe": [
-   "Vlada je preživjela: protiv nje {ruke} ruku, trebalo je 76. Partneri su se slikali zajedno, prvi put od ljeta."
+   "Vlada je preživjela: protiv nje {ruke} ruku, trebalo je 76. Partneri su se slikali zajedno, prvi put od ljeta.",
+   "Glasanje je propalo sa {ruke} ruku. Dvojica su glasala i protiv i za, pa su ih zamolili da odluče."
   ],
   "nepovjerenjeDa": [
-   "Sabor je izglasao nepovjerenje Vladi sa {ruke} glasova. U ministarstvima se traže kutije."
+   "Sabor je izglasao nepovjerenje Vladi sa {ruke} glasova. U ministarstvima se traže kutije.",
+   "Protiv Vlade diglo se {ruke} ruku. Jedna je pripadala ministru, i to iz navike."
   ]
  },
  "odluke": [

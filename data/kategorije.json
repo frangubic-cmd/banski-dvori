@@ -38,11 +38,11 @@
   "koraci": {
     "tema": "teme", "teren": "teren", "reforma": "sabor", "zakoni": "sabor", "zakon": "sabor", "proracun": "proracun", "vodstvo": "stranka",
     "utrka": "izbori", "lokalniPlan": "izbori", "kandidat": "izbori", "utrkaDogadjaj": "izbori", "utrkaRezultat": "izbori", "krug": "izbori",
-    "oporbaRad": "potezi", "oporbaVodstvo": "stranka"
+    "oporbaVodstvo": "stranka"
   },
   "neobavezno": {
     "teren": 1, "nastup": 1, "nasumicni": 1, "sjecanje": 1, "nastavak": 2, "protivnik": 1, "konferencija": 1, "aktualni": 1, "predsjednik": 2,
-    "vanjska": 2, "rast": 2, "demografija": 2, "fiskalno": 2, "reforma": 1, "zakoni": 1, "oporbaRad": 1, "oporbaDogadjaj": 2,
+    "vanjska": 2, "rast": 2, "demografija": 2, "fiskalno": 2, "reforma": 1, "zakoni": 1, "oporbaDogadjaj": 2,
     "posebni:x-saveznik": 3, "posebni:x-fondovi": 2
   },
   "naslovi": {

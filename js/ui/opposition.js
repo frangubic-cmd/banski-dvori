@@ -7,11 +7,11 @@ import { party } from '../engine/text.js';
 import { SCENES } from './art.js';
 import { after, unanswered } from './screens.js';
 import { feed } from './feed.js';
-import { button, chips, esc, footer, num, person, signed } from './parts.js';
+import { knows } from '../engine/energy.js';
+import { button, chips, esc, footer, num, person, rating, signed } from './parts.js';
 
 const title = (t, sub = '') => `<div class="naslov"><h1>${esc(t)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div>`;
 const row = (name, value, small = '', tone = '') => `<div class="stavka"><span>${esc(name)}${small ? `<small>${esc(small)}</small>` : ''}</span><b class="${tone}">${esc(value)}</b></div>`;
-const percent = (x) => `${Math.round(x * 100)} %`;
 const dots = (n, max) => `${'●'.repeat(Math.max(0, Math.min(n, max)))}${'○'.repeat(Math.max(0, max - n))}`;
 
 // ---- After the loss -------------------------------------------------------
@@ -28,7 +28,7 @@ export function rivalsCard(s) {
   const o = s.oporba;
   return `<div class="kartica">${person(o.premijer, '<small class="oznaka">Vodi Vladu</small>', '')}${row(partyInfo(o.lista).naziv, o.mandati)}${Object.entries(o.partneri).map(([id, p]) => row(partyInfo(id).naziv, p.mandati, `${mood(p)}${p.naklonost ? ` · sklon vama ${dots(p.naklonost, 3)}` : ''}`)).join('')}${o.potpora ? row('Pojedinačni glasovi', o.potpora) : ''}${row('Ukupno', `${X.rivalHands(o)} / 76`)}</div>`;
 }
-const goalRow = (s) => (g) => { const now = X.goalNow(s, g); return row(X.goalTitle(g), X.goalMet(s, g) ? 'Na cilju' : 'U tijeku', `Sada: ${num(now, Number.isInteger(now) ? 0 : 1)}`, X.goalMet(s, g) ? 'plus' : ''); };
+const goalRow = (s) => (g) => { const now = X.goalNow(s, g); return row(X.goalTitle(g), g.id === 'rejting' && !knows(s, 'anketa') ? 'Pokazat će anketa' : X.goalMet(s, g) ? 'Na cilju' : 'U tijeku', `Sada: ${g.id === 'rejting' ? rating(s) : num(now, Number.isInteger(now) ? 0 : 1)}`, X.goalMet(s, g) ? 'plus' : ''); };
 
 export function start(s, ui) {
   const max = D.oporba.ciljeva;
@@ -39,28 +39,6 @@ export function start(s, ui) {
 }
 
 // ---- The quarter ----------------------------------------------------------
-const odds = (s, id) => ({ ministar: () => `Izgledi: ${percent(X.attackChance(s))}.`, zakon: () => `Izgledi: ${percent(X.lawChance(s))}.`, sjena: () => `Složeno ${s.oporba.sjena} od 4.`, program: () => `Napisano ${s.oporba.program} od 4.`,
-  nepovjerenje: () => { const o = X.noConfidenceOdds(s); return `Sigurnih ruku: ${o.ruke} od 76. Izgledi: ${percent(o.sansa)}.`; } }[id]?.() || '');
-function target(s, x) {
-  const list = x.id === 'zakon' ? D.teme.teme.map((t) => [t.id, t.naziv]) : x.id === 'partner' ? Object.entries(s.oporba.partneri).map(([id, p]) => [id, `${partyInfo(id).naziv} · ${mood(p).toLowerCase()}`]) : null;
-  if (!list) return '';
-  return `<div class="mete"><small>${x.id === 'zakon' ? 'O čemu je zakon?' : 'Kome se javljaš?'}</small>${list.map(([id, name]) => `<button type="button" class="${x.cilj === id ? 'on' : ''}" aria-pressed="${x.cilj === id}" data-a="metaPoteza" data-v="${x.id}:${id}">${esc(name)}</button>`).join('')}</div>`;
-}
-export function workPanel(s, ui) {
-  const r = D.oporba;
-  const o = s.oporba;
-  const spent = ui.rad.reduce((t, x) => t + X.move(x.id).snaga, 0);
-  const money = ui.rad.reduce((t, x) => t + X.move(x.id).budzet, 0);
-  const left = o.snaga - spent;
-  return `<div class="kartica snaga-stranke"><span>Snaga</span><b aria-label="Preostalo ${left} od ${r.snaga.najvise}">${dots(left, r.snaga.najvise)}</b></div>
-  ${r.potezi.map((p) => {
-    const x = ui.rad.find((y) => y.id === p.id);
-    const why = x ? '' : X.blocked(s, p.id) || (ui.rad.length >= r.potezaPoTromjesecju ? 'Već su odabrana dva poteza.' : p.snaga > left ? 'Nema dovoljno snage.' : p.budzet > s.budzet - money ? 'Nema dovoljno novca.' : '');
-    return `<div class="potez ${x ? 'on' : ''}"><button type="button" class="kartica izbor ${x ? 'on' : ''}" aria-pressed="${Boolean(x)}" data-a="radOporbe" data-v="${p.id}" ${why ? 'disabled' : ''}><strong>${esc(p.naziv)}</strong><span class="cijena">Snaga ${p.snaga} · Budžet ${p.budzet}</span><p>${esc(p.opis)}</p><small>${esc(why || odds(s, p.id))}</small></button>${x ? target(s, x) : ''}</div>`;
-  }).join('')}${button(ui.rad.length ? `Kreni (${ui.rad.length})` : 'Odmori stranku (+1 snaga)', 'kreniOporba', '', `${ui.rad.length ? 'glavni' : 'sporedni'} razmak`)}`;
-}
-// The old screen of its own, for saves that stand on it.
-export const work = (s, ui) => `<div class="list">${title('Što radi oporba?', `Do ${D.oporba.potezaPoTromjesecju} poteza u tromjesečju. Snaga stranke obnavlja se po ${D.oporba.snaga.prihod}.`)}${workPanel(s, ui)}</div>`;
 export function workResult(s) {
   const e = s.ekran;
   if (e.odmor) return `<div class="poruka">${SCENES.ured()}<div class="tijelo"><h1>Mirno tromjesečje</h1><p>Stranka se odmara. Klub je prvi put ručao za istim stolom i nitko nije ustao prije kave.</p></div></div>${after(s)}`;

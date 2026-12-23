@@ -55,7 +55,7 @@ test('when every event was played, only one of the oldest comes back', () => {
 });
 test('finishing a half-done reform counts as the full reform', () => {
   let done = 0;
-  for (const p of PARTIES) for (let i = 1; i <= 8; i++) play(p, i, 'nasumican', { level: 'lako', maxSteps: 900, onStep: (s) => {
+  for (const p of PARTIES) for (let i = 1; i <= 8; i++) play(p, i, i % 2 ? 'rast' : 'nasumican', { level: 'lako', maxSteps: 900, onStep: (s) => {
     const e = s.ekran;
     if (e.vrsta === 'ishod' && e.podvrsta === 'nastavak' && e.odabir === 0 && D.dogadjaj[e.dogadjaj].dovrsava) { done++; assert.equal(s.reforme.filter((r) => r.tema === D.dogadjaj[e.dogadjaj].dovrsava).length, 1); assert.equal(s.reforme.find((r) => r.tema === D.dogadjaj[e.dogadjaj].dovrsava).razina, 1); }
   } });

@@ -28,7 +28,8 @@ function draw(state, chance) {
   const ids = Object.keys(D.resori.afere);
   let free = ids.filter((id) => !a.bile.includes(id));
   if (!free.length) { a.bile = []; free = ids; }
-  const weight = (id) => WEIGHT[traits(state, state.kabinet[ministry(id)], ministry(id)).rizik];
+  const checked = (id) => ((state.energija.revizije[ministry(id)] || 0) > state.energija.razdoblje ? D.akcije.revizija.rizik : 1); // an audit was there
+  const weight = (id) => checked(id) * WEIGHT[traits(state, state.kabinet[ministry(id)], ministry(id)).rizik];
   const total = free.reduce((s, id) => s + weight(id), 0);
   // Risky cabinets meet an affair about twice as often as careful ones.
   if (rand(state) > chance(total, free.length)) return false;

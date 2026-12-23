@@ -9,6 +9,7 @@ import * as A from './affairs.js';
 import * as F from './followups.js';
 import * as O from './opponent.js';
 import { questionTime } from './question.js';
+import { growsWorse, price } from './neglect.js';
 
 // ---- Drawing the event of a step in advance --------------------------------
 const from = (pool, kind) => (state) => ({ id: drawEvent(state, pool), kind });
@@ -74,11 +75,11 @@ function classify(item) {
   const own = D.dogadjaj[ref.dog?.id || ref.id];
   const rok = own?.rok ?? D.kategorije.neobavezno[`${item.vrsta}:${ref.id}`] ?? D.kategorije.neobavezno[item.vrsta] ?? 0;
   if (!rok) return;
-  Object.assign(item, { obavezno: false, rok, zadano: own?.zanemareno ? own.id : item.vrsta, eskalacija: own?.zanemareno?.eskalacija?.vrsta || null });
+  Object.assign(item, { obavezno: false, rok, zadano: own?.zanemareno ? own.id : item.vrsta, eskalacija: own?.zanemareno?.eskalacija?.vrsta || null, cijena: D.akcije.energija.tema });
 }
 export function addItem(state, raw, { nakon = null } = {}) {
   const ref = prepare(state, raw);
-  const item = { id: `i${++state.brojStavki}`, kategorija: categoryOf(state, ref), vrsta: raw.k, ref, obavezno: true, rok: null, zadano: null, eskalacija: null, nakon, cijena: null };
+  const item = { id: `i${++state.brojStavki}`, kategorija: categoryOf(state, ref), vrsta: raw.k, ref, obavezno: true, rok: null, zadano: null, eskalacija: null, nakon, cijena: 0 };
   classify(item);
   state.inbox.push(item);
   return item;
@@ -101,7 +102,9 @@ export const ready = (state, item) => !item.nakon || !state.inbox.some((x) => x.
 export const current = (state) => state.inbox.find((x) => x.id === state.otvorena) || null;
 export const required = (state) => state.inbox.filter((x) => x.obavezno);
 // Things change while an item waits: a partner may leave, a promise may be kept.
-const stands = (state, item) => (item.vrsta === 'protivnik' ? O.moveDue(state) : item.vrsta === 'nastavak' ? F.stillDue(state, item.ref.id) : true);
+// A new president brings other questions than the one before.
+const samePresident = (state, id) => !id || (D.dogadjaj[id]?.vrsta === 'naklonost') === (state.predsjednik.odnos === 'nas');
+const stands = (state, item) => (item.vrsta === 'protivnik' ? O.moveDue(state) : item.vrsta === 'nastavak' ? F.stillDue(state, item.ref.id) : item.vrsta === 'predsjednik' ? samePresident(state, item.ref.id) : true);
 
 // The event behind an item as it would open now, or null.
 export function preview(state, item) {
@@ -148,8 +151,10 @@ export function record(state, naslov, odgovor, promjene = null) {
 // The next open item: what is required first, then the same category, then the nearest deadline.
 export function nextItem(state, kategorija = null) {
   const order = D.kategorije.faze[state.faza] || [];
-  const score = (x) => (x.obavezno ? 0 : 200) + (x.kategorija === kategorija ? 0 : 100) + (x.rok || 0) * 20 + order.indexOf(x.kategorija);
-  return state.inbox.filter((x) => ready(state, x)).sort((a, b) => score(a) - score(b))[0] || null;
+  // Among topics that may wait, the one whose silence costs most comes first.
+  const urgency = (x) => 60 - Math.min(40, 5 * Object.values(price(state, x)).reduce((t, v) => t + Math.abs(v), 0)) - (growsWorse(x) ? 20 : 0) + x.rok * 10;
+  const score = (x) => (x.obavezno ? 0 : 500 + urgency(x)) + (x.kategorija === kategorija ? 0 : x.obavezno ? 100 : 20) + order.indexOf(x.kategorija);
+  return state.inbox.filter((x) => ready(state, x) && x.cijena <= state.energija.ima).sort((a, b) => score(a) - score(b))[0] || null;
 }
 
 // ---- Saves made before the inbox ------------------------------------------

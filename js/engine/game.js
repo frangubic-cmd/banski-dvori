@@ -2,7 +2,7 @@
 // inbox.js. `red` holds what must follow at once; when it is empty, next() returns to the hub.
 // The whole game is one plain object, so it can be saved as JSON at any time.
 import { D, partyInfo } from './data.js';
-import { rand, shuffle, round1, round2, clamp } from './rng.js';
+import { pick, rand, shuffle, round1, round2, clamp } from './rng.js';
 import { party, fill } from './text.js';
 import { applyEffects, takeDueDelayed, parliamentHands } from './effects.js';
 import { answerEvent, openEvent } from './events.js';
@@ -16,6 +16,8 @@ import * as M from './midterm.js';
 import { affairDue, afterAffairAnswer, openAffair } from './affairs.js';
 import * as I from './inbox.js';
 import * as N from './neglect.js';
+import * as A from './actions.js';
+import * as E from './energy.js';
 import { review } from './finance.js';
 import * as Z from './laws.js';
 import * as L from './leadership.js';
@@ -75,7 +77,7 @@ function startWeek(state) {
   // The opponent's memory takes over the extra event in two weeks.
   const old = D.protivnik.pamti.tjedni.includes(state.tjedan) && O.remembers(state);
   const back = !old && state.mandat > 1 ? F.due(state, 'kampanja').find((x) => !waits(state, x.id)) : null;
-  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : back ? { k: 'nastavak', id: back.id } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' }, { k: 'teren' });
+  steps.push(old ? { k: 'sjecanje', vrsta: 'kampanja' } : back ? { k: 'nastavak', id: back.id } : { k: state.tjedan % 2 ? 'nasumicni' : 'nastup' });
   state.sazetak = [];
   begin(state, steps, due);
 }
@@ -95,6 +97,7 @@ function begin(state, steps, due) {
   const n = state.novosti?.svjeze ? state.novosti : null;
   if (n) delete n.svjeze;
   state.novosti = due.length ? { vrsta: 'pocetak', ...n, vijesti: [...(n?.vijesti || []), ...due] } : n;
+  E.startPeriod(state);
   steps.push(...N.escalations(state));
   I.openPeriod(state, steps.filter((x) => !FIRST.includes(x.k)));
   state.red = steps.filter((x) => FIRST.includes(x.k));
@@ -110,22 +113,48 @@ export const { nextItem } = I;
 
 export function openItem(state, id) {
   const item = state.inbox.find((x) => x.id === id);
-  if (state.ekran.vrsta !== 'pregled' || !item || !I.ready(state, item)) return false;
+  if (state.ekran.vrsta !== 'pregled' || !item || !I.ready(state, item) || !E.can(state, item.cijena)) return false;
+  if (item.cijena) { E.spend(state, item.cijena); item.placeno = item.cijena; }
   state.otvorena = id;
   state.red = (item.ref.lanac || []).map((x) => ({ ...x }));
   run(state, item.ref);
   return true;
 }
 // A question can be put back as long as nothing was decided.
-const OPENED = ['dogadjaj', 'tema', 'teren', 'zakoni', 'zakon', 'reforme', 'proracun', 'kandidat', 'oporbaRad', 'poruka'];
+const OPENED = ['dogadjaj', 'tema', 'teren', 'zakoni', 'zakon', 'reforme', 'proracun', 'kandidat', 'poruka'];
 export function canLeave(state) {
   const item = I.current(state);
   return Boolean(item) && !item.poceto && !state.ekran.prekid && OPENED.includes(state.ekran.vrsta);
 }
 export function leaveItem(state) {
   if (!canLeave(state)) return false;
+  // Nothing was decided, so the energy comes back.
+  const item = I.current(state);
+  if (item.placeno) { if (item.ref.akcija) A.refund(state, item.ref.akcija, item.placeno); else E.spend(state, -item.placeno); delete item.placeno; }
+  if (item.ref.akcija) state.inbox = state.inbox.filter((x) => x !== item);
   Object.assign(state, { otvorena: null, red: [], ekran: { vrsta: 'pregled' } });
   return true;
+}
+// The player's own moves. Laws and reforms have a screen of their own and are paid when something is chosen there.
+export function act(state, id, cilj = null) {
+  if (state.ekran.vrsta !== 'pregled') return false;
+  const a = A.action(state, id);
+  if (!a || A.blocked(state, id)) return false;
+  if (a.ekran === 'kabinet') return false;
+  if (!a.ekran) {
+    const done = A.perform(state, id, cilj);
+    if (!done) return false;
+    state.red.unshift({ k: 'provjera' });
+    next(state);
+    return done;
+  }
+  const item = I.addItem(state, { k: a.ekran === 'reforme' ? 'reforma' : 'zakoni', akcija: id });
+  Object.assign(item, { obavezno: false, rok: 1, cijena: 0 });
+  return openItem(state, item.id);
+}
+function payFor(state) {
+  const item = I.current(state);
+  if (item?.ref.akcija) item.placeno = A.pay(state, item.ref.akcija);
 }
 // Closes the period. The overview is one screen of the engine; advance() goes on to the next period,
 // where the same overview stands on the hub as news.
@@ -194,7 +223,6 @@ const STEPS = {
   reforma: (s) => { s.ekran = { vrsta: 'reforme' }; },
   proracun: (s, st) => { s.ekran = { vrsta: 'proracun', citanje: st.citanje || 1, plan: st.plan, propao: st.propao }; },
   // One overview a quarter: Eurostat, drift and the news that open the next quarter.
-  oporbaRad: (s) => X.openWork(s),
   oporbaVodstvo: (s) => { s.vodstvo.zadnje = absolute(s); X.openContestEvent(s); },
   tromjesecjeOporbe: (s) => X.closeQuarter(s),
   tromjesecje: (s, st) => {
@@ -242,19 +270,13 @@ function afterQueue(state) {
 }
 
 // ---- Theme, terrain -------------------------------------------------------
-export function pickTheme(state, id, dirtyId = null) {
+export function pickTheme(state, id) {
   const promjene = C.chooseTheme(state, id);
   (state.sazetak ??= []).push({ tekst: `Tema tjedna: ${D.tema[id].naziv}`, promjene });
   I.record(state, 'Tema tjedna', D.tema[id].naziv);
-  if (dirtyId) playDirty(state, dirtyId);
   next(state);
 }
-// A shortcut offered by the party's fixer. It does not wait for any item.
-export function playDirty(state, id) {
-  if (C.dirtyBlocked(state, id)) return false;
-  (state.sazetak ??= []).push({ tekst: 'Obavljen je i drugi posao, bolje je ne pitati kako', promjene: C.playDirty(state, id) });
-  return true;
-}
+// The old plan of the week, for saves that still have it.
 export function confirmTerrain(state, plan) {
   const promjene = C.applyTerrain(state, plan);
   (state.sazetak ??= []).push({ tekst: 'Lider na terenu i novac po jedinicama', promjene });
@@ -402,8 +424,7 @@ export function confirmCabinet(state, cabinet) {
 const waits = (state, id) => state.inbox.some((x) => x.vrsta === 'nastavak' && x.ref.id === id);
 function room(state, busy) {
   const calm = rand(state) < D.tempo.mirno;
-  const extra = level(state).dodatneTeme;
-  return Math.max(D.tempo.najmanje, (busy || calm ? D.tempo.mjestaMirno : D.tempo.mjesta) + (extra && rand(state) < extra ? 1 : 0) - state.inbox.length);
+  return Math.max(D.tempo.najmanje, (busy || calm ? D.tempo.mjestaMirno : D.tempo.mjesta) - state.inbox.length);
 }
 // Everyday events in order of importance. Those that do not fit are simply not told.
 function everyday(state, q) {
@@ -436,9 +457,7 @@ function startQuarter(state) {
   if (fiscal) steps.push({ k: 'fiskalno', id: fiscal });
   const contest = L.contestDue(state);
   const races = M.dueElections(state);
-  if (q % 4 === 1) steps.push({ k: 'reforma' });
   if (q % 4 === 2) steps.push({ k: 'proracunDogadjaj' }, { k: 'proracun' });
-  if (q % 4 === 3) steps.push({ k: 'zakoni' });
   // Party elections take the place of the growth event.
   if (contest) steps.push({ k: 'vodstvo', vrsta: contest });
   else if (q % 4 === 0) steps.push({ k: 'rast' });
@@ -449,10 +468,12 @@ function startQuarter(state) {
 
 export function startReform(state, tema) {
   if (!tema) { next(state); return; }
+  payFor(state);
   openEvent(state, D.tema[tema].reforma, { kind: 'reforma' });
 }
 export function proposeLaw(state, id) {
   if (!id) { next(state); return; }
+  payFor(state);
   toSabor(state, 'Novi zakon', () => Z.openLaw(state, id));
 }
 // The proposal is done and the vote becomes an item of its own, so the player can go and look for hands first.
@@ -494,7 +515,11 @@ export function submitBudget(state, plan) {
 }
 
 export function reshuffle(state, resor, id) {
-  return G.replaceMinister(state, resor, id);
+  if (A.blocked(state, 'rekonstrukcija')) return null;
+  A.pay(state, 'rekonstrukcija');
+  const promjene = G.replaceMinister(state, resor, id);
+  A.log(state, 'rekonstrukcija', { tekst: pick(state, A.action(state, 'rekonstrukcija').uspjehTekst), promjene });
+  return promjene;
 }
 
 // ---- New term -------------------------------------------------------------
@@ -542,12 +567,6 @@ export function localPlan(state, counties) { I.record(state, 'Lokalni izbori', '
 export const enterOpposition = X.enter;
 export const endHere = (state) => finish(state, state.ekran.uzrok);
 export function oppositionGoals(state, ids) { X.chooseGoals(state, ids); next(state); }
-export function oppositionWork(state, plan) {
-  started(state);
-  X.work(state, plan);
-  const { stavke } = state.ekran;
-  I.record(state, 'Potezi oporbe', stavke.map((x) => x.naziv).join(', ') || 'Stranka se odmara.', stavke[0]?.promjene);
-}
 // After the government fell: try to build a majority in the same Sabor, or go to the voters.
 export function newMajority(state) {
   I.clearInbox(state);

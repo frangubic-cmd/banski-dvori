@@ -8,6 +8,8 @@ Igra je fikcija. Likovi su nadahnuti javnim ulogama, a događaji, afere i izjave
 
 - **Radni stol**: svaki tjedan i svako tromjesečje počinju na istom mjestu. Vidiš vrpcu s onim što dolazi, stanje i područja (Vlada, Sabor, Proračun, Mediji...). Sam biraš čime ćeš početi.
 - **Obavezno i neobavezno**: krize i proračun moraš riješiti, a ostalo može čekati do roka. Šutnja ima svoju cijenu, a zanemareni problem može narasti.
+- **Energija i vlastiti potezi**: 41 potez, od sjednice Vlade u županiji do skupa na trgu. Svaki ima cijenu, učinak, a neki i rizik. Energije nikad nema za sve.
+- **Nejasne brojke**: rejting je raspon, a raspoloženje partnera riječ, dok ne naručiš anketu.
 - **Izbori između izbora**: lokalni, europski i predsjednički, u pravim godinama.
 - **Javne financije**: deficit, javni dug i mogući postupak Europske komisije.
 - **Sastav Vlade**: sam biraš ministre prema stručnosti, odanosti i riziku od afere.
@@ -60,6 +62,15 @@ To se radi jednom:
 5. Pričekaj minutu ili dvije i otvori link iznad.
 
 Poslije toga svaka promjena na grani `main` sama stiže u igru.
+
+## Kako se igra
+
+1. Pogledaj vrpcu na vrhu i pročitaj Novosti.
+2. Riješi obavezne teme (crvena brojka). One su besplatne.
+3. Potroši energiju. Neobavezna tema stoji 1, a vlastiti potez od 1 do 3. Dodirni **Potezi** uz mjerač energije i vidjet ćeš sve što možeš učiniti.
+4. Pritisni **Dalje**. Do 3 neiskorištene energije prenosi se u sljedeće razdoblje.
+
+Ne možeš stići sve. Na kartici svake teme piše što gubiš ako je preskočiš.
 
 ## Spremanje
 
@@ -124,6 +135,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `kategorije.json` | područja na radnom stolu: naziv, ikona, koji događaji i koraci pripadaju kojem području i koje preglede pokazuje |
 | `zanemareno.json` | što se dogodi kad tema ostane bez odgovora: učinci i tekstovi po vrsti |
 | `eskalacije.json` | događaji u koje prerastu zanemarene teme |
+| `akcije.json` | energija i vlastiti potezi: cijene, stanke, učinci, rizik i tekstovi |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |
