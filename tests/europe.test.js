@@ -95,7 +95,7 @@ test('older saves get an economy and keep everything else', () => {
 
 test('growth decided at the end of a term is not lost', () => {
   let checked = false;
-  play('SDP', 2, 'dobar', { maxSteps: 900, onStep: (s) => {
+  for (let i = 1; i <= 8 && !checked; i++) play('SDP', i, 'dobar', { maxSteps: 900, onStep: (s) => {
     if (checked || s.ekran.vrsta !== 'tromjesecje' || s.vlada.tromjesecje !== 16) return;
     checked = true;
     const c = structuredClone(s);

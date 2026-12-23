@@ -92,7 +92,8 @@ const STEPS = {
   vijesti: (s, st) => { s.ekran = { vrsta: 'vijesti', stavke: st.due }; },
   tema: (s) => { s.ekran = { vrsta: 'tema' }; },
   fiksni: (s, st) => openEvent(s, st.id, { kind: 'kampanja' }),
-  nastavak: (s, st) => F.openFollowUp(s, st.id),
+  // A repeated decision earlier in the same quarter moves its follow-up to a later date.
+  nastavak: (s, st) => (F.stillDue(s, st.id) ? F.openFollowUp(s, st.id) : next(s)),
   posebni: (s, st) => openEvent(s, drawEvent(s, 'posebni', (e) => (e.okidac || e.id) === st.id), { kind: 'posebni', roles: st.roles, tokens: { ruke: s.vlada ? parliamentHands(s) : 0, ...st.tokens }, partner: st.partner }),
   nasumicni: (s) => openEvent(s, drawEvent(s, 'kampanja_nasumicni'), { kind: 'kampanja' }),
   nastup: (s) => openEvent(s, drawEvent(s, 'nastupi'), { kind: 'nastup' }),
@@ -119,6 +120,7 @@ const STEPS = {
   rast: (s) => openEvent(s, drawEvent(s, 'rast'), { kind: 'rast' }),
   eurostat: (s) => { s.ekran = eurostat(s); },
   utrka: (s, st) => M.openRace(s, st.vrsta),
+  lokalniPlan: (s) => M.openLocalPlan(s),
   utrkaDogadjaj: (s, st) => M.raceEvent(s, st.vrsta),
   utrkaRezultat: (s, st) => (st.vrsta === 'lokalni' ? M.localResult(s) : M.europeanResult(s)),
   kandidat: (s) => M.openCandidates(s),
@@ -487,6 +489,7 @@ export { upgrade };
 export function chooseGoals(state, ids) { Goals.chooseGoals(state, ids); next(state); }
 export function toPreparation(state) { state.ekran = { vrsta: 'priprema', korak: 0, novi: true }; }
 export const chooseCandidate = M.chooseCandidate;
+export function localPlan(state, counties) { M.chooseLocalPlan(state, counties); next(state); }
 
 // ---- Opposition -----------------------------------------------------------
 export const enterOpposition = X.enter;

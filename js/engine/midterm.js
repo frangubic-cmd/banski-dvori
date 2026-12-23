@@ -10,6 +10,9 @@ import { note } from './chronicle.js';
 import { leaveCabinet } from './government.js';
 import { party, roleHolder } from './text.js';
 import { absolute } from './time.js';
+import { camp, count, dhondt, headOf, holdLocal, ofCamp, strength } from './local.js';
+
+export { dhondt };
 
 export { absolute };
 const opposition = (state) => state.faza === 'oporba';
@@ -30,16 +33,17 @@ export function dueElections(state) {
 }
 export function raceSteps(vrsta) {
   const events = Array.from({ length: D.izbori[vrsta].dogadjaja }, () => ({ k: 'utrkaDogadjaj', vrsta }));
+  if (vrsta === 'lokalni') return [{ k: 'utrka', vrsta }, { k: 'lokalniPlan' }, ...events, { k: 'utrkaRezultat', vrsta }];
   return vrsta === 'predsjednicki' ? [{ k: 'kandidat' }, ...events, { k: 'krug', krug: 1 }]
     : [{ k: 'utrka', vrsta }, ...events, { k: 'utrkaRezultat', vrsta }];
 }
 
 const INTRO = {
-  lokalni: { naslov: 'Lokalni izbori', tekst: 'Svibanj je. Dvadeset županija, Zagreb i još tri velika grada biraju vlast, a svi će rezultat čitati kao ocjenu Vlade. Pred vama su tri odluke.' },
+  lokalni: { naslov: 'Lokalni izbori', tekst: 'Svibanj je. Biraju se župani, gradonačelnici, načelnici i sva vijeća, od Zagreba do najmanje općine. Svi će rezultat čitati kao ocjenu Vlade.' },
   europski: { naslov: 'Izbori za Europski parlament', tekst: 'Lipanj je. Hrvatska bira dvanaest zastupnika. Lista ispod pet posto ostaje bez mjesta. Pred vama su dvije odluke.' },
 };
 const INTRO_OPP = {
-  lokalni: { naslov: 'Lokalni izbori', tekst: 'Svibanj je. Dvadeset županija, Zagreb i još tri velika grada biraju vlast. Za oporbu je to prva prilika da negdje opet pobijedi. Pred vama su tri odluke.' },
+  lokalni: { naslov: 'Lokalni izbori', tekst: 'Svibanj je. Biraju se župani, gradonačelnici, načelnici i sva vijeća, od Zagreba do najmanje općine. Za oporbu je to prva prilika da negdje opet pobijedi.' },
   europski: { naslov: 'Izbori za Europski parlament', tekst: 'Lipanj je. Hrvatska bira dvanaest zastupnika, a birači rado šalju Vladi razglednicu. Pred vama su dvije odluke.' },
 };
 export function openRace(state, vrsta) {
@@ -77,7 +81,6 @@ function shares(state, base, own, delta, noise) {
   for (const k of rest) now[k] = (weight[k] * left) / sum;
   return Object.fromEntries(Object.entries(now).map(([k, v]) => [k, round1(v)]));
 }
-const winner = (u) => Object.keys(u).reduce((a, b) => (u[b] > u[a] ? b : a));
 
 function finishRace(state, vrsta, ocjena, extra) {
   const promjene = applyEffects(state, (opposition(state) ? D.izbori[vrsta].oporba : D.izbori[vrsta])[ocjena], { soften: false });
@@ -85,32 +88,30 @@ function finishRace(state, vrsta, ocjena, extra) {
   if (ocjena === 'lose') changeRelation(state, party(state).rival, -5);
   state.medjuizbori.push({ vrsta, ocjena, mandat: state.mandat, q: state.vlada.tromjesecje, ...extra.zapis });
   const local = vrsta === 'lokalni';
-  note(state, 'izbori', `${local ? 'Lokalni izbori' : 'Europski izbori'}: osvojeno ${extra.osvojeno} od ${local ? '21 županije' : '12 mjesta'} (${{ dobro: 'dobar rezultat', osrednje: 'osrednji rezultat', lose: 'loš rezultat' }[ocjena]}).`);
+  note(state, 'izbori', `${local ? 'Lokalni izbori' : 'Europski izbori'}: osvojeno ${local ? `${extra.sada.z} od 20 županija, ${extra.sada.g} od 128 gradova i ${extra.sada.o} od 428 općina` : `${extra.osvojeno} od 12 mjesta`} (${{ dobro: 'dobar rezultat', osrednje: 'osrednji rezultat', lose: 'loš rezultat' }[ocjena]}).`);
   state.utrka = null;
   state.ekran = { vrsta: 'izboriRezultat', izbori: vrsta, ocjena, promjene, ...extra };
 }
 
+// Where the leader spends the campaign: up to three counties.
+export function openLocalPlan(state) {
+  state.ekran = { vrsta: 'lokalniPlan', snaga: strength(state, party(state).lista) };
+}
+export function chooseLocalPlan(state, counties) {
+  state.utrka.tezista = counties.filter((k) => D.karta.zupanije[k]).slice(0, D.izbori.lokalni.tezista);
+}
 export function localResult(state) {
   const own = party(state).lista;
   const delta = swing(state);
-  const run = (x) => { const u = shares(state, x.udjeli, own, delta, 3.5); return { kod: x.kod, naziv: x.naziv, udjeli: u, pobjednik: winner(u), prije: winner(x.udjeli) }; };
-  const zupanije = D.izbori.zupanije.map(run);
-  // Zagreb is a county and a city, so it is counted once.
-  const zagreb = zupanije.find((z) => z.kod === 'GZ');
-  const gradovi = D.izbori.gradovi.map((g) => (g.kod === 'zagreb' ? { ...zagreb, kod: 'zagreb', naziv: 'Zagreb' } : run(g)));
-  const osvojeno = zupanije.filter((z) => z.pobjednik === own).length;
-  finishRace(state, 'lokalni', grade(delta), { zupanije, gradovi, osvojeno, prije: zupanije.filter((z) => z.prije === own).length, zapis: { osvojeno } });
+  const { before, now } = holdLocal(state, own, own === 'HDZ' ? 'LIJEVI' : 'HDZ', delta, state.utrka.tezista || [], summerYear(state) + 1);
+  const a = count(before);
+  const b = count(now);
+  const mine = (c) => ({ z: ofCamp(c.z, own), g: ofCamp(c.g, own), o: ofCamp(c.o, own), v: ofCamp(c.v, own) });
+  const sada = mine(b);
+  const promjena = D.lokalno.filter((_, i) => (camp(headOf(before, i).lista) === own) !== (camp(headOf(now, i).lista) === own)).length;
+  finishRace(state, 'lokalni', grade(delta), { sada, prije: mine(a), promjena, stranke: b, osvojeno: sada.z, zapis: { osvojeno: sada.z, sada } });
 }
 
-export function dhondt(votes, seats, threshold) {
-  const result = Object.fromEntries(Object.keys(votes).map((k) => [k, 0]));
-  const inside = Object.keys(votes).filter((k) => votes[k] >= threshold);
-  for (let i = 0; i < seats; i++) {
-    const best = inside.reduce((a, b) => (votes[b] / (result[b] + 1) > votes[a] / (result[a] + 1) ? b : a));
-    result[best]++;
-  }
-  return result;
-}
 export function europeanResult(state) {
   const e = D.izbori.europski;
   const delta = swing(state);

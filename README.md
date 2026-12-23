@@ -119,6 +119,7 @@ U glavnom izborniku otvori **Vlastita imena**. U svaki red upiši ime iz igre, z
 | `nastavci.json` | događaji koji se vraćaju zbog starih odluka |
 | `oporba.json` | pravila oporbe, potezi, odluke druge Vlade i ciljevi |
 | `oporba_dogadjaji.json` | događaji dok si u oporbi |
+| `lokalno.json` | županije, gradovi i općine: čelnici, vijeća i rezultati izbora 2025. (izmijenjena imena) |
 | `posebni.json` | udar u stranci, ultimatumi, razotkrivanja |
 | `partneri.json`, `pregovori.json` | partneri i njihovi zahtjevi |
 | `stranke.json`, `teme.json` | stranke, rasponi mandata i teme |

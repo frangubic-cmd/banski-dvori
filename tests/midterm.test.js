@@ -29,9 +29,9 @@ test('all three elections are played, give valid results and lead to a new presi
     const e = s.ekran;
     if (e.vrsta === 'izboriRezultat') {
       kinds[e.izbori] = (kinds[e.izbori] || 0) + 1;
-      if (e.izbori === 'lokalni') { assert.equal(e.zupanije.length, 21); assert.equal(e.gradovi.length, 4); }
+      if (e.izbori === 'lokalni') { assert.equal(s.lokalno.celnici.length, 576); assert.ok(e.sada.z <= 20 && e.sada.g <= 128 && e.sada.o <= 428); }
       else assert.equal(Object.values(e.mjesta).reduce((a, b) => a + b, 0), 12);
-      for (const u of e.udjeli ? [e.udjeli] : e.zupanije.map((z) => z.udjeli)) assert.ok(Math.abs(Object.values(u).reduce((a, b) => a + b, 0) - 100) < 0.6);
+      for (const u of e.udjeli ? [e.udjeli] : []) assert.ok(Math.abs(Object.values(u).reduce((a, b) => a + b, 0) - 100) < 0.6);
     }
     if (e.vrsta === 'krug' && e.kraj) { relations.add(s.predsjednik.odnos); assert.equal(s.predsjednik.lik, e.redom[0].lik); assert.ok(!Object.values(s.kabinet).includes(s.predsjednik.lik)); }
     if (e.podvrsta === 'pantovcak' && e.vrsta === 'dogadjaj') assert.equal(D.dogadjaj[e.id].vrsta, s.predsjednik.odnos === 'nas' ? 'naklonost' : 'kohabitacija');

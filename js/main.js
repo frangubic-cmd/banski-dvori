@@ -11,6 +11,7 @@ import { reached } from './engine/chronicle.js';
 import { partyVote } from './ui/leadership.js';
 import { law, lawList, lawVote } from './ui/laws.js';
 import { chooseGoals, judgement } from './ui/goals.js';
+import * as Loc from './ui/local.js';
 import * as Mid from './ui/midterm.js';
 import * as Opp from './ui/opposition.js';
 import { header } from './ui/parts.js';
@@ -29,13 +30,14 @@ function resetUi() {
   if (e?.vrsta === 'ciljevi') ui = { ciljevi: [] };
   if (e?.vrsta === 'oporbaPocetak') ui = { ciljevi: [] };
   if (e?.vrsta === 'oporbaRad') ui = { rad: [] };
+  if (e?.vrsta === 'lokalniPlan') ui = { tezista: [] };
   if (e?.vrsta === 'zakon') ui = { ustupci: [] };
   if (e?.vrsta === 'teren') ui = { plan: structuredClone(e.plan), jedinica: Math.max(0, e.plan.findIndex((p) => p.posjet)) };
   if (e?.vrsta === 'proracun') ui = { proracun: e.plan ? { ...e.plan } : { ...Object.fromEntries(D.resori.resori.map((r) => [r.id, 0])), porezi: 0 } };
 }
 
-const PAGES = { menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), stanje: () => S.overview(state, ui) };
-const SCREENS = { priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, ciljevi: chooseGoals, ocjenaMandata: judgement, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending, poraz: Opp.defeat, oporbaPocetak: Opp.start, oporbaRad: Opp.work, oporbaIshod: Opp.workResult, tromjesecjeOporbe: Opp.quarter, padVlade: Opp.fallen, ocjenaOporbe: Opp.judged };
+const PAGES = { lokalno: () => Loc.localPower(state, ui), menu: S.menu, imena: () => S.ownNames(ui), europa: () => europeScreen(state), pomoc: S.help, spremljeno: () => S.saves(ui, state), izbornik: S.gameMenu, kronika: () => chronicle(state, ui), postignuca: achievementList, predaja: S.confirmQuit, stranka: () => S.partySelect(ui), stanje: () => S.overview(state, ui) };
+const SCREENS = { lokalniPlan: Loc.plan, priprema: S.preparation, tema: S.theme, dogadjaj: S.event, ishod: S.outcome, vijesti: S.news, poruka: S.message, teren: S.terrain, tjedan: S.week, izbornaNoc: S.electionNight, pregovori: S.talks, sastanak: S.meeting, sastav: forming, stranacki: partyVote, ciljevi: chooseGoals, ocjenaMandata: judgement, zakoni: lawList, zakon: law, glasanje: lawVote, reforme: S.reforms, proracun: S.budget, eurostat: eurostatScreen, kandidat: Mid.candidate, krug: Mid.round, izboriRezultat: Mid.raceResult, tromjesecje: S.quarter, kraj: S.ending, poraz: Opp.defeat, oporbaPocetak: Opp.start, oporbaRad: Opp.work, oporbaIshod: Opp.workResult, tromjesecjeOporbe: Opp.quarter, padVlade: Opp.fallen, ocjenaOporbe: Opp.judged };
 
 function render(toTop = true) {
   const page = overlay.at(-1);
@@ -93,6 +95,13 @@ const ACTIONS = {
   filtar: (f) => { ui.filtar = f || ''; render(false); },
   postignuca: () => open('postignuca'),
   predaja: () => open('predaja'),
+  lokalno: () => { ui.zupanija = null; ui.mjesto = null; open('lokalno'); },
+  lokalnoSve: () => { ui.zupanija = null; render(); },
+  lokalnoZupanija: (k) => { if (k === 'GZ') ui.mjesto = Loc.countyIndex(k); else ui.zupanija = k; render(); },
+  lokalnoMjesto: (i) => { ui.mjesto = i; if (overlay.at(-1) === 'lokalno') render(); else { ui.izravno = true; open('lokalno'); } },
+  lokalnoNatrag: () => { ui.mjesto = null; if (ui.izravno) { ui.izravno = false; overlay.pop(); } render(); },
+  teziste: (k) => { ui.tezista = toggle(ui.tezista, k, D.izbori.lokalni.tezista); render(false); },
+  potvrdiTezista: () => play(() => Game.localPlan(state, ui.tezista)),
   natrag: () => { overlay.pop(); render(); },
   glavni: () => { overlay = ['menu']; render(); },
   tezina: (id) => { ui.tezina = id; render(false); },

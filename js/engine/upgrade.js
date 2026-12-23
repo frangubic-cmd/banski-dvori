@@ -36,5 +36,7 @@ export function upgrade(state) {
   state.oporbaZaredom ??= 0;
   for (const k of ['oporba', 'oporbaZakoni', 'oporbaCiljevi', 'srusene', 'povratci']) state.brojac[k] ??= 0;
   state.medjuizbori ??= [];
+  // Local power after elections in the game; null means the starting point from the data.
+  state.lokalno ??= null;
   return state;
 }

@@ -114,3 +114,6 @@ textarea{width:100%;font:16px/1.3 ui-monospace,Menlo,monospace;padding:10px;bord
 .ocjena{margin-top:14px;text-align:center;border:3px double var(--gold)}
 @media (prefers-reduced-motion:no-preference){.ulaz>*{animation:ulaz .22s ease-out}@keyframes ulaz{from{opacity:0}}}
 @media (max-width:350px){.traka{gap:8px;font-size:12px}.plocica{left:170px}h1{font-size:25px}.mreza{grid-template-columns:1fr}}
+/* Local power */
+.vijece-mjesta{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.vijece-mjesta i{width:16px;height:16px;border-radius:50%}.izbor .tocka{margin-right:6px}
+.redak{width:100%;text-align:left;background:none;border-width:0 0 1px;border-radius:0;color:inherit;font:inherit;box-shadow:none;min-height:44px;cursor:pointer}.redak span{min-width:0}.redak small{display:block;color:var(--soft);overflow-wrap:anywhere}.redak .desno{flex:none;font-variant-numeric:tabular-nums}.imena{font-size:15px;line-height:1.45;margin:6px 0 0;overflow-wrap:anywhere}.lokalna .ljestvica{font-size:14px}.lokalna .ljestvica td:first-child{overflow-wrap:anywhere}

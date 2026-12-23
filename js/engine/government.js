@@ -186,7 +186,7 @@ export function replacements(state, resor) {
   const busy = new Set([...Object.values(state.kabinet), p.lider, p.rival, state.predsjednik.lik, ...Object.values(p.osoblje)]);
   const fired = state.smijenjeni || [];
   const free = eligible(state, resor).filter((id) => !busy.has(id));
-  return [...free.filter((id) => !fired.includes(id)), ...free.filter((id) => fired.includes(id))].slice(0, 8).map((id) => D.lik[id]);
+  return [...free.filter((id) => !fired.includes(id)), ...free.filter((id) => fired.includes(id))].map((id) => D.lik[id]);
 }
 function appoint(state, resor, newId) {
   state.smijenjeni = [...(state.smijenjeni || []).filter((id) => id !== newId), state.kabinet[resor]];

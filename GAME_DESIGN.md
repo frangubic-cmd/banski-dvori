@@ -288,6 +288,17 @@ Rules in `js/engine/opposition.js`, numbers and texts in `data/oporba.json`, 29 
 - Local, European and presidential elections are full races here too: the same steps as in government, with `oporba` variants of the events. In such a quarter there are no everyday opposition events. An unpopular government, the player's rating above the usual one and unity help the opposition. If the parliament is dissolved early, elections on the way to spring are still played (`waitForSpring`).
 - Presidential elections favour the camp outside the government (`predsjednicki.protuteza` in `data/izbori.json`). Bots win about 40–45 % of them from government and about 70 % from opposition. A friendly president raises partners' interest when the player collects a new majority.
 
+### Local power and party people
+
+`data/lokalno.json` holds the real starting point: 20 counties, 128 cities (Zagreb is both) and 428 municipalities, with the head, first-round percentages, run-off and every council list. The source is the official result of the 2025 local elections. All 7115 councillors and every candidate have altered names.
+
+- `js/engine/local.js` runs all 576 races for a head and all councils (5 % threshold, D'Hondt over the real number of seats). The start of each race is its own result from last time, so HDZ stays weak in Istria and SDP in Lika.
+- The national swing moves each unit (`lokalni.osjetljivost`), a county has a common mood (`regija`), and each race has its own noise (`nemir`). Without a majority there is a run-off, where other voters go to the nearer side.
+- Before the vote the player picks up to three counties for the campaign (`lokalniPlan`): `teziste` points there, `tezisteDrugdje` less elsewhere.
+- The result shows county heads, mayors, municipal heads and councillors against the time before. The page "Lokalna vlast" in the menu goes from the map to every council. New seats go to made-up people from the same county.
+- `state.lokalno` is null until the first local elections in the game, which means the data as it is.
+- `likovi.json` has 151 party people without an office at the start (`kadar`). Lists for a ministry show the player's party first, then allies, then up to five outside experts.
+
 ## 8. New term
 
 Starting poll = base poll + (public − 48) × 0.12. Score bonus = (public − 48) × 0.45 (from −18 to 14) − 11 per term governed in a row + result of the goals − the programme of the opponent. After opposition see 7q.

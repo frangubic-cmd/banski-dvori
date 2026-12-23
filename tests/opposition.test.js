@@ -69,7 +69,9 @@ test('the other government changes the country and its parties stay in range', (
   assert.equal(s.oporba.odluke.length, new Set(s.oporba.odluke).size);
 });
 test('early elections come in spring and the calendar goes on without a jump', () => {
-  const s = at('SDP', 1, 'dobar', (x) => x.ekran.vrsta === 'padVlade' && x.vlada.tromjesecje < 12);
+  // Without a local or presidential race on the way to spring.
+  const direct = (x) => { const c = structuredClone(x); Game.earlyElection(c); return c.mandat === x.mandat + 1; };
+  const s = at('SDP', 1, 'dobar', (x) => x.ekran.vrsta === 'padVlade' && x.vlada.tromjesecje < 12 && direct(x));
   const m = s.mandat;
   const now = absolute(s);
   Game.earlyElection(s);

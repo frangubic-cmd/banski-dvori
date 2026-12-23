@@ -59,14 +59,20 @@ test('all people, roles and tokens exist', () => {
 test('no real surname from the mapping file appears in game data or code', async () => {
   const root = new URL('../', import.meta.url);
   const map = JSON.parse(await readFile(new URL('data/mapiranje_imena.json', root))).imena;
-  assert.equal(map.length, 100);
+  // Surnames of the first hundred are strict. People added later share common surnames with
+  // others, so for them the whole name must not appear.
+  const later = map.filter((m) => m.kadar);
+  assert.equal(map.length - later.length, 100);
   const files = (await readdir(new URL('data/', root))).filter((f) => f !== 'mapiranje_imena.json').map((f) => `data/${f}`)
     .concat((await readdir(new URL('js/', root), { recursive: true })).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`));
-  const surnames = [...new Set(map.flatMap((m) => m.stvarnoIme.split(' ').slice(1)))];
+  const surnames = [...new Set(map.filter((m) => !m.kadar).flatMap((m) => m.stvarnoIme.split(' ').slice(1)))];
   const hits = [];
   for (const f of files) {
-    const t = await readFile(new URL(f, root), 'utf8');
+    let t = await readFile(new URL(f, root), 'utf8');
+    // Names of two municipalities are also surnames.
+    if (f.endsWith('lokalno.json')) t = t.replace(/"n":"[^"]*"/g, '');
     for (const s of surnames) if (new RegExp(`(?<!\\p{L})${s}(a|u|om|em)?(?!\\p{L})`, 'u').test(t)) hits.push(`${f}: ${s}`);
   }
+  for (const f of files) { const t = await readFile(new URL(f, root), 'utf8'); for (const m of later) if (new RegExp(`(?<!\\p{L})${m.stvarnoIme}(?!\\p{L})`, 'u').test(t)) hits.push(`${f}: ${m.stvarnoIme}`); }
   assert.deepEqual(hits, []);
 });

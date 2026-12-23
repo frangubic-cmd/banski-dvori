@@ -7,9 +7,9 @@ import { regionalSupport } from '../js/engine/government.js';
 import { countyMap, nightMap } from '../js/ui/map.js';
 
 await load();
-test('all 21 counties are drawn and belong to the same district as in the election data', () => {
+test('all 21 counties are drawn and are the ones in the local election data', () => {
   assert.equal(Object.keys(D.karta.zupanije).length, 21);
-  for (const z of D.izbori.zupanije) assert.equal(D.karta.zupanije[z.kod].jedinica, z.jedinica, z.kod);
+  assert.deepEqual([...new Set(D.lokalno.map((u) => u.z))].sort(), Object.keys(D.karta.zupanije).sort());
   assert.equal((countyMap('x', (kod) => ({ boja: '#000', opis: kod })).match(/<path/g) || []).length, 21);
 });
 test('regional support stays close to the national number', () => {

@@ -112,3 +112,7 @@
 | Follow-ups wait during opposition and are still forgotten after 24 quarters | Their texts speak to the government. |
 | The camp outside the government starts ahead in presidential elections, but does not always win | Voters like a counterweight; a certain result would leave nothing to play for. |
 | Most in opposition may back the presidential candidate of the big party next to it | Its own candidate starts far behind. |
+| Names of councillors and local heads are altered and the real ones are not stored in the repository | Most are not national public figures. Only public results are used. |
+| Local elections start from the result in each unit, not from national polls | The strength of parties by region is the point of local elections. |
+| Independent lists are one group in the tables | There are hundreds of them, each in one town. |
+| The mapping test checks whole names, not surnames, for people added later | With hundreds of people common surnames repeat. |

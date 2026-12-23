@@ -38,6 +38,7 @@ export function due(state, where = 'vladanje') {
   state.nastavci = state.nastavci.filter((x) => age(x) <= LIMIT);
   return state.nastavci.filter((x) => (D.dogadjaj[x.id].gdje || 'vladanje') === where && (where === 'kampanja' ? age(x) >= 4 : x.kad <= now)).sort((a, b) => a.kad - b.kad);
 }
+export const stillDue = (state, id) => { const x = state.nastavci.find((y) => y.id === id); return Boolean(x) && today(state) - state.odluke.find((d) => d.id === x.od).kad >= 4; };
 export function openFollowUp(state, id) {
   const x = state.nastavci.find((y) => y.id === id);
   const d = state.odluke.find((y) => y.id === x.od);

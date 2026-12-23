@@ -122,6 +122,7 @@ export function play(partyId, seed, plan, { maxSteps = 6000, onStep, level = 'no
         Game.startReform(s, open.length && rnd() < 0.8 ? open[0].id : null);
         break;
       }
+      case 'lokalniPlan': Game.localPlan(s, Object.entries(e.snaga).sort((a, b) => b[1].udio - a[1].udio).slice(0, 3).map(([k]) => k)); break;
       case 'kandidat': Game.chooseCandidate(s, choose(e.kandidati, (c) => startingShare(c)).lik); break;
       case 'proracun': budget(s, style, rnd, growth); break;
       case 'poraz': if (oporba) Game.enterOpposition(s); else Game.endHere(s); break;

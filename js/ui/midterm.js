@@ -2,11 +2,10 @@
 import { D, partyInfo } from '../engine/data.js';
 import { candidateEffects, startingShare } from '../engine/midterm.js';
 import { jobTitle, party } from '../engine/text.js';
-import { countyMap } from './map.js';
+import { localResult } from './local.js';
 import { button, chips, esc, footer, num, person, portrait, successors } from './parts.js';
 
-const LOCAL = { naziv: 'Lokalne i nezavisne liste', boja: '#7d7d7d' };
-export const listInfo = (id) => (id === 'LOKALNI' ? LOCAL : id === 'OSTALI' ? { naziv: 'Ostale liste', boja: '#a9a294' } : partyInfo(id));
+export const listInfo = (id) => (id === 'OSTALI' ? { naziv: 'Ostale liste', boja: '#a9a294' } : partyInfo(id));
 const VERDICT = { dobro: 'Dobar rezultat za Vladu', osrednje: 'Ni pobjeda ni poraz', lose: 'Upozorenje Vladi' };
 const VERDICT_OPP = { dobro: 'Dobar rezultat za oporbu', osrednje: 'Ni pobjeda ni poraz', lose: 'Oporba nije uvjerila' };
 const TEXT_OPP = {
@@ -39,21 +38,9 @@ export function round(s) {
 
 export function raceResult(s) {
   const e = s.ekran;
-  const own = party(s).lista;
-  let body;
-  if (e.izbori === 'lokalni') {
-    const count = {};
-    for (const z of e.zupanije) count[z.pobjednik] = (count[z.pobjednik] || 0) + 1;
-    const line = (z) => `<tr class="${z.pobjednik === own ? 'hr' : ''}"><td>${esc(z.naziv)}</td><td><i class="tocka" style="background:${listInfo(z.pobjednik).boja}"></i>${esc(listInfo(z.pobjednik).naziv)}</td><td><b>${num(z.udjeli[z.pobjednik])} %</b></td></tr>`;
-    const table = (list) => `<div class="kartica"><table class="ljestvica rezultati"><thead><tr><th>Mjesto</th><th>Pobjednik</th><th>Glasovi</th></tr></thead><tbody>${list.map(line).join('')}</tbody></table></div>`;
-    const byCode = Object.fromEntries(e.zupanije.map((z) => [z.kod, z]));
-    const map = countyMap('Pobjednici po županijama', (kod) => { const z = byCode[kod]; const w = listInfo(z.pobjednik); return { boja: w.boja, opis: `${z.naziv}: ${w.naziv} ${num(z.udjeli[z.pobjednik])} %` }; });
-    body = `<div class="kartica">${map}<strong>Osvojene županije i Zagreb</strong><div class="trake">${Object.entries(count).sort((a, b) => b[1] - a[1]).map(([id, v]) => bar(id, v, 21)).join('')}</div><small>Vaša lista: ${e.osvojeno} od 21. Uobičajeno bi osvojila ${e.prije}.</small></div>
-    <h2>Četiri najveća grada</h2>${table(e.gradovi)}<h2>Županije</h2>${table(e.zupanije)}`;
-  } else {
-    const order = Object.entries(e.udjeli).sort((a, b) => b[1] - a[1]);
-    body = `<div class="kartica"><strong>Dvanaest mjesta u Europskom parlamentu</strong><div class="mjesta">${order.flatMap(([id]) => Array.from({ length: e.mjesta[id] || 0 }, () => `<i style="background:${listInfo(id).boja}" title="${esc(listInfo(id).naziv)}"></i>`)).join('')}</div>${order.filter(([id]) => e.mjesta[id]).map(([id]) => `<div class="stavka"><span><i class="tocka" style="background:${listInfo(id).boja}"></i>${esc(listInfo(id).naziv)}</span><b>${e.mjesta[id]}</b></div>`).join('')}</div>
+  if (e.izbori === 'lokalni') return localResult(s);
+  const order = Object.entries(e.udjeli).sort((a, b) => b[1] - a[1]);
+  const body = `<div class="kartica"><strong>Dvanaest mjesta u Europskom parlamentu</strong><div class="mjesta">${order.flatMap(([id]) => Array.from({ length: e.mjesta[id] || 0 }, () => `<i style="background:${listInfo(id).boja}" title="${esc(listInfo(id).naziv)}"></i>`)).join('')}</div>${order.filter(([id]) => e.mjesta[id]).map(([id]) => `<div class="stavka"><span><i class="tocka" style="background:${listInfo(id).boja}"></i>${esc(listInfo(id).naziv)}</span><b>${e.mjesta[id]}</b></div>`).join('')}</div>
     <h2>Glasovi u postocima</h2><div class="kartica trake">${order.map(([id, v]) => bar(id, v, 45)).join('')}<small>Prag je 5 %.</small></div>`;
-  }
-  return `<div class="list"><p class="rubrika">${e.izbori === 'lokalni' ? 'Lokalni izbori' : 'Izbori za Europski parlament'}</p><h1>${(s.faza === 'oporba' ? VERDICT_OPP : VERDICT)[e.ocjena]}</h1><p>${(e.izbori === 'europski' && e.ocjena === 'dobro' && s.faza === 'oporba' ? 'Birači su poslali Vladi razglednicu, a vama mjesta u Bruxellesu.' : (s.faza === 'oporba' ? TEXT_OPP : TEXT)[e.ocjena])}</p>${chips(e.promjene)}${body}</div>${footer(button('Dalje', 'dalje'))}`;
+  return `<div class="list"><p class="rubrika">Izbori za Europski parlament</p><h1>${(s.faza === 'oporba' ? VERDICT_OPP : VERDICT)[e.ocjena]}</h1><p>${(e.izbori === 'europski' && e.ocjena === 'dobro' && s.faza === 'oporba' ? 'Birači su poslali Vladi razglednicu, a vama mjesta u Bruxellesu.' : (s.faza === 'oporba' ? TEXT_OPP : TEXT)[e.ocjena])}</p>${chips(e.promjene)}${body}</div>${footer(button('Dalje', 'dalje'))}`;
 }

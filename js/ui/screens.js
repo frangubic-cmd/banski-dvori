@@ -10,7 +10,7 @@ import { eurostatCard } from './europe.js';
 import { quartersText } from '../engine/ending.js';
 import { SCENES, coat, hemicycle, sceneFor } from './art.js';
 import { SLOTS, load, names } from '../save.js';
-import { candidateCard, traitLine } from './cabinet.js';
+import { candidateCard, candidateGroups, traitLine } from './cabinet.js';
 import { chronicleList } from './chronicle.js';
 import { goalCard, goalRows } from './goals.js';
 import { overview as oppositionOverview } from './opposition.js';
@@ -61,7 +61,7 @@ export function ownNames(ui) {
   ${button('Spremi imena', 'spremiImena')}${button('Vrati izvorna imena', 'vratiImena', '', 'sporedni')}</div>${footer(button('Natrag', 'natrag', '', 'sporedni'))}`;
 }
 export function gameMenu() {
-  return `<div class="list">${title('Izbornik')}${button('Nastavi', 'natrag')}${button('Kronika', 'kronika', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}${button('Spremi ili učitaj', 'spremljeno', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'sporedni')}${button('Glavni izbornik', 'glavni', '', 'sporedni')}${button('Povuci se iz politike', 'predaja', '', 'tekst')}</div>`;
+  return `<div class="list">${title('Izbornik')}${button('Nastavi', 'natrag')}${button('Kronika', 'kronika', '', 'sporedni')}${button('Lokalna vlast', 'lokalno', '', 'sporedni')}${button('Postignuća', 'postignuca', '', 'sporedni')}${button('Spremi ili učitaj', 'spremljeno', '', 'sporedni')}${button('Kako se igra', 'pomoc', '', 'sporedni')}${button('Glavni izbornik', 'glavni', '', 'sporedni')}${button('Povuci se iz politike', 'predaja', '', 'tekst')}</div>`;
 }
 export function confirmQuit() {
   return `<div class="list">${title('Povlačiš se?', 'Partija završava i odmah dobivaš završnu ocjenu.')}${button('Da, povlačim se', 'predajaDa', '', 'opasni')}${button('Ostajem', 'natrag', '', 'sporedni')}</div>`;
@@ -285,7 +285,7 @@ export function overview(s, ui) {
   }
   const may = s.vlada.rekonstrukcija !== s.vlada.tromjesecje && s.ekran.vrsta !== 'kraj';
   if (ui.resor) {
-    return `<div class="list">${title(D.resori.ministarstva[ui.resor], 'Tko dolazi umjesto dosadašnjeg ministra? Smijenjeni se neće razveseliti.')}${G.replacements(s, ui.resor).map((c) => candidateCard(s, c.id, ui.resor, 'zamijeni')).join('')}</div>${footer(button('Odustani', 'odaberiResor', '', 'sporedni'))}`;
+    return `<div class="list">${title(D.resori.ministarstva[ui.resor], 'Tko dolazi umjesto dosadašnjeg ministra? Smijenjeni se neće razveseliti.')}${candidateGroups(s, G.replacements(s, ui.resor).map((c) => c.id), (id) => candidateCard(s, id, ui.resor, 'zamijeni'))}</div>${footer(button('Odustani', 'odaberiResor', '', 'sporedni'))}`;
   }
   return `<div class="list">${title('Stanje Vlade', `${parliamentHands(s)} ruku u Saboru, potrebno 76.`)}${ui.novi ? `<p class="obavijest" role="status"><b>${esc(D.lik[ui.novi].ime)}</b>: ${esc(jobTitle(s, ui.novi))}</p>` : ''}${ui.promjene ? chips(ui.promjene) : ''}
   ${goalCard(s)}
