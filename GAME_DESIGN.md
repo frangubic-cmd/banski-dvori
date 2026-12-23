@@ -434,4 +434,4 @@ Measured with `node tools/survival.js 100`. Targets hold for the average of the 
 | Most | careful | 15.4 | 15.8 | 10.8 | 6.5 | 3.7 | 49.5 | 1% / 8% / 17% | 3.4 |
 | Most | average | 15.0 | 16.8 | 10.0 | 6.9 | 3.8 | 49.3 | 1% / 6% / 18% | 3.3 |
 
-Taps per quarter before the hub: 12 to 13.7, after the first phase 13.7 to 15.5, after the second 15.1 to 16. The goal of 8 to 12 taps for a focused player is **not** met in government (about 13.7) and in the campaign (13.6), it is in opposition (about 8). Crises, affairs and votes alone need about ten taps, two for every question. Going lower would mean fewer events.
+Taps per quarter before the hub: 12 to 13.7, after the first phase 13.7 to 15.5, after the second 15.1 to 16. The goal of 8 to 12 taps for a focused player is **not** met in government (about 13.7) and in the campaign (13.6), it is in opposition (about 8). Required topics alone need 8 to 10 taps a quarter and 9 a week, two for every question. Going lower would mean fewer events.

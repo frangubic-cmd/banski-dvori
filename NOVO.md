@@ -30,6 +30,6 @@ Koliko automatskih igrača preživi prvi mandat (100 partija po stranci, prosjek
 | Tromjesečje na vlasti | 12,0–13,7 | 13,6–13,7 | 15,6–16,1 |
 | Tromjesečje u oporbi | 8,8–9,6 | 7,9–8,2 | 10,7–11,2 |
 
-“Usmjereno” znači: sve obavezno i najviše dvije dodatne stvari. Cilj je bio 8 do 12 dodira po tromjesečju. U oporbi je postignut, a **u vladi i kampanji nije**. Tamo samo obavezna pitanja traže desetak dodira. Za manje bi trebalo smanjiti broj događaja.
+“Usmjereno” znači: sve obavezno i najviše dvije dodatne stvari. Cilj je bio 8 do 12 dodira po tromjesečju. U oporbi je postignut, a **u vladi i kampanji nije**. Tamo već samo obavezne teme traže 8 do 10 dodira, pa bi za manje trebalo smanjiti broj događaja.
 
 Usmjerena igra je brža, ali teža: na normalnoj težini prvi mandat preživi 57 % takvih igrača, a 90 % onih koji pažljivo potroše svu energiju.
