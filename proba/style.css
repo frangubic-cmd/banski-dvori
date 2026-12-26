@@ -1,0 +1,88 @@
+/* Same look as the main game (css/style.css): dark chamber on top, paper below. */
+:root{color-scheme:light;--ink:#1f2433;--night:#1b2130;--soft:#5a5650;--paper:#efe5d0;--card:#fffaf0;--line:#d5c6a6;--red:#a02f26;--green:#2f6b45;--yes:#86cf9b;--maybe:#e9b949;--no:#465069;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;min-width:0}#rad,#tijelo{min-height:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:19px}h2{font-size:21px}h3{font-size:19px}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:left}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #2f6fb8;outline-offset:2px}
+.plus{color:var(--green)}.minus{color:var(--red)}
+#app{height:100%;display:flex;flex-direction:column}
+#rad{flex:1;display:flex;flex-direction:column;background:var(--paper)}
+#tijelo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left));display:grid;gap:12px;align-content:start}
+
+/* chamber */
+#vrh{position:relative;background:var(--night);color:#f6eedd;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.red{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.red span{color:#c9c1b0;font-size:14px;white-space:nowrap}
+.dvorana{position:relative;margin:2px auto 0;width:min(100%,330px,38vh)}
+.dvorana svg{display:block;width:100%;overflow:visible}
+.s{transition:fill .35s,stroke .35s}.s.za{fill:var(--yes);stroke:var(--yes)}.s.mozda{fill:none;stroke:var(--maybe)}.s.ne{fill:var(--no);stroke:var(--no)}
+.broj{position:absolute;left:0;right:0;bottom:-3px;text-align:center;line-height:1}
+.broj b{display:block;font:700 clamp(30px,6vh,44px)/1 var(--serif);font-variant-numeric:tabular-nums}.broj.dosta b{color:var(--yes)}
+.broj small{font-size:13px;color:#c9c1b0}
+.neodlucne{position:absolute;left:14px;top:calc(38px + env(safe-area-inset-top));font-size:13px;line-height:1.2;color:var(--maybe)}.neodlucne b{display:block;font-size:19px}
+.klubovi{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:9px;text-align:center}
+.klubovi div{font-size:13px;line-height:1.2;color:#c9c1b0;position:relative}.klubovi b{display:block;color:#f6eedd;font-size:15px;font-variant-numeric:tabular-nums}
+.klubovi i{position:absolute;left:0;right:0;top:-15px;font-style:normal;font-weight:700;animation:gore 1.6s forwards}.klubovi .gor{color:var(--yes)}.klubovi .dol{color:#ff9d8f}
+@keyframes gore{0%{opacity:0;transform:translateY(8px)}15%,70%{opacity:1;transform:none}100%{opacity:0}}
+.mjere{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font-size:13px}.mjere span{display:flex;justify-content:space-between}.mjere b{font-variant-numeric:tabular-nums}
+.mjere i{display:block;position:relative;height:6px;margin-top:3px;border-radius:3px;background:#3a4359}.mjere u{display:block;height:100%;border-radius:3px;background:#ef8374;transition:width .4s}.mjere .ok u{background:var(--yes)}.mjere em{position:absolute;top:-2px;bottom:-2px;width:2px;background:#f6eedd}
+
+/* threat and tabs */
+.prijetnja{background:var(--red);color:#fff6ec;border-radius:10px;padding:11px 13px}.prijetnja.mirna{background:#2f5a43}
+.prijetnja h3{margin:1px 0 3px}.prijetnja p{font-size:15px}.prijetnja small{font-size:14px}.prijetnja p+p{margin-top:4px}
+.dug{background:#f6dfa4;border:2px solid var(--ink);border-radius:10px;padding:12px 13px}.dug p{margin:4px 0 9px}
+nav{position:sticky;top:-12px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);margin:0 -14px;padding:6px 14px 0;border-bottom:2px solid var(--ink)}
+nav button{min-height:44px;border:0;background:none;text-align:center;font-weight:650;border-radius:8px 8px 0 0}nav button[aria-pressed=true]{background:var(--ink);color:#fff6e4}
+nav small{font-size:13px;font-weight:400}
+
+/* cards */
+.kartica{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kartica>p{font-size:15px;color:var(--soft);margin-top:3px}
+.uvod{font-size:15px;color:var(--soft)}
+.opcije{display:grid;gap:7px;margin-top:9px}
+.opcija{display:block;width:100%;min-height:48px;padding:8px 11px;border:2px solid var(--line);border-radius:8px;background:none}
+.opcija b{display:block;line-height:1.3}.opcija span{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;font-variant-numeric:tabular-nums;margin-top:2px}
+.opcija[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff6e4}
+.opcija:disabled:not([aria-pressed=true]){opacity:.62;border-style:dashed}
+.spojevi{display:grid;gap:7px}.spoj{border-radius:8px;padding:9px 12px;background:#dfe7d6}.spoj.los{background:#f3d3c9}.spoj p{font-size:15px}
+.dogovor{display:flex;gap:7px}.dogovor .opcija{flex:1}
+.gumb{min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);font-weight:650;text-align:center}
+.gumb.glavni{background:var(--ink);color:#fff6e4}.gumb.crveni{background:var(--red);border-color:var(--red);color:#fff6ec}.gumb:disabled{opacity:.5}
+.gumb small{display:block;font-weight:400;font-size:13px;line-height:1.2}
+.izlazi{display:flex;flex-wrap:wrap;gap:7px}.izlazi .gumb{flex:1 1 130px}
+.glava{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.glava span{font-size:14px;white-space:nowrap}
+
+/* ministers */
+.ministri{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ministar{padding:0 0 6px;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:center;overflow:hidden;font-size:14px;line-height:1.2}
+.ministar svg{display:block;width:100%;height:auto;margin-bottom:5px}.ministar b{display:block}.ministar small{font-size:13px;color:var(--soft)}
+.ministar[aria-pressed=true]{border-color:var(--ink);background:#f7e6bb;box-shadow:0 3px 0 var(--ink)}.ministar.radi svg{opacity:.55}
+.vjestine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;font-size:14px}.vjestine i{display:flex;gap:3px;margin-top:3px}.vjestine u{flex:1;height:8px;border-radius:2px;background:#dccfb2}.vjestine .on{background:var(--ink)}
+.mjesta{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
+.mjesto{min-height:66px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);line-height:1.25}
+.mjesto b{display:block}.mjesto span{font-size:14px;display:block}.mjesto[aria-pressed=true]{border-color:var(--ink);background:#f7e6bb}.mjesto.meta{border-color:var(--red)}
+.tko{font-size:14px;font-weight:650;color:#1d4a80}
+
+#dno{display:flex;gap:9px;padding:9px max(14px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border-top:2px solid var(--line);background:var(--paper)}#dno .gumb{flex:1}
+
+/* overlays */
+dialog{width:min(540px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:14px;padding:20px 18px;background:var(--card);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#10141fd9}dialog h2{font-size:27px;margin-bottom:8px}dialog>p{margin:0 0 10px}dialog>.gumb{width:100%;margin-top:14px}
+ul,ol{margin:0;padding:0;list-style:none}.zapis li{padding:8px 0 8px 26px;border-top:1px solid #e6dabd;position:relative;font-size:15px}.zapis li::before{content:"+";position:absolute;left:4px;font:700 20px/1.2 var(--serif);color:var(--green)}.zapis .minus::before{content:"−";color:var(--red)}.zapis li{color:var(--ink)}.zapis .bez::before{content:none}
+.koraci{counter-reset:k}.koraci li{counter-increment:k;padding:7px 0 7px 38px;position:relative}.koraci li::before{content:counter(k);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff6e4;text-align:center;font:700 15px/26px var(--serif)}
+dialog.noc{background:var(--night);color:#f6eedd;width:min(620px,calc(100% - 16px))}.noc .dvorana{width:100%;max-width:520px;margin-top:10px}.noc .broj b{font-size:clamp(44px,14vw,76px)}
+.noc .gumb{border-color:#f6eedd;color:var(--ink)}.noc .sada{min-height:26px;text-align:center;color:#c9c1b0;margin:10px 0 0}
+.naslovnica{border-block:3px double var(--ink);padding:12px 0;margin:4px 0 12px;font:700 clamp(25px,7vw,34px)/1.12 var(--serif)}
+.ocjene{display:grid;gap:7px;margin:12px 0}.ocjene li{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:8px;background:#f3d3c9}.ocjene .ok{background:#dfe7d6}.ocjene b{flex:none;width:52px}
+
+@media(min-width:900px){
+  #app{display:grid;grid-template-columns:minmax(380px,5fr) 7fr;grid-template-rows:100%}.neodlucne{font-size:16px;left:30px;top:84px}.neodlucne b{font-size:30px}
+  #vrh{padding:28px 30px;align-self:stretch}h1{font-size:30px}.red span{font-size:16px}
+  .dvorana{width:min(100%,560px);margin-top:34px}.broj b{font-size:76px}.broj small{font-size:16px}
+  .klubovi{margin-top:34px}.klubovi div{font-size:15px}.klubovi b{font-size:21px}.mjere{margin-top:30px;font-size:16px}.mjere i{height:10px}
+  #tijelo{padding:20px 28px}nav{margin:0 -28px;padding-inline:28px;top:-20px}#dno{padding-inline:28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.klubovi i{animation-duration:3s;animation-timing-function:steps(1)}}
