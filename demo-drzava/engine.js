@@ -1,5 +1,7 @@
-// Rules of the demo "Država kao stroj": eight levers held by six ministers, one term of 48 months.
+// Rules of the demo "Država kao stroj": eight levers held by six ministers. Elections,
+// parties and questions are in politika.js.
 // No drawing here, so that automatic players can test the balance (demo-drzava/bots.mjs).
+import * as Pol from './politika.js';
 import { STYLES, MINISTRIES, M, PEOPLE, P } from './ljudi.js';
 export { STYLES, MINISTRIES, M, PEOPLE, P };
 export const MONTHS = 48, WIN = 50, LIMIT = -3, MAX_POWER = 30;
@@ -69,7 +71,7 @@ export const MEASURES = [
 ];
 export const MJERA = Object.fromEntries(MEASURES.map((m) => [m.id, m]));
 
-function rnd(s) { s.sjeme = (s.sjeme + 0x6d2b79f5) | 0; let t = Math.imul(s.sjeme ^ (s.sjeme >>> 15), 1 | s.sjeme); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+export function rnd(s) { s.sjeme = (s.sjeme + 0x6d2b79f5) | 0; let t = Math.imul(s.sjeme ^ (s.sjeme >>> 15), 1 | s.sjeme); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 const shuffle = (s, a) => a.map((x) => [rnd(s), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 
 // Everything that pushes a dial or a group, with a name. The sum is where the value is heading,
@@ -77,20 +79,21 @@ const shuffle = (s, a) => a.map((x) => [rnd(s), x]).sort((x, y) => x[0] - y[0]).
 const outside = (s, id) => [
   ...s.sokovi.filter((k) => S[k.id].x[id]).map((k) => [S[k.id].naslov, S[k.id].x[id]]),
   ...s.stanja.filter((k) => STATE[k].x[id]).map((k) => [STATE[k].naziv, STATE[k].x[id]]),
+  ...s.utjecaji.filter((k) => k.x[id]).map((k) => [k.naziv, k.x[id]]),
   ...s.mjere.filter((k) => k.x[id]).map((k) => [MJERA[k.id].naziv, k.x[id]]),
 ];
 const from = {
-  saldo: (e, v, s) => [['Polazna točka', -1.7], ...LEVERS.map((l) => [l.naziv, e[l.id] * l.saldo]), ['Rast', 0.45 * (v.rast - 2.6)], ['Stanovništvo stari', -0.012 * s.mjesec]],
+  saldo: (e, v, s) => [['Polazna točka', -1.7], ...LEVERS.map((l) => [l.naziv, e[l.id] * l.saldo]), ['Rast', 0.45 * (v.rast - 2.6)], ['Stanovništvo stari', -0.012 * aged(s)]],
   rast: (e, v) => [['Polazna točka', 2.65], ['PDV', -0.16 * e.pdv], ['Porez na dohodak', -0.24 * e.dohodak], ['Ceste, pruge i škole', 0.42 * e.ulaganja], ['Plaće u javnom sektoru', 0.06 * e.place], ['Gradnja javnih stanova', 0.07 * e.stanovi], ['Visoka inflacija', -0.2 * Math.max(0, v.inflacija - 4)], ['Odlazak ljudi', -0.03 * (v.odlazak - 32)]],
   inflacija: (e, v) => [['Polazna točka', 3.5], ['PDV', 0.22 * e.pdv], ['Plaće u javnom sektoru', 0.28 * e.place], ['Mirovine', 0.2 * e.mirovine], ['Ceste, pruge i škole', 0.12 * e.ulaganja], ['Porez na dohodak', -0.12 * e.dohodak], ['Rast', 0.25 * (v.rast - 2.6)]],
   najam: (e, v) => [['Polazna točka', 9], ['Porez na prazne stanove', -1.5 * e.nekretnine], ['Gradnja javnih stanova', -1.25 * e.stanovi], ['Rast', 0.7 * (v.rast - 2.6)]],
-  cekanje: (e, v, s) => [['Polazna točka', 212], ['Zdravstvo', -25 * e.zdravstvo], ['Plaće u javnom sektoru', -6 * e.place], ['Stanovništvo stari', 0.4 * s.mjesec]],
+  cekanje: (e, v, s) => [['Polazna točka', 212], ['Zdravstvo', -25 * e.zdravstvo], ['Plaće u javnom sektoru', -6 * e.place], ['Stanovništvo stari', 0.4 * aged(s)]],
   odlazak: (e, v) => [['Polazna točka', 32], ['Cijene stanova', 0.9 * (v.najam - 9)], ['Rast', -2.6 * (v.rast - 2.6)], ['Porez na dohodak', 0.9 * e.dohodak], ['Plaće u javnom sektoru', -0.9 * e.place]],
-  umirovljenici: (e, v, s) => [['Polazna točka', 54], ['Mirovine', 6.5 * e.mirovine], ['Inflacija', -3 * (v.inflacija - 3.6)], ['Čekanje', -0.11 * (v.cekanje - 212)], ['Umor od vlasti', -0.13 * s.mjesec]],
-  radnici: (e, v, s) => [['Polazna točka', 54], ['Porez na dohodak', -4 * e.dohodak], ['PDV', -2 * e.pdv], ['Inflacija', -3 * (v.inflacija - 3.6)], ['Rast', 3.5 * (v.rast - 2.6)], ['Čekanje', -0.05 * (v.cekanje - 212)], ['Umor od vlasti', -0.13 * s.mjesec]],
-  javni: (e, v, s) => [['Polazna točka', 54], ['Plaće u javnom sektoru', 7 * e.place], ['Inflacija', -2.5 * (v.inflacija - 3.6)], ['Zdravstvo', 2 * e.zdravstvo], ['Umor od vlasti', -0.13 * s.mjesec]],
-  mladi: (e, v, s) => [['Polazna točka', 47], ['Cijene stanova', -2.2 * (v.najam - 9)], ['Odlazak prijatelja', -0.5 * (v.odlazak - 32)], ['Rast', 2 * (v.rast - 2.6)], ['Umor od vlasti', -0.13 * s.mjesec]],
-  poduzetnici: (e, v, s) => [['Polazna točka', 54], ['Porez na dohodak', -3.5 * e.dohodak], ['PDV', -2 * e.pdv], ['Porez na prazne stanove', -1.8 * e.nekretnine], ['Rast', 4 * (v.rast - 2.6)], ['Ceste, pruge i škole', 1.5 * e.ulaganja], ['Umor od vlasti', -0.13 * s.mjesec]],
+  umirovljenici: (e, v, s) => [['Polazna točka', 54], ['Mirovine', 6.5 * e.mirovine], ['Inflacija', -3 * (v.inflacija - 3.6)], ['Čekanje', -0.11 * (v.cekanje - 212)], ['Umor od vlasti', worn(s)]],
+  radnici: (e, v, s) => [['Polazna točka', 54], ['Porez na dohodak', -4 * e.dohodak], ['PDV', -2 * e.pdv], ['Inflacija', -3 * (v.inflacija - 3.6)], ['Rast', 3.5 * (v.rast - 2.6)], ['Čekanje', -0.05 * (v.cekanje - 212)], ['Umor od vlasti', worn(s)]],
+  javni: (e, v, s) => [['Polazna točka', 54], ['Plaće u javnom sektoru', 7 * e.place], ['Inflacija', -2.5 * (v.inflacija - 3.6)], ['Zdravstvo', 2 * e.zdravstvo], ['Umor od vlasti', worn(s)]],
+  mladi: (e, v, s) => [['Polazna točka', 47], ['Cijene stanova', -2.2 * (v.najam - 9)], ['Odlazak prijatelja', -0.5 * (v.odlazak - 32)], ['Rast', 2 * (v.rast - 2.6)], ['Umor od vlasti', worn(s)]],
+  poduzetnici: (e, v, s) => [['Polazna točka', 54], ['Porez na dohodak', -3.5 * e.dohodak], ['PDV', -2 * e.pdv], ['Porez na prazne stanove', -1.8 * e.nekretnine], ['Rast', 4 * (v.rast - 2.6)], ['Ceste, pruge i škole', 1.5 * e.ulaganja], ['Umor od vlasti', worn(s)]],
 };
 
 /* ---------- ministers ---------- */
@@ -116,7 +119,7 @@ function people(s, id) {
   if (!K[id]) for (const k of s.kritika) out.push([`Kritizira te: ${P[k.id].ime}`, -k.x * (k.do - s.mjesec) / k.traje]);
   return out;
 }
-const mood = (s, res, d) => { const m = s.min[res]; if (m.id) s.min = { ...s.min, [res]: { ...m, odnos: clamp(m.odnos + d, 0, 100) } }; };
+export const mood = (s, res, d) => { const m = s.min[res]; if (m.id) s.min = { ...s.min, [res]: { ...m, odnos: clamp(m.odnos + d, 0, 100) } }; };
 // Who likes a lever move and who does not. The same list is shown to the player and applied.
 export function reactions(s, id, to) {
   const d = to - s.p[id], res = holder(id), spend = L[id].skupina === 'rashodi', out = [];
@@ -126,7 +129,7 @@ export function reactions(s, id, to) {
 }
 export const ANGRY = 25, QUITS = 10;
 export const PEOPLE_COST = { imenuj: 4, prazno: 2, podrzi: 3, prioritet: 2 };
-export const candidates = (s, res) => PEOPLE.filter((x) => x.resor === res && x.id !== s.min[res].id && !s.bivsi.includes(x.id));
+export const candidates = (s, res) => PEOPLE.filter((x) => x.resor === res && !x.stranka && x.id !== s.min[res].id && !s.bivsi.includes(x.id));
 export const replaceCost = (s, res) => (s.min[res].id ? PEOPLE_COST.imenuj : PEOPLE_COST.prazno);
 // People who leave in anger criticise the government for a year; friends leave quietly.
 export function critic(s, res) {
@@ -138,10 +141,18 @@ export function appoint(s, res, id) {
   const c = replaceCost(s, res);
   if (s.snaga < c || !candidates(s, res).some((x) => x.id === id)) return false;
   s.snaga -= c;
+  if (P[s.min[res].id]?.stranka) Pol.feel(s, P[s.min[res].id].stranka, -40);
   leave(s, res);
   s.min = { ...s.min, [res]: { id, od: s.mjesec, odnos: 65, zelja: null, podrzan: 0 } };
   tell(s, `${P[id].ime} preuzima resor ${M[res].cega}`, 'mjera');
   return true;
+}
+// A partner's minister moves in; the previous one goes back to the bench without noise.
+export function install(s, res, id) { if (s.min[res].id !== id) s.min = { ...s.min, [res]: { id, od: s.mjesec, odnos: 60, zelja: null, podrzan: 0 } }; }
+export function vacate(s, res, loud = false) {
+  if (!s.min[res].id) return;
+  if (loud) leave(s, res); else if (!P[s.min[res].id].stranka) s.bivsi = [...s.bivsi, s.min[res].id];
+  s.min = { ...s.min, [res]: { id: null, od: s.mjesec, odnos: 50, zelja: null, podrzan: 0 } };
 }
 export function backBlocked(s, res) {
   if (!s.min[res].id) return 'Resor čeka ministra';
@@ -204,19 +215,28 @@ const RATE = { saldo: 0.6, rast: 0.22, inflacija: 0.25, najam: 0.2, cekanje: 0.2
 export const why = (s, id) => [...from[id](s.e, s.v, s), ...people(s, id), ...outside(s, id), ...(s.udar[id] && Math.abs(s.udar[id]) > 0.4 ? [['Svježi dojam', s.udar[id]]] : [])];
 const sum = (parts) => parts.reduce((t, [, x]) => t + x, 0);
 
-export function fresh(seed, obecanja = ['najam', 'cekanje']) {
+export function fresh(seed) {
   const zero = Object.fromEntries(LEVERS.map((l) => [l.id, 0]));
-  const s = { sjeme: seed | 0, mjesec: 0, p: { ...zero }, e: { ...zero }, v: { saldo: -1.7, rast: 2.6, inflacija: 3.5, najam: 9, cekanje: 212, odlazak: 32 },
+  const s = { sjeme: seed | 0, mjesec: 0, start: 0, mandat: 0, p: { ...zero }, e: { ...zero }, v: { saldo: -1.7, rast: 2.6, inflacija: 3.5, najam: 9, cekanje: 212, odlazak: 32 },
     b: Object.fromEntries(VOTERS.map((g) => [g.id, g.id === 'mladi' ? 47 : 54])), udar: {}, snaga: 12, sokovi: [], stanja: [], mjere: [], stanke: {},
-    manjak: 0, slabo: 0, kritika: [], bivsi: [], prioritet: null, prioritetDo: 0, zelje: [],
-    min: Object.fromEntries(MINISTRIES.map((m) => [m.id, { id: PEOPLE.find((x) => x.resor === m.id).id, od: -LEARN, odnos: 55, zelja: null, podrzan: 0 }])), obecanja, plan: [], vijesti: [], povijest: [], kraj: null };
-  const bad = shuffle(s, SHOCKS.filter((x) => x.los)).slice(0, 3), good = shuffle(s, SHOCKS.filter((x) => !x.los)).slice(0, 2);
-  s.plan = shuffle(s, [...bad, ...good]).map((x, i) => ({ id: x.id, mjesec: 6 + i * 8 + Math.floor(rnd(s) * 4) }));
-  const order = shuffle(s, MINISTRIES.map((m) => m.id));
-  s.zelje = [...order, ...order.slice(0, 1)].map((res, i) => ({ res, mjesec: 2 + i * 6 + Math.floor(rnd(s) * 3) }));
+    manjak: 0, slabo: 0, manjina: 0, kritika: [], bivsi: [], prioritet: null, prioritetDo: 0, zelje: [], plan: [], vijesti: [], povijest: [], kraj: null,
+    min: Object.fromEntries(MINISTRIES.map((m) => [m.id, { id: PEOPLE.find((x) => x.resor === m.id).id, od: -LEARN, odnos: 55, zelja: null, podrzan: 0 }])),
+    obecanja: [], partneri: {}, vlastiti: 63, utjecaji: [], odgodjeno: [], odgovori: [], bila: [], ceka: [], afereBile: [], arhiva: [], potpisi: [], ponuda: {} };
+  Pol.startCampaign(s);
   record(s);
   return s;
 }
+// Shocks and wishes of one term.
+export function schedule(s) {
+  const bad = shuffle(s, SHOCKS.filter((x) => x.los)).slice(0, 3), good = shuffle(s, SHOCKS.filter((x) => !x.los)).slice(0, 2);
+  s.plan = shuffle(s, [...bad, ...good]).map((x, i) => ({ id: x.id, mjesec: s.mjesec + 6 + i * 8 + Math.floor(rnd(s) * 4) }));
+  const order = shuffle(s, MINISTRIES.map((m) => m.id));
+  s.zelje = [...order, ...order.slice(0, 1)].map((res, i) => ({ res, mjesec: s.mjesec + 2 + i * 6 + Math.floor(rnd(s) * 3) }));
+}
+export const term = (s) => s.mjesec - s.start;
+export const left = (s) => MONTHS - term(s);
+const worn = (s) => -0.17 * (s.faza === 'vlada' ? term(s) : s.mandat ? MONTHS : 0) - 1.5 * Math.max(0, s.mandat - 1);
+const aged = (s) => Math.min(48, s.mjesec) + 0.4 * Math.max(0, s.mjesec - 48);
 export const support = (s) => VOTERS.reduce((t, g) => t + g.udio * s.b[g.id], 0);
 const record = (s) => { s.povijest = [...s.povijest, { ...s.v, ...s.b, podrska: support(s) }]; };
 export const income = (s) => (0.65 + support(s) / 100) * (s.stanja.includes('procedura') ? 0.5 : 1) + MINISTRIES.reduce((t, m) => t + (style(s, m.id).snaga || 0), 0);
@@ -234,14 +254,15 @@ export function costParts(s, id, to) {
 export const cost = (s, id, to) => (to === s.p[id] ? 0 : Math.max(1, costParts(s, id, to).reduce((t, [, x]) => t + x, 0)));
 export function set(s, id, to) {
   const d = to - s.p[id], c = cost(s, id, to);
-  if (!d || c > s.snaga || to < L[id].min || to > L[id].max) return false;
+  if (!d || c > s.snaga || to < L[id].min || to > L[id].max || (!s.proba && !Pol.allowed(s, id, to))) return false;
   s.snaga -= c;
   for (const x of reactions(s, id, to)) mood(s, x.res, x.d);
+  Pol.afterMove(s, id, d);
   s.p = { ...s.p, [id]: to };
   hit(s, Object.fromEntries(Object.entries(HIT[id]).map(([g, x]) => { const y = x * d; return [g, y < 0 ? y * 1.3 : y * 0.8]; })));
   return true;
 }
-const hit = (s, x) => { s.udar = { ...s.udar }; for (const [g, v] of Object.entries(x)) { s.udar[g] = (s.udar[g] || 0) + v; s.b = { ...s.b, [g]: clamp(s.b[g] + v * 0.6, 0, 100) }; } };
+export const hit = (s, x) => { s.udar = { ...s.udar }; for (const [g, v] of Object.entries(x)) { s.udar[g] = (s.udar[g] || 0) + v; s.b = { ...s.b, [g]: clamp(s.b[g] + v * 0.6, 0, 100) }; } };
 export function measureBlocked(s, id) {
   if ((s.stanke[id] || 0) > s.mjesec) return `Opet moguće za ${s.stanke[id] - s.mjesec} mj.`;
   return s.snaga < MJERA[id].cijena ? 'Premalo političke snage' : '';
@@ -255,19 +276,19 @@ export function measure(s, id) {
   if (m.udar) hit(s, m.udar);
   tell(s, m.naslov, 'mjera');
 }
-const tell = (s, tekst, vrsta) => { s.vijesti = [{ mjesec: s.mjesec, tekst, vrsta }, ...s.vijesti].slice(0, 40); };
+export const tell = (s, tekst, vrsta) => { s.vijesti = [{ mjesec: s.mjesec, tekst, vrsta }, ...s.vijesti].slice(0, 60); };
 
 export const speed = (s, l) => { const res = holder(l.id); return Math.min(0.8, l.brzina * (style(s, res).brzina || 1) * (s.prioritet === res ? 1.4 : 1)); };
 
 // One month. Returns news that should stop the clock.
 export function tick(s) {
-  if (s.kraj) return [];
+  if (s.faza !== 'vlada' || s.pitanje) return [];
   const news = [];
   const say = (tekst, vrsta, opis) => { tell(s, tekst, vrsta); news.push({ tekst, vrsta, opis }); };
   s.mjesec++;
   for (const x of s.plan) {
     if (x.mjesec - 2 === s.mjesec) tell(s, S[x.id].najava, 'najava');
-    if (x.mjesec === s.mjesec) { s.sokovi = [...s.sokovi, { id: x.id, do: s.mjesec + S[x.id].traje }]; say(S[x.id].naslov, S[x.id].los ? 'lose' : 'dobro', effects(S[x.id].x, S[x.id].traje)); }
+    if (x.mjesec === s.mjesec) { s.sokovi = [...s.sokovi, { id: x.id, do: s.mjesec + S[x.id].traje }]; say(S[x.id].naslov, S[x.id].los ? 'lose' : 'dobro', effects(S[x.id].x, S[x.id].traje)); if (!s.proba) Pol.onShock(s, x.id); }
   }
   s.sokovi = s.sokovi.filter((x) => x.do > s.mjesec);
   for (const m of s.mjere.filter((x) => x.do <= s.mjesec && MJERA[x.id].poslije && !x.kraj)) s.mjere = [...s.mjere, { id: m.id, do: s.mjesec + MJERA[m.id].poslije.traje, x: MJERA[m.id].poslije.x, kraj: true }];
@@ -279,6 +300,7 @@ export function tick(s) {
   s.manjak = !balanced(s) ? Math.min(6, s.manjak + 1) : Math.max(0, s.manjak - 1);
   s.snaga = Math.min(MAX_POWER, s.snaga + income(s));
   monthOfPeople(s, say);
+  Pol.month(s, say);
   for (const x of STATES) {
     const on = s.stanja.includes(x.id);
     if (!on && x.pali(s)) { s.stanja = [...s.stanja, x.id]; say(x.naslov, 'lose', x.opis); }
@@ -287,20 +309,17 @@ export function tick(s) {
   s.slabo = support(s) < 30 ? s.slabo + 1 : 0;
   if (s.slabo === 1) say('Partneri u hodniku broje ruke', 'lose', 'Podrška je ispod 30 %. Ako tako ostane pola godine, vlada pada.');
   record(s);
-  if (s.slabo >= 6) end(s, true); else if (s.mjesec >= MONTHS) end(s, false);
+  if (s.proba) return news;
+  const fall = s.slabo >= 6 ? 'Pola godine podrška je bila ispod 30 %.' : s.manjina >= 5 ? 'Pet mjeseci Vlada nije imala 76 ruku.' : '';
+  if (fall) { s.vijesti = [{ mjesec: s.mjesec, tekst: 'Vlada pala, stolice još tople', vrsta: 'lose' }, ...s.vijesti]; Pol.startCampaign(s, fall); } else if (term(s) >= MONTHS) Pol.startCampaign(s);
   return news;
 }
 const effects = (x, n) => `${Object.entries(x).map(([k, v]) => `${K[k].naziv} ${v > 0 ? '+' : '−'}${String(Math.abs(v)).replace('.', ',')}`).join(', ')}. Traje oko ${n} mj.`;
-function end(s, pad) {
-  const ok = s.obecanja.filter((id) => kept(s, id));
-  const glasovi = Math.round((support(s) + 2 * ok.length - 2 * (s.obecanja.length - ok.length)) * 10) / 10;
-  s.kraj = { pad, glasovi, obecanja: ok, uspjeh: [!pad && glasovi >= WIN, balanced(s) && !s.stanja.includes('procedura'), ok.length === s.obecanja.length] };
-}
-
 // The same machine without shocks nobody has heard of: used for "in a year" and by careful bots.
 export function ahead(s, months, change) {
-  const t = { ...s, plan: s.plan.filter((x) => x.mjesec - 2 <= s.mjesec), zelje: [], kraj: null };
+  const t = { ...s, faza: 'vlada', plan: s.plan.filter((x) => x.mjesec - 2 <= s.mjesec), zelje: [], proba: true };
   if (change) { t.snaga = 99; change(t); }
-  for (let i = 0; i < months && !t.kraj; i++) tick(t);
+  t.pitanje = null;
+  for (let i = 0; i < months; i++) tick(t);
   return t;
 }

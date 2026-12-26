@@ -39,19 +39,22 @@ export const PEOPLE = [
   row('branimir-bacelic', 'Branimir Bačelić', 0, 'gradnja', 'miritelj', 'Veteran s juga, vodi obnovu i stambenu politiku.'),
   row('ivo-celjanic', 'Ivo Celjanić', 0, 'gradnja', 'brz', 'Obnova je njegov kalendar, a gradilište ured.'),
   row('kresimir-ackovic', 'Krešimir Ačković', 0, 'gradnja', 'temeljit', 'Voli rokove i uredne trgove.'),
+  // People of the partners. They come with an agreement and cannot be picked from the bench.
+  { ...row('mladen-baracic', 'Mladen Baračić', 0, 'socijala', 'omiljen', 'Demografija i useljavanje njegove su teme.'), stranka: 'DP' },
+  { ...row('matej-posavac', 'Matej Posavac', 0, 'promet', 'brz', 'Traži projekte za Međimurje i sjever.'), stranka: 'NPS' },
+  { ...row('tena-grubesic-vuk', 'Tena Grubešić Vuk', 1, 'uprava', 'temeljit', 'Odvjetnica koja piše antikorupcijske zakone.'), stranka: 'MOST' },
 ];
 export const P = Object.fromEntries(PEOPLE.map((x) => [x.id, x]));
 export const PREMIER = { id: 'andrija-plencic', ime: 'Andrija Plenčić', izvorno: 'Andrija Plenčić' };
 
 // Private names, same format as in the main game: "name in the game = my name".
-export function applyNames(text) {
-  const all = [...PEOPLE, PREMIER];
+export function applyNames(text, more = {}) {
+  const all = {};
+  for (const x of [...PEOPLE, PREMIER, ...Object.values(more)]) { x.izvorno ??= x.ime; x.ime = x.izvorno; (all[x.izvorno.toLowerCase()] ??= []).push(x); }
   let n = 0;
-  for (const x of all) x.ime = x.izvorno;
   for (const line of String(text || '').split('\n')) {
     const [from, to] = line.split('=').map((x) => x.replace(/[<>{}&"]/g, '').replace(/\s+/g, ' ').trim());
-    const x = to && all.find((c) => c.izvorno.toLowerCase() === from.toLowerCase());
-    if (x) { x.ime = to.slice(0, 40); n++; }
+    for (const x of (to && all[from.toLowerCase()]) || []) { x.ime = to.slice(0, 40); n++; }
   }
   return n;
 }
