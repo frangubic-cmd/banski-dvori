@@ -9,7 +9,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #app{height:100%;display:flex;flex-direction:column}
 #ploca{flex:none;color:#f6eedd;padding:calc(6px + env(safe-area-inset-top)) 12px 4px}
 #rad{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
-#tijelo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;gap:10px;align-content:start}
+#tijelo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-auto-rows:max-content;gap:10px;align-content:start}
 
 /* clock and power */
 #vrh{display:flex;align-items:center;gap:8px}
@@ -33,7 +33,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #vijest{background:#fffaf0;border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:10px;align-items:center;min-height:46px}
 #vijest div{flex:1}#vijest b{font:700 16px/1.2 var(--serif);display:block}#vijest small{font-size:14px;color:var(--soft);display:block;line-height:1.3;margin-top:2px}
 #vijest.lose{background:var(--red);color:#fff6ec;border-color:var(--red)}#vijest.dobro{background:#2f5a43;color:#fff6ec;border-color:#2f5a43}#vijest.lose small,#vijest.dobro small{color:inherit}
-#kartice{display:grid;grid-template-columns:repeat(4,1fr);padding:5px 14px 0;border-bottom:2px solid var(--ink)}
+#kartice{display:grid;grid-template-columns:repeat(5,auto);padding:5px 10px 0;border-bottom:2px solid var(--ink)}
 #kartice button{min-height:44px;border:0;background:none;font-weight:650;border-radius:8px 8px 0 0;padding:0 2px}#kartice button[aria-pressed=true]{background:var(--ink);color:#fff6e4}
 
 /* controls */
@@ -52,6 +52,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 .graf{display:block;width:100%;height:74px;margin-top:8px}.graf path{fill:none;stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}.graf line{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
 .razlozi{display:grid;gap:5px;margin:10px 0 0;padding:0;list-style:none}.razlozi li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:15px;line-height:1.2}.razlozi i{display:block;height:12px;border-radius:2px;background:linear-gradient(#b6a680,#b6a680) 50% 0/1px 100% no-repeat;position:relative}.razlozi u{position:absolute;top:0;bottom:0;border-radius:2px}.razlozi b{text-align:right;font-variant-numeric:tabular-nums}
 .vijesti{margin:0;padding:0;list-style:none}.vijesti li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.vijesti small{display:block;color:var(--soft);font-size:13px}
+
+/* people */
+.resor{padding:0;overflow:hidden}.resor .poluga{border:0;border-top:1px solid var(--line);border-radius:0;background:none}.resor .poluga.otvorena{padding:9px 13px 11px;background:#fff3d6;box-shadow:inset 0 0 0 2px var(--ink)}
+.celo>button{display:flex;align-items:center;gap:11px;width:100%;min-height:62px;padding:8px 12px;border:0;background:#f4e8cd;text-align:left}
+.slika{flex:none;display:grid;place-items:center;width:46px;height:50px;border-radius:8px;overflow:hidden;background:#2c354b;color:#f6eedd;font-size:22px}.slika svg{display:block;width:100%;height:100%}
+.tko{flex:1;line-height:1.2}.tko b{display:block;font:700 17px/1.2 var(--serif)}.tko small{display:block;font-size:14px;color:var(--soft)}
+.odnos{flex:none;width:92px;text-align:right}.odnos i{display:block;height:8px;border-radius:4px;background:#d9ccaf;overflow:hidden}.odnos u{display:block;height:100%;background:var(--green)}.odnos.mlak u{background:#b07a16}.odnos.los u{background:var(--red)}.odnos small{font-size:13px;color:var(--soft);line-height:1.2;display:block;margin-top:4px}.odnos.los small{color:var(--red);font-weight:650}
+.zelja{padding:7px 13px;background:#e4dcf0;color:#3a2b5c;font-size:15px;line-height:1.3}.kartica>.zelja{border-radius:8px;margin-top:9px}
+.kartica .ucinak{padding:8px 13px 10px;margin:0;font-size:15px}.prijedlog .ljudi{font-size:15px;margin:-2px 0 9px}
+.red2{display:flex;gap:11px;align-items:center}.veliko .slika{width:72px;height:79px}.veliko .tko b{font-size:22px}
+.kandidat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kandidat.otvorena{border:2px solid var(--ink);padding:11px}.kandidat p{font-size:15px;margin:7px 0}.kandidat>.gumb{width:100%}
+.gumbi.dva{margin:12px 0 8px}.kartica .gumbi .gumb{width:auto;margin:0;line-height:1.2}.natrag{justify-self:start;min-height:44px}
+.ekipa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin:10px 0}.ekipa div{display:grid;justify-items:center;text-align:center;gap:3px;align-content:start}.ekipa b{font-size:14px;line-height:1.15}.ekipa small{font-size:13px;color:var(--soft)}.ekipa .slika{width:58px;height:64px}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}dialog .gumbi{margin-top:10px}
 
 dialog{width:min(560px,calc(100% - 20px));max-height:calc(100% - 20px);border:0;border-radius:14px;padding:18px;background:var(--card);color:var(--ink);overflow-y:auto}dialog::backdrop{background:#10141fd9}
 dialog h2{font-size:27px;margin-bottom:8px}dialog p{margin:0 0 9px}.ocjene span,dialog p,.kartica p{text-wrap:pretty}dialog>.gumb{width:100%;margin-top:12px}

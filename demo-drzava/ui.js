@@ -1,8 +1,10 @@
 // Draws the demo and turns touches into calls of engine.js.
 import * as E from './engine.js';
+import { PREMIER, applyNames } from './ljudi.js';
+import { PORTRETI } from './portreti.js';
 
 const $ = (id) => document.getElementById(id);
-const KEY = 'drzava-kao-stroj', PACE = { 1: 1900, 2: 750 };
+const KEY = 'drzava-kao-stroj-vlada', NAMES_KEY = 'drzava-imena', PACE = { 1: 1900, 2: 750 };
 const NAMES = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
 const date = (m) => `${NAMES[m % 12]} ${2029 + Math.floor(m / 12)}.`;
 const big = (t) => t[0].toUpperCase() + t.slice(1);
@@ -43,9 +45,10 @@ function machine() {
   document.querySelectorAll('.cijev').forEach((c) => { const [a, b] = c.dataset.p.split('-'); c.classList.toggle('zivo', moved[a] && moved[b]); });
 }
 // What the open proposal would change in a year, compared with leaving things alone.
+const apply = (t, x) => (x.lik ? E.appoint(t, x.res, x.lik) : E.set(t, x.id, x.na));
 function preview() {
-  const { id, na } = ui.prijedlog, n = Math.max(1, Math.min(12, E.MONTHS - s.mjesec));
-  const a = E.ahead(s, n), b = E.ahead(s, n, (t) => E.set(t, id, na));
+  const n = Math.max(1, Math.min(12, E.MONTHS - s.mjesec));
+  const a = E.ahead(s, n), b = E.ahead(s, n, (t) => apply(t, ui.prijedlog));
   return { ...Object.fromEntries(E.DIALS.map((d) => [d.id, b.v[d.id] - a.v[d.id]])), ...Object.fromEntries(E.VOTERS.map((g) => [g.id, b.b[g.id] - a.b[g.id]])), podrska: E.support(b) - E.support(a), n };
 }
 
@@ -69,18 +72,51 @@ function news() {
   $('vijest').className = x ? x.vrsta : '';
   $('vijest').innerHTML = x ? `<div><b>${x.tekst}</b><small>${x.opis || ''}</small></div><button class="gumb" id="nastavi" data-a="nastavi">Dalje</button>`
     : `<div>${last ? `<b>${last.tekst}</b>` : '<b>Vlada je položila prisegu. Stroj čeka.</b>'}${ui.brzina || ui.prijedlog ? '' : '<small>Vrijeme stoji. Pomakni polugu ili pritisni ▶.</small>'}</div>`;
-  $('kartice').innerHTML = [['poluge', 'Poluge'], ['zasto', 'Zašto'], ['mjere', 'Mjere'], ['vijesti', 'Vijesti']].map(([id, n]) => `<button data-a="kartica" data-v="${id}" aria-pressed="${ui.kartica === id}">${n}</button>`).join('');
+  $('kartice').innerHTML = [['poluge', 'Poluge'], ['vlada', 'Vlada'], ['zasto', 'Zašto'], ['mjere', 'Mjere'], ['vijesti', 'Vijesti']].map(([id, n]) => `<button data-a="kartica" data-v="${id}" aria-pressed="${ui.kartica === id}">${n}</button>`).join('');
 }
 const tag = (v, good, text) => `<span class="${v * good > 0 ? 'plus' : 'minus'}">${text}</span>`;
 function proposal(l) {
   if (ui.prijedlog?.id !== l.id) return '';
-  const { na } = ui.prijedlog, c = E.cost(s, l.id, na), p = preview(), parts = [];
+  const { na } = ui.prijedlog, c = E.cost(s, l.id, na), slow = l.brzina * (E.style(s, E.holder(l.id)).brzina || 1) < 0.15 ? ' Ova poluga djeluje polako.' : '';
+  const said = {}, add = (n, text, good) => { (said[n] ??= []).push(tag(good, 1, text)); };
+  for (const x of E.reactions(s, l.id, na)) add(E.nameOf(s, x.res), x.d > 0 ? 'za' : s.min[x.res].odnos + x.d <= E.QUITS ? 'protiv, napustit će Vladu' : 'protiv', x.d);
+  for (const [n, v] of E.costParts(s, l.id, na).slice(1)) add(n, `cijena ${minus(v, 0)}`, -v);
+  const people = Object.entries(said).map(([n, x]) => `${n}: ${x.join(', ')}`);
+  return `<div class="prijedlog"><p>${inYear()}${slow}</p>${people.length ? `<p class="ljudi">${people.join('<br>')}</p>` : ''}${decide('Donesi', c)}</div>`;
+}
+const decide = (word, c) => `<div class="gumbi"><button class="gumb glavni" data-a="donesi" ${c > s.snaga ? 'disabled' : ''}>${c > s.snaga ? `Premalo snage, treba ${c}` : `${word}, cijena ${c}`}</button><button class="gumb" data-a="odustani">Odustani</button></div>`;
+function inYear() {
+  const p = preview(), parts = [];
   if (Math.abs(p.podrska) >= 0.1) parts.push(tag(p.podrska, 1, `podrška ${minus(p.podrska)}`));
   if (Math.abs(p.saldo) >= 0.05) parts.push(tag(p.saldo, 1, `proračun ${minus(p.saldo)}`));
-  const slow = l.brzina < 0.15 ? ' Ova poluga djeluje polako.' : '';
-  return `<div class="prijedlog"><p>${p.n === 12 ? 'Za godinu dana' : 'Do izbora'}: ${parts.join(', ') || 'gotovo ništa'}. Ostalo piše na stroju.${slow}</p><div class="gumbi"><button class="gumb glavni" data-a="donesi" ${c > s.snaga ? 'disabled' : ''}>${c > s.snaga ? `Premalo snage, treba ${c}` : `Donesi, cijena ${c}`}</button><button class="gumb" data-a="odustani">Odustani</button></div></div>`;
+  const size = (d) => Math.abs(p[d.id]) / (d.do - d.od), d = E.DIALS.filter((x) => x.id !== 'saldo').sort((x, y) => size(y) - size(x))[0];
+  if (size(d) > 0.01) parts.push(tag(p[d.id], d.dobro, `${d.naziv.toLowerCase()} ${minus(p[d.id], d.id === 'cekanje' || d.id === 'odlazak' ? 0 : 1)}`));
+  return `${p.n === 12 ? 'Za godinu dana' : 'Do izbora'}: ${parts.join(', ') || 'gotovo ništa'}. Ostalo piše na stroju.`;
 }
 const lever = (l) => { const n = s.p[l.id], v = ui.prijedlog?.id === l.id ? ui.prijedlog.na : n; return `<div class="poluga ${ui.prijedlog?.id === l.id ? 'otvorena' : ''}" id="p-${l.id}"><div class="red"><strong>${l.naziv}</strong><span>${l.pise(v)}</span></div><input type="range" id="r-${l.id}" min="${l.min}" max="${l.max}" step="1" value="${v}" data-v="${l.id}" aria-label="${l.naziv}" aria-valuetext="${l.pise(v)}"><div class="crtice">${Array.from({ length: l.max - l.min + 1 }, (_, i) => `<i class="${i + l.min === n ? 'sada' : ''}"></i>`).join('')}</div><div class="mjesto">${proposal(l)}</div></div>`; };
+
+/* ---------- government ---------- */
+const photo = (id) => `<span class="slika">${PORTRETI[id] || '<b>?</b>'}</span>`;
+const styleName = (id) => E.STYLES[E.P[id].stil].ime[E.P[id].z];
+const mood = (m) => { const o = Math.round(m.odnos), c = o < E.ANGRY ? 'los' : o < 45 ? 'mlak' : 'dobar'; return `<span class="odnos ${c}"><i><u style="width:${o}%"></u></i><small>${m.id ? (o < E.ANGRY ? 'prkosi' : o < 45 ? 'nezadovoljstvo' : o < 65 ? 'u redu' : 'odano') : ''}</small></span>`; };
+const wishRow = (m) => (m.zelja ? `<div class="zelja">Želi: <b>${E.wishText(m.zelja)}</b> · još ${m.zelja.do - s.mjesec} mj.</div>` : '');
+// The head of a ministry: who holds the levers below it. Touching it opens the person.
+function head(res) {
+  const m = s.min[res];
+  return `<div class="celo" id="m-${res}"><button data-a="osoba" data-v="${res}">${photo(m.id)}<span class="tko"><small>${E.M[res].naziv}${s.prioritet === res ? ' · prioritet' : ''}</small><b>${E.nameOf(s, res)}</b><small>${m.id ? styleName(m.id) : 'Imenuj ministra'}</small></span>${m.id ? mood(m) : ''}</button>${wishRow(m)}</div>`;
+}
+const pct = (v) => `${minus(v * 100, 0)} %`;
+function person(res) {
+  const m = s.min[res], x = E.P[m.id], M = E.M[res], list = E.effectParts(s, res), total = E.effect(s, res), pool = E.candidates(s, res), k = E.critic(s, res), st = x && E.STYLES[x.stil];
+  const act = (a, no, text) => `<button class="gumb" data-a="${a}" data-v="${res}" ${no ? 'disabled' : ''}>${no || text}</button>`;
+  const candidate = (c) => { const on = ui.prijedlog?.lik === c.id, q = E.STYLES[c.stil]; return `<div class="kandidat ${on ? 'otvorena' : ''}"><div class="red2">${photo(c.id)}<span class="tko"><b>${c.ime}</b><small>${styleName(c.id)}</small></span></div><p>${c.opis}</p><p><span class="plus">+</span> ${q.plus}<br><span class="minus">−</span> ${q.minus}</p>${on ? `<p>${inYear()}</p><p class="sitno">Prvih šest mjeseci uhodava se i radi slabije.</p>${decide('Imenuj', E.replaceCost(s, res))}` : `<button class="gumb" data-a="kandidat" data-v="${c.id}">Pogledaj što bi se promijenilo</button>`}</div>`; };
+  return `<button class="gumb natrag" data-a="ekipa">‹ Cijela Vlada</button>
+  <section class="kartica">${x ? `<div class="red2 veliko">${photo(m.id)}<span class="tko"><small>${M.naziv}</small><b>${x.ime}</b><small>${styleName(m.id)}</small></span></div><p>${x.opis}</p><p><span class="plus">+</span> ${st.plus}<br><span class="minus">−</span> ${st.minus}</p>${wishRow(m)}` : `<h2>${M.naziv}: nema ministra</h2><p>Resor vode službenici i radi slabije. Imenuj nekoga.</p>`}</section>
+  <section class="kartica"><div class="red"><h3>Učinak resora</h3><span class="${total >= 0 ? 'plus' : 'minus'}">${pct(total)}</span></div><p class="sitno">Nula je običan ministar. Ovdje to osjećaš kroz: ${M.sto}.</p><ul class="razlozi">${list.map(([n, v]) => `<li><span>${n}</span><i><u style="${v > 0 ? 'left' : 'right'}:50%;width:${Math.min(50, Math.abs(v) * 110)}%;background:${v > 0 ? 'var(--green)' : 'var(--red)'}"></u></i><b>${pct(v)}</b></li>`).join('') || '<li>Ništa posebno.</li>'}</ul>
+  <div class="gumbi dva">${act('podrzi', E.backBlocked(s, res), `Javna podrška, cijena ${E.PEOPLE_COST.podrzi}`)}${act('prioritet', E.focusBlocked(s, res), `Vladin prioritet, cijena ${E.PEOPLE_COST.prioritet}`)}</div><p class="sitno">Podrška popravlja odnos. Prioritet diže učinak za 20 % i ubrzava resor, a ostali se malo naljute.</p></section>
+  <h3>${x ? 'Tko bi mogao preuzeti resor' : 'Kandidati'}</h3>${x && pool.length ? `<p class="sitno">${k ? `Pazi: ${x.ime} nakon smjene godinu dana javno kritizira Vladu.` : `Odnos je dobar, pa bi ${x.ime} Vladu napustio bez buke.`.replace('napustio', x.z ? 'napustila' : 'napustio')} Tko ode, ne vraća se.</p>` : ''}${pool.map(candidate).join('') || '<p class="sitno">Klupa je prazna. Čuvaj koga imaš.</p>'}`;
+}
+const team = () => `<p class="sitno">Ti si ${PREMIER.ime}, predsjednik Vlade. Ovih šest ljudi drži tvoje poluge. Dodirni nekoga za detalje i smjenu.</p>${E.MINISTRIES.map((m) => `<section class="kartica resor">${head(m.id)}<p class="ucinak">Učinak <b class="${E.effect(s, m.id) >= 0 ? 'plus' : 'minus'}">${pct(E.effect(s, m.id))}</b> · ${m.sto}</p></section>`).join('')}${s.kritika.length ? `<section class="kartica alarm"><h3>Kritiziraju te</h3><p>${s.kritika.map((k) => `${E.P[k.id].ime}, još ${k.do - s.mjesec} mj.`).join('<br>')}</p></section>` : ''}<button class="gumb" data-a="imena">Vlastita imena</button>`;
 const alarms = () => s.stanja.map((id) => `<div class="kartica alarm"><h3>${E.STATE[id].naziv}</h3><p>${E.STATE[id].opis}</p></div>`).join('');
 
 function line(id, goal) {
@@ -97,13 +133,19 @@ function whyTab() {
   <section class="kartica"><h3>Što ga pomiče</h3><p class="sitno">Polazna vrijednost je ${d ? d.pise(base) : `${Math.round(base)} %`}. Zeleno je dobro za tebe, crveno nije.</p><ul class="razlozi">${rows.map(([n, v]) => { const w = (Math.abs(v) / max) * 50; return `<li><span>${n}</span><i><u style="${v > 0 ? 'left' : 'right'}:50%;width:${w}%;background:${v * good > 0 ? 'var(--green)' : 'var(--red)'}"></u></i><b>${minus(v, round)}</b></li>`; }).join('') || '<li>Zasad ništa.</li>'}</ul></section>`;
 }
 const TAB = {
-  poluge: () => `${alarms()}<h3>Odakle novac</h3>${E.LEVERS.filter((l) => l.skupina === 'prihodi').map(lever).join('')}<h3>Kamo ide</h3>${E.LEVERS.filter((l) => l.skupina === 'rashodi').map(lever).join('')}`,
+  poluge: () => `${alarms()}${E.MINISTRIES.map((m) => `<section class="resor kartica">${head(m.id)}${m.poluge.map((id) => lever(E.L[id])).join('')}</section>`).join('')}`,
+  vlada: () => (ui.osoba ? person(ui.osoba) : team()),
   zasto: whyTab,
   mjere: () => `<p class="sitno">Brzi potezi za teške trenutke. Ne rješavaju uzrok.</p>${E.MEASURES.map((m) => { const no = E.measureBlocked(s, m.id); return `<section class="kartica"><h2>${m.naziv}</h2><p>${m.opis}</p><button class="gumb glavni" data-a="mjera" data-v="${m.id}" ${no ? 'disabled' : ''}>${no || `Učini, cijena ${m.cijena}`}</button></section>`; }).join('')}`,
   vijesti: () => `<ul class="vijesti">${s.vijesti.map((x) => `<li><small>${big(date(x.mjesec))}</small>${x.tekst}</li>`).join('') || '<li>Još nema vijesti. Uživaj dok traje.</li>'}</ul>`,
 };
 const panel = () => { const x = $('tijelo').querySelector('.birac')?.scrollLeft; $('tijelo').innerHTML = TAB[ui.kartica](); if (x && ui.kartica === 'zasto') $('tijelo').querySelector('.birac').scrollLeft = x; };
-function render(all = true) { top(); machine(); news(); if (all || ui.kartica !== 'poluge') panel(); save(); }
+function render(all = true) {
+  top(); machine(); news();
+  if (all || ui.kartica !== 'poluge') panel();
+  else for (const { id } of E.MINISTRIES) { const el = $(`m-${id}`), html = head(id); if (el && ui.glave?.[id] !== html) { el.outerHTML = html; ui.glave = { ...ui.glave, [id]: html }; } }
+  save();
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ s, ui })); } catch { /* private window */ } };
 
 /* ---------- time ---------- */
@@ -127,22 +169,33 @@ function run() {
 function open(html) { const d = $('prozor'); d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; }
 const close = () => { $('prozor').close(); $('prozor').innerHTML = ''; };
 function intro() {
-  open(`<h2>Država kao stroj</h2><p>Imaš osam poluga i četiri godine. Vrijeme teče, a ti ga zaustaviš kad želiš. Sve je povezano: svaka poluga pomiče brojčanike, a oni raspoloženje birača.</p><p>Pobjeđuješ ako na kraju imaš <b>${E.WIN} % glasova</b>, manjak <b>najviše 3 %</b> i <b>oba obećanja</b>. Što obećavaš?</p><div class="obecanja">${E.PROMISES.map((d) => `<button data-a="obecaj" data-v="${d.id}" aria-pressed="${s.obecanja.includes(d.id)}">${d.cilj} <small class="sada">(sada ${d.pise(s.v[d.id])})</small></button>`).join('')}</div><p class="sitno">Svaka promjena troši političku snagu, koja se polako vraća. Dodirni brojčanik ili lice i vidjet ćeš zašto je takvo.</p><button class="gumb glavni" id="pocni" data-a="pocni" ${s.obecanja.length === 2 ? '' : 'disabled'}>${s.obecanja.length === 2 ? 'Preuzmi poluge' : `Odaberi još ${2 - s.obecanja.length}`}</button>`);
+  open(`<h2>Država kao stroj</h2><p>Ti si premijer ${PREMIER.ime}. Državu pokreće osam poluga, a drži ih <b>šest ministara</b>. Svatko od njih ima svoj stil i svoje želje. Vrijeme teče, a zaustaviš ga kad želiš.</p><p>Pobjeđuješ ako nakon četiri godine imaš <b>${E.WIN} % glasova</b>, manjak <b>najviše 3 %</b> i <b>oba obećanja</b>. Što obećavaš?</p><div class="obecanja">${E.PROMISES.map((d) => `<button data-a="obecaj" data-v="${d.id}" aria-pressed="${s.obecanja.includes(d.id)}">${d.cilj} <small class="sada">(sada ${d.pise(s.v[d.id])})</small></button>`).join('')}</div><p class="sitno">Odluke i smjene troše političku snagu, koja se polako vraća. Dodirni brojčanik, birača ili ministra i vidjet ćeš zašto je tako.</p><button class="gumb glavni" id="pocni" data-a="pocni" ${s.obecanja.length === 2 ? '' : 'disabled'}>${s.obecanja.length === 2 ? 'Preuzmi poluge' : `Odaberi još ${2 - s.obecanja.length}`}</button>`);
 }
 function finish() {
   const k = s.kraj, n = k.uspjeh.filter(Boolean).length;
   const title = k.pad ? 'Vlada pala, stolice još tople' : n === 3 ? 'Drugi mandat, i to pošteno' : k.uspjeh[0] ? (k.uspjeh[1] ? 'Pobjeda! Obećanja ostala na plakatu' : 'Pobjeda na kredit, račun stiže u siječnju') : k.glasovi > 47 ? 'Poraz za dlaku, čestitka kroz zube' : 'Birači povukli svoju polugu';
   const mark = (ok, t) => `<li class="${ok ? 'ok' : ''}"><b>${ok ? 'Uspjeh' : 'Ne'}</b><span>${t}</span></li>`;
-  open(`<p class="sitno">${k.pad ? `Pad vlade, ${date(s.mjesec)}` : 'Jutro nakon izbora'}</p><div class="naslovnica">${title}</div><ul class="ocjene">${mark(k.uspjeh[0], k.pad ? 'Vlada nije dočekala izbore.' : `Osvojeno ${E.num(k.glasovi)} % glasova, trebalo je ${E.WIN} %. Svako obećanje nosi ili odnosi 2 %.`)}${mark(k.uspjeh[1], `Proračun ${E.num(s.v.saldo)} %, a granica je −3 %.`)}${s.obecanja.map((id) => mark(k.obecanja.includes(id), `${E.K[id].cilj}: na kraju ${E.K[id].pise(s.v[id])}.`)).join('')}</ul><h3>Podrška kroz mandat</h3>${line('podrska', E.WIN)}<ul class="razlozi" style="margin-top:12px">${E.VOTERS.map((g) => `<li><span>${g.naziv}</span><i style="background:#e6dabd"><u style="left:0;width:${s.b[g.id]}%;background:${s.b[g.id] >= E.WIN ? 'var(--green)' : 'var(--red)'}"></u></i><b>${Math.round(s.b[g.id])} %</b></li>`).join('')}</ul><button class="gumb glavni" data-a="ispocetka">Igraj ponovno</button>`);
+  open(`<p class="sitno">${k.pad ? `Pad vlade, ${date(s.mjesec)}` : 'Jutro nakon izbora'}</p><div class="naslovnica">${title}</div><ul class="ocjene">${mark(k.uspjeh[0], k.pad ? 'Vlada nije dočekala izbore.' : `Osvojeno ${E.num(k.glasovi)} % glasova, trebalo je ${E.WIN} %. Svako obećanje nosi ili odnosi 2 %.`)}${mark(k.uspjeh[1], `Proračun ${E.num(s.v.saldo)} %, a granica je −3 %.`)}${s.obecanja.map((id) => mark(k.obecanja.includes(id), `${E.K[id].cilj}: na kraju ${E.K[id].pise(s.v[id])}.`)).join('')}</ul><h3>Podrška kroz mandat</h3>${line('podrska', E.WIN)}<ul class="razlozi" style="margin-top:12px">${E.VOTERS.map((g) => `<li><span>${g.naziv}</span><i style="background:#e6dabd"><u style="left:0;width:${s.b[g.id]}%;background:${s.b[g.id] >= E.WIN ? 'var(--green)' : 'var(--red)'}"></u></i><b>${Math.round(s.b[g.id])} %</b></li>`).join('')}</ul><h3 style="margin-top:14px">Vlada na kraju</h3><div class="ekipa">${E.MINISTRIES.map((m) => `<div>${photo(s.min[m.id].id)}<b>${E.nameOf(s, m.id)}</b><small>učinak ${pct(E.effect(s, m.id))}</small></div>`).join('')}</div>${s.bivsi.length ? `<p class="sitno">Otišli su: ${s.bivsi.map((id) => E.P[id].ime).join(', ')}.</p>` : ''}<button class="gumb glavni" data-a="ispocetka">Igraj ponovno</button>`);
 }
+
+const readNames = () => { try { return localStorage.getItem(NAMES_KEY) || ''; } catch { return ''; } };
+const names = () => open(`<h2>Vlastita imena</h2><p>U svaki red upiši ime iz igre, znak = i svoje ime. Možeš zalijepiti i cijeli popis iz prave igre, uzet će se samo imena koja ovdje postoje. Vide se samo u ovom pregledniku.</p><textarea id="popis" rows="8" aria-label="Popis imena" placeholder="Tomislav Ćorak = Ime Prezime"></textarea><div class="gumbi"><button class="gumb glavni" data-a="spremiImena">Spremi</button><button class="gumb" data-a="zatvori">Odustani</button></div>`) || ($('popis').value = readNames());
 
 /* ---------- input ---------- */
 const ACT = {
   brzina: (v) => { if (ui.najava) ui.najava = null; if (+v) ui.prijedlog = null; ui.brzina = +v; },
   nastavi: () => { ui.najava = null; },
-  kartica: (v) => { ui.kartica = v; ui.prijedlog = null; $('tijelo').scrollTop = 0; },
+  kartica: (v) => { ui.kartica = v; ui.osoba = null; ui.prijedlog = null; $('tijelo').scrollTop = 0; },
   zasto: (v) => { ui.kartica = 'zasto'; ui.zasto = v; ui.prijedlog = null; },
-  donesi: () => { const { id, na } = ui.prijedlog; ui.prijedlog = null; E.set(s, id, na); },
+  donesi: () => { const x = ui.prijedlog; ui.prijedlog = null; if (apply(s, x) && x.lik) $('tijelo').scrollTop = 0; },
+  osoba: (v) => { ui.kartica = 'vlada'; ui.osoba = v; ui.prijedlog = null; },
+  ekipa: () => { ui.osoba = null; ui.prijedlog = null; },
+  kandidat: (v) => { ui.prijedlog = { res: ui.osoba, lik: v }; },
+  podrzi: (v) => { E.back(s, v); },
+  prioritet: (v) => { E.focus(s, v); },
+  imena: () => { ui.brzina = 0; names(); },
+  spremiImena: () => { const v = $('popis').value; try { localStorage.setItem(NAMES_KEY, v); } catch { /* private window */ } applyNames(v); close(); },
+  zatvori: () => close(),
   odustani: () => { ui.prijedlog = null; },
   mjera: (v) => { E.measure(s, v); },
   obecaj: (v) => { s.obecanja = s.obecanja.includes(v) ? s.obecanja.filter((x) => x !== v) : [...s.obecanja, v].slice(-2); intro(); $('prozor').querySelector(`[data-v="${v}"]`)?.focus(); },
@@ -155,7 +208,7 @@ document.addEventListener('click', (e) => {
   const y = $('tijelo').scrollTop, { a, v } = b.dataset;
   ACT[a](v);
   render();
-  if (!['kartica', 'zasto'].includes(a)) $('tijelo').scrollTop = y;
+  if (['osoba', 'ekipa'].includes(a)) $('tijelo').scrollTop = 0; else if (!['kartica', 'zasto'].includes(a) && !(a === 'donesi' && ui.kartica === 'vlada')) $('tijelo').scrollTop = y;
   if (a === 'zasto') { $('tijelo').scrollTop = 0; $('tijelo').querySelector('.birac [aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); }
   run();
 });
@@ -165,7 +218,7 @@ document.addEventListener('input', (e) => {
   if (!l) return;
   const na = +e.target.value, old = ui.prijedlog?.id;
   ui.prijedlog = na === s.p[id] ? null : { id, na };
-  if (old && old !== id) $(`p-${old}`).outerHTML = lever(E.L[old]);
+  if (old && old !== id && $(`p-${old}`)) $(`p-${old}`).outerHTML = lever(E.L[old]);
   const box = $(`p-${id}`);
   box.classList.toggle('otvorena', !!ui.prijedlog);
   box.querySelector('.red span').textContent = l.pise(na);
@@ -177,15 +230,16 @@ document.addEventListener('change', (e) => { if (E.L[e.target.dataset?.v] && ui.
 document.addEventListener('keydown', (e) => {
   const g = e.target.closest?.('g[data-a]');
   if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
-  if (e.key === ' ' && !e.target.closest?.('button,input') && !$('prozor').open) { e.preventDefault(); ACT.brzina(ui.brzina ? 0 : 1); render(); run(); }
+  if (e.key === ' ' && !e.target.closest?.('button,input,textarea') && !$('prozor').open) { e.preventDefault(); ACT.brzina(ui.brzina ? 0 : 1); render(); run(); }
 });
 $('prozor').addEventListener('cancel', (e) => e.preventDefault());
 
-function fresh() { s = E.fresh((Date.now() ^ (Math.random() * 1e9)) | 0, []); ui = { kartica: 'poluge', zasto: 'saldo', brzina: 0, prijedlog: null, najava: null, uvod: false }; }
+function fresh() { s = E.fresh((Date.now() ^ (Math.random() * 1e9)) | 0, []); ui = { kartica: 'poluge', zasto: 'saldo', brzina: 0, osoba: null, prijedlog: null, najava: null, uvod: false }; }
 function start(data) {
+  applyNames(readNames());
   let old = data?.s ? data : null;
   if (!old) try { old = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing saved */ }
-  if (old?.s?.povijest && old.ui) { ({ s, ui } = old); ui.brzina = 0; ui.prijedlog = null; } else fresh();
+  if (old?.s?.min && old.ui) { ({ s, ui } = old); ui.brzina = 0; ui.prijedlog = null; } else fresh();
   render();
   if (s.kraj) finish(); else if (!ui.uvod) intro();
 }
